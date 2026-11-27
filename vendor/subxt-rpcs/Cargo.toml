@@ -47,7 +47,7 @@ jsonrpsee = [
     "dep:jsonrpsee",
     "dep:tokio-util",
 ]
-light-client = ["dep:subxt-lightclient"]
+light-client = []
 mock-rpc-client = [
     "dep:tokio",
     "tokio/sync",
@@ -56,7 +56,6 @@ native = [
     "jsonrpsee?/async-client",
     "jsonrpsee?/client-ws-transport-tls",
     "jsonrpsee?/ws-client",
-    "subxt-lightclient?/native",
 ]
 reconnecting-rpc-client = [
     "jsonrpsee",
@@ -68,7 +67,6 @@ web = [
     "jsonrpsee?/async-wasm-client",
     "jsonrpsee?/client-web-transport",
     "jsonrpsee?/wasm-client",
-    "subxt-lightclient?/web",
     "finito?/wasm-bindgen",
     "dep:wasm-bindgen-futures",
     "getrandom/js",
@@ -135,11 +133,6 @@ features = [
     "default",
     "raw_value",
 ]
-default-features = false
-
-[dependencies.subxt-lightclient]
-version = "0.50.0"
-optional = true
 default-features = false
 
 [dependencies.thiserror]
