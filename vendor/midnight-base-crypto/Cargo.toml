@@ -104,9 +104,9 @@ version = "^0.8.4"
 features = ["getrandom"]
 
 [dependencies.reqwest]
-version = "^0.13.4"
+version = "0.12"
 features = [
-    "rustls",
+    "rustls-tls-native-roots",
     "stream",
 ]
 default-features = false
