@@ -1,0 +1,53 @@
+[package]
+name = "w3f-plonk-common"
+version = "0.0.10"
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Infrastructure for creating plonk-like proofs"
+keywords = ["cryptography", "plonk"]
+repository.workspace = true
+
+[dependencies]
+ark-std.workspace = true
+ark-ff.workspace = true
+ark-ec.workspace = true
+ark-poly.workspace = true
+ark-serialize.workspace = true
+w3f-pcs.workspace = true
+rayon = { workspace = true, optional = true }
+getrandom_or_panic.workspace = true
+rand_core.workspace = true
+subtle.workspace = true
+
+[dev-dependencies]
+ark-ed-on-bls12-381-bandersnatch.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "plonk_common"
+harness = false
+
+[features]
+default = ["std"]
+std = [
+  "ark-std/std",
+  "ark-ff/std",
+  "ark-ec/std",
+  "ark-poly/std",
+  "ark-serialize/std",
+  "w3f-pcs/std",
+  "getrandom_or_panic/std",
+  "rand_core/std",
+]
+parallel = [
+  "std",
+  "rayon",
+  "ark-std/parallel",
+  "ark-ff/parallel",
+  "ark-ec/parallel",
+  "ark-poly/parallel",
+  "w3f-pcs/parallel",
+]
+print-trace = ["ark-std/print-trace"]
+asm = ["w3f-pcs/asm"]

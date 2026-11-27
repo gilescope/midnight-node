@@ -26,3 +26,45 @@ test-e2e-local = "test --test e2e_tests --no-default-features --features local -
 # blocks, relying on that flag to have lld emit them as wasm imports instead of
 # erroring on undefined symbols. Restore it for the runtime wasm build.
 WASM_BUILD_RUSTFLAGS = "-C link-arg=--allow-undefined"
+
+# Every dependency is vendored under vendor/ as editable source (checksums cleared).
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source."git+https://github.com/midnightntwrk/cquisitor-lib?branch=wasm-bindgen-update"]
+git = "https://github.com/midnightntwrk/cquisitor-lib"
+branch = "wasm-bindgen-update"
+replace-with = "vendored-sources"
+
+[source."git+https://github.com/midnightntwrk/midnight-ledger?tag=state-translation-v8-v9-node-2.1.101"]
+git = "https://github.com/midnightntwrk/midnight-ledger"
+tag = "state-translation-v8-v9-node-2.1.101"
+replace-with = "vendored-sources"
+
+[source."git+https://github.com/midnightntwrk/parity-db.git?branch=master"]
+git = "https://github.com/midnightntwrk/parity-db.git"
+branch = "master"
+replace-with = "vendored-sources"
+
+[source."git+https://github.com/midnightntwrk/rs-merkle.git?rev=7c997a5"]
+git = "https://github.com/midnightntwrk/rs-merkle.git"
+rev = "7c997a5"
+replace-with = "vendored-sources"
+
+[source."git+https://github.com/midnightntwrk/rust-yamux?branch=yamux-v0.12.2"]
+git = "https://github.com/midnightntwrk/rust-yamux"
+branch = "yamux-v0.12.2"
+replace-with = "vendored-sources"
+
+[source."git+https://github.com/midnightntwrk/whisky?branch=wasm-bindgen-update"]
+git = "https://github.com/midnightntwrk/whisky"
+branch = "wasm-bindgen-update"
+replace-with = "vendored-sources"
+
+[source."git+https://github.com/shieldedtech/polkadot-sdk.git?tag=midnight-polkadot-stable2609"]
+git = "https://github.com/shieldedtech/polkadot-sdk.git"
+tag = "midnight-polkadot-stable2609"
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"

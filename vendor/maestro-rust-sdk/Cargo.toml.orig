@@ -1,0 +1,20 @@
+[package]
+name = "maestro-rust-sdk"
+version = "1.2.5"
+description = "Rust SDK for the Maestro Dapp Platform"
+repository = "https://github.com/maestro-org/rust-sdk"
+documentation = "https://docs.gomaestro.org/"
+authors = ["Maestro Team <support@gomaestro.org"]
+readme = "README.md"
+keywords = ["maestro", "sdk", "rust"]
+license = "Apache-2.0"
+edition = "2021"
+exclude = [".github", ".vscode", ".gitignore"]
+
+[dependencies]
+reqwest = "0.11"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rust_decimal = "1.34"
+serde_qs = "0.12"
+chrono = { version = "0.4", features = ["serde"] }

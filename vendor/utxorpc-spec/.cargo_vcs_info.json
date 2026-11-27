@@ -1,0 +1,7 @@
+{
+  "git": {
+    "sha1": "993530272d3f82aba1ed90abca31177ec5a2cef3",
+    "dirty": true
+  },
+  "path_in_vcs": "codegen/rust"
+}

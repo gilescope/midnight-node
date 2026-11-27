@@ -1,0 +1,5 @@
+"Lone lead surrogate \uD83D"
+"Lone trail surrogate \uDCA9"
+"Backwards pair \uDCA9\uD83D"
+"Split pair \uD83D \uDCA9"
+"Lead surrogate followed by non-surrogate escape \uD83DA"

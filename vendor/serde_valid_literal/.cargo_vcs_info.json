@@ -1,0 +1,6 @@
+{
+  "git": {
+    "sha1": "2e7664fadd6d1cc01c4126a0a8970aded5fe8025"
+  },
+  "path_in_vcs": "crates/serde_valid_literal"
+}

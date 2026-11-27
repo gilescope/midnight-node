@@ -1,0 +1,39 @@
+[package]
+name = "midnight-onchain-vm"
+version = "4.0.1"
+edition = "2024"
+license.workspace = true
+repository.workspace = true
+description = "Implements the onchain VM for Midnight's ledger."
+
+[features]
+proptest = ["dep:proptest", "dep:proptest-derive", "coin-structure/proptest", "runtime-state/proptest"]
+
+[dependencies]
+coin-structure = { version = "3.0.1", path = "../coin-structure", package = "midnight-coin-structure" }
+transient-crypto = { version = "3.0.1", path = "../transient-crypto", package = "midnight-transient-crypto" }
+base-crypto = { version = "1.1.1", path = "../base-crypto", package = "midnight-base-crypto" }
+storage = { version = "3.0.0", path = "../storage", package = "midnight-storage" }
+serialize = { version = "1.2.1", path = "../serialize", package = "midnight-serialize" }
+runtime-state = { version = "4.0.1", path = "../onchain-state", package = "midnight-onchain-state" }
+
+hex = "^0.4.3"
+konst = "0.4.3"
+# rand 0.9.0 is not yet supported by some of our dependencies, we will
+# stick with 0.8.0 for now.
+rand = { version = "^0.8.5", features = ["getrandom"] }
+rpds = "^1.2.0"
+
+fake = { version = "^2.10.0", features = ["derive"] }
+serde = { version = "^1.0.219", features = ["derive"] }
+serde_bytes = { version = "^0.11.17" }
+# proptest 1.7.0+ rely on rand 0.9.0, which we are not yet updating to.
+proptest = { version = "~1.6.0", optional = true }
+proptest-derive = { version = "0.8", optional = true }
+derive-where = "^1.6.1"
+
+[dev-dependencies]
+storage = { path = "../storage", package = "midnight-storage", features = ["test-utilities"] }
+midnight-onchain-vm = { path = ".", features = ["proptest"] }
+rand = { version = "^0.8.5", features = ["getrandom"] }
+pastey = "0.2.1"

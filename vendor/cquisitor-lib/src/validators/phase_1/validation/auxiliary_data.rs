@@ -1,0 +1,67 @@
+use crate::validators::{
+    phase_1::errors::{Phase1Error, ValidationPhase1Error},
+    validation_result::ValidationResult,
+};
+use cardano_serialization_lib as csl;
+
+pub struct AuxiliaryDataValidator {
+    pub auxiliary_data: Option<csl::AuxiliaryData>,
+    pub expected_auxiliary_data_hash: Option<csl::AuxiliaryDataHash>,
+    pub actual_auxiliary_data_hash: Option<csl::AuxiliaryDataHash>,
+}
+
+impl AuxiliaryDataValidator {
+    pub fn new(tx_body: &csl::TransactionBody, auxiliary_data: Option<csl::AuxiliaryData>) -> Self {
+        let actual_auxiliary_data_hash = tx_body.auxiliary_data_hash();
+        let expected_auxiliary_data_hash = if let Some(auxiliary_data) = &auxiliary_data {
+            Some(csl::hash_auxiliary_data(&auxiliary_data))
+        } else {
+            None
+        };
+
+        Self {
+            auxiliary_data,
+            expected_auxiliary_data_hash,
+            actual_auxiliary_data_hash,
+        }
+    }
+
+    pub fn validate(&self) -> ValidationResult {
+        let mut errors = Vec::new();
+
+        if let Some(_) = &self.auxiliary_data {
+            if let Some(expected_hash) = &self.expected_auxiliary_data_hash {
+                match self.actual_auxiliary_data_hash.as_ref() {
+                    Some(actual_hash) => {
+                        if actual_hash != expected_hash {
+                            errors.push(ValidationPhase1Error::new(
+                                Phase1Error::AuxiliaryDataHashMismatch {
+                                    expected_hash: expected_hash.to_hex(),
+                                    actual_hash: self
+                                        .actual_auxiliary_data_hash
+                                        .as_ref()
+                                        .map(|h| h.to_hex()),
+                                },
+                                "transaction.body.auxiliary_data_hash".to_string(),
+                            ));
+                        }
+                    }
+                    None => {
+                        errors.push(ValidationPhase1Error::new(
+                            Phase1Error::AuxiliaryDataHashMissing,
+                            "transaction.body.auxiliary_data_hash".to_string(),
+                        ));
+                    }
+                };
+            } else {
+                if let Some(_) = &self.actual_auxiliary_data_hash {
+                    errors.push(ValidationPhase1Error::new(
+                        Phase1Error::AuxiliaryDataHashPresentButNotExpected,
+                        "transaction.body.auxiliary_data_hash".to_string(),
+                    ));
+                }
+            }
+        }
+        ValidationResult::new_phase_1(errors, Vec::new())
+    }
+}

@@ -1,0 +1,2 @@
+# Vendored bytes stay byte-identical to upstream.
+* -text -diff linguist-vendored

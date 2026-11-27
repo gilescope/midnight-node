@@ -1,0 +1,462 @@
+//! # Tiny VRF
+//!
+//! Compact VRF-AD scheme producing a short `(c, s)` proof. Prepends the Schnorr
+//! pair `(G, Y)` to the I/O list and proves a single DLEQ on the delinearized
+//! merged pair. The challenge scalar `c` is stored instead of the nonce commitment,
+//! yielding a smaller proof at the cost of not supporting batch verification.
+//!
+//! ## Usage
+//!
+//! ```rust,ignore
+//! use ark_vrf::suites::bandersnatch::*;
+//! use ark_vrf::tiny::{Prover, Verifier};
+//!
+//! let secret = Secret::from_seed([0; 32]);
+//! let public = secret.public();
+//! let input = Input::new(b"example input").unwrap();
+//! let io = secret.vrf_io(input);
+//!
+//! // Proving
+//! let proof = secret.prove(io, b"aux data");
+//!
+//! // Verification
+//! let result = public.verify(io, b"aux data", &proof);
+//! ```
+
+use super::*;
+use utils::common::DomSep;
+use utils::straus::short_msm;
+
+/// Marker trait for suites that support the Tiny VRF scheme.
+///
+/// Blanket-implemented for all types implementing [`Suite`].
+pub trait TinySuite: Suite {}
+
+impl<T> TinySuite for T where T: Suite {}
+
+#[inline(always)]
+fn vrf_transcript<S: TinySuite>(
+    public: AffinePoint<S>,
+    ios: impl AsRef<[VrfIo<S>]>,
+    ad: impl AsRef<[u8]>,
+) -> (S::Transcript, VrfIo<S>) {
+    utils::vrf_transcript_with_schnorr(DomSep::TinyVrf, public, ios, ad)
+}
+
+/// Tiny VRF proof.
+///
+/// Schnorr-based proof of correctness for a VRF evaluation:
+/// - `c`: Challenge scalar derived from public parameters
+/// - `s`: Response scalar satisfying the verification equation
+#[derive(Debug, Clone)]
+pub struct Proof<S: TinySuite> {
+    /// Challenge scalar derived from public parameters.
+    pub c: ScalarField<S>,
+    /// Response scalar satisfying the verification equation.
+    pub s: ScalarField<S>,
+}
+
+impl<S: TinySuite> CanonicalSerialize for Proof<S> {
+    fn serialize_with_mode<W: ark_serialize::Write>(
+        &self,
+        mut writer: W,
+        compress: ark_serialize::Compress,
+    ) -> Result<(), ark_serialize::SerializationError> {
+        let scalar_len = ScalarField::<S>::MODULUS_BIT_SIZE.div_ceil(8) as usize;
+        if scalar_len < utils::common::CHALLENGE_LEN {
+            // Encoded scalar length must be at least utils::common::CHALLENGE_LEN
+            return Err(ark_serialize::SerializationError::InvalidData);
+        }
+        let mut c_buf = [0; 128];
+        self.c
+            .serialize_compressed(&mut c_buf[..])
+            .expect("c_buf is big enough");
+        let c_buf = &c_buf[..utils::common::CHALLENGE_LEN];
+        writer.write_all(c_buf)?;
+        self.s.serialize_with_mode(&mut writer, compress)?;
+        Ok(())
+    }
+
+    fn serialized_size(&self, compress: ark_serialize::Compress) -> usize {
+        utils::common::CHALLENGE_LEN + self.s.serialized_size(compress)
+    }
+}
+
+impl<S: TinySuite> CanonicalDeserialize for Proof<S> {
+    fn deserialize_with_mode<R: ark_serialize::Read>(
+        mut reader: R,
+        compress: ark_serialize::Compress,
+        validate: ark_serialize::Validate,
+    ) -> Result<Self, ark_serialize::SerializationError> {
+        let mut c_buf = [0u8; utils::common::CHALLENGE_LEN];
+        if reader.read_exact(&mut c_buf[..]).is_err() {
+            return Err(ark_serialize::SerializationError::InvalidData);
+        }
+        let c = ScalarField::<S>::from_le_bytes_mod_order(&c_buf);
+        let s = <ScalarField<S> as CanonicalDeserialize>::deserialize_with_mode(
+            &mut reader,
+            compress,
+            validate,
+        )?;
+        Ok(Proof { c, s })
+    }
+}
+
+impl<S: TinySuite> ark_serialize::Valid for Proof<S> {
+    fn check(&self) -> Result<(), ark_serialize::SerializationError> {
+        self.c.check()?;
+        self.s.check()?;
+        Ok(())
+    }
+}
+
+/// Trait for types that can generate Tiny VRF proofs.
+pub trait Prover<S: TinySuite> {
+    /// Generate a proof for the given VRF I/O pairs and additional data.
+    ///
+    /// Multiple I/O pairs are delinearized into a single merged pair before proving.
+    fn prove(&self, ios: impl AsRef<[VrfIo<S>]>, ad: impl AsRef<[u8]>) -> Proof<S>;
+}
+
+/// Trait for entities that can verify Tiny VRF proofs.
+///
+/// All curve points involved in verification (public key and I/O pairs)
+/// are assumed to be in the prime-order subgroup. This is guaranteed
+/// when points are constructed through checked constructors ([`Public::from_affine`],
+/// [`Input::from_affine`], [`Output::from_affine`]) or through trusted
+/// operations like [`Input::new`] (hash-to-curve) and [`Secret::vrf_io`].
+///
+/// Using unchecked constructors (e.g. [`Input::from_affine_unchecked`]) places
+/// the burden of subgroup validation on the caller. Passing points with
+/// cofactor components leads to undefined verification behavior.
+///
+/// The group identity is checked unconditionally, for the public key and for
+/// every I/O pair. Neither binds the proof to a signer: the secret scalar of
+/// the identity key is publicly known, and a pair holding the identity is
+/// satisfied by every secret key.
+pub trait Verifier<S: TinySuite> {
+    /// Verify a proof for the given VRF I/O pairs and additional data.
+    ///
+    /// Multiple I/O pairs are delinearized into a single merged pair before verifying.
+    ///
+    /// Returns `Ok(())` if verification succeeds, `Err(Error::InvalidData)` if the
+    /// public key or any I/O pair point is the group identity,
+    /// `Err(Error::VerificationFailure)` otherwise.
+    fn verify(
+        &self,
+        ios: impl AsRef<[VrfIo<S>]>,
+        aux: impl AsRef<[u8]>,
+        proof: &Proof<S>,
+    ) -> Result<(), Error>;
+}
+
+impl<S: TinySuite> Prover<S> for Secret<S> {
+    /// Tiny VRF proving algorithm.
+    ///
+    /// Prepends the Schnorr pair (G, Y) to the I/O list and proves a single
+    /// DLEQ on the delinearized merged pair:
+    ///
+    /// 1. Generate a deterministic nonce `k`
+    /// 2. Compute nonce commitment `R = k * I_m`
+    /// 3. Compute the challenge `c`
+    /// 4. Compute the response `s = k + c * x`
+    fn prove(&self, ios: impl AsRef<[VrfIo<S>]>, ad: impl AsRef<[u8]>) -> Proof<S> {
+        let (t, io) = vrf_transcript::<S>(self.public.0, ios, ad);
+
+        let k = S::nonce(&self.scalar, Some(t.clone()));
+
+        // R = k * I_m
+        let r = smul!(io.input.0, k).into_affine();
+
+        let c = S::challenge(&[&r], Some(t));
+        let s = k + c * self.scalar;
+        Proof { c, s }
+    }
+}
+
+impl<S: TinySuite> Verifier<S> for Public<S> {
+    /// Tiny VRF verification algorithm.
+    ///
+    /// 1. Compute `R = s * I_m - c * O_m`
+    /// 2. Recompute the expected challenge `c_exp`
+    /// 3. Verify that `c_exp == c`
+    fn verify(
+        &self,
+        ios: impl AsRef<[VrfIo<S>]>,
+        ad: impl AsRef<[u8]>,
+        proof: &Proof<S>,
+    ) -> Result<(), Error> {
+        // With Y = 0 the challenge term drops out of the equation below and
+        // anyone can produce a matching (c, s) pair.
+        if self.is_identity() {
+            return Err(Error::InvalidData);
+        }
+
+        // A pair holding the identity satisfies O = x*I for every x, so it
+        // binds its VRF output to no signer.
+        let ios = ios.as_ref();
+        if ios.iter().any(VrfIo::has_identity) {
+            return Err(Error::InvalidData);
+        }
+
+        let (t, io) = vrf_transcript::<S>(self.0, ios, ad);
+
+        let Proof { c, s } = proof;
+
+        // R = s * I_m - c * O_m
+        let r = short_msm(&[io.input.0, io.output.0], &[*s, -*c], 2).into_affine();
+
+        let c_exp = S::challenge(&[&r], Some(t));
+        (c_exp == *c)
+            .then_some(())
+            .ok_or(Error::VerificationFailure)
+    }
+}
+
+#[cfg(test)]
+pub mod testing {
+    use super::*;
+    use crate::testing::{self as common, SuiteExt};
+
+    pub fn prove_verify<S: TinySuite>() {
+        let secret = Secret::<S>::from_seed(common::TEST_SEED);
+        let public = secret.public();
+        let input = Input::from_affine_unchecked(common::random_val(None));
+        let io = secret.vrf_io(input);
+
+        let proof = secret.prove(io, b"foo");
+        let result = public.verify(io, b"foo", &proof);
+        assert!(result.is_ok());
+    }
+
+    pub fn prove_verify_multi_empty<S: TinySuite>() {
+        let secret = Secret::<S>::from_seed(common::TEST_SEED);
+        let public = secret.public();
+
+        let ios: [VrfIo<S>; 0] = [];
+        let proof = secret.prove(ios, b"bar");
+
+        assert!(public.verify(ios, b"bar", &proof).is_ok());
+
+        // Wrong ad should fail
+        assert!(public.verify(ios, b"baz", &proof).is_err());
+    }
+
+    /// N=1 slice produces same proof as passing a single `VrfIo`.
+    pub fn prove_verify_multi_single<S: TinySuite>() {
+        let secret = Secret::<S>::from_seed(common::TEST_SEED);
+        let public = secret.public();
+        let input = Input::from_affine_unchecked(common::random_val(None));
+        let io = secret.vrf_io(input);
+
+        let proof_single = secret.prove(io, b"foo");
+        let proof_slice = secret.prove([io], b"foo");
+
+        // Byte-identical proofs
+        let encode = |p: &tiny::Proof<S>| {
+            let mut buf = Vec::new();
+            p.serialize_compressed(&mut buf).unwrap();
+            buf
+        };
+        assert_eq!(encode(&proof_single), encode(&proof_slice));
+
+        // Cross-verification
+        assert!(public.verify(io, b"foo", &proof_slice).is_ok());
+        assert!(public.verify([io], b"foo", &proof_single).is_ok());
+    }
+
+    /// An identity public key must be rejected by the verifier.
+    ///
+    /// `Y = 0` is the public key of the zero secret key, which everybody knows,
+    /// so the proof built below is one any attacker can build. Verification is
+    /// handed a raw `Public` to make sure the rejection does not depend on the
+    /// key having gone through a checked constructor.
+    pub fn identity_public_key_rejected<S: TinySuite>() {
+        let identity = Public::<S>(AffinePoint::<S>::zero());
+        let zero_secret = Secret::<S>::from_scalar(ScalarField::<S>::zero());
+
+        let proof = zero_secret.prove([], b"forgery");
+        assert!(identity.verify([], b"forgery", &proof).is_err());
+    }
+
+    /// An I/O pair holding the identity must be rejected by the verifier.
+    ///
+    /// `(I, O) = (0, 0)` satisfies `O = x * I` for every secret key, so the
+    /// verification equation accepts it and two different keys produce two
+    /// valid proofs for the same pair. The pair therefore binds its VRF output
+    /// to nobody, and only an explicit check keeps it out. The second case
+    /// hides the bad pair behind a good one, where the merged pair alone is not
+    /// enough to catch it.
+    pub fn identity_io_pair_rejected<S: TinySuite>() {
+        let identity_io = VrfIo::<S> {
+            input: Input(AffinePoint::<S>::zero()),
+            output: Output(AffinePoint::<S>::zero()),
+        };
+
+        for seed in [common::TEST_SEED, [0x11; 32]] {
+            let secret = Secret::<S>::from_seed(seed);
+            let public = secret.public();
+
+            let proof = secret.prove([identity_io], b"forgery");
+            assert!(public.verify([identity_io], b"forgery", &proof).is_err());
+
+            let good_io = secret.vrf_io(Input::new(b"good").unwrap());
+            let ios = [good_io, identity_io];
+            let proof = secret.prove(ios, b"forgery");
+            assert!(public.verify(ios, b"forgery", &proof).is_err());
+        }
+    }
+
+    /// N=3 multi proof: verify succeeds; tampered output/input/ad fails.
+    pub fn prove_verify_multi<S: TinySuite>() {
+        let secret = Secret::<S>::from_seed(common::TEST_SEED);
+        let public = secret.public();
+
+        let mut ios: Vec<VrfIo<S>> = (0..3u8)
+            .map(|i| {
+                let input = Input::new(&[i + 1]).unwrap();
+                secret.vrf_io(input)
+            })
+            .collect();
+        ios.push(VrfIo {
+            input: Input(S::Affine::generator()),
+            output: Output(public.0),
+        });
+
+        let proof = secret.prove(&ios[..], b"bar");
+        assert!(public.verify(&ios[..], b"bar", &proof).is_ok());
+
+        // Tamper: wrong output on ios[1]
+        let mut bad_ios = ios.clone();
+        bad_ios[1].output = secret.output(ios[0].input);
+        assert!(public.verify(&bad_ios[..], b"bar", &proof).is_err());
+
+        // Tamper: wrong input on ios[0]
+        let mut bad_ios = ios.clone();
+        bad_ios[0].input = ios[1].input;
+        assert!(public.verify(&bad_ios[..], b"bar", &proof).is_err());
+
+        // Tamper: wrong ad
+        assert!(public.verify(&ios[..], b"baz", &proof).is_err());
+    }
+
+    #[macro_export]
+    macro_rules! tiny_suite_tests {
+        ($suite:ty) => {
+            mod tiny {
+                use super::*;
+
+                #[test]
+                fn prove_verify() {
+                    $crate::tiny::testing::prove_verify::<$suite>();
+                }
+
+                #[test]
+                fn prove_verify_multi_single() {
+                    $crate::tiny::testing::prove_verify_multi_single::<$suite>();
+                }
+
+                #[test]
+                fn prove_verify_multi() {
+                    $crate::tiny::testing::prove_verify_multi::<$suite>();
+                }
+
+                #[test]
+                fn prove_verify_multi_empty() {
+                    $crate::tiny::testing::prove_verify_multi_empty::<$suite>();
+                }
+
+                #[test]
+                fn identity_public_key_rejected() {
+                    $crate::tiny::testing::identity_public_key_rejected::<$suite>();
+                }
+
+                #[test]
+                fn identity_io_pair_rejected() {
+                    $crate::tiny::testing::identity_io_pair_rejected::<$suite>();
+                }
+
+                $crate::test_vectors!($crate::tiny::testing::TestVector<$suite>);
+            }
+        };
+    }
+
+    pub struct TestVector<S: TinySuite> {
+        pub base: common::TestVector<S>,
+        pub c: ScalarField<S>,
+        pub s: ScalarField<S>,
+    }
+
+    impl<S: TinySuite> core::fmt::Debug for TestVector<S> {
+        fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+            let c = hex::encode(common::scalar_encode::<S>(&self.c));
+            let s = hex::encode(common::scalar_encode::<S>(&self.s));
+            f.debug_struct("TestVector")
+                .field("base", &self.base)
+                .field("proof_c", &c)
+                .field("proof_s", &s)
+                .finish()
+        }
+    }
+
+    impl<S> common::TestVectorTrait for TestVector<S>
+    where
+        S: TinySuite + SuiteExt + std::fmt::Debug,
+    {
+        fn name() -> String {
+            S::SUITE_NAME.to_string() + "_tiny"
+        }
+
+        fn new(comment: &str, seed: &[u8; 32], alpha: &[u8], ad: &[u8]) -> Self {
+            use super::Prover;
+            let base = common::TestVector::new(comment, seed, alpha, ad);
+            let io = VrfIo {
+                input: Input::from_affine_unchecked(base.h),
+                output: Output::from_affine_unchecked(base.gamma),
+            };
+            let sk = Secret::from_scalar(base.sk);
+            let proof: Proof<S> = sk.prove(io, ad);
+            Self {
+                base,
+                c: proof.c,
+                s: proof.s,
+            }
+        }
+
+        fn from_map(map: &common::TestVectorMap) -> Self {
+            let base = common::TestVector::from_map(map);
+            let c = common::scalar_decode::<S>(&map.get_bytes("proof_c"));
+            let s = common::scalar_decode::<S>(&map.get_bytes("proof_s"));
+            Self { base, c, s }
+        }
+
+        fn to_map(&self) -> common::TestVectorMap {
+            let buf = common::scalar_encode::<S>(&self.c);
+            let proof_c = &buf[..utils::common::CHALLENGE_LEN];
+            let items = [
+                ("proof_c", hex::encode(proof_c)),
+                ("proof_s", hex::encode(common::scalar_encode::<S>(&self.s))),
+            ];
+            let mut map = self.base.to_map();
+            items.into_iter().for_each(|(name, value)| {
+                map.0.insert(name.to_string(), value);
+            });
+            map
+        }
+
+        fn run(&self) {
+            self.base.run();
+            let io = VrfIo {
+                input: Input::<S>::from_affine_unchecked(self.base.h),
+                output: Output::from_affine_unchecked(self.base.gamma),
+            };
+            let sk = Secret::from_scalar(self.base.sk);
+            let proof = sk.prove(io, &self.base.ad);
+            assert_eq!(self.c, proof.c, "VRF proof challenge ('c') mismatch");
+            assert_eq!(self.s, proof.s, "VRF proof response ('s') mismatch");
+
+            let pk = Public(self.base.pk);
+            assert!(pk.verify(io, &self.base.ad, &proof).is_ok());
+        }
+    }
+}
