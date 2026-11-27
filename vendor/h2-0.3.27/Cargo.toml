@@ -135,7 +135,3 @@ version = "2.3.2"
 [dev-dependencies.webpki-roots]
 version = "0.25"
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ["cfg(fuzzing)"]

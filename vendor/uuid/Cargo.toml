@@ -238,7 +238,3 @@ optional = true
 version = "0.10"
 optional = true
 
-[lints.rust.unexpected_cfgs]
-level = "allow"
-priority = 0
-check-cfg = ["cfg(uuid_unstable)"]

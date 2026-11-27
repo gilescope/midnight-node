@@ -65,7 +65,3 @@ optional = true
 [dev-dependencies.serde_json]
 version = "1.0"
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ['cfg(feature, values("rust_1_40", "cargo-clippy"))']

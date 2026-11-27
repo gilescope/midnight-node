@@ -91,7 +91,3 @@ version = "1.0"
 [features]
 default = ["url"]
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ["cfg(nightly)"]

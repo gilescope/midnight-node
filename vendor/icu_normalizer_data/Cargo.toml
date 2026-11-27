@@ -63,7 +63,3 @@ path = "src/lib.rs"
 
 [dependencies]
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ["cfg(icu4x_custom_data)"]

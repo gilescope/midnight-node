@@ -125,10 +125,5 @@ features = [
     "synchapi",
 ]
 
-[lints.rust.unexpected_cfgs]
-level = "allow"
-priority = 0
-check-cfg = ["cfg(debug_mode)"]
-
 [profile.dev]
 panic = "abort"

@@ -53,5 +53,3 @@ version = "^0.2"
 [dev-dependencies.signal-hook]
 version = "~0.3"
 
-[lints.clippy]
-unnecessary_clippy_cfg = "allow"

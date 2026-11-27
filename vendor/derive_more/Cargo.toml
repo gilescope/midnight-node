@@ -146,10 +146,3 @@ version = "1.0.56"
 version = "0.4"
 optional = true
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = [
-    "cfg(ci)",
-    "cfg(nightly)",
-]

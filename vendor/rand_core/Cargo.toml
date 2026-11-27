@@ -44,9 +44,3 @@ rustdoc-args = ["--generate-link-to-definition"]
 name = "rand_core"
 path = "src/lib.rs"
 
-[lints.clippy]
-undocumented_unsafe_blocks = "warn"
-
-[lints.rust]
-missing_debug_implementations = "warn"
-missing_docs = "warn"

@@ -95,11 +95,3 @@ features = ["env-filter"]
 [dev-dependencies.trybuild]
 version = "1.0.64"
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = [
-    "cfg(flaky_tests)",
-    "cfg(tracing_unstable)",
-    "cfg(unsound_local_offset)",
-]

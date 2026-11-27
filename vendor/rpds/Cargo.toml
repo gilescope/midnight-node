@@ -97,35 +97,3 @@ version = "1.0.149"
 [dev-dependencies.static_assertions]
 version = "1.1.0"
 
-[lints.clippy]
-enum-glob-use = "allow"
-if-not-else = "allow"
-inline_always = "allow"
-match-bool = "allow"
-match-same-arms = "allow"
-missing-panics-doc = "allow"
-module-name-repetitions = "allow"
-multiple-bound-locations = "allow"
-similar-names = "allow"
-single-match-else = "allow"
-struct-field-names = "allow"
-type-complexity = "allow"
-type-repetition-in-bounds = "allow"
-unnested-or-patterns = "allow"
-use-self = "allow"
-wildcard-imports = "allow"
-
-[lints.clippy.all]
-level = "warn"
-priority = -2
-
-[lints.clippy.correctness]
-level = "deny"
-priority = -1
-
-[lints.clippy.pedantic]
-level = "warn"
-priority = -2
-
-[lints.rustdoc]
-redundant-explicit-links = "allow"

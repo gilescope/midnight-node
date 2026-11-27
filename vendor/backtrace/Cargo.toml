@@ -101,5 +101,3 @@ version = "0.8.1"
 optional = true
 default-features = false
 
-[lints.rust]
-unexpected_cfgs = "allow"

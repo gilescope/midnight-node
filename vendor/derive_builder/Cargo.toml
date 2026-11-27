@@ -67,7 +67,3 @@ std = ["derive_builder_macro/lib_has_std"]
 [target."cfg(compiletests)".dev-dependencies.trybuild]
 version = "1.0.38"
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ["cfg(compiletests)"]

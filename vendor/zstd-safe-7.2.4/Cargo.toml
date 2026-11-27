@@ -75,5 +75,3 @@ path = "src/lib.rs"
 version = "2.0.15"
 default-features = false
 
-[lints.rust]
-non_upper_case_globals = "allow"

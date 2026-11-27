@@ -153,37 +153,3 @@ features = [
 ]
 default-features = false
 
-[lints.clippy]
-clone_on_copy = "warn"
-manual_strip = "warn"
-map_clone = "warn"
-uninlined_format_args = "warn"
-unnecessary_cast = "warn"
-unnecessary_fallible_conversions = "warn"
-unnecessary_mut_passed = "warn"
-unnecessary_to_owned = "warn"
-
-[lints.clippy.all]
-level = "allow"
-priority = -1
-
-[lints.rust]
-deprecated-safe-2024 = "warn"
-keyword_idents_2024 = "warn"
-missing-unsafe-on-extern = "warn"
-rust-2024-guarded-string-incompatible-syntax = "warn"
-rust-2024-incompatible-pat = "warn"
-rust-2024-prelude-collisions = "warn"
-unsafe-attr-outside-unsafe = "warn"
-unsafe-op-in-unsafe-fn = "warn"
-unsafe_code = "deny"
-unstable_features = "warn"
-unused-lifetimes = "warn"
-unused-macro-rules = "warn"
-unused_extern_crates = "warn"
-unused_import_braces = "warn"
-
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ["cfg(fuzzing)"]

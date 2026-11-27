@@ -58,13 +58,3 @@ version = "0.5.1"
 [dev-dependencies.futures]
 version = "0.3.28"
 
-[lints.clippy]
-dbg_macro = "warn"
-manual_let_else = "warn"
-pedantic = "allow"
-type_complexity = "allow"
-unnecessary_wraps = "warn"
-used_underscore_binding = "warn"
-
-[lints.rust]
-unreachable_pub = "warn"

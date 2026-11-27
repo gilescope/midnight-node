@@ -233,7 +233,3 @@ service = "github"
 [badges.maintenance]
 status = "actively-developed"
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ["cfg(nightly)"]

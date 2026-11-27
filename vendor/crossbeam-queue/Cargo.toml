@@ -58,18 +58,3 @@ std = [
     "crossbeam-utils/std",
 ]
 
-[lints.clippy.declare_interior_mutable_const]
-level = "allow"
-priority = 1
-
-[lints.clippy.lint_groups_priority]
-level = "allow"
-priority = 1
-
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = [
-    "cfg(crossbeam_loom)",
-    "cfg(crossbeam_sanitize)",
-]

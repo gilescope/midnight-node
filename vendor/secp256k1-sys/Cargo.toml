@@ -57,6 +57,3 @@ lowmemory = []
 recovery = []
 std = ["alloc"]
 
-[lints.rust.unexpected_cfgs]
-level = "deny"
-priority = 0

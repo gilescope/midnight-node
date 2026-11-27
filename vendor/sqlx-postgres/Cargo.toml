@@ -254,8 +254,3 @@ uuid = [
 [target."cfg(target_os = \"windows\")".dependencies.etcetera]
 version = "0.8.0"
 
-[lints.clippy]
-cast_possible_truncation = "deny"
-cast_possible_wrap = "deny"
-cast_sign_loss = "deny"
-disallowed_methods = "deny"

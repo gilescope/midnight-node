@@ -79,8 +79,3 @@ sqlite-unbundled = ["sqlx-macros-core/sqlite-unbundled"]
 time = ["sqlx-macros-core/time"]
 uuid = ["sqlx-macros-core/uuid"]
 
-[lints.clippy]
-cast_possible_truncation = "deny"
-cast_possible_wrap = "deny"
-cast_sign_loss = "deny"
-disallowed_methods = "deny"

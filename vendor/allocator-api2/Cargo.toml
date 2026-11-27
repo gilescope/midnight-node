@@ -42,7 +42,3 @@ fresh-rust = []
 nightly = []
 std = ["alloc"]
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ["cfg(no_global_oom_handling)"]

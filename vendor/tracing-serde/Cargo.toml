@@ -74,10 +74,3 @@ package = "valuable"
 [badges.maintenance]
 status = "experimental"
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = [
-    "cfg(flaky_tests)",
-    "cfg(tracing_unstable)",
-]

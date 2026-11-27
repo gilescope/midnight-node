@@ -284,14 +284,3 @@ features = [
     "timeout",
 ]
 
-[lints.clippy]
-uninlined_format_args = "deny"
-
-[lints.rust]
-missing_debug_implementations = "warn"
-missing_docs = "warn"
-rust_2018_idioms = "warn"
-unreachable_pub = "warn"
-
-[lints.rustdoc]
-broken_intra_doc_links = "deny"

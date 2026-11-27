@@ -92,7 +92,3 @@ features = [
 ]
 default-features = false
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ["cfg(async_process_force_signal_backend)"]

@@ -72,7 +72,3 @@ version = "0.1"
 [target.'cfg(all(target_os = "redox", not(target_arch = "wasm32")))'.dependencies.libredox]
 version = "0.1.1"
 
-[lints.rust.unexpected_cfgs]
-level = "allow"
-priority = 0
-check-cfg = ["cfg(daku)"]

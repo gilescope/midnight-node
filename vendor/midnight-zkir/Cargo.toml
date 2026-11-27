@@ -175,6 +175,3 @@ package = "midnight-transient-crypto"
 [dev-dependencies.actix-rt]
 version = "^2.9.0"
 
-[lints.clippy]
-or_fun_call = "warn"
-redundant_clone = "warn"

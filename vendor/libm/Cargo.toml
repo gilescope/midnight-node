@@ -55,7 +55,3 @@ path = "src/lib.rs"
 [dev-dependencies.no-panic]
 version = "0.1.35"
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ['cfg(feature, values("compiler-builtins"))']

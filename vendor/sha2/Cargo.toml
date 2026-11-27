@@ -71,13 +71,3 @@ version = "1"
 [target.'cfg(any(target_arch = "aarch64", target_arch = "x86_64", target_arch = "x86"))'.dependencies.cpufeatures]
 version = "0.3"
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = [
-    'cfg(sha2_backend, values("soft", "riscv-zknh"))',
-    'cfg(sha2_256_backend, values("aarch64-sha2", "soft", "riscv-zknh", "x86-sha"))',
-    'cfg(sha2_512_backend, values("aarch64-sha3", "soft", "riscv-zknh", "x86-avx2"))',
-    'cfg(sha2_backend_soft, values("compact"))',
-    'cfg(sha2_backend_riscv_zknh, values("compact"))',
-]

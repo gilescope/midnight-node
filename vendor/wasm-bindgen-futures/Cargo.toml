@@ -67,21 +67,3 @@ version = "0.3"
 version = "2"
 default-features = false
 
-[lints.clippy]
-large_enum_variant = "allow"
-new_without_default = "allow"
-overly_complex_bool_expr = "allow"
-too_many_arguments = "allow"
-type_complexity = "allow"
-uninlined_format_args = "warn"
-
-[lints.rust]
-unused_lifetimes = "warn"
-
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = [
-    "cfg(wasm_bindgen_unstable_test_coverage)",
-    "cfg(xxx_debug_only_print_generated_code)",
-]

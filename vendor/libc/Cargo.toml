@@ -215,16 +215,3 @@ path = "src/lib.rs"
 version = "1.0.1"
 optional = true
 
-[lints.clippy]
-explicit_iter_loop = "warn"
-identity_op = "allow"
-manual_assert = "warn"
-map_unwrap_or = "warn"
-missing_safety_doc = "allow"
-non_minimal_cfg = "allow"
-ptr_as_ptr = "warn"
-unnecessary_cast = "allow"
-unnecessary_semicolon = "warn"
-
-[lints.rust]
-unused_qualifications = "allow"

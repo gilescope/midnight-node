@@ -69,7 +69,3 @@ version = "1.0.9"
 [target."cfg(compiletests)".dev-dependencies.trybuild]
 version = "1.0.89"
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ["cfg(compiletests)"]

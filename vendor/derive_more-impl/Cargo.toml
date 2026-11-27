@@ -165,11 +165,3 @@ version = "0.14.0"
 [build-dependencies.rustc_version]
 version = "0.4"
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = [
-    "cfg(ci)",
-    "cfg(error_generic_member_access)",
-    "cfg(nightly)",
-]

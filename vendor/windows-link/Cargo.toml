@@ -28,10 +28,3 @@ repository = "https://github.com/microsoft/windows-rs"
 [lib]
 name = "windows_link"
 
-[lints.rust]
-missing_unsafe_on_extern = "warn"
-
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ["cfg(windows_raw_dylib, windows_slim_errors)"]

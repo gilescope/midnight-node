@@ -85,7 +85,3 @@ default-features = false
 
 [dev-dependencies]
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ["cfg(fuzzing)"]

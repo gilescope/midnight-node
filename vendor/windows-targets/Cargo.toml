@@ -56,10 +56,3 @@ version = "0.53.0"
 [target.x86_64-pc-windows-gnullvm.dependencies.windows_x86_64_gnullvm]
 version = "0.53.0"
 
-[lints.rust]
-missing_unsafe_on_extern = "warn"
-
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ["cfg(windows_raw_dylib, windows_slim_errors)"]

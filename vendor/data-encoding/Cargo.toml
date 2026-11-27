@@ -55,14 +55,3 @@ std = ["alloc"]
 name = "data_encoding"
 path = "src/lib.rs"
 
-[lints.clippy]
-undocumented-unsafe-blocks = "warn"
-
-[lints.rust]
-elided-lifetimes-in-paths = "warn"
-let-underscore-drop = "warn"
-missing-debug-implementations = "warn"
-missing-docs = "warn"
-unreachable-pub = "warn"
-unsafe-op-in-unsafe-fn = "warn"
-unused-results = "warn"

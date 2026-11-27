@@ -52,7 +52,3 @@ name = "pastey"
 path = "src/lib.rs"
 proc-macro = true
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ["cfg(coverage_nightly)"]

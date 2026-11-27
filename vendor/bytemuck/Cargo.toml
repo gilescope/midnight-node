@@ -111,7 +111,3 @@ optional = true
 version = "1.0.22"
 optional = true
 
-[lints.rust.unexpected_cfgs]
-level = "deny"
-priority = 0
-check-cfg = ['cfg(target_arch, values("spirv"))']

@@ -76,11 +76,3 @@ version = "0.1.0"
 optional = true
 default-features = false
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = [
-    "cfg(flaky_tests)",
-    "cfg(tracing_unstable)",
-    "cfg(unsound_local_offset)",
-]

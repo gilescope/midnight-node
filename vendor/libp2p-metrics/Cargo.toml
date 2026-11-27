@@ -93,19 +93,5 @@ kad = ["libp2p-kad"]
 ping = ["libp2p-ping"]
 relay = ["libp2p-relay"]
 
-[lints.clippy]
-dbg_macro = "warn"
-manual_let_else = "warn"
-type_complexity = "allow"
-unnecessary_wraps = "warn"
-used_underscore_binding = "warn"
-
-[lints.clippy.pedantic]
-level = "allow"
-priority = -1
-
-[lints.rust]
-unreachable_pub = "warn"
-
 [lib]
 path = "src/lib.rs"

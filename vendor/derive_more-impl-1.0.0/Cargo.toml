@@ -136,10 +136,3 @@ unwrap = ["dep:convert_case"]
 repository = "JelteF/derive_more"
 workflow = "CI"
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = [
-    "cfg(ci)",
-    "cfg(nightly)",
-]

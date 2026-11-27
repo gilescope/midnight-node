@@ -104,5 +104,3 @@ optional = true
 [build-dependencies.pkg-config]
 version = "0.3.28"
 
-[lints.rust]
-non_upper_case_globals = "allow"

@@ -66,6 +66,3 @@ default-features = false
 [dependencies.serde_json]
 version = "1.0.73"
 
-[lints.clippy]
-needless_doctest_main = "allow"
-result_large_err = "allow"

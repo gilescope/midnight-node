@@ -223,11 +223,6 @@ features = [
 optional = true
 default-features = false
 
-[lints.rust.unexpected_cfgs]
-level = "allow"
-priority = 0
-check-cfg = ["cfg(docsrs_jiff)"]
-
 [profile.testrelease]
 debug-assertions = false
 inherits = "test"

@@ -245,43 +245,5 @@ features = [
 [target."cfg(windows)".dev-dependencies.once_cell]
 version = "1.20.3"
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = [
-    "cfg(alloc_c_string)",
-    "cfg(alloc_ffi)",
-    "cfg(apple)",
-    "cfg(asm_experimental_arch)",
-    "cfg(bsd)",
-    "cfg(core_c_str)",
-    "cfg(core_ffi_c)",
-    "cfg(core_intrinsics)",
-    "cfg(criterion)",
-    "cfg(document_experimental_runtime_api)",
-    "cfg(error_in_core)",
-    "cfg(fix_y2038)",
-    "cfg(freebsdlike)",
-    "cfg(libc)",
-    "cfg(linux_kernel)",
-    "cfg(linux_like)",
-    "cfg(linux_raw)",
-    "cfg(linux_raw_dep)",
-    "cfg(lower_upper_exp_for_non_zero)",
-    "cfg(sanitize_memory)",
-    "cfg(netbsdlike)",
-    "cfg(rustc_attrs)",
-    "cfg(rustc_diagnostics)",
-    "cfg(solarish)",
-    "cfg(staged_api)",
-    "cfg(static_assertions)",
-    "cfg(thumb_mode)",
-    "cfg(wasi)",
-    "cfg(wasi_ext)",
-    "cfg(wasip2)",
-    'cfg(target_arch, values("xtensa"))',
-    'cfg(target_os, values("cygwin"))',
-]
-
 [hints]
 mostly-unused = true

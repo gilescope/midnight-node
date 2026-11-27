@@ -117,7 +117,3 @@ version = "0.2.100"
 [dev-dependencies.static_assertions]
 version = "1.1.0"
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ['cfg(target_arch, values("xtensa"))']

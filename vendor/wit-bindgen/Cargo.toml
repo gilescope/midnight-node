@@ -84,17 +84,3 @@ optional = true
 version = "0.51.0"
 optional = true
 
-[lints.clippy]
-allow_attributes_without_reason = "warn"
-clone_on_copy = "warn"
-manual_strip = "warn"
-map_clone = "warn"
-uninlined_format_args = "warn"
-unnecessary_cast = "warn"
-unnecessary_fallible_conversions = "warn"
-unnecessary_mut_passed = "warn"
-unnecessary_to_owned = "warn"
-
-[lints.clippy.all]
-level = "allow"
-priority = -1

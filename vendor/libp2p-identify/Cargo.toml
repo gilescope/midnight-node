@@ -92,16 +92,3 @@ features = ["macros"]
 version = "0.3"
 features = ["env-filter"]
 
-[lints.clippy]
-dbg_macro = "warn"
-manual_let_else = "warn"
-type_complexity = "allow"
-unnecessary_wraps = "warn"
-used_underscore_binding = "warn"
-
-[lints.clippy.pedantic]
-level = "allow"
-priority = -1
-
-[lints.rust]
-unreachable_pub = "warn"

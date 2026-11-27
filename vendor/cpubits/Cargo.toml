@@ -36,7 +36,3 @@ repository = "https://github.com/RustCrypto/utils"
 name = "cpubits"
 path = "src/lib.rs"
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ['cfg(cpubits, values("16", "32", "64"))']

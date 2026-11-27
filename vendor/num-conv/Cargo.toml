@@ -55,11 +55,3 @@ rustdoc-args = ["--generate-link-to-definition"]
 name = "num_conv"
 path = "src/lib.rs"
 
-[lints.clippy]
-alloc-instead-of-core = "deny"
-std-instead-of-core = "deny"
-
-[lints.rust]
-missing-docs = "warn"
-unreachable-pub = "warn"
-unused = "warn"

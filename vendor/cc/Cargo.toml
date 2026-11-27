@@ -69,11 +69,6 @@ version = "0.2.62"
 optional = true
 default-features = false
 
-[lints.rust.unexpected_cfgs]
-level = "allow"
-priority = 0
-check-cfg = ["cfg(disable_clang_cl_tests)"]
-
 [profile.release]
 opt-level = 3
 lto = true

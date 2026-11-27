@@ -69,10 +69,5 @@ features = ["v4"]
 [target.'cfg(target_os = "wasi")'.dependencies.libc]
 version = "0.2.174"
 
-[lints.clippy]
-big_endian_bytes = "deny"
-dbg_macro = "deny"
-host_endian_bytes = "deny"
-
 [profile.bench]
 debug = 2

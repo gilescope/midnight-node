@@ -52,11 +52,3 @@ path = "src/lib.rs"
 
 [target."cfg(mutate)".dev-dependencies]
 
-[lints.rust.unexpected_cfgs]
-level = "deny"
-priority = 0
-check-cfg = [
-    "cfg(bench)",
-    "cfg(kani)",
-    "cfg(mutate)",
-]

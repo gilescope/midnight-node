@@ -32,10 +32,3 @@ targets = []
 [lib]
 name = "windows_aarch64_msvc"
 
-[lints.rust]
-missing_unsafe_on_extern = "warn"
-
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = ["cfg(windows_raw_dylib, windows_slim_errors)"]

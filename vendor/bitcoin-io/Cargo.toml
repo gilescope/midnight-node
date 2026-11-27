@@ -52,13 +52,3 @@ std = ["alloc"]
 name = "bitcoin_io"
 path = "src/lib.rs"
 
-[lints.rust.unexpected_cfgs]
-level = "deny"
-priority = 0
-check-cfg = [
-    "cfg(rust_v_1_63)",
-    "cfg(rust_v_1_72)",
-    "cfg(rust_v_1_73)",
-    "cfg(rust_v_1_75)",
-    "cfg(rust_v_1_78)",
-]

@@ -54,6 +54,3 @@ default-features = false
 [dev-dependencies.pretty_assertions]
 version = "1.4.1"
 
-[lints.rust.rust_2018_idioms]
-level = "deny"
-priority = 0

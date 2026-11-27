@@ -72,12 +72,3 @@ default-features = false
 [dev-dependencies.serde_json]
 version = "1.0.117"
 
-[lints.rust.unexpected_cfgs]
-level = "warn"
-priority = 0
-check-cfg = [
-    "cfg(_internal_xxhash3_force_scalar)",
-    "cfg(_internal_xxhash3_force_neon)",
-    "cfg(_internal_xxhash3_force_sse2)",
-    "cfg(_internal_xxhash3_force_avx2)",
-]

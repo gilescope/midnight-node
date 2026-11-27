@@ -65,7 +65,3 @@ version = "2.18.0"
 [dev-dependencies.sval_derive_macros]
 version = "2.18.0"
 
-[lints.rust.unexpected_cfgs]
-level = "allow"
-priority = 0
-check-cfg = ["cfg(no_debug_assertions)"]
