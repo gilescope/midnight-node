@@ -66,7 +66,7 @@ default-features = false
 package = "parity-scale-codec"
 
 [dependencies.frame-election-provider-solution-type]
-path = "solution-type"
+path = "../frame-election-provider-solution-type"
 default-features = true
 
 [dependencies.frame-support]

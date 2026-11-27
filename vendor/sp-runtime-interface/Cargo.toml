@@ -68,7 +68,7 @@ path = "../sp-externalities"
 default-features = false
 
 [dependencies.sp-runtime-interface-proc-macro]
-path = "proc-macro"
+path = "../sp-runtime-interface-proc-macro"
 default-features = true
 
 [dependencies.sp-std]

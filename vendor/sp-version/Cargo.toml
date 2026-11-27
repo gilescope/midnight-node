@@ -99,7 +99,7 @@ path = "../sp-std"
 default-features = false
 
 [dependencies.sp-version-proc-macro]
-path = "proc-macro"
+path = "../sp-version-proc-macro"
 default-features = false
 
 [dependencies.thiserror]

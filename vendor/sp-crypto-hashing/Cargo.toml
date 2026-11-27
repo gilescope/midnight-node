@@ -76,7 +76,7 @@ version = "0.5.1"
 default-features = true
 
 [dev-dependencies.sp-crypto-hashing-proc-macro]
-path = "proc-macro"
+path = "../sp-crypto-hashing-proc-macro"
 default-features = true
 
 [lints.clippy.all]

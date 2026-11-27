@@ -34,7 +34,7 @@ path = "src/lib.rs"
 version = "0.1.22"
 
 [dependencies.gum-proc-macro]
-path = "proc-macro"
+path = "../tracing-gum-proc-macro"
 default-features = true
 package = "tracing-gum-proc-macro"
 

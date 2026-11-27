@@ -110,35 +110,35 @@ package = "parity-scale-codec"
 version = "0.2.9"
 
 [dependencies.frame-benchmarking]
-path = "benchmarking"
+path = "../frame-benchmarking"
 optional = true
 default-features = false
 
 [dependencies.frame-executive]
-path = "executive"
+path = "../frame-executive"
 optional = true
 default-features = false
 
 [dependencies.frame-support]
-path = "support"
+path = "../frame-support"
 default-features = false
 
 [dependencies.frame-system]
-path = "system"
+path = "../frame-system"
 default-features = false
 
 [dependencies.frame-system-benchmarking]
-path = "system/benchmarking"
+path = "../frame-system-benchmarking"
 optional = true
 default-features = false
 
 [dependencies.frame-system-rpc-runtime-api]
-path = "system/rpc/runtime-api"
+path = "../frame-system-rpc-runtime-api"
 optional = true
 default-features = false
 
 [dependencies.frame-try-runtime]
-path = "try-runtime"
+path = "../frame-try-runtime"
 optional = true
 default-features = false
 

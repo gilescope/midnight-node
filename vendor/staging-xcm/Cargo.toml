@@ -126,7 +126,7 @@ version = "0.1.37"
 default-features = false
 
 [dependencies.xcm-procedural]
-path = "procedural"
+path = "../xcm-procedural"
 default-features = true
 
 [dev-dependencies.sp-io]

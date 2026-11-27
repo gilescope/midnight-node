@@ -70,7 +70,7 @@ path = "../sc-client-api"
 default-features = true
 
 [dependencies.sc-transaction-pool-api]
-path = "api"
+path = "../sc-transaction-pool-api"
 default-features = true
 
 [dependencies.sc-utils]

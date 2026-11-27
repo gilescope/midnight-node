@@ -80,7 +80,7 @@ features = ["derive"]
 default-features = false
 
 [dependencies.sp-api-proc-macro]
-path = "proc-macro"
+path = "../sp-api-proc-macro"
 default-features = false
 
 [dependencies.sp-core]

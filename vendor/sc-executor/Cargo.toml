@@ -63,15 +63,15 @@ version = "0.12.1"
 default-features = true
 
 [dependencies.sc-executor-common]
-path = "common"
+path = "../sc-executor-common"
 default-features = true
 
 [dependencies.sc-executor-polkavm]
-path = "polkavm"
+path = "../sc-executor-polkavm"
 default-features = true
 
 [dependencies.sc-executor-wasmtime]
-path = "wasmtime"
+path = "../sc-executor-wasmtime"
 default-features = true
 
 [dependencies.schnellru]

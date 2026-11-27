@@ -69,7 +69,7 @@ version = "0.2.9"
 version = "2.0.0"
 
 [dependencies.frame-support-procedural-tools]
-path = "tools"
+path = "../frame-support-procedural-tools"
 default-features = true
 
 [dependencies.itertools]

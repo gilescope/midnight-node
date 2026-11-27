@@ -55,7 +55,7 @@ version = "0.2.9"
 version = "0.9.3"
 
 [dependencies.sc-chain-spec-derive]
-path = "derive"
+path = "../sc-chain-spec-derive"
 default-features = true
 
 [dependencies.sc-client-api]

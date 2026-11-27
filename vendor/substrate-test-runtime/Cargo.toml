@@ -290,7 +290,7 @@ path = "../sp-tracing"
 default-features = true
 
 [dev-dependencies.substrate-test-runtime-client]
-path = "client"
+path = "../substrate-test-runtime-client"
 
 [build-dependencies.substrate-wasm-builder]
 path = "../substrate-wasm-builder"

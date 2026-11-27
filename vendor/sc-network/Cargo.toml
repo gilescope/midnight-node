@@ -155,11 +155,11 @@ path = "../sc-client-api"
 default-features = true
 
 [dependencies.sc-network-common]
-path = "common"
+path = "../sc-network-common"
 default-features = true
 
 [dependencies.sc-network-types]
-path = "types"
+path = "../sc-network-types"
 default-features = true
 
 [dependencies.sc-utils]
