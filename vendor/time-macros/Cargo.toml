@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.88.0"
 name = "time-macros"
@@ -22,7 +22,6 @@ authors = [
     "Jacob Pratt <open-source@jhpratt.dev>",
     "Time contributors",
 ]
-build = false
 autolib = false
 description = """
     Procedural macros for the time crate.
@@ -52,7 +51,6 @@ serde = []
 
 [lib]
 name = "time_macros"
-path = "src/lib.rs"
 proc-macro = true
 
 [dependencies.num-conv]

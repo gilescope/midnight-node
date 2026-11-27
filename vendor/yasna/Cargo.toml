@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "yasna"
 version = "0.5.2"
@@ -64,3 +64,6 @@ default-features = false
 [features]
 default = []
 std = []
+
+[lib]
+path = "src/lib.rs"

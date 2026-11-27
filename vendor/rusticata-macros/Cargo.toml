@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "rusticata-macros"
 version = "4.1.0"
@@ -29,3 +29,6 @@ repository = "https://github.com/rusticata/rusticata-macros.git"
 version = "7.0"
 features = ["std"]
 default-features = false
+
+[lib]
+path = "src/lib.rs"

@@ -13,8 +13,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 name = "vcpkg"
 version = "0.2.15"
 authors = ["Jim McGrath <jimmc2@gmail.com>"]
@@ -32,3 +32,6 @@ version = "1"
 
 [dev-dependencies.tempdir]
 version = "0.3.7"
+
+[lib]
+path = "src/lib.rs"

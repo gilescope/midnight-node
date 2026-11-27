@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.65.0"
 name = "nom"
 version = "8.0.0"
 authors = ["contact@geoffroycouprie.com"]
-build = false
 include = [
     "CHANGELOG.md",
     "LICENSE",
@@ -61,7 +60,6 @@ debug = 2
 
 [lib]
 name = "nom"
-path = "src/lib.rs"
 
 [dependencies.memchr]
 version = "2.3"

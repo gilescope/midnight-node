@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "hyper"
 version = "0.14.32"
 authors = ["Sean McArthur <sean@seanmonstar.com>"]
-build = false
 include = [
     "Cargo.toml",
     "LICENSE",
@@ -91,7 +90,6 @@ tcp = [
 
 [lib]
 name = "hyper"
-path = "src/lib.rs"
 
 [dependencies.bytes]
 version = "1"

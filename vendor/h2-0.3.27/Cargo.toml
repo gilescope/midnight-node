@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.63"
 name = "h2"
@@ -22,7 +22,6 @@ authors = [
     "Carl Lerche <me@carllerche.com>",
     "Sean McArthur <sean@seanmonstar.com>",
 ]
-build = false
 exclude = [
     "fixtures/**",
     "ci/**",
@@ -53,7 +52,6 @@ unstable = []
 
 [lib]
 name = "h2"
-path = "src/lib.rs"
 
 [dependencies.bytes]
 version = "1"
