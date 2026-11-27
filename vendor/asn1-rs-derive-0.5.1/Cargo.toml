@@ -10,15 +10,14 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2018"
-name = "asn1-rs-derive"
-version = "0.5.1"
-authors = ["Pierre Chifflier <chifflier@wzdftpd.net>"]
-build = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2018"
+name = "asn1-rs-derive"
+version = "0.5.1"
+authors = ["Pierre Chifflier <chifflier@wzdftpd.net>"]
 description = "Derive macros for the `asn1-rs` crate"
 homepage = "https://github.com/rusticata/asn1-rs"
 readme = false
@@ -27,7 +26,6 @@ repository = "https://github.com/rusticata/asn1-rs.git"
 
 [lib]
 name = "asn1_rs_derive"
-path = "src/lib.rs"
 proc-macro = true
 
 [dependencies.proc-macro2]

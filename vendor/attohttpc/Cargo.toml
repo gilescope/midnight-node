@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "attohttpc"
 version = "0.24.1"
@@ -35,51 +39,6 @@ repository = "https://github.com/sbstp/attohttpc"
 
 [package.metadata.docs.rs]
 all-features = true
-
-[[example]]
-name = "cat"
-path = "examples/cat.rs"
-required-features = ["default"]
-
-[[example]]
-name = "imdb"
-path = "examples/imdb.rs"
-required-features = ["tls-native"]
-
-[[example]]
-name = "nhlapi"
-path = "examples/nhlapi.rs"
-required-features = ["tls-native"]
-
-[[example]]
-name = "post_json"
-path = "examples/post_json.rs"
-required-features = ["json"]
-
-[[example]]
-name = "post"
-path = "examples/post.rs"
-required-features = ["tls-native"]
-
-[[example]]
-name = "charset"
-path = "examples/charset.rs"
-required-features = ["charsets"]
-
-[[example]]
-name = "multipart"
-path = "examples/multipart.rs"
-required-features = ["multipart-form"]
-
-[[test]]
-name = "test_invalid_certs"
-path = "tests/test_invalid_certs.rs"
-required-features = ["tls-native"]
-
-[[test]]
-name = "test_multipart"
-path = "tests/test_multipart.rs"
-required-features = ["multipart-form"]
 
 [dependencies.base64]
 version = "0.13.0"
@@ -226,3 +185,6 @@ tls-rustls-webpki-roots = [
     "webpki-roots",
 ]
 tls-vendored = ["tls-native-vendored"]
+
+[lib]
+path = "src/lib.rs"

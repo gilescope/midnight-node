@@ -1,4 +1,8 @@
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 
 name = "cesu8"
 version = "1.1.0"
@@ -15,3 +19,6 @@ documentation = "http://emk.github.io/cesu8-rs/cesu8/index.html"
 # Allow access to unstable features when being built with a nightly compiler,
 # to keep travis-cargo happy and enable access to benchmarks if we want them.
 unstable = []
+
+[lib]
+path = "src/lib.rs"

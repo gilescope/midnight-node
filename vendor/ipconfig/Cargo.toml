@@ -10,17 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.71"
 name = "ipconfig"
 version = "0.3.4"
 authors = ["Liran Ringel <liranringel@gmail.com>"]
-build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Get network adapters information and network configuration for windows."
 homepage = "https://github.com/liranringel/ipconfig"
 documentation = "https://docs.rs/ipconfig/0.3.2/x86_64-pc-windows-msvc/ipconfig/"
@@ -47,15 +46,6 @@ default = ["computer"]
 
 [lib]
 name = "ipconfig"
-path = "src/lib.rs"
-
-[[example]]
-name = "priority_list"
-path = "examples/priority_list.rs"
-
-[[test]]
-name = "test"
-path = "tests/test.rs"
 
 [target."cfg(windows)".dependencies.socket2]
 version = "0.6.0"

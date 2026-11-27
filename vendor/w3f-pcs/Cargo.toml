@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-name = "w3f-pcs"
-version = "0.0.7"
-authors = ["Sergey Vasilyev <swasilyev@gmail.com>"]
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+name = "w3f-pcs"
+version = "0.0.7"
+authors = ["Sergey Vasilyev <swasilyev@gmail.com>"]
+autolib = false
 description = "Collection of tools for augmenting polynomial commitment schemes"
 readme = "README.md"
 keywords = [
@@ -53,42 +52,6 @@ std = [
 
 [lib]
 name = "w3f_pcs"
-path = "src/lib.rs"
-
-[[test]]
-name = "plonk"
-path = "tests/plonk/main.rs"
-harness = true
-
-[[bench]]
-name = "fflonk"
-path = "benches/fflonk.rs"
-harness = false
-
-[[bench]]
-name = "kzg"
-path = "benches/kzg.rs"
-harness = false
-
-[[bench]]
-name = "multiexps"
-path = "benches/multiexps.rs"
-harness = false
-
-[[bench]]
-name = "pipeline"
-path = "benches/pipeline.rs"
-harness = false
-
-[[bench]]
-name = "primitives"
-path = "benches/primitives.rs"
-harness = false
-
-[[bench]]
-name = "shplonk"
-path = "benches/shplonk.rs"
-harness = false
 
 [dependencies.ark-ec]
 version = "0.6"

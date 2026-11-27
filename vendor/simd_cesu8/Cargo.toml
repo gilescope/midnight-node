@@ -10,17 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.85.0"
 name = "simd_cesu8"
 version = "1.1.1"
 authors = ["Sean C. Roach <me@seancroach.dev>"]
-build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "An extremely fast, SIMD accelerated, encoding and decoding library for CESU-8 and Modified UTF-8."
 homepage = "https://github.com/seancroach/simd_cesu8"
 readme = "README.md"
@@ -53,17 +52,7 @@ std = ["simdutf8/std"]
 
 [lib]
 name = "simd_cesu8"
-path = "src/lib.rs"
 bench = false
-
-[[test]]
-name = "random"
-path = "tests/random.rs"
-
-[[bench]]
-name = "analysis"
-path = "benches/analysis.rs"
-harness = false
 
 [dependencies.simdutf8]
 version = "0.1.4"

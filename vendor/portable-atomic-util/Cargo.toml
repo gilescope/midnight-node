@@ -10,20 +10,19 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.34"
 name = "portable-atomic-util"
 version = "0.2.6"
-build = "build.rs"
 exclude = [
     "/.*",
     "/tools",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Synchronization primitives built with portable-atomic.
 """
@@ -52,12 +51,7 @@ std = ["alloc"]
 
 [lib]
 name = "portable_atomic_util"
-path = "src/lib.rs"
 doc-scrape-examples = false
-
-[[test]]
-name = "arc"
-path = "tests/arc.rs"
 
 [dependencies.portable-atomic]
 version = "1.5.1"

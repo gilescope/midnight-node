@@ -11,10 +11,13 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 name = "winapi"
 version = "0.3.9"
 authors = ["Peter Atashian <retep998@gmail.com>"]
-build = "build.rs"
 include = ["/src/**/*", "/Cargo.toml", "/LICENSE-MIT", "/LICENSE-APACHE", "/build.rs", "/README.md"]
 description = "Raw FFI bindings for all of Windows API."
 documentation = "https://docs.rs/winapi/"
@@ -432,3 +435,6 @@ xinput = []
 version = "0.4"
 [target.x86_64-pc-windows-gnu.dependencies.winapi-x86_64-pc-windows-gnu]
 version = "0.4"
+
+[lib]
+path = "src/lib.rs"

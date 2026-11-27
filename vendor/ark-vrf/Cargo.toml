@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2024"
-name = "ark-vrf"
-version = "0.5.3"
-authors = ["Davide Galassi <davxy@datawok.net>"]
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2024"
+name = "ark-vrf"
+version = "0.5.3"
+authors = ["Davide Galassi <davxy@datawok.net>"]
+autolib = false
 description = "Elliptic curve VRF with additional data"
 readme = "README.md"
 keywords = [
@@ -88,38 +87,6 @@ std = [
 
 [lib]
 name = "ark_vrf"
-path = "src/lib.rs"
-
-[[bench]]
-name = "common"
-path = "benches/common.rs"
-harness = false
-
-[[bench]]
-name = "pedersen"
-path = "benches/pedersen.rs"
-harness = false
-
-[[bench]]
-name = "ring"
-path = "benches/ring.rs"
-harness = false
-required-features = ["ring"]
-
-[[bench]]
-name = "straus"
-path = "benches/straus.rs"
-harness = false
-
-[[bench]]
-name = "thin"
-path = "benches/thin.rs"
-harness = false
-
-[[bench]]
-name = "tiny"
-path = "benches/tiny.rs"
-harness = false
 
 [dependencies.ark-bls12-381]
 version = "0.6"

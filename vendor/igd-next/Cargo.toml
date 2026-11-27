@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 name = "igd-next"
 version = "0.14.3"
@@ -31,29 +35,6 @@ repository = "https://github.com/dariusc93/rust-igd"
 
 [package.metadata.docs.rs]
 all-features = true
-
-[[example]]
-name = "add_any_port"
-
-[[example]]
-name = "add_port"
-
-[[example]]
-name = "add_remove"
-
-[[example]]
-name = "aio_tokio"
-required-features = ["aio_tokio"]
-
-[[example]]
-name = "aio_astd"
-required-features = ["aio_async_std"]
-
-[[example]]
-name = "external_ip"
-
-[[example]]
-name = "remove_port"
 
 [dependencies.async-std]
 version = "1"
@@ -141,3 +122,6 @@ aio_tokio = [
     "async-trait",
 ]
 default = []
+
+[lib]
+path = "src/lib.rs"

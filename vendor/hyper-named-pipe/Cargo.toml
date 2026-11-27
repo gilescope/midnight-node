@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 name = "hyper-named-pipe"
 version = "0.1.0"
@@ -76,3 +80,6 @@ version = "1"
 [dev-dependencies.tokio]
 version = "1.35"
 features = ["macros"]
+
+[lib]
+path = "src/lib.rs"

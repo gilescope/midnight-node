@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-rust-version = "1.71"
-name = "windows-link"
-version = "0.2.1"
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+rust-version = "1.71"
+name = "windows-link"
+version = "0.2.1"
+autolib = false
 description = "Linking for Windows"
 readme = "readme.md"
 categories = ["os::windows-apis"]
@@ -28,7 +27,6 @@ repository = "https://github.com/microsoft/windows-rs"
 
 [lib]
 name = "windows_link"
-path = "src/lib.rs"
 
 [lints.rust]
 missing_unsafe_on_extern = "warn"

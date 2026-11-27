@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-rust-version = "1.74.1"
-name = "quinn"
-version = "0.11.9"
-build = "build.rs"
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+rust-version = "1.74.1"
+name = "quinn"
+version = "0.11.9"
+autolib = false
 description = "Versatile QUIC transport protocol implementation"
 readme = "README.md"
 keywords = ["quic"]
@@ -98,42 +97,6 @@ rustls-ring = [
 
 [lib]
 name = "quinn"
-path = "src/lib.rs"
-
-[[example]]
-name = "client"
-path = "examples/client.rs"
-required-features = ["rustls-ring"]
-
-[[example]]
-name = "connection"
-path = "examples/connection.rs"
-required-features = ["rustls-ring"]
-
-[[example]]
-name = "insecure_connection"
-path = "examples/insecure_connection.rs"
-required-features = ["rustls-ring"]
-
-[[example]]
-name = "server"
-path = "examples/server.rs"
-required-features = ["rustls-ring"]
-
-[[example]]
-name = "single_socket"
-path = "examples/single_socket.rs"
-required-features = ["rustls-ring"]
-
-[[test]]
-name = "many_connections"
-path = "tests/many_connections.rs"
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
-required-features = ["rustls-ring"]
 
 [dependencies.async-io]
 version = "2"

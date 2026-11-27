@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "ptr_meta_derive"
 version = "0.1.4"

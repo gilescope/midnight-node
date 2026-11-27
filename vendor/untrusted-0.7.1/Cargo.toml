@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "untrusted"
 version = "0.7.1"
@@ -26,4 +30,3 @@ lto = true
 
 [lib]
 name = "untrusted"
-path = "src/untrusted.rs"

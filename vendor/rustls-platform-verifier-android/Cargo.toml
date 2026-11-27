@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 name = "rustls-platform-verifier-android"
 version = "0.1.1"
@@ -24,3 +28,6 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/rustls/rustls-platform-verifier"
 
 [dependencies]
+
+[lib]
+path = "src/lib.rs"

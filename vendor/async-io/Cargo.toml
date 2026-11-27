@@ -10,18 +10,17 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "async-io"
 version = "2.6.0"
 authors = ["Stjepan Glavina <stjepang@gmail.com>"]
-build = "build.rs"
 exclude = ["/.*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Async I/O and timers"
 readme = "README.md"
 keywords = [
@@ -40,57 +39,6 @@ repository = "https://github.com/smol-rs/async-io"
 
 [lib]
 name = "async_io"
-path = "src/lib.rs"
-
-[[example]]
-name = "kqueue-process"
-path = "examples/kqueue-process.rs"
-
-[[example]]
-name = "linux-inotify"
-path = "examples/linux-inotify.rs"
-
-[[example]]
-name = "linux-timerfd"
-path = "examples/linux-timerfd.rs"
-
-[[example]]
-name = "unix-signal"
-path = "examples/unix-signal.rs"
-
-[[example]]
-name = "windows-command"
-path = "examples/windows-command.rs"
-
-[[example]]
-name = "windows-uds"
-path = "examples/windows-uds.rs"
-
-[[test]]
-name = "async"
-path = "tests/async.rs"
-
-[[test]]
-name = "block_on"
-path = "tests/block_on.rs"
-
-[[test]]
-name = "issue_182"
-path = "tests/issue_182.rs"
-
-[[test]]
-name = "timer"
-path = "tests/timer.rs"
-
-[[bench]]
-name = "io"
-path = "benches/io.rs"
-harness = false
-
-[[bench]]
-name = "timer"
-path = "benches/timer.rs"
-harness = false
 
 [dependencies.cfg-if]
 version = "1"

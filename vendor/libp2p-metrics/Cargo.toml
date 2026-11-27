@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.75.0"
 name = "libp2p-metrics"
@@ -102,3 +106,6 @@ priority = -1
 
 [lints.rust]
 unreachable_pub = "warn"
+
+[lib]
+path = "src/lib.rs"

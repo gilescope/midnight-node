@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 name = "id-arena"
 version = "2.3.0"
@@ -17,12 +21,7 @@ authors = [
     "Nick Fitzgerald <fitzgen@gmail.com>",
     "Aleksey Kladov <aleksey.kladov@gmail.com>",
 ]
-build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A simple, id-based arena."
 documentation = "https://docs.rs/id-arena"
 readme = "README.md"
@@ -43,11 +42,6 @@ std = []
 
 [lib]
 name = "id_arena"
-path = "src/lib.rs"
-
-[[test]]
-name = "readme_up_to_date"
-path = "tests/readme_up_to_date.rs"
 
 [dependencies.rayon]
 version = "1.0.3"

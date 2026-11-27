@@ -10,12 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.63"
 name = "oid-registry"
 version = "0.7.1"
 authors = ["Pierre Chifflier <chifflier@wzdftpd.net>"]
-build = "build.rs"
 include = [
     "LICENSE-*",
     "README.md",
@@ -25,10 +28,6 @@ include = [
     "build.rs",
     "src/*.rs",
 ]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Object Identifier (OID) database"
 homepage = "https://github.com/rusticata/oid-registry"
 readme = "README.md"
@@ -55,7 +54,6 @@ rustdoc-args = [
 
 [lib]
 name = "oid_registry"
-path = "src/lib.rs"
 
 [dependencies.asn1-rs]
 version = "0.6"

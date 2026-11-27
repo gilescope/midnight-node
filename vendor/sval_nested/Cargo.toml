@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-name = "sval_nested"
-version = "2.18.0"
-authors = ["Ashley Mannix <ashleymannix@live.com.au>"]
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+name = "sval_nested"
+version = "2.18.0"
+authors = ["Ashley Mannix <ashleymannix@live.com.au>"]
+autolib = false
 description = "A recursive variant of sval"
 documentation = "https://docs.rs/sval_nested"
 readme = "README.md"
@@ -52,11 +51,6 @@ std = [
 
 [lib]
 name = "sval_nested"
-path = "src/lib.rs"
-
-[[example]]
-name = "stream_nested_simple"
-path = "examples/stream_nested_simple.rs"
 
 [dependencies.sval]
 version = "2.18.0"

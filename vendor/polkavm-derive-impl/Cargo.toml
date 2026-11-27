@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.86.0"
 name = "polkavm-derive-impl"
@@ -18,12 +22,7 @@ authors = [
     "Jan Bujak <jan@parity.io>",
     "Parity Technologies <admin@parity.io>",
 ]
-build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "The derive crate for PolkaVM guest programs (implementation)"
 documentation = "https://docs.rs/polkavm-derive-impl"
 readme = "README.md"
@@ -32,7 +31,6 @@ repository = "https://github.com/koute/polkavm"
 
 [lib]
 name = "polkavm_derive_impl"
-path = "src/lib.rs"
 
 [dependencies.polkavm-common]
 version = "0.35.0"

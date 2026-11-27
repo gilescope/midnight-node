@@ -10,17 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-name = "libredox"
-version = "0.1.15"
-authors = ["4lDO2 <4lDO2@protonmail.com>"]
-build = false
-exclude = ["target"]
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+name = "libredox"
+version = "0.1.15"
+authors = ["4lDO2 <4lDO2@protonmail.com>"]
+exclude = ["target"]
+autolib = false
 description = "Redox stable ABI"
 readme = false
 license = "MIT"
@@ -46,7 +45,6 @@ std = ["base"]
 
 [lib]
 name = "libredox"
-path = "src/lib.rs"
 
 [dependencies.bitflags]
 version = "2"

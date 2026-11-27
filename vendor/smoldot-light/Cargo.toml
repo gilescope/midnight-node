@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2024"
 name = "smoldot-light"
 version = "0.18.0"
@@ -17,13 +21,8 @@ authors = [
     "Parity Technologies <admin@parity.io>",
     "Pierre Krieger <pierre.krieger1708@gmail.com>",
 ]
-build = false
 include = ["**/*.rs"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Browser bindings to a light client for Substrate-based blockchains"
 readme = false
 license = "GPL-3.0-or-later WITH Classpath-exception-2.0"
@@ -47,12 +46,6 @@ wasmtime = ["smoldot/wasmtime"]
 
 [lib]
 name = "smoldot_light"
-path = "src/lib.rs"
-
-[[example]]
-name = "basic"
-path = "examples/basic.rs"
-required-features = ["std"]
 
 [dependencies.async-channel]
 version = "2.3.0"

@@ -10,17 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.74"
 name = "schemars"
 version = "1.2.1"
 authors = ["Graham Esau <gesau@hotmail.co.uk>"]
-build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Generate JSON Schemas from Rust code"
 homepage = "https://graham.cool/schemars/"
 readme = "README.md"
@@ -52,64 +51,6 @@ std = []
 
 [lib]
 name = "schemars"
-path = "src/lib.rs"
-
-[[example]]
-name = "custom_serialization"
-path = "examples/custom_serialization.rs"
-
-[[example]]
-name = "custom_settings"
-path = "examples/custom_settings.rs"
-
-[[example]]
-name = "doc_comments"
-path = "examples/doc_comments.rs"
-
-[[example]]
-name = "enum_repr"
-path = "examples/enum_repr.rs"
-
-[[example]]
-name = "from_value"
-path = "examples/from_value.rs"
-
-[[example]]
-name = "main"
-path = "examples/main.rs"
-
-[[example]]
-name = "remote_derive"
-path = "examples/remote_derive.rs"
-
-[[example]]
-name = "schemars_attrs"
-path = "examples/schemars_attrs.rs"
-
-[[example]]
-name = "serde_attrs"
-path = "examples/serde_attrs.rs"
-
-[[example]]
-name = "serialize_contract"
-path = "examples/serialize_contract.rs"
-
-[[example]]
-name = "validate"
-path = "examples/validate.rs"
-
-[[test]]
-name = "integration"
-path = "tests/integration/main.rs"
-
-[[test]]
-name = "no_std"
-path = "tests/no_std.rs"
-
-[[test]]
-name = "ui"
-path = "tests/ui.rs"
-required-features = ["_ui_test"]
 
 [dependencies.arrayvec07]
 version = "0.7"

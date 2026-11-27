@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "etcetera"
 version = "0.8.0"
@@ -40,3 +44,6 @@ features = [
     "Win32_Foundation",
     "Win32_UI_Shell",
 ]
+
+[lib]
+path = "src/lib.rs"

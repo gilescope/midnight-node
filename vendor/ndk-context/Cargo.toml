@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 name = "ndk-context"
 version = "0.1.1"
@@ -25,3 +29,6 @@ keywords = [
 ]
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/rust-windowing/android-ndk-rs"
+
+[lib]
+path = "src/lib.rs"

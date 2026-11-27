@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "wasite"
 version = "0.1.0"
@@ -23,3 +27,6 @@ keywords = ["wasi", "terminal", "extension", "env", "interactive"]
 categories = ["api-bindings", "command-line-interface", "internationalization", "os", "wasm"]
 license = "Apache-2.0 OR BSL-1.0 OR MIT"
 repository = "https://github.com/ardaku/wasite"
+
+[lib]
+path = "src/lib.rs"

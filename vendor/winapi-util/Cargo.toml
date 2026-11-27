@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-name = "winapi-util"
-version = "0.1.11"
-authors = ["Andrew Gallant <jamslam@gmail.com>"]
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+name = "winapi-util"
+version = "0.1.11"
+authors = ["Andrew Gallant <jamslam@gmail.com>"]
+autolib = false
 description = "A dumping ground for high level safe wrappers over windows-sys."
 homepage = "https://github.com/BurntSushi/winapi-util"
 documentation = "https://docs.rs/winapi-util"
@@ -42,7 +41,6 @@ targets = ["x86_64-pc-windows-msvc"]
 
 [lib]
 name = "winapi_util"
-path = "src/lib.rs"
 
 [target."cfg(windows)".dependencies.windows-sys]
 version = ">=0.48.0, <=0.61.*"

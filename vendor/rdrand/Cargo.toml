@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 name = "rdrand"
 version = "0.4.0"
 authors = ["Simonas Kazlauskas <rdrand@kazlauskas.me>"]
@@ -26,3 +30,6 @@ default-features = false
 [features]
 default = ["std"]
 std = []
+
+[lib]
+path = "src/lib.rs"

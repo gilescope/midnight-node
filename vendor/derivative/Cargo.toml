@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 name = "derivative"
 version = "2.2.0"
 authors = ["mcarton <cartonmartin+git@gmail.com>"]

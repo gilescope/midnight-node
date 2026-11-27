@@ -10,17 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "wasmtime-internal-fiber"
 version = "36.0.19"
 authors = ["The Wasmtime Project Developers"]
-build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "INTERNAL: Fiber support for Wasmtime"
 readme = false
 license = "Apache-2.0 WITH LLVM-exception"
@@ -32,7 +31,6 @@ std = []
 
 [lib]
 name = "wasmtime_internal_fiber"
-path = "src/lib.rs"
 
 [dependencies.anyhow]
 version = "1.0.93"

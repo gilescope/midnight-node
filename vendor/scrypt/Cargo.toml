@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.60"
 name = "scrypt"
@@ -67,3 +71,6 @@ default = [
 ]
 simple = ["password-hash"]
 std = ["password-hash/std"]
+
+[lib]
+path = "src/lib.rs"

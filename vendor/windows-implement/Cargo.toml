@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-rust-version = "1.74"
-name = "windows-implement"
-version = "0.60.2"
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+rust-version = "1.74"
+name = "windows-implement"
+version = "0.60.2"
+autolib = false
 description = "The implement macro for the Windows crates"
 readme = "readme.md"
 categories = ["os::windows-apis"]
@@ -32,7 +31,6 @@ targets = []
 
 [lib]
 name = "windows_implement"
-path = "src/lib.rs"
 proc-macro = true
 
 [dependencies.proc-macro2]

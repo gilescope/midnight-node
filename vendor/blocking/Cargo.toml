@@ -10,18 +10,17 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.63"
 name = "blocking"
 version = "1.6.2"
 authors = ["Stjepan Glavina <stjepang@gmail.com>"]
-build = false
 exclude = ["/.*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A thread pool for isolating blocking I/O in async programs"
 readme = "README.md"
 keywords = [
@@ -40,15 +39,6 @@ repository = "https://github.com/smol-rs/blocking"
 
 [lib]
 name = "blocking"
-path = "src/lib.rs"
-
-[[example]]
-name = "ls"
-path = "examples/ls.rs"
-
-[[test]]
-name = "unblock"
-path = "tests/unblock.rs"
 
 [dependencies.async-channel]
 version = "2.0.0"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "rend"
 version = "0.4.2"
@@ -43,3 +47,6 @@ default-features = false
 default = ["std"]
 std = ["bytecheck/std"]
 validation = ["bytecheck"]
+
+[lib]
+path = "src/lib.rs"

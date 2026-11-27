@@ -10,11 +10,14 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "ntapi"
 version = "0.4.3"
 authors = ["MSxDOS <melcodos@gmail.com>"]
-build = "build.rs"
 include = [
     "src/**/*",
     "Cargo.toml",
@@ -24,10 +27,6 @@ include = [
     "LICENSE-MIT",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "FFI bindings for Native API"
 documentation = "https://docs.rs/ntapi/*/x86_64-pc-windows-msvc/ntapi/"
 readme = "README.md"
@@ -63,7 +62,6 @@ user = []
 
 [lib]
 name = "ntapi"
-path = "src/lib.rs"
 
 [dependencies.winapi]
 version = "0.3.9"

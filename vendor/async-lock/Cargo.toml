@@ -10,18 +10,17 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.85"
 name = "async-lock"
 version = "3.4.2"
 authors = ["Stjepan Glavina <stjepang@gmail.com>"]
-build = false
 exclude = ["/.*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Async synchronization primitives"
 readme = "README.md"
 keywords = [
@@ -51,27 +50,6 @@ std = [
 
 [lib]
 name = "async_lock"
-path = "src/lib.rs"
-
-[[test]]
-name = "barrier"
-path = "tests/barrier.rs"
-
-[[test]]
-name = "loom"
-path = "tests/loom.rs"
-
-[[test]]
-name = "mutex"
-path = "tests/mutex.rs"
-
-[[test]]
-name = "rwlock"
-path = "tests/rwlock.rs"
-
-[[test]]
-name = "semaphore"
-path = "tests/semaphore.rs"
 
 [dependencies.event-listener]
 version = "5.0.0"

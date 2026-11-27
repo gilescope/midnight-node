@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "iana-time-zone-haiku"
 version = "0.1.2"
@@ -32,3 +36,6 @@ repository = "https://github.com/strawlab/iana-time-zone"
 
 [build-dependencies.cc]
 version = "1.0.79"
+
+[lib]
+path = "src/lib.rs"

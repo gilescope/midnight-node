@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.61"
 name = "rustls-webpki"
@@ -74,11 +78,6 @@ rpath = false
 
 [lib]
 name = "webpki"
-
-[[bench]]
-name = "benchmarks"
-path = "benches/benchmark.rs"
-harness = false
 
 [dependencies.ring]
 version = "0.17"

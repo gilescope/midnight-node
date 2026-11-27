@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.56"
 name = "windows_i686_gnullvm"
 version = "0.52.6"
 authors = ["Microsoft"]
-build = "build.rs"
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Import lib for Windows"
 readme = false
 license = "MIT OR Apache-2.0"
@@ -31,4 +30,3 @@ targets = []
 
 [lib]
 name = "windows_i686_gnullvm"
-path = "src/lib.rs"

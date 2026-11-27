@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-rust-version = "1.82"
-name = "windows-registry"
-version = "0.6.1"
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+rust-version = "1.82"
+name = "windows-registry"
+version = "0.6.1"
+autolib = false
 description = "Windows registry"
 readme = "readme.md"
 categories = ["os::windows-apis"]
@@ -39,7 +38,6 @@ std = [
 
 [lib]
 name = "windows_registry"
-path = "src/lib.rs"
 
 [dependencies.windows-link]
 version = "0.2.1"

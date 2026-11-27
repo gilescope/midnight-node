@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-name = "sval_buffer"
-version = "2.18.0"
-authors = ["Ashley Mannix <ashleymannix@live.com.au>"]
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+name = "sval_buffer"
+version = "2.18.0"
+authors = ["Ashley Mannix <ashleymannix@live.com.au>"]
+autolib = false
 description = "Value buffering for sval"
 documentation = "https://docs.rs/sval_buffer"
 readme = "README.md"
@@ -48,11 +47,6 @@ std = [
 
 [lib]
 name = "sval_buffer"
-path = "src/lib.rs"
-
-[[bench]]
-name = "value"
-path = "benches/value.rs"
 
 [dependencies.sval]
 version = "2.18.0"

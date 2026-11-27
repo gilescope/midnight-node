@@ -10,18 +10,17 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "async-process"
 version = "2.5.0"
 authors = ["Stjepan Glavina <stjepang@gmail.com>"]
-build = false
 exclude = ["/.*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Async interface for working with processes"
 readme = "README.md"
 keywords = [
@@ -40,19 +39,6 @@ repository = "https://github.com/smol-rs/async-process"
 
 [lib]
 name = "async_process"
-path = "src/lib.rs"
-
-[[example]]
-name = "timeout"
-path = "examples/timeout.rs"
-
-[[test]]
-name = "sleep"
-path = "tests/sleep.rs"
-
-[[test]]
-name = "std"
-path = "tests/std.rs"
 
 [dependencies.async-io]
 version = "2.3.0"

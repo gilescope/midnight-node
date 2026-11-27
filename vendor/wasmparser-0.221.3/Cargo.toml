@@ -10,18 +10,17 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.76.0"
 name = "wasmparser"
 version = "0.221.3"
 authors = ["Yury Delendik <ydelendik@mozilla.com>"]
-build = "build.rs"
 exclude = ["benches/*.wasm"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 A simple event-driven library for parsing WebAssembly binary files.
 """
@@ -40,20 +39,6 @@ all-features = true
 
 [lib]
 name = "wasmparser"
-path = "src/lib.rs"
-
-[[example]]
-name = "simple"
-path = "examples/simple.rs"
-
-[[test]]
-name = "big-module"
-path = "tests/big-module.rs"
-
-[[bench]]
-name = "benchmark"
-path = "benches/benchmark.rs"
-harness = false
 
 [dependencies.bitflags]
 version = "2.4.1"

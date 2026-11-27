@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "dispatch2"
@@ -18,12 +22,7 @@ authors = [
     "Mads Marquart <mads@marquart.dk>",
     "Mary <mary@mary.zone>",
 ]
-build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Bindings and wrappers for Apple's Grand Central Dispatch (GCD)"
 readme = "README.md"
 keywords = [
@@ -79,7 +78,6 @@ std = ["alloc"]
 
 [lib]
 name = "dispatch2"
-path = "src/lib.rs"
 
 [dependencies.bitflags]
 version = "2.5.0"

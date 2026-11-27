@@ -10,18 +10,17 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "async-fs"
 version = "2.2.0"
 authors = ["Stjepan Glavina <stjepang@gmail.com>"]
-build = false
 exclude = ["/.*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Async filesystem primitives"
 homepage = "https://github.com/smol-rs/async-fs"
 documentation = "https://docs.rs/async-fs"
@@ -41,7 +40,6 @@ repository = "https://github.com/smol-rs/async-fs"
 
 [lib]
 name = "async_fs"
-path = "src/lib.rs"
 
 [dependencies.async-lock]
 version = "3.0.0"

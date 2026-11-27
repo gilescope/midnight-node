@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "fiat-crypto"
 version = "0.2.9"
@@ -25,3 +29,6 @@ repository = "https://github.com/mit-plv/fiat-crypto"
 [features]
 default = ["std"]
 std = []
+
+[lib]
+path = "src/lib.rs"

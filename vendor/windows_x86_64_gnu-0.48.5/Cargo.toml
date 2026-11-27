@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "windows_x86_64_gnu"
 version = "0.48.5"
@@ -21,3 +25,6 @@ repository = "https://github.com/microsoft/windows-rs"
 [package.metadata.docs.rs]
 default-target = "x86_64-pc-windows-msvc"
 targets = []
+
+[lib]
+path = "src/lib.rs"

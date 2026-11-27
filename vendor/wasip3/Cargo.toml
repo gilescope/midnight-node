@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-rust-version = "1.87.0"
-name = "wasip3"
-version = "0.4.0+wasi-0.3.0-rc-2026-01-06"
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+rust-version = "1.87.0"
+name = "wasip3"
+version = "0.4.0+wasi-0.3.0-rc-2026-01-06"
+autolib = false
 description = "WASIp3 API bindings for Rust"
 documentation = "https://docs.rs/wasip3"
 readme = "README.md"
@@ -45,23 +44,6 @@ http-compat = [
 
 [lib]
 name = "wasip3"
-path = "src/lib.rs"
-
-[[example]]
-name = "cli-command"
-crate-type = ["cdylib"]
-path = "examples/cli-command.rs"
-
-[[example]]
-name = "http-proxy"
-crate-type = ["cdylib"]
-path = "examples/http-proxy.rs"
-
-[[example]]
-name = "http-proxy-compat"
-crate-type = ["cdylib"]
-path = "examples/http-proxy-compat.rs"
-required-features = ["http-compat"]
 
 [dependencies.bytes]
 version = "1.10.1"

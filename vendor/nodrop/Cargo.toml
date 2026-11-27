@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 name = "nodrop"
 version = "0.1.14"
 authors = ["bluss"]
@@ -34,3 +38,6 @@ use_needs_drop = []
 use_union = ["nodrop-union"]
 [badges.maintenance]
 status = "deprecated"
+
+[lib]
+path = "src/lib.rs"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.60"
 name = "pkcs1"
@@ -82,3 +86,6 @@ std = [
     "alloc",
 ]
 zeroize = ["der/zeroize"]
+
+[lib]
+path = "src/lib.rs"

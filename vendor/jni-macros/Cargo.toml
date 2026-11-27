@@ -10,20 +10,19 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2024"
 name = "jni-macros"
 version = "0.22.4"
-build = "build.rs"
 include = [
     "build.rs",
     "src/**",
     "examples/**",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Procedural macros for the jni crate"
 readme = "README.md"
 keywords = [
@@ -42,7 +41,6 @@ repository = "https://github.com/jni-rs/jni-rs"
 
 [lib]
 name = "jni_macros"
-path = "src/lib.rs"
 doctest = false
 proc-macro = true
 

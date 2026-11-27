@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2018"
-name = "wasi"
-version = "0.11.1+wasi-snapshot-preview1"
-authors = ["The Cranelift Project Developers"]
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2018"
+name = "wasi"
+version = "0.11.1+wasi-snapshot-preview1"
+authors = ["The Cranelift Project Developers"]
+autolib = false
 description = "Experimental WASI API bindings for Rust"
 documentation = "https://docs.rs/wasi"
 readme = "README.md"
@@ -47,7 +46,6 @@ std = []
 
 [lib]
 name = "wasi"
-path = "src/lib.rs"
 
 [dependencies.core]
 version = "1.0"

@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-rust-version = "1.85"
-name = "quinn-proto"
-version = "0.11.15"
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+rust-version = "1.85"
+name = "quinn-proto"
+version = "0.11.15"
+autolib = false
 description = "State machine for the QUIC transport protocol"
 readme = false
 keywords = ["quic"]
@@ -79,7 +78,6 @@ rustls-ring = [
 
 [lib]
 name = "quinn_proto"
-path = "src/lib.rs"
 
 [dependencies.arbitrary]
 version = "1.0.1"

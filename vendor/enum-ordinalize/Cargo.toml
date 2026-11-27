@@ -10,11 +10,14 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.68"
 name = "enum-ordinalize"
 version = "4.3.2"
-build = false
 include = [
     "src/**/*",
     "Cargo.toml",
@@ -22,10 +25,6 @@ include = [
     "LICENSE",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "This library enables enums to not only obtain the ordinal values of their variants but also allows for the construction of enums from an ordinal value."
 homepage = "https://magiclen.org/enum-ordinalize"
 readme = "README.md"
@@ -60,7 +59,6 @@ traits = ["enum-ordinalize-derive?/traits"]
 
 [lib]
 name = "enum_ordinalize"
-path = "src/lib.rs"
 
 [dependencies.enum-ordinalize-derive]
 version = "4.3"

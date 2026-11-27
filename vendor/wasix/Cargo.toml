@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "wasix"
 version = "0.13.1"
@@ -17,12 +21,7 @@ authors = [
     "The Cranelift Project Developers",
     "john-sharratt",
 ]
-build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "WASIX API bindings for Rust"
 documentation = "https://docs.rs/wasix"
 readme = "README.md"
@@ -52,7 +51,6 @@ std = ["wasi/std"]
 
 [lib]
 name = "wasix"
-path = "src/lib.rs"
 
 [dependencies.compiler_builtins]
 version = "0.1"

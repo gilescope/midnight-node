@@ -10,22 +10,21 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.80"
 name = "wasmi_ir"
 version = "0.40.0"
 authors = ["Robin Freyler <robin.freyler@gmail.com>"]
-build = false
 exclude = [
     "benches/wat",
     "benches/wasm",
     "tests/spec/testsuite",
     "**.wast",
 ]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "WebAssembly interpreter internal bytecode representation"
 documentation = "https://docs.rs/wasmi_ir/"
 readme = "README.md"
@@ -45,7 +44,6 @@ repository = "https://github.com/wasmi-labs/wasmi"
 
 [lib]
 name = "wasmi_ir"
-path = "src/lib.rs"
 
 [dependencies.wasmi_core]
 version = "0.40.0"

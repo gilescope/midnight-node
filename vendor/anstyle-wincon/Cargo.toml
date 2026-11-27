@@ -10,11 +10,14 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.66.0"
 name = "anstyle-wincon"
 version = "3.0.11"
-build = false
 include = [
     "build.rs",
     "src/**/*",
@@ -25,10 +28,6 @@ include = [
     "examples/**/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Styling legacy Windows terminals"
 readme = "README.md"
 keywords = [
@@ -87,15 +86,6 @@ exactly = 1
 
 [lib]
 name = "anstyle_wincon"
-path = "src/lib.rs"
-
-[[example]]
-name = "dump-wincon"
-path = "examples/dump-wincon.rs"
-
-[[example]]
-name = "set-wincon"
-path = "examples/set-wincon.rs"
 
 [dependencies.anstyle]
 version = "1.0.0"

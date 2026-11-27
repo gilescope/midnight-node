@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-name = "jni-sys-macros"
-version = "0.4.1"
-authors = ["Robert Bragg <robert@sixbynine.org>"]
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+name = "jni-sys-macros"
+version = "0.4.1"
+authors = ["Robert Bragg <robert@sixbynine.org>"]
+autolib = false
 description = "Macros for jni-sys crate"
 documentation = "https://docs.rs/jni-sys-macros"
 readme = "README.md"
@@ -33,7 +32,6 @@ repository = "https://github.com/jni-rs/jni-sys"
 
 [lib]
 name = "jni_sys_macros"
-path = "src/lib.rs"
 proc-macro = true
 
 [dependencies.quote]

@@ -10,18 +10,17 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "subxt-lightclient"
 version = "0.50.0"
 authors = ["Parity Technologies <admin@parity.io>"]
-build = false
 publish = true
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Light Client for chain interaction"
 homepage = "https://www.parity.io/"
 documentation = "https://docs.rs/subxt"
@@ -62,7 +61,6 @@ web = [
 
 [lib]
 name = "subxt_lightclient"
-path = "src/lib.rs"
 
 [dependencies.futures]
 version = "0.3.31"

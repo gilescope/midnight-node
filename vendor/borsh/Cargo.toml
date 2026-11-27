@@ -10,18 +10,17 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.77.0"
 name = "borsh"
 version = "1.6.1"
 authors = ["Near Inc <hello@near.org>"]
-build = "build.rs"
 exclude = ["*.snap"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Binary Object Representation Serializer for Hashing
 """
@@ -55,35 +54,6 @@ unstable__schema = [
 
 [lib]
 name = "borsh"
-path = "src/lib.rs"
-
-[[bin]]
-name = "generate_schema_schema"
-path = "src/generate_schema_schema.rs"
-required-features = [
-    "std",
-    "unstable__schema",
-]
-
-[[example]]
-name = "serde_json_value"
-path = "examples/serde_json_value.rs"
-required-features = [
-    "std",
-    "derive",
-]
-
-[[test]]
-name = "common_macro"
-path = "tests/common_macro.rs"
-
-[[test]]
-name = "smoke"
-path = "tests/smoke.rs"
-
-[[test]]
-name = "tests"
-path = "tests/tests.rs"
 
 [dependencies.ascii]
 version = "1.1"

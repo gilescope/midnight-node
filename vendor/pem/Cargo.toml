@@ -10,17 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.60.0"
 name = "pem"
 version = "3.0.6"
 authors = ["Jonathan Creekmore <jonathan@thecreekmores.org>"]
-build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Parse and encode PEM-encoded data."
 homepage = "https://github.com/jcreekmore/pem-rs.git"
 documentation = "https://docs.rs/pem/"
@@ -47,12 +46,6 @@ std = [
 
 [lib]
 name = "pem"
-path = "src/lib.rs"
-
-[[bench]]
-name = "pem_benchmark"
-path = "benches/pem_benchmark.rs"
-harness = false
 
 [dependencies.base64]
 version = "0.22.0"

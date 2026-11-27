@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.48"
 name = "windows-sys"
@@ -308,3 +312,6 @@ Win32_UI_Wpf = ["Win32_UI"]
 Win32_Web = ["Win32"]
 Win32_Web_InternetExplorer = ["Win32_Web"]
 default = []
+
+[lib]
+path = "src/lib.rs"

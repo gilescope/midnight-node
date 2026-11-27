@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2024"
 name = "smoldot"
 version = "0.20.0"
@@ -17,13 +21,8 @@ authors = [
     "Parity Technologies <admin@parity.io>",
     "Pierre Krieger <pierre.krieger1708@gmail.com>",
 ]
-build = false
 include = ["**/*.rs"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Primitives to build a client for Substrate-based blockchains"
 documentation = "https://docs.rs/smoldot"
 readme = false
@@ -63,17 +62,6 @@ wasmtime = [
 
 [lib]
 name = "smoldot"
-path = "src/lib.rs"
-
-[[bench]]
-name = "header"
-path = "benches/header.rs"
-harness = false
-
-[[bench]]
-name = "proof-decode"
-path = "benches/proof-decode.rs"
-harness = false
 
 [dependencies.arrayvec]
 version = "0.7.6"

@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-name = "ark-transcript"
-version = "0.0.6"
-authors = ["Jeff Burdges <jeff@web3.foundation>"]
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+name = "ark-transcript"
+version = "0.0.6"
+authors = ["Jeff Burdges <jeff@web3.foundation>"]
+autolib = false
 description = "Arkworks friendly transcripts for proofs using Fiat-Shamir"
 readme = "README.md"
 keywords = [
@@ -39,7 +38,6 @@ std = []
 
 [lib]
 name = "ark_transcript"
-path = "src/lib.rs"
 
 [dependencies.ark-ff]
 version = "0.6"

@@ -10,17 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-rust-version = "1.82"
-name = "windows"
-version = "0.62.2"
-build = false
-exclude = ["features.json"]
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+rust-version = "1.82"
+name = "windows"
+version = "0.62.2"
+exclude = ["features.json"]
+autolib = false
 description = "Rust for Windows"
 documentation = "https://microsoft.github.io/windows-docs-rs/"
 readme = "readme.md"
@@ -719,7 +718,6 @@ std = [
 
 [lib]
 name = "windows"
-path = "src/lib.rs"
 test = false
 doctest = false
 

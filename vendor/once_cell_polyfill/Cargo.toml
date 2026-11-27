@@ -10,11 +10,14 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.70.0"
 name = "once_cell_polyfill"
 version = "1.70.2"
-build = false
 include = [
     "build.rs",
     "src/**/*",
@@ -26,10 +29,6 @@ include = [
     "examples/**/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Polyfill for `OnceCell` stdlib feature for use with older MSRVs"
 readme = "README.md"
 keywords = []
@@ -80,7 +79,6 @@ default = []
 
 [lib]
 name = "once_cell_polyfill"
-path = "src/lib.rs"
 
 [dependencies]
 

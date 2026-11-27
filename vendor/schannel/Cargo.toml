@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.71.0"
 name = "schannel"
@@ -18,17 +22,12 @@ authors = [
     "Steven Fackler <sfackler@gmail.com>",
     "Steffen Butzer <steffen.butzer@outlook.com>",
 ]
-build = false
 include = [
     "/src/",
     "LICENSE.md",
     "README.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Schannel bindings for rust, allowing SSL/TLS (e.g. https) without openssl"
 documentation = "https://docs.rs/schannel/0.1.19/schannel/"
 readme = "README.md"
@@ -47,7 +46,6 @@ default-target = "x86_64-pc-windows-msvc"
 
 [lib]
 name = "schannel"
-path = "src/lib.rs"
 
 [dependencies.windows-sys]
 version = "0.61"

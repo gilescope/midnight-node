@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-rust-version = "1.82"
-name = "windows-core"
-version = "0.62.2"
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+rust-version = "1.82"
+name = "windows-core"
+version = "0.62.2"
+autolib = false
 description = "Core type support for COM and Windows"
 readme = "readme.md"
 categories = ["os::windows-apis"]
@@ -39,7 +38,6 @@ std = [
 
 [lib]
 name = "windows_core"
-path = "src/lib.rs"
 
 [dependencies.windows-implement]
 version = "0.60.2"

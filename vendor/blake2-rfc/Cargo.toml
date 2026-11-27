@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 name = "blake2-rfc"
 version = "0.2.18"
 authors = ["Cesar Eduardo Barros <cesarb@cesarb.eti.br>"]
@@ -43,3 +47,6 @@ bench = []
 std = []
 [badges.travis-ci]
 repository = "cesarb/blake2-rfc"
+
+[lib]
+path = "src/lib.rs"

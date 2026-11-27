@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-name = "w3f-ring-proof"
-version = "0.0.10"
-authors = ["Sergey Vasilyev <swasilyev@gmail.com>"]
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+name = "w3f-ring-proof"
+version = "0.0.10"
+authors = ["Sergey Vasilyev <swasilyev@gmail.com>"]
+autolib = false
 description = "zk-proof of knowledge of the blinding factor of a Pedersen commitment"
 readme = "README.md"
 keywords = [
@@ -55,12 +54,6 @@ std = [
 
 [lib]
 name = "w3f_ring_proof"
-path = "src/lib.rs"
-
-[[bench]]
-name = "ring_proof"
-path = "benches/ring_proof.rs"
-harness = false
 
 [dependencies.ark-ec]
 version = "0.6"

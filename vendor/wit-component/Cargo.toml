@@ -10,17 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.81.0"
 name = "wit-component"
 version = "0.244.0"
 authors = ["Peter Huene <peter@huene.dev>"]
-build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Tooling for working with `*.wit` and component files together.
 """
@@ -43,33 +42,6 @@ wat = [
 
 [lib]
 name = "wit_component"
-path = "src/lib.rs"
-
-[[test]]
-name = "components"
-path = "tests/components.rs"
-harness = false
-
-[[test]]
-name = "interfaces"
-path = "tests/interfaces.rs"
-harness = false
-
-[[test]]
-name = "linking"
-path = "tests/linking.rs"
-
-[[test]]
-name = "merge"
-path = "tests/merge.rs"
-
-[[test]]
-name = "targets"
-path = "tests/targets.rs"
-
-[[test]]
-name = "wit"
-path = "tests/wit.rs"
 
 [dependencies.anyhow]
 version = "1.0.58"

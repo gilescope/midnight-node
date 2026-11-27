@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 name = "rcgen"
 version = "0.11.3"
@@ -32,20 +36,6 @@ opt-level = 3
 
 [lib]
 name = "rcgen"
-path = "src/lib.rs"
-
-[[bin]]
-name = "rcgen"
-path = "src/main.rs"
-required-features = ["pem"]
-
-[[example]]
-name = "rsa-irc"
-required-features = ["pem"]
-
-[[example]]
-name = "rsa-irc-openssl"
-required-features = ["pem"]
 
 [dependencies.pem]
 version = "3.0.2"

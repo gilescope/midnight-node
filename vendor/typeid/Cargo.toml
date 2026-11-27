@@ -10,17 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.34"
 name = "typeid"
 version = "1.0.3"
 authors = ["David Tolnay <dtolnay@gmail.com>"]
-build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Const TypeId and non-'static TypeId"
 documentation = "https://docs.rs/typeid"
 readme = "README.md"
@@ -42,8 +41,4 @@ targets = ["x86_64-unknown-linux-gnu"]
 
 [lib]
 name = "typeid"
-path = "src/lib.rs"
 
-[[test]]
-name = "test"
-path = "tests/test.rs"

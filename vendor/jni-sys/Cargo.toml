@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.76.0"
 name = "jni-sys"
@@ -18,16 +22,11 @@ authors = [
     "Steven Fackler <sfackler@gmail.com>",
     "Robert Bragg <robert@sixbynine.org>",
 ]
-build = false
 exclude = [
     "/.github",
     "/tests",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Rust definitions corresponding to jni.h"
 documentation = "https://docs.rs/jni-sys"
 readme = "README.md"
@@ -41,7 +40,6 @@ repository = "https://github.com/jni-rs/jni-sys"
 
 [lib]
 name = "jni_sys"
-path = "src/lib.rs"
 
 [dependencies.jni-sys-macros]
 version = "0.4.1"

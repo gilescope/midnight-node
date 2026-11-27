@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 name = "downcast-rs"
 version = "1.2.1"
 authors = [
@@ -34,3 +38,6 @@ repository = "https://github.com/marcianx/downcast-rs"
 [features]
 default = ["std"]
 std = []
+
+[lib]
+path = "src/lib.rs"

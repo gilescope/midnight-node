@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 name = "error-chain"
 version = "0.12.4"
 authors = ["Brian Anderson <banderson@mozilla.com>", "Paul Colomiets <paul@colomiets.name>", "Colin Kiegel <kiegel@gmx.de>", "Yamakaky <yamakaky@yamaworld.fr>", "Andrew Gauger <andygauge@gmail.com>"]
@@ -30,3 +34,6 @@ version = "0.9"
 [features]
 default = ["backtrace", "example_generated"]
 example_generated = []
+
+[lib]
+path = "src/lib.rs"

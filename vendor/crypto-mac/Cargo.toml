@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "crypto-mac"
 version = "0.8.0"
@@ -39,3 +43,6 @@ default-features = false
 [features]
 dev = ["blobby"]
 std = []
+
+[lib]
+path = "src/lib.rs"

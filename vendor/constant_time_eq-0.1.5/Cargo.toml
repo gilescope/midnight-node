@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 name = "constant_time_eq"
 version = "0.1.5"
 authors = ["Cesar Eduardo Barros <cesarb@cesarb.eti.br>"]
@@ -23,3 +27,6 @@ license = "CC0-1.0"
 repository = "https://github.com/cesarb/constant_time_eq"
 [badges.travis-ci]
 repository = "cesarb/constant_time_eq"
+
+[lib]
+path = "src/lib.rs"

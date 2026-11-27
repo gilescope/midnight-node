@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-name = "sval_json"
-version = "2.18.0"
-authors = ["Ashley Mannix <ashleymannix@live.com.au>"]
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+name = "sval_json"
+version = "2.18.0"
+authors = ["Ashley Mannix <ashleymannix@live.com.au>"]
+autolib = false
 description = "JSON support for sval"
 documentation = "https://docs.rs/sval_json"
 readme = "README.md"
@@ -46,7 +45,6 @@ std = [
 
 [lib]
 name = "sval_json"
-path = "src/lib.rs"
 
 [dependencies.itoa]
 version = "1"

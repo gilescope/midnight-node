@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 name = "sqlx-sqlite"
 version = "0.8.6"
@@ -174,3 +178,6 @@ cast_possible_truncation = "deny"
 cast_possible_wrap = "deny"
 cast_sign_loss = "deny"
 disallowed_methods = "deny"
+
+[lib]
+path = "src/lib.rs"

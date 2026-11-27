@@ -10,17 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.80"
 name = "wasmi_core"
 version = "0.40.0"
 authors = ["Robin Freyler <robin.freyler@gmail.com>"]
-build = false
 exclude = ["tests"]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Core primitives for the wasmi WebAssembly interpreter"
 documentation = "https://docs.rs/wasmi_core"
 readme = "README.md"
@@ -43,7 +42,6 @@ normal = ["libm"]
 
 [lib]
 name = "wasmi_core"
-path = "src/lib.rs"
 
 [dependencies.downcast-rs]
 version = "1.2"

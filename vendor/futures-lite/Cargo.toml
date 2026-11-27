@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.60"
 name = "futures-lite"
@@ -18,13 +22,8 @@ authors = [
     "Stjepan Glavina <stjepang@gmail.com>",
     "Contributors to futures-rs",
 ]
-build = false
 exclude = ["/.*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Futures, streams, and async I/O combinators"
 homepage = "https://github.com/smol-rs/futures-lite"
 documentation = "https://docs.rs/futures-lite"
@@ -57,7 +56,6 @@ std = [
 
 [lib]
 name = "futures_lite"
-path = "src/lib.rs"
 
 [dependencies.fastrand]
 version = "2.0.0"

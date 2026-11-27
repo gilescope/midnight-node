@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-rust-version = "1.60"
-name = "windows-targets"
-version = "0.53.5"
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+rust-version = "1.60"
+name = "windows-targets"
+version = "0.53.5"
+autolib = false
 description = "Import libs for Windows"
 readme = "readme.md"
 categories = ["os::windows-apis"]
@@ -28,7 +27,6 @@ repository = "https://github.com/microsoft/windows-rs"
 
 [lib]
 name = "windows_targets"
-path = "src/lib.rs"
 
 [target.aarch64-pc-windows-gnullvm.dependencies.windows_aarch64_gnullvm]
 version = "0.53.0"

@@ -10,11 +10,14 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "simdutf8"
 version = "0.1.5"
 authors = ["Hans Kratz <hans@appfour.com>"]
-build = false
 exclude = [
     "/.gitignore",
     "/.github",
@@ -25,10 +28,6 @@ exclude = [
     "/inlining",
     "TODO.md",
 ]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "SIMD-accelerated UTF-8 validation."
 homepage = "https://github.com/rusticstuff/simdutf8"
 documentation = "https://docs.rs/simdutf8/"
@@ -63,15 +62,6 @@ targets = [
 
 [lib]
 name = "simdutf8"
-path = "src/lib.rs"
-
-[[example]]
-name = "streaming"
-path = "examples/streaming.rs"
-
-[[test]]
-name = "tests"
-path = "tests/tests.rs"
 
 [features]
 aarch64_neon = []

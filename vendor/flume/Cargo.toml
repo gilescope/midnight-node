@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "flume"
 version = "0.11.1"
@@ -41,10 +45,6 @@ rustdoc-args = [
     "--cfg",
     "docsrs",
 ]
-
-[[bench]]
-name = "basic"
-harness = false
 
 [dependencies.futures-core]
 version = "0.3"
@@ -120,3 +120,6 @@ eventual-fairness = [
 ]
 select = []
 spin = []
+
+[lib]
+path = "src/lib.rs"

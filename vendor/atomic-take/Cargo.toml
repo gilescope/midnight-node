@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.48.0"
 name = "atomic-take"
@@ -39,3 +43,6 @@ features = ["sync"]
 
 [badges.maintenance]
 status = "passively-maintained"
+
+[lib]
+path = "src/lib.rs"

@@ -10,17 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.81.0"
 name = "wasm-encoder"
 version = "0.244.0"
 authors = ["Nick Fitzgerald <fitzgen@gmail.com>"]
-build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 A low-level WebAssembly encoder.
 """
@@ -43,7 +42,6 @@ std = ["wasmparser?/std"]
 
 [lib]
 name = "wasm_encoder"
-path = "src/lib.rs"
 
 [dependencies.leb128fmt]
 version = "0.1.0"

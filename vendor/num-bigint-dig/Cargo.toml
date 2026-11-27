@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.56"
 name = "num-bigint-dig"
@@ -18,12 +22,7 @@ authors = [
     "dignifiedquire <dignifiedquire@gmail.com>",
     "The Rust Project Developers",
 ]
-build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Big integer implementation for Rust"
 homepage = "https://github.com/dignifiedquire/num-bigint"
 documentation = "https://docs.rs/num-bigint-dig"
@@ -72,47 +71,6 @@ u64_digit = []
 
 [lib]
 name = "num_bigint_dig"
-path = "src/lib.rs"
-
-[[test]]
-name = "bigint"
-path = "tests/bigint.rs"
-
-[[test]]
-name = "bigint_bitwise"
-path = "tests/bigint_bitwise.rs"
-
-[[test]]
-name = "bigint_scalar"
-path = "tests/bigint_scalar.rs"
-
-[[test]]
-name = "biguint"
-path = "tests/biguint.rs"
-
-[[test]]
-name = "biguint_scalar"
-path = "tests/biguint_scalar.rs"
-
-[[test]]
-name = "modpow"
-path = "tests/modpow.rs"
-
-[[test]]
-name = "rand"
-path = "tests/rand.rs"
-
-[[test]]
-name = "roots"
-path = "tests/roots.rs"
-
-[[test]]
-name = "serde"
-path = "tests/serde.rs"
-
-[[test]]
-name = "torture"
-path = "tests/torture.rs"
 
 [dependencies.arbitrary]
 version = "1.1.0"

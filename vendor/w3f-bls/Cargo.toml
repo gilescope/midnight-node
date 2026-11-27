@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "w3f-bls"
 version = "0.1.9"
@@ -18,12 +22,7 @@ authors = [
     "Jeff Burdges <burdges@gnunet.org>",
     "Syed Hosseini <syed@riseup.net>",
 ]
-build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Aggregate BLS-like signatures"
 homepage = "https://github.com/w3f/bls"
 documentation = "https://docs.rs/w3f-bls"
@@ -33,27 +32,6 @@ repository = "https://github.com/w3f/bls"
 
 [lib]
 name = "w3f_bls"
-path = "src/lib.rs"
-
-[[example]]
-name = "aggregate_with_public_key_in_signature_group"
-path = "examples/aggregate_with_public_key_in_signature_group.rs"
-
-[[example]]
-name = "aggregated"
-path = "examples/aggregated.rs"
-
-[[example]]
-name = "aggregated_with_pop"
-path = "examples/aggregated_with_pop.rs"
-
-[[example]]
-name = "nugget_pop"
-path = "examples/nugget_pop.rs"
-
-[[example]]
-name = "simple"
-path = "examples/simple.rs"
 
 [dependencies.ark-bls12-377]
 version = "0.4.0"

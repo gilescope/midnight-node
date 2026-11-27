@@ -10,12 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.75"
 name = "ark-ff-macros"
 version = "0.6.0"
 authors = ["arkworks contributors"]
-build = false
 include = [
     "Cargo.toml",
     "src",
@@ -25,10 +28,6 @@ include = [
     "doc/katex-header.html",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A library for generating x86-64 assembly for finite field multiplication"
 homepage = "https://arkworks.rs"
 documentation = "https://docs.rs/ark-ff-macros/"
@@ -50,7 +49,6 @@ workspace = true
 
 [lib]
 name = "ark_ff_macros"
-path = "src/lib.rs"
 proc-macro = true
 
 [dependencies.num-bigint]

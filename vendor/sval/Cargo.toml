@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-name = "sval"
-version = "2.18.0"
-authors = ["Ashley Mannix <ashleymannix@live.com.au>"]
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+name = "sval"
+version = "2.18.0"
+authors = ["Ashley Mannix <ashleymannix@live.com.au>"]
+autolib = false
 description = "Streaming, structured value serialization"
 documentation = "https://docs.rs/sval"
 readme = "README.md"
@@ -44,23 +43,6 @@ std = ["alloc"]
 
 [lib]
 name = "sval"
-path = "src/lib.rs"
-
-[[example]]
-name = "extract_field"
-path = "examples/extract_field.rs"
-
-[[example]]
-name = "stream_simple"
-path = "examples/stream_simple.rs"
-
-[[example]]
-name = "tags"
-path = "examples/tags.rs"
-
-[[example]]
-name = "value_derive"
-path = "examples/value_derive.rs"
 
 [dependencies.sval_derive_macros]
 version = "2.18.0"

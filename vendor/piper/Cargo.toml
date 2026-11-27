@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.36"
 name = "piper"
@@ -18,12 +22,7 @@ authors = [
     "Stjepan Glavina <stjepang@gmail.com>",
     "John Nunley <dev@notgull.net>",
 ]
-build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "An asynchronous single-consumer single-producer pipe for bytes."
 readme = "README.md"
 license = "MIT OR Apache-2.0"
@@ -43,16 +42,6 @@ std = [
 
 [lib]
 name = "piper"
-path = "src/lib.rs"
-
-[[test]]
-name = "pipe"
-path = "tests/pipe.rs"
-
-[[bench]]
-name = "pipe_comparison"
-path = "benches/pipe_comparison.rs"
-harness = false
 
 [dependencies.atomic-waker]
 version = "1.1.0"

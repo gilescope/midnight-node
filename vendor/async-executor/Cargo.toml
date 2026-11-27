@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.65"
 name = "async-executor"
@@ -18,13 +22,8 @@ authors = [
     "Stjepan Glavina <stjepang@gmail.com>",
     "John Nunley <dev@notgull.net>",
 ]
-build = false
 exclude = ["/.*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Async executor"
 readme = "README.md"
 keywords = [
@@ -49,45 +48,6 @@ static = []
 
 [lib]
 name = "async_executor"
-path = "src/lib.rs"
-
-[[example]]
-name = "limit"
-path = "examples/limit.rs"
-
-[[example]]
-name = "priority"
-path = "examples/priority.rs"
-
-[[test]]
-name = "different_executors"
-path = "tests/different_executors.rs"
-
-[[test]]
-name = "drop"
-path = "tests/drop.rs"
-
-[[test]]
-name = "larger_tasks"
-path = "tests/larger_tasks.rs"
-
-[[test]]
-name = "local_queue"
-path = "tests/local_queue.rs"
-
-[[test]]
-name = "panic_prop"
-path = "tests/panic_prop.rs"
-
-[[test]]
-name = "spawn_many"
-path = "tests/spawn_many.rs"
-
-[[bench]]
-name = "executor"
-path = "benches/executor.rs"
-harness = false
-required-features = ["static"]
 
 [dependencies.async-task]
 version = "4.4.0"

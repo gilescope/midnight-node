@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.63"
 name = "ark-poly"
@@ -36,25 +40,6 @@ categories = ["cryptography"]
 license = "MIT/Apache-2.0"
 repository = "https://github.com/arkworks-rs/algebra"
 resolver = "1"
-
-[[bench]]
-name = "fft"
-path = "benches/fft.rs"
-harness = false
-
-[[bench]]
-name = "dense_uv_polynomial"
-path = "benches/dense_uv_polynomial.rs"
-
-[[bench]]
-name = "dense_multilinear"
-path = "benches/dense_multilinear.rs"
-harness = false
-
-[[bench]]
-name = "sparse_multilinear"
-path = "benches/sparse_multilinear.rs"
-harness = false
 
 [dependencies.ark-ff]
 version = "0.4.2-alpha.1"
@@ -96,3 +81,6 @@ std = [
     "ark-std/std",
     "ark-ff/std",
 ]
+
+[lib]
+path = "src/lib.rs"

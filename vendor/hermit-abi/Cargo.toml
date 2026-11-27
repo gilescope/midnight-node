@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-name = "hermit-abi"
-version = "0.5.2"
-authors = ["Stefan Lankes"]
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+name = "hermit-abi"
+version = "0.5.2"
+authors = ["Stefan Lankes"]
+autolib = false
 description = "Hermit system calls definitions."
 readme = "README.md"
 keywords = [
@@ -39,7 +38,6 @@ rustc-dep-of-std = [
 
 [lib]
 name = "hermit_abi"
-path = "src/lib.rs"
 
 [dependencies.alloc]
 version = "1.0.0"

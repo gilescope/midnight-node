@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "skeptic"
 version = "0.13.7"
@@ -45,3 +49,6 @@ version = "3"
 version = "2.2"
 [dev-dependencies.unindent]
 version = "0.1"
+
+[lib]
+path = "src/lib.rs"

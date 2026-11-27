@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "jni"
 version = "0.21.1"
@@ -80,3 +84,6 @@ features = ["Win32_Globalization"]
 
 [target."cfg(windows)".dev-dependencies.bytemuck]
 version = "1.13.0"
+
+[lib]
+path = "src/lib.rs"

@@ -10,17 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.60"
 name = "windows-sys"
 version = "0.60.2"
 authors = ["Microsoft"]
-build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Rust for Windows"
 readme = "readme.md"
 categories = ["os::windows-apis"]
@@ -283,7 +282,6 @@ docs = []
 
 [lib]
 name = "windows_sys"
-path = "src/lib.rs"
 test = false
 doctest = false
 

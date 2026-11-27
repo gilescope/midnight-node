@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "hmac-drbg"
 version = "0.3.0"
@@ -40,3 +44,6 @@ version = "0.9"
 
 [dev-dependencies.typenum]
 version = "1.12"
+
+[lib]
+path = "src/lib.rs"

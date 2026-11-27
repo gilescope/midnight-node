@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "cargo_metadata"
 version = "0.14.2"
@@ -47,3 +51,6 @@ features = ["unbounded_depth"]
 [features]
 builder = ["derive_builder"]
 default = []
+
+[lib]
+path = "src/lib.rs"

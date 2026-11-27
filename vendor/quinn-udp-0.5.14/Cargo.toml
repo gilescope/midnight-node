@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-rust-version = "1.74.1"
-name = "quinn-udp"
-version = "0.5.14"
-build = "build.rs"
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+rust-version = "1.74.1"
+name = "quinn-udp"
+version = "0.5.14"
+autolib = false
 description = "UDP sockets with ECN information for the QUIC transport protocol"
 readme = false
 keywords = ["quic"]
@@ -44,17 +43,7 @@ log = ["tracing/log"]
 
 [lib]
 name = "quinn_udp"
-path = "src/lib.rs"
 bench = false
-
-[[test]]
-name = "tests"
-path = "tests/tests.rs"
-
-[[bench]]
-name = "throughput"
-path = "benches/throughput.rs"
-harness = false
 
 [dependencies.libc]
 version = "0.2.158"

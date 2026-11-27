@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-name = "w3f-plonk-common"
-version = "0.0.10"
-authors = ["Sergey Vasilyev <swasilyev@gmail.com>"]
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+name = "w3f-plonk-common"
+version = "0.0.10"
+authors = ["Sergey Vasilyev <swasilyev@gmail.com>"]
+autolib = false
 description = "Infrastructure for creating plonk-like proofs"
 readme = "README.md"
 keywords = [
@@ -55,12 +54,6 @@ std = [
 
 [lib]
 name = "w3f_plonk_common"
-path = "src/lib.rs"
-
-[[bench]]
-name = "plonk_common"
-path = "benches/plonk_common.rs"
-harness = false
 
 [dependencies.ark-ec]
 version = "0.6"

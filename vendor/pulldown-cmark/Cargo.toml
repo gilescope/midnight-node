@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 name = "pulldown-cmark"
 version = "0.9.6"
@@ -17,7 +21,6 @@ authors = [
     "Raph Levien <raph.levien@gmail.com>",
     "Marcus Klaas de Vries <mail@marcusklaas.nl>",
 ]
-build = "build.rs"
 exclude = [
     "/third_party/**/*",
     "/tools/**/*",
@@ -34,23 +37,6 @@ keywords = [
 categories = ["text-processing"]
 license = "MIT"
 repository = "https://github.com/raphlinus/pulldown-cmark"
-
-[[bin]]
-name = "pulldown-cmark"
-doc = false
-required-features = ["getopts"]
-
-[[bench]]
-name = "html_rendering"
-harness = false
-
-[[bench]]
-name = "lib"
-harness = false
-
-[[bench]]
-name = "markdown-it"
-harness = false
 
 [dependencies.bitflags]
 version = "2"
@@ -98,3 +84,6 @@ version = "0.4"
 default = ["getopts"]
 gen-tests = []
 simd = []
+
+[lib]
+path = "src/lib.rs"

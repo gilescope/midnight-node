@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-name = "lru-slab"
-version = "0.1.2"
-authors = ["Benjamin Saunders <ben.e.saunders@gmail.com>"]
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+name = "lru-slab"
+version = "0.1.2"
+authors = ["Benjamin Saunders <ben.e.saunders@gmail.com>"]
+autolib = false
 description = "Pre-allocated storage with constant-time LRU tracking"
 readme = "README.md"
 categories = [
@@ -31,6 +30,5 @@ repository = "https://github.com/Ralith/lru-slab"
 
 [lib]
 name = "lru_slab"
-path = "src/lib.rs"
 
 [dependencies]

@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 name = "cloudabi"
 version = "0.0.3"
 authors = ["Nuxi (https://nuxi.nl/) and contributors"]
@@ -22,7 +26,6 @@ license = "BSD-2-Clause"
 repository = "https://github.com/nuxinl/cloudabi"
 
 [lib]
-path = "cloudabi.rs"
 [dependencies.bitflags]
 version = "1.0"
 optional = true

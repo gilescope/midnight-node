@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 name = "ark-std"
 version = "0.4.0"
@@ -81,3 +85,6 @@ print-trace = [
     "colored",
 ]
 std = []
+
+[lib]
+path = "src/lib.rs"

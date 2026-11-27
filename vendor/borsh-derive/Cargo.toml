@@ -10,18 +10,17 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.77.0"
 name = "borsh-derive"
 version = "1.6.1"
 authors = ["Near Inc <hello@nearprotocol.com>"]
-build = false
 exclude = ["*.snap"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Binary Object Representation Serializer for Hashing
 """
@@ -45,7 +44,6 @@ schema = []
 
 [lib]
 name = "borsh_derive"
-path = "src/lib.rs"
 proc-macro = true
 
 [dependencies.once_cell]

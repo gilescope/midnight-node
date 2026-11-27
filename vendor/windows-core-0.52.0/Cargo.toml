@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.56"
 name = "windows-core"
@@ -31,3 +35,6 @@ version = "0.52.0"
 [features]
 default = []
 implement = []
+
+[lib]
+path = "src/lib.rs"

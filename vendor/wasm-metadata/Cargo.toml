@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-rust-version = "1.81.0"
-name = "wasm-metadata"
-version = "0.244.0"
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+rust-version = "1.81.0"
+name = "wasm-metadata"
+version = "0.244.0"
+autolib = false
 description = "Read and manipulate WebAssembly metadata"
 readme = "README.md"
 license = "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"
@@ -45,15 +44,6 @@ serde = [
 
 [lib]
 name = "wasm_metadata"
-path = "src/lib.rs"
-
-[[test]]
-name = "component"
-path = "tests/component.rs"
-
-[[test]]
-name = "module"
-path = "tests/module.rs"
 
 [dependencies.anyhow]
 version = "1.0.58"

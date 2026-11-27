@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-rust-version = "1.82"
-name = "windows-result"
-version = "0.4.1"
-build = false
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+rust-version = "1.82"
+name = "windows-result"
+version = "0.4.1"
+autolib = false
 description = "Windows error handling"
 readme = "readme.md"
 categories = ["os::windows-apis"]
@@ -36,7 +35,6 @@ std = []
 
 [lib]
 name = "windows_result"
-path = "src/lib.rs"
 
 [dependencies.windows-link]
 version = "0.2.1"

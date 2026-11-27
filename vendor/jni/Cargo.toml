@@ -10,12 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "jni"
 version = "0.22.4"
 authors = ["jni team"]
-build = "build.rs"
 exclude = [
     "/benches",
     "/examples",
@@ -23,10 +26,6 @@ exclude = [
     "/tests",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Rust bindings to the JNI"
 documentation = "https://docs.rs/jni"
 readme = "README.md"
@@ -52,7 +51,6 @@ invocation = [
 
 [lib]
 name = "jni"
-path = "src/lib.rs"
 
 [dependencies.cfg-if]
 version = "1.0.0"

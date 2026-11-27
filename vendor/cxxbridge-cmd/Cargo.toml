@@ -10,18 +10,17 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.82"
 name = "cxxbridge-cmd"
 version = "1.0.194"
 authors = ["David Tolnay <dtolnay@gmail.com>"]
-build = false
 exclude = ["build.rs"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "C++ code generator for integrating `cxx` crate into a non-Cargo build."
 homepage = "https://cxx.rs"
 readme = false
@@ -35,10 +34,6 @@ repository = "https://github.com/dtolnay/cxx"
 
 [package.metadata.docs.rs]
 targets = ["x86_64-unknown-linux-gnu"]
-
-[[bin]]
-name = "cxxbridge"
-path = "src/main.rs"
 
 [dependencies.clap]
 version = "4.3.11"
@@ -75,3 +70,6 @@ features = [
     "printing",
 ]
 default-features = false
+
+[lib]
+path = "src/lib.rs"

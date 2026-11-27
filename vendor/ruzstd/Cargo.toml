@@ -10,21 +10,20 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "ruzstd"
 version = "0.8.2"
 authors = ["Moritz Borcherding <moritz.borcherding@web.de>"]
-build = false
 exclude = [
     "decodecorpus_files/*",
     "dict_tests/*",
     "fuzz_decodecorpus/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A decoder for the zstd compression format"
 homepage = "https://github.com/KillingSpark/zstd-rs"
 readme = "Readme.md"
@@ -58,12 +57,6 @@ std = []
 
 [lib]
 name = "ruzstd"
-path = "src/lib.rs"
-
-[[bench]]
-name = "decode_all"
-path = "benches/decode_all.rs"
-harness = false
 
 [dependencies.alloc]
 version = "1.0.0"

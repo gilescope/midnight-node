@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "secp256k1"
 version = "0.27.0"
@@ -44,21 +48,6 @@ rustdoc-args = [
     "--cfg",
     "docsrs",
 ]
-
-[[example]]
-name = "sign_verify_recovery"
-required-features = [
-    "recovery",
-    "bitcoin-hashes-std",
-]
-
-[[example]]
-name = "sign_verify"
-required-features = ["bitcoin-hashes-std"]
-
-[[example]]
-name = "generate_keys"
-required-features = ["rand-std"]
 
 [dependencies.bitcoin_hashes]
 version = "0.12"
@@ -121,3 +110,6 @@ features = ["js"]
 
 [target.wasm32-unknown-unknown.dev-dependencies.wasm-bindgen-test]
 version = "0.3"
+
+[lib]
+path = "src/lib.rs"

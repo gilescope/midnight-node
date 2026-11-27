@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "polling"
@@ -18,13 +22,8 @@ authors = [
     "Stjepan Glavina <stjepang@gmail.com>",
     "John Nunley <dev@notgull.net>",
 ]
-build = false
 exclude = ["/.*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Portable interface to epoll, kqueue, event ports, and IOCP"
 readme = "README.md"
 keywords = [
@@ -49,59 +48,6 @@ rustdoc-args = [
 
 [lib]
 name = "polling"
-path = "src/lib.rs"
-
-[[example]]
-name = "tcp_client"
-path = "examples/tcp_client.rs"
-
-[[example]]
-name = "two-listeners"
-path = "examples/two-listeners.rs"
-
-[[example]]
-name = "wait-signal"
-path = "examples/wait-signal.rs"
-
-[[test]]
-name = "concurrent_modification"
-path = "tests/concurrent_modification.rs"
-
-[[test]]
-name = "io"
-path = "tests/io.rs"
-
-[[test]]
-name = "many_connections"
-path = "tests/many_connections.rs"
-
-[[test]]
-name = "multiple_pollers"
-path = "tests/multiple_pollers.rs"
-
-[[test]]
-name = "notify"
-path = "tests/notify.rs"
-
-[[test]]
-name = "other_modes"
-path = "tests/other_modes.rs"
-
-[[test]]
-name = "precision"
-path = "tests/precision.rs"
-
-[[test]]
-name = "timeout"
-path = "tests/timeout.rs"
-
-[[test]]
-name = "windows_post"
-path = "tests/windows_post.rs"
-
-[[test]]
-name = "windows_waitable"
-path = "tests/windows_waitable.rs"
 
 [dependencies.cfg-if]
 version = "1"

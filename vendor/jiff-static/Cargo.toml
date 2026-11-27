@@ -10,12 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.70"
 name = "jiff-static"
 version = "0.2.23"
 authors = ["Andrew Gallant <jamslam@gmail.com>"]
-build = false
 include = [
     "/src/**/*.rs",
     "COPYING",
@@ -23,10 +26,6 @@ include = [
     "UNLICENSE",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Create static TimeZone values for Jiff (useful in core-only environments)."
 homepage = "https://github.com/BurntSushi/jiff/tree/master/crates/jiff-static"
 documentation = "https://docs.rs/jiff-tzdb"
@@ -50,7 +49,6 @@ tzdb = ["dep:jiff-tzdb"]
 
 [lib]
 name = "jiff_static"
-path = "src/lib.rs"
 bench = false
 proc-macro = true
 

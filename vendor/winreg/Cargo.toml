@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "winreg"
 version = "0.50.0"
@@ -35,32 +39,6 @@ targets = [
     "x86_64-pc-windows-msvc",
     "i686-pc-windows-msvc",
 ]
-
-[[example]]
-name = "basic_usage"
-required-features = ["chrono"]
-
-[[example]]
-name = "enum"
-
-[[example]]
-name = "load_app_key"
-
-[[example]]
-name = "transactions"
-required-features = ["transactions"]
-
-[[example]]
-name = "serialization"
-required-features = ["serialization-serde"]
-
-[[example]]
-name = "map_key_serialization"
-required-features = ["serialization-serde"]
-
-[[example]]
-name = "installed_apps"
-required-features = ["serialization-serde"]
 
 [dependencies.cfg-if]
 version = "1.0"
@@ -102,3 +80,6 @@ serialization-serde = [
     "serde",
 ]
 transactions = []
+
+[lib]
+path = "src/lib.rs"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.63"
 name = "async-net"
@@ -43,3 +47,6 @@ version = "1.0.0"
 
 [dependencies.futures-lite]
 version = "2.0.0"
+
+[lib]
+path = "src/lib.rs"

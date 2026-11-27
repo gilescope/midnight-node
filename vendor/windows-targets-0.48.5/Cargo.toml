@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "windows-targets"
 version = "0.48.5"
@@ -39,3 +43,6 @@ version = "0.48.5"
 
 [target.x86_64-pc-windows-gnullvm.dependencies.windows_x86_64_gnullvm]
 version = "0.48.5"
+
+[lib]
+path = "src/lib.rs"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 name = "multi-stash"
 version = "0.2.0"
@@ -32,3 +36,6 @@ license = "MIT/Apache-2.0"
 repository = "https://github.com/robbepop/multi-stash"
 
 [dependencies]
+
+[lib]
+path = "src/lib.rs"

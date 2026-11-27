@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 name = "arrayvec"
 version = "0.4.12"
 authors = ["bluss"]
@@ -27,13 +31,6 @@ features = ["serde-1"]
 no-dev-version = true
 tag-name = "{{version}}"
 
-[[bench]]
-name = "extend"
-harness = false
-
-[[bench]]
-name = "arraystring"
-harness = false
 [dependencies.nodrop]
 version = "0.1.12"
 default-features = false
@@ -60,3 +57,6 @@ default = ["std"]
 serde-1 = ["serde"]
 std = []
 use_union = []
+
+[lib]
+path = "src/lib.rs"

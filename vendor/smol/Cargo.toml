@@ -10,17 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.63"
 name = "smol"
 version = "2.0.2"
 authors = ["Stjepan Glavina <stjepang@gmail.com>"]
-build = false
 exclude = ["/.*"]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A small and fast async runtime"
 readme = "README.md"
 keywords = [
@@ -40,91 +39,6 @@ repository = "https://github.com/smol-rs/smol"
 
 [lib]
 name = "smol"
-path = "src/lib.rs"
-
-[[example]]
-name = "async-h1-client"
-path = "examples/async-h1-client.rs"
-
-[[example]]
-name = "async-h1-server"
-path = "examples/async-h1-server.rs"
-
-[[example]]
-name = "chat-client"
-path = "examples/chat-client.rs"
-
-[[example]]
-name = "chat-server"
-path = "examples/chat-server.rs"
-
-[[example]]
-name = "ctrl-c"
-path = "examples/ctrl-c.rs"
-
-[[example]]
-name = "get-request"
-path = "examples/get-request.rs"
-
-[[example]]
-name = "hyper-client"
-path = "examples/hyper-client.rs"
-
-[[example]]
-name = "hyper-server"
-path = "examples/hyper-server.rs"
-
-[[example]]
-name = "linux-inotify"
-path = "examples/linux-inotify.rs"
-
-[[example]]
-name = "linux-timerfd"
-path = "examples/linux-timerfd.rs"
-
-[[example]]
-name = "simple-client"
-path = "examples/simple-client.rs"
-
-[[example]]
-name = "simple-server"
-path = "examples/simple-server.rs"
-
-[[example]]
-name = "tcp-client"
-path = "examples/tcp-client.rs"
-
-[[example]]
-name = "tcp-server"
-path = "examples/tcp-server.rs"
-
-[[example]]
-name = "tls-client"
-path = "examples/tls-client.rs"
-
-[[example]]
-name = "tls-server"
-path = "examples/tls-server.rs"
-
-[[example]]
-name = "unix-signal"
-path = "examples/unix-signal.rs"
-
-[[example]]
-name = "web-crawler"
-path = "examples/web-crawler.rs"
-
-[[example]]
-name = "websocket-client"
-path = "examples/websocket-client.rs"
-
-[[example]]
-name = "websocket-server"
-path = "examples/websocket-server.rs"
-
-[[example]]
-name = "windows-uds"
-path = "examples/windows-uds.rs"
 
 [dependencies.async-channel]
 version = "2.0.0"

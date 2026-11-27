@@ -10,22 +10,21 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.70"
 name = "xml-rs"
 version = "0.8.28"
 authors = ["Vladimir Matveev <vmatveev@citrine.cc>"]
-build = false
 include = [
     "src/**",
     "LICENSE",
     "README.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "An XML library in pure Rust"
 homepage = "https://lib.rs/crates/xml"
 documentation = "https://docs.rs/xml/"
@@ -54,8 +53,4 @@ status = "actively-developed"
 
 [lib]
 name = "xml"
-path = "src/lib.rs"
 
-[[bin]]
-name = "xml-analyze"
-path = "src/analyze.rs"

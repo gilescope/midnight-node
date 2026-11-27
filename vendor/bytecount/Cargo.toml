@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 name = "bytecount"
 version = "0.6.9"
@@ -17,16 +21,11 @@ authors = [
     "Andre Bogus <bogusandre@gmail.de>",
     "Joshua Landau <joshua@landau.ws>",
 ]
-build = false
 exclude = [
     "/.travis.yml",
     "/appveyor.yml",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "count occurrences of a given byte, or the number of UTF-8 code points, in a byte slice, fast"
 readme = "README.md"
 categories = [
@@ -49,17 +48,7 @@ runtime-dispatch-simd = []
 
 [lib]
 name = "bytecount"
-path = "src/lib.rs"
 bench = false
-
-[[test]]
-name = "check"
-path = "tests/check.rs"
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
 
 [dependencies]
 

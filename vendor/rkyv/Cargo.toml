@@ -10,16 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2021"
-name = "rkyv"
-version = "0.7.46"
-authors = ["David Koloski <djkoloski@gmail.com>"]
-build = "build.rs"
-autolib = false
 autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
+edition = "2021"
+name = "rkyv"
+version = "0.7.46"
+authors = ["David Koloski <djkoloski@gmail.com>"]
+autolib = false
 description = "Zero-copy deserialization framework for Rust"
 readme = "crates-io.md"
 keywords = [
@@ -84,7 +83,6 @@ validation = [
 
 [lib]
 name = "rkyv"
-path = "src/lib.rs"
 
 [dependencies.arrayvec]
 version = "0.7"

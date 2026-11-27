@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 name = "prometheus-client"
 version = "0.22.3"
@@ -30,26 +34,6 @@ repository = "https://github.com/prometheus/client_rust"
 
 [package.metadata.docs.rs]
 all-features = true
-
-[[bench]]
-name = "baseline"
-harness = false
-
-[[bench]]
-name = "family"
-harness = false
-
-[[bench]]
-name = "text"
-path = "benches/encoding/text.rs"
-harness = false
-required-features = []
-
-[[bench]]
-name = "proto"
-path = "benches/encoding/proto.rs"
-harness = false
-required-features = ["protobuf"]
 
 [dependencies.dtoa]
 version = "1.0"
@@ -130,3 +114,6 @@ protobuf = [
     "dep:prost-types",
     "dep:prost-build",
 ]
+
+[lib]
+path = "src/lib.rs"

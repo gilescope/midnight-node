@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2018"
 rust-version = "1.63.0"
 name = "x509-parser"
@@ -99,3 +103,6 @@ features = ["formatting"]
 default = []
 validate = []
 verify = ["ring"]
+
+[lib]
+path = "src/lib.rs"

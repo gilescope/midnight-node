@@ -10,18 +10,17 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.85"
 name = "async-signal"
 version = "0.2.14"
 authors = ["John Nunley <dev@notgull.net>"]
-build = false
 exclude = ["/.*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Async signal handling"
 readme = "README.md"
 keywords = [
@@ -40,19 +39,6 @@ repository = "https://github.com/smol-rs/async-signal"
 
 [lib]
 name = "async_signal"
-path = "src/lib.rs"
-
-[[example]]
-name = "print"
-path = "examples/print.rs"
-
-[[test]]
-name = "sigint"
-path = "tests/sigint.rs"
-
-[[test]]
-name = "unix_signals"
-path = "tests/unix_signals.rs"
 
 [dependencies.cfg-if]
 version = "1.0.0"

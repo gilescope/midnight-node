@@ -10,17 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.74"
 name = "tls_codec_derive"
 version = "0.4.2"
 authors = ["RustCrypto Developers"]
-build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Derive macros for the tls_codec trait"
 homepage = "https://github.com/RustCrypto/formats/tree/master/tls_codec/derive"
 documentation = "https://docs.rs/tls_codec_derive/"
@@ -30,28 +29,7 @@ repository = "https://github.com/RustCrypto/formats"
 
 [lib]
 name = "tls_codec_derive"
-path = "src/lib.rs"
 proc-macro = true
-
-[[test]]
-name = "attributes"
-path = "tests/attributes.rs"
-
-[[test]]
-name = "decode"
-path = "tests/decode.rs"
-
-[[test]]
-name = "decode_bytes"
-path = "tests/decode_bytes.rs"
-
-[[test]]
-name = "encode"
-path = "tests/encode.rs"
-
-[[test]]
-name = "encode_bytes"
-path = "tests/encode_bytes.rs"
 
 [dependencies.proc-macro2]
 version = "1.0"
