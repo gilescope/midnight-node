@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.65"
 name = "core-foundation"
 version = "0.10.1"
 authors = ["The Servo Project Developers"]
-build = false
 autolib = false
 description = "Bindings to Core Foundation for macOS"
 readme = false
@@ -38,7 +37,6 @@ default-target = "x86_64-apple-darwin"
 
 [lib]
 name = "core_foundation"
-path = "src/lib.rs"
 
 [dependencies.core-foundation-sys]
 version = "0.8"

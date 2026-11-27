@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "objc2-encode"
 version = "4.1.0"
 authors = ["Mads Marquart <mads@marquart.dk>"]
-build = false
 autolib = false
 description = "Objective-C type-encoding representation and parsing"
 readme = "README.md"
@@ -63,7 +62,6 @@ std = ["alloc"]
 
 [lib]
 name = "objc2_encode"
-path = "src/lib.rs"
 
 [lints.clippy]
 ptr_as_ptr = "warn"

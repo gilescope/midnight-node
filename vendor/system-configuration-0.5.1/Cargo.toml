@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "system-configuration"
 version = "0.5.1"
@@ -42,3 +42,6 @@ version = "0.9"
 
 [dependencies.system-configuration-sys]
 version = "0.5"
+
+[lib]
+path = "src/lib.rs"

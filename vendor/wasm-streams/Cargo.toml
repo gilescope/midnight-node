@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "wasm-streams"
 version = "0.5.0"
 authors = ["Mattias Buelens <mattias@buelens.com>"]
-build = false
 exclude = [
     ".github/",
     "tests/panic-unwind/",
@@ -40,7 +39,6 @@ crate-type = [
     "cdylib",
     "rlib",
 ]
-path = "src/lib.rs"
 
 [dependencies.futures-util]
 version = "^0.3.31"

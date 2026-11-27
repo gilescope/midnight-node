@@ -12,13 +12,12 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2018"
 name = "atomic"
 version = "0.6.1"
 authors = ["Amanieu d'Antras <amanieu@gmail.com>"]
-build = false
 autolib = false
 description = "Generic Atomic<T> wrapper type"
 readme = "README.md"
@@ -38,7 +37,6 @@ std = []
 
 [lib]
 name = "atomic"
-path = "src/lib.rs"
 
 [dependencies.bytemuck]
 version = "1.13.1"

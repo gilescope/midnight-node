@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "system-configuration-sys"
 version = "0.6.0"
@@ -37,3 +37,6 @@ version = "0.8"
 
 [dependencies.libc]
 version = "0.2.149"
+
+[lib]
+path = "src/lib.rs"

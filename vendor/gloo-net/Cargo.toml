@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.64"
 name = "gloo-net"
@@ -166,3 +166,6 @@ websocket = [
     "futures-sink",
     "pin-project",
 ]
+
+[lib]
+path = "src/lib.rs"

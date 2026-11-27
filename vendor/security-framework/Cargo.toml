@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2024"
 rust-version = "1.85"
 name = "security-framework"
@@ -22,7 +22,6 @@ authors = [
     "Steven Fackler <sfackler@gmail.com>",
     "Kornel <kornel@geekhood.net>",
 ]
-build = false
 exclude = ["test/*"]
 autolib = false
 description = "Security.framework bindings for macOS and iOS"
@@ -74,7 +73,6 @@ sync-keychain = ["OSX_10_13"]
 
 [lib]
 name = "security_framework"
-path = "src/lib.rs"
 
 [dependencies.bitflags]
 version = "2.11"

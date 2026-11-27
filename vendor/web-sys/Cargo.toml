@@ -12,14 +12,13 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "web-sys"
 version = "0.3.94"
 authors = ["The wasm-bindgen Developers"]
-build = false
 include = [
     "/LICENSE-*",
     "/src",
@@ -2792,7 +2791,6 @@ std = [
 
 [lib]
 name = "web_sys"
-path = "src/lib.rs"
 test = false
 doctest = false
 

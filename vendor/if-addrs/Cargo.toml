@@ -12,8 +12,8 @@
 [package]
 autobins = false
 autoexamples = false
-autobenches = false
 autotests = false
+autobenches = false
 edition = "2021"
 name = "if-addrs"
 version = "0.15.0"
@@ -21,7 +21,6 @@ authors = [
     "MaidSafe Developers <dev@maidsafe.net>",
     "Messense Lv <messense@icloud.com>",
 ]
-build = false
 autolib = false
 description = "Return interface IP addresses on Posix and windows systems"
 readme = "README.md"
@@ -53,7 +52,6 @@ link-local = []
 
 [lib]
 name = "if_addrs"
-path = "src/lib.rs"
 
 [target.'cfg(not(target_os = "windows"))'.dependencies.libc]
 version = "0.2"

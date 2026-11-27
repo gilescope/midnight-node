@@ -10,17 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "objc2"
 version = "0.6.4"
 authors = ["Mads Marquart <mads@marquart.dk>"]
-build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Objective-C interface and runtime bindings"
 readme = "README.md"
 keywords = [
@@ -109,77 +108,6 @@ verify = []
 
 [lib]
 name = "objc2"
-path = "src/lib.rs"
-
-[[example]]
-name = "class_with_lifetime"
-path = "examples/class_with_lifetime.rs"
-
-[[example]]
-name = "encode_core_graphics"
-path = "examples/encode_core_graphics.rs"
-
-[[example]]
-name = "encode_nsstring"
-path = "examples/encode_nsstring.rs"
-
-[[example]]
-name = "encode_nsuinteger"
-path = "examples/encode_nsuinteger.rs"
-
-[[example]]
-name = "encode_opaque_type"
-path = "examples/encode_opaque_type.rs"
-
-[[example]]
-name = "hello_world_app"
-path = "examples/hello_world_app.rs"
-required-features = ["unstable-requires-macos"]
-
-[[example]]
-name = "introspection"
-path = "examples/introspection.rs"
-
-[[test]]
-name = "backtrace"
-path = "tests/backtrace.rs"
-
-[[test]]
-name = "define_class"
-path = "tests/define_class.rs"
-
-[[test]]
-name = "define_class_self"
-path = "tests/define_class_self.rs"
-
-[[test]]
-name = "extern_class"
-path = "tests/extern_class.rs"
-
-[[test]]
-name = "macros_mainthreadmarker"
-path = "tests/macros_mainthreadmarker.rs"
-
-[[test]]
-name = "no_prelude"
-path = "tests/no_prelude.rs"
-
-[[test]]
-name = "protocol_shared_retain_count"
-path = "tests/protocol_shared_retain_count.rs"
-
-[[test]]
-name = "track_caller"
-path = "tests/track_caller.rs"
-
-[[test]]
-name = "use_macros"
-path = "tests/use_macros.rs"
-
-[[bench]]
-name = "autorelease"
-path = "benches/autorelease.rs"
-harness = false
 
 [dependencies.objc2-encode]
 version = "4.1.0"
