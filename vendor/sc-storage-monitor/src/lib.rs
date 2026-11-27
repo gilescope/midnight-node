@@ -115,7 +115,9 @@ impl StorageMonitorService {
 
 	/// Returns free space in MiB, or error if statvfs failed.
 	fn free_space(path: &Path) -> Result<u64> {
-		Ok(fs4::available_space(path).map(|s| s / 1024 / 1024)?)
+		// Same computation as fs4::available_space, on the rustix already in the build.
+		let stat = rustix::fs::statvfs(path).map_err(std::io::Error::from)?;
+		Ok(stat.f_frsize * stat.f_bavail / 1024 / 1024)
 	}
 
 	/// Checks if the amount of free space for given `path` is above given `threshold` in MiB.

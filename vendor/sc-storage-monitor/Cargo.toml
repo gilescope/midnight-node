@@ -37,8 +37,10 @@ features = [
     "string",
 ]
 
-[dependencies.fs4]
-version = "0.7.0"
+[dependencies.rustix]
+version = "1"
+features = ["fs", "std"]
+default-features = false
 
 [dependencies.log]
 version = "0.4.22"

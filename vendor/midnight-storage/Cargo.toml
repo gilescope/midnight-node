@@ -126,9 +126,6 @@ version = "0.10.9"
 version = "1.2.3"
 package = "midnight-storage-core"
 
-[dependencies.sysinfo]
-version = "0.39.1"
-
 [dependencies.tempfile]
 version = "3.20"
 

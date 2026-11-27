@@ -126,7 +126,9 @@ path = "../sp-trie"
 default-features = true
 
 [dependencies.sysinfo]
-version = "0.30"
+version = "0.39"
+features = ["system"]
+default-features = false
 
 [dev-dependencies.array-bytes]
 version = "6.2.2"
