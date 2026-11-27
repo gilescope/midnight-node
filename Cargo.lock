@@ -13817,7 +13817,6 @@ dependencies = [
  "parity-scale-codec",
  "parking_lot 0.12.5",
  "sc-executor-common",
- "sc-executor-polkavm",
  "sc-executor-wasmtime",
  "schnellru",
  "sp-api",
@@ -13837,24 +13836,11 @@ name = "sc-executor-common"
 version = "0.29.0"
 source = "git+https://github.com/shieldedtech/polkadot-sdk.git?tag=midnight-polkadot-stable2609#9c7455eabd0cc2e77da867e837dfb466b11fbcf6"
 dependencies = [
- "polkavm",
  "sc-allocator",
  "sp-maybe-compressed-blob",
  "sp-wasm-interface",
  "thiserror 1.0.69",
  "wasm-instrument",
-]
-
-[[package]]
-name = "sc-executor-polkavm"
-version = "0.29.0"
-source = "git+https://github.com/shieldedtech/polkadot-sdk.git?tag=midnight-polkadot-stable2609#9c7455eabd0cc2e77da867e837dfb466b11fbcf6"
-dependencies = [
- "log",
- "polkavm",
- "sc-executor-common",
- "sp-runtime-interface",
- "sp-wasm-interface",
 ]
 
 [[package]]

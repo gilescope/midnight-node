@@ -17,7 +17,6 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 use crate::{error::WasmError, wasm_runtime::HeapAllocStrategy};
-use polkavm::ArcBytes;
 use wasm_instrument::parity_wasm::elements::{
 	deserialize_buffer, serialize, ExportEntry, External, Internal, MemorySection, MemoryType,
 	Module, Section,
@@ -30,7 +29,6 @@ pub struct RuntimeBlob(BlobKind);
 #[derive(Clone)]
 enum BlobKind {
 	WebAssembly(Module),
-	PolkaVM((polkavm::ProgramBlob, ArcBytes)),
 }
 
 impl RuntimeBlob {
@@ -47,18 +45,12 @@ impl RuntimeBlob {
 	/// Create `RuntimeBlob` from the given WASM or PolkaVM program blob.
 	///
 	/// Returns `Err` if the blob cannot be deserialized.
-	///
-	/// Will only accept a PolkaVM program if the `SUBSTRATE_ENABLE_POLKAVM` environment
-	/// variable is set to `1`.
 	pub fn new(raw_blob: &[u8]) -> Result<Self, WasmError> {
+		// The PolkaVM executor is not vendored; reject as upstream does when it is disabled.
 		if raw_blob.starts_with(b"PVM\0") {
-			if crate::is_polkavm_enabled() {
-				let raw = ArcBytes::from(raw_blob);
-				let blob = polkavm::ProgramBlob::parse(raw.clone())?;
-				return Ok(Self(BlobKind::PolkaVM((blob, raw))));
-			} else {
-				return Err(WasmError::Other("expected a WASM runtime blob, found a PolkaVM runtime blob; set the 'SUBSTRATE_ENABLE_POLKAVM' environment variable to enable the experimental PolkaVM-based executor".to_string()));
-			}
+			return Err(WasmError::Other(
+				"expected a WASM runtime blob, found a PolkaVM runtime blob; this build has no PolkaVM executor".to_string(),
+			));
 		}
 
 		let raw_module: Module = deserialize_buffer(raw_blob)
@@ -210,42 +202,25 @@ impl RuntimeBlob {
 			BlobKind::WebAssembly(raw_module) => {
 				serialize(raw_module).expect("serializing into a vec should succeed; qed")
 			},
-			BlobKind::PolkaVM(ref blob) => blob.1.to_vec(),
 		}
 	}
 
 	fn as_webassembly_blob(&self) -> Result<&Module, WasmError> {
 		match self.0 {
 			BlobKind::WebAssembly(ref raw_module) => Ok(raw_module),
-			BlobKind::PolkaVM(..) => Err(WasmError::Other(
-				"expected a WebAssembly program; found a PolkaVM program blob".into(),
-			)),
 		}
 	}
 
 	fn as_webassembly_blob_mut(&mut self) -> Result<&mut Module, WasmError> {
 		match self.0 {
 			BlobKind::WebAssembly(ref mut raw_module) => Ok(raw_module),
-			BlobKind::PolkaVM(..) => Err(WasmError::Other(
-				"expected a WebAssembly program; found a PolkaVM program blob".into(),
-			)),
 		}
 	}
 
 	fn into_webassembly_blob(self) -> Result<Module, WasmError> {
 		match self.0 {
 			BlobKind::WebAssembly(raw_module) => Ok(raw_module),
-			BlobKind::PolkaVM(..) => Err(WasmError::Other(
-				"expected a WebAssembly program; found a PolkaVM program blob".into(),
-			)),
 		}
 	}
 
-	/// Gets a reference to the inner PolkaVM program blob, if this is a PolkaVM program.
-	pub fn as_polkavm_blob(&self) -> Option<&polkavm::ProgramBlob> {
-		match self.0 {
-			BlobKind::WebAssembly(..) => None,
-			BlobKind::PolkaVM((ref blob, _)) => Some(blob),
-		}
-	}
 }

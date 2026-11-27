@@ -37,10 +37,6 @@ default = []
 name = "sc_executor_common"
 path = "src/lib.rs"
 
-[dependencies.polkavm]
-version = "0.35.0"
-default-features = false
-
 [dependencies.sc-allocator]
 path = "../sc-allocator"
 default-features = true

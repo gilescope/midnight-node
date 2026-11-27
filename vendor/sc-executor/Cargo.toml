@@ -66,10 +66,6 @@ default-features = true
 path = "../sc-executor-common"
 default-features = true
 
-[dependencies.sc-executor-polkavm]
-path = "../sc-executor-polkavm"
-default-features = true
-
 [dependencies.sc-executor-wasmtime]
 path = "../sc-executor-wasmtime"
 default-features = true
