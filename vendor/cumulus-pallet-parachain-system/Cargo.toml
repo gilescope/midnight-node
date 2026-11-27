@@ -50,7 +50,7 @@ std = [
     "cumulus-primitives-parachain-inherent/std",
     "cumulus-primitives-proof-size-hostfunction/std",
     "environmental/std",
-    "frame-benchmarking/std",
+    "frame-benchmarking?/std",
     "frame-executive/std",
     "frame-support/std",
     "frame-system/std",

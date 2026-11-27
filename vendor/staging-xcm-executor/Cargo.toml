@@ -37,7 +37,7 @@ runtime-benchmarks = [
 std = [
     "codec/std",
     "environmental/std",
-    "frame-benchmarking/std",
+    "frame-benchmarking?/std",
     "frame-support/std",
     "scale-info/std",
     "sp-arithmetic/std",
