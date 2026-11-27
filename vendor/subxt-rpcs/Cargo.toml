@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "subxt-rpcs"
@@ -18,10 +22,6 @@ authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 publish = true
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Make RPC calls to Substrate based nodes"
 homepage = "https://www.parity.io/"
 documentation = "https://docs.rs/subxt"
@@ -77,18 +77,6 @@ web = [
 [lib]
 name = "subxt_rpcs"
 path = "src/lib.rs"
-
-[[example]]
-name = "chainhead_rpcs"
-path = "examples/chainhead_rpcs.rs"
-
-[[example]]
-name = "custom_config"
-path = "examples/custom_config.rs"
-
-[[example]]
-name = "legacy_rpcs"
-path = "examples/legacy_rpcs.rs"
 
 [dependencies.codec]
 version = "3.7.4"

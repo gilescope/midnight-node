@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "neli"
 version = "0.7.4"
@@ -21,10 +25,6 @@ include = [
     "LICENSE",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Type safe netlink library written in Rust"
 readme = "README.md"
 keywords = ["netlink"]
@@ -46,74 +46,6 @@ sync = ["parking_lot"]
 [lib]
 name = "neli"
 path = "src/lib.rs"
-
-[[example]]
-name = "create-nested-attributes"
-path = "examples/create-nested-attributes.rs"
-
-[[example]]
-name = "ctrl-list"
-path = "examples/ctrl-list.rs"
-
-[[example]]
-name = "ctrl-list-multiple"
-path = "examples/ctrl-list-multiple.rs"
-
-[[example]]
-name = "custom_generic_nl_family_custom_types"
-path = "examples/custom_generic_nl_family_custom_types.rs"
-
-[[example]]
-name = "error_packet"
-path = "examples/error_packet.rs"
-
-[[example]]
-name = "extack"
-path = "examples/extack.rs"
-
-[[example]]
-name = "genl_stream"
-path = "examples/genl_stream.rs"
-
-[[example]]
-name = "getips"
-path = "examples/getips.rs"
-
-[[example]]
-name = "getlink"
-path = "examples/getlink.rs"
-
-[[example]]
-name = "getlink-err"
-path = "examples/getlink-err.rs"
-
-[[example]]
-name = "getvlans"
-path = "examples/getvlans.rs"
-
-[[example]]
-name = "lookup_id"
-path = "examples/lookup_id.rs"
-
-[[example]]
-name = "neli"
-path = "examples/neli.rs"
-
-[[example]]
-name = "newvlan"
-path = "examples/newvlan.rs"
-
-[[example]]
-name = "nl80211"
-path = "examples/nl80211.rs"
-
-[[example]]
-name = "procmon"
-path = "examples/procmon.rs"
-
-[[example]]
-name = "route-list"
-path = "examples/route-list.rs"
 
 [dependencies.bitflags]
 version = "2.4"

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-arithmetic"
 version = "29.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Minimal fixed point arithmetic primitives and types for runtime."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sp-arithmetic"
@@ -47,11 +47,6 @@ std = [
 [lib]
 name = "sp_arithmetic"
 path = "src/lib.rs"
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
 
 [dependencies.codec]
 version = "3.7.5"
@@ -104,7 +99,7 @@ version = "0.8.5"
 default-features = true
 
 [dev-dependencies.sp-crypto-hashing]
-path = "../crypto/hashing"
+path = "../sp-crypto-hashing"
 default-features = true
 
 [lints.clippy.all]

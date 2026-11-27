@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "blake2b_halo2"
 version = "0.2.0"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Midnight-proofs circuit for Blake2b
 """
@@ -28,39 +28,6 @@ license = "Apache-2.0"
 [lib]
 name = "blake2b_halo2"
 path = "src/lib.rs"
-
-[[example]]
-name = "interface"
-path = "examples/interface.rs"
-
-[[bench]]
-name = "mocked_proving"
-path = "benches/mocked_proving.rs"
-harness = false
-
-[[bench]]
-name = "pk_generation"
-path = "benches/pk_generation.rs"
-harness = false
-
-[[bench]]
-name = "proof_generation"
-path = "benches/proof_generation.rs"
-harness = false
-
-[[bench]]
-name = "utils"
-path = "benches/utils.rs"
-
-[[bench]]
-name = "verification"
-path = "benches/verification.rs"
-harness = false
-
-[[bench]]
-name = "vk_generation"
-path = "benches/vk_generation.rs"
-harness = false
 
 [dependencies.blake2b_simd]
 version = "1"

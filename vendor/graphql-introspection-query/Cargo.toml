@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "graphql-introspection-query"
 version = "0.3.0"
 authors = ["Tom Houlé <tom@tomhoule.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "GraphQL introspection query and response types."
 readme = "README.md"
 keywords = [

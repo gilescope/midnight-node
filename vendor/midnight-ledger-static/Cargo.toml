@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "midnight-ledger-static"
 version = "10.0.0"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Version identifier of static files included in Midnight's ledger."
 readme = false
 license = "Apache-2.0"

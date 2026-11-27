@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.83"
 name = "zerovec"
@@ -28,10 +32,6 @@ include = [
     "build.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Zero-copy vector backed by a byte array"
 readme = "README.md"
 keywords = [
@@ -79,42 +79,6 @@ yoke = ["dep:yoke"]
 name = "zerovec"
 path = "src/lib.rs"
 bench = false
-
-[[example]]
-name = "zv_serde"
-path = "examples/zv_serde.rs"
-required-features = ["serde"]
-
-[[bench]]
-name = "vzv"
-path = "benches/vzv.rs"
-harness = false
-
-[[bench]]
-name = "zeromap"
-path = "benches/zeromap.rs"
-harness = false
-required-features = [
-    "serde",
-    "hashmap",
-    "derive",
-]
-
-[[bench]]
-name = "zerovec"
-path = "benches/zerovec.rs"
-harness = false
-
-[[bench]]
-name = "zerovec_iai"
-path = "benches/zerovec_iai.rs"
-harness = false
-
-[[bench]]
-name = "zerovec_serde"
-path = "benches/zerovec_serde.rs"
-harness = false
-required-features = ["serde"]
 
 [dependencies.databake]
 version = "0.2.0"

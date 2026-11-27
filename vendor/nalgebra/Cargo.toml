@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "nalgebra"
 version = "0.33.3"
@@ -21,10 +25,6 @@ exclude = [
     "/Makefile",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "General-purpose linear algebra library with transformations and statically-sized or dynamically-sized matrices."
 homepage = "https://nalgebra.org"
 documentation = "https://www.nalgebra.org/docs"
@@ -136,85 +136,6 @@ std = [
 [lib]
 name = "nalgebra"
 path = "src/lib.rs"
-
-[[example]]
-name = "dimensional_genericity"
-path = "examples/dimensional_genericity.rs"
-
-[[example]]
-name = "homogeneous_coordinates"
-path = "examples/homogeneous_coordinates.rs"
-
-[[example]]
-name = "linear_system_resolution"
-path = "examples/linear_system_resolution.rs"
-
-[[example]]
-name = "matrix_construction"
-path = "examples/matrix_construction.rs"
-
-[[example]]
-name = "matrixcompare"
-path = "examples/matrixcompare.rs"
-required-features = ["compare"]
-
-[[example]]
-name = "mvp"
-path = "examples/mvp.rs"
-
-[[example]]
-name = "point_construction"
-path = "examples/point_construction.rs"
-
-[[example]]
-name = "raw_pointer"
-path = "examples/raw_pointer.rs"
-
-[[example]]
-name = "reshaping"
-path = "examples/reshaping.rs"
-
-[[example]]
-name = "scalar_genericity"
-path = "examples/scalar_genericity.rs"
-
-[[example]]
-name = "screen_to_view_coords"
-path = "examples/screen_to_view_coords.rs"
-
-[[example]]
-name = "transform_conversion"
-path = "examples/transform_conversion.rs"
-
-[[example]]
-name = "transform_matrix4"
-path = "examples/transform_matrix4.rs"
-
-[[example]]
-name = "transform_vector_point"
-path = "examples/transform_vector_point.rs"
-
-[[example]]
-name = "transform_vector_point3"
-path = "examples/transform_vector_point3.rs"
-
-[[example]]
-name = "transformation_pointer"
-path = "examples/transformation_pointer.rs"
-
-[[example]]
-name = "unit_wrapper"
-path = "examples/unit_wrapper.rs"
-
-[[test]]
-name = "lib"
-path = "tests/lib.rs"
-
-[[bench]]
-name = "nalgebra_bench"
-path = "benches/lib.rs"
-harness = false
-required-features = ["rand"]
 
 [dependencies.alga]
 version = "0.9"

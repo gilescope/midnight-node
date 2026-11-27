@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-keystore"
 version = "43.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Keystore (and session key management) for ed25519 based chains like Polkadot."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sc-keystore"
@@ -58,15 +58,15 @@ version = "1.0.132"
 default-features = true
 
 [dependencies.sp-application-crypto]
-path = "../../primitives/application-crypto"
+path = "../sp-application-crypto"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-keystore]
-path = "../../primitives/keystore"
+path = "../sp-keystore"
 default-features = true
 
 [dependencies.thiserror]

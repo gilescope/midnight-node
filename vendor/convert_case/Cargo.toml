@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "convert_case"
 version = "0.10.0"
 authors = ["rutrum <dave@rutrum.net>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Convert strings into any case"
 readme = "README.md"
 keywords = [
@@ -39,19 +39,6 @@ panic = "abort"
 [lib]
 name = "convert_case"
 path = "src/lib.rs"
-
-[[test]]
-name = "macros"
-path = "tests/macros.rs"
-
-[[test]]
-name = "string_types"
-path = "tests/string_types.rs"
-
-[[bench]]
-name = "convert"
-path = "benches/convert.rs"
-harness = false
 
 [dependencies.unicode-segmentation]
 version = "1.9.0"

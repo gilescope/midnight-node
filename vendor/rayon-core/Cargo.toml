@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.80"
 name = "rayon-core"
@@ -17,10 +21,6 @@ version = "1.13.0"
 build = "build.rs"
 links = "rayon-core"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Core APIs for Rayon"
 documentation = "https://docs.rs/rayon-core/"
 readme = "README.md"
@@ -41,34 +41,6 @@ web_spin_lock = ["dep:wasm_sync"]
 [lib]
 name = "rayon_core"
 path = "src/lib.rs"
-
-[[test]]
-name = "double_init_fail"
-path = "tests/double_init_fail.rs"
-
-[[test]]
-name = "init_zero_threads"
-path = "tests/init_zero_threads.rs"
-
-[[test]]
-name = "scope_join"
-path = "tests/scope_join.rs"
-
-[[test]]
-name = "scoped_threadpool"
-path = "tests/scoped_threadpool.rs"
-
-[[test]]
-name = "simple_panic"
-path = "tests/simple_panic.rs"
-
-[[test]]
-name = "stack_overflow_crash"
-path = "tests/stack_overflow_crash.rs"
-
-[[test]]
-name = "use_current_thread"
-path = "tests/use_current_thread.rs"
 
 [dependencies.crossbeam-deque]
 version = "0.8.1"

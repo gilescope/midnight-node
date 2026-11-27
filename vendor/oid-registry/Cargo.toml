@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.63"
 name = "oid-registry"
@@ -26,10 +30,6 @@ include = [
     "src/*.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Object Identifier (OID) database"
 homepage = "https://github.com/rusticata/oid-registry"
 readme = "README.md"

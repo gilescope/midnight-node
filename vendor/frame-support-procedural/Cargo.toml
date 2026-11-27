@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "frame-support-procedural"
 version = "41.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Proc macro of Support code for the runtime."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -52,10 +52,6 @@ tuples-96 = []
 name = "frame_support_procedural"
 path = "src/lib.rs"
 proc-macro = true
-
-[[example]]
-name = "proc_main"
-path = "examples/proc_main/main.rs"
 
 [dependencies.Inflector]
 version = "0.11.4"
@@ -94,7 +90,7 @@ version = "1.0.86"
 version = "1.0.37"
 
 [dependencies.sp-crypto-hashing]
-path = "../../../primitives/crypto/hashing"
+path = "../sp-crypto-hashing"
 default-features = false
 
 [dependencies.syn]
@@ -118,15 +114,15 @@ package = "parity-scale-codec"
 version = "1.2.7"
 
 [dev-dependencies.frame-benchmarking]
-path = "../../benchmarking"
+path = "../frame-benchmarking"
 default-features = true
 
 [dev-dependencies.frame-support]
-path = ".."
+path = "../frame-support"
 default-features = true
 
 [dev-dependencies.frame-system]
-path = "../../system"
+path = "../frame-system"
 default-features = true
 
 [dev-dependencies.pretty_assertions]
@@ -141,15 +137,15 @@ features = ["derive"]
 default-features = true
 
 [dev-dependencies.sp-io]
-path = "../../../primitives/io"
+path = "../sp-io"
 default-features = true
 
 [dev-dependencies.sp-metadata-ir]
-path = "../../../primitives/metadata-ir"
+path = "../sp-metadata-ir"
 default-features = true
 
 [dev-dependencies.sp-runtime]
-path = "../../../primitives/runtime"
+path = "../sp-runtime"
 features = ["serde"]
 default-features = true
 

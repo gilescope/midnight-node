@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-consensus-grandpa"
 version = "31.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Primitives for GRANDPA integration, suitable for WASM compilation."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sp-consensus-grandpa"
@@ -86,24 +86,24 @@ optional = true
 default-features = false
 
 [dependencies.sp-api]
-path = "../../api"
+path = "../sp-api"
 default-features = false
 
 [dependencies.sp-application-crypto]
-path = "../../application-crypto"
+path = "../sp-application-crypto"
 default-features = false
 
 [dependencies.sp-core]
-path = "../../core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.sp-keystore]
-path = "../../keystore"
+path = "../sp-keystore"
 optional = true
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../../runtime"
+path = "../sp-runtime"
 default-features = false
 
 [lints.clippy.all]

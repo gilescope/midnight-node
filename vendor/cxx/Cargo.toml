@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.82"
 name = "cxx"
@@ -25,10 +29,6 @@ exclude = [
     "/tools/buck/prelude",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Safe interop between Rust and C++"
 homepage = "https://cxx.rs"
 documentation = "https://docs.rs/cxx"
@@ -92,34 +92,6 @@ std = [
 [lib]
 name = "cxx"
 path = "src/lib.rs"
-
-[[test]]
-name = "compiletest"
-path = "tests/compiletest.rs"
-
-[[test]]
-name = "cpp_ui_tests"
-path = "tests/cpp_ui_tests.rs"
-
-[[test]]
-name = "cxx_gen"
-path = "tests/cxx_gen.rs"
-
-[[test]]
-name = "cxx_string"
-path = "tests/cxx_string.rs"
-
-[[test]]
-name = "cxx_vector"
-path = "tests/cxx_vector.rs"
-
-[[test]]
-name = "test"
-path = "tests/test.rs"
-
-[[test]]
-name = "unique_ptr"
-path = "tests/unique_ptr.rs"
 
 [dependencies.cxxbridge-macro]
 version = "=1.0.194"

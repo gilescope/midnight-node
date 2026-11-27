@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "arrayref"
 version = "0.3.9"
 authors = ["David Roundy <roundyd@physics.oregonstate.edu>"]

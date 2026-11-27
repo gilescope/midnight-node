@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71"
 name = "rustls"
@@ -20,10 +24,6 @@ exclude = [
     "tests/**",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Rustls is a modern TLS library written in Rust."
 homepage = "https://github.com/rustls/rustls"
 readme = "README.md"
@@ -100,16 +100,6 @@ zlib = ["dep:zlib-rs"]
 [lib]
 name = "rustls"
 path = "src/lib.rs"
-
-[[example]]
-name = "test_ca"
-path = "examples/internal/test_ca.rs"
-
-[[bench]]
-name = "benchmarks"
-path = "benches/benchmarks.rs"
-harness = false
-required-features = ["ring"]
 
 [dependencies.aws-lc-rs]
 version = "1.18"

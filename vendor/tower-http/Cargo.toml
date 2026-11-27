@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.64"
 name = "tower-http"
@@ -17,10 +21,6 @@ version = "0.6.8"
 authors = ["Tower Maintainers <team@tower-rs.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Tower middleware and utilities for HTTP clients and servers"
 homepage = "https://github.com/tower-rs/tower-http"
 readme = "README.md"

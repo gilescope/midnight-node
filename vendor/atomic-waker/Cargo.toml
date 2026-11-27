@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.36"
 name = "atomic-waker"
@@ -34,10 +38,6 @@ categories = [
 ]
 license = "Apache-2.0 OR MIT"
 repository = "https://github.com/smol-rs/atomic-waker"
-
-[[bench]]
-name = "waker"
-harness = false
 
 [dependencies.portable-atomic]
 version = "1"

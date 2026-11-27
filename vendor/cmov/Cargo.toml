@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "cmov"
@@ -17,10 +21,6 @@ version = "0.5.4"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Conditional move CPU intrinsics which are guaranteed on major platforms (ARM32/ARM64, x86/x86_64,
 RISC-V) to execute in constant-time and not be rewritten as branches by the compiler. Provides
@@ -48,18 +48,6 @@ all-features = true
 [lib]
 name = "cmov"
 path = "src/lib.rs"
-
-[[test]]
-name = "core_impls"
-path = "tests/core_impls.rs"
-
-[[test]]
-name = "proptests"
-path = "tests/proptests.rs"
-
-[[test]]
-name = "regression"
-path = "tests/regression.rs"
 
 [target."cfg(any(unix, windows))".dev-dependencies.proptest]
 version = "1.11"

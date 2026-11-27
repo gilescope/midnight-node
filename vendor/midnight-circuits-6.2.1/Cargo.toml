@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "midnight-circuits"
 version = "6.2.1"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Circuit and gadget implementations for Midnight zero-knowledge proofs"
 readme = "README.md"
 license-file = "LICENSE"
@@ -37,11 +37,6 @@ truncated-challenges = ["midnight-proofs/truncated-challenges"]
 name = "midnight_circuits"
 path = "src/lib.rs"
 bench = false
-
-[[bench]]
-name = "poseidon_cpu"
-path = "benches/poseidon_cpu.rs"
-harness = false
 
 [dependencies.base64]
 version = "0.13.1"

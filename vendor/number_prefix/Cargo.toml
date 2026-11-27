@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "number_prefix"
 version = "0.4.0"
 authors = ["Benjamin Sago <ogham@bsago.me>"]
@@ -24,10 +28,6 @@ license = "MIT"
 repository = "https://github.com/ogham/rust-number-prefix"
 [package.metadata.docs.rs]
 features = ["std"]
-
-[[example]]
-name = "conversions"
-required-features = ["std"]
 
 [features]
 default = ["std"]

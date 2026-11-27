@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.76"
 name = "toml"
@@ -25,10 +29,6 @@ include = [
     "examples/**/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 A native Rust encoder and decoder of TOML-formatted files and streams. Provides
 implementations of the standard Serialize/Deserialize traits for TOML data to
@@ -132,33 +132,6 @@ unbounded = []
 [lib]
 name = "toml"
 path = "src/lib.rs"
-
-[[example]]
-name = "decode"
-path = "examples/decode.rs"
-required-features = [
-    "parse",
-    "display",
-    "serde",
-]
-
-[[example]]
-name = "enum_external"
-path = "examples/enum_external.rs"
-required-features = [
-    "parse",
-    "display",
-    "serde",
-]
-
-[[example]]
-name = "toml2json"
-path = "examples/toml2json.rs"
-required-features = [
-    "parse",
-    "display",
-    "serde",
-]
 
 [dependencies.anstream]
 version = "0.6.20"

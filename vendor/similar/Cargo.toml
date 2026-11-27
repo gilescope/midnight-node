@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.60"
 name = "similar"
@@ -22,10 +26,6 @@ authors = [
 build = false
 exclude = ["assets/*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A diff library for Rust"
 readme = "README.md"
 keywords = [
@@ -47,63 +47,6 @@ debug = 2
 [lib]
 name = "similar"
 path = "src/lib.rs"
-
-[[example]]
-name = "close-matches"
-path = "examples/close-matches.rs"
-required-features = ["text"]
-
-[[example]]
-name = "large"
-path = "examples/large.rs"
-required-features = ["text"]
-
-[[example]]
-name = "nonstring"
-path = "examples/nonstring.rs"
-
-[[example]]
-name = "original-slices"
-path = "examples/original-slices.rs"
-required-features = ["text"]
-
-[[example]]
-name = "patience"
-path = "examples/patience.rs"
-required-features = [
-    "text",
-    "inline",
-]
-
-[[example]]
-name = "serde"
-path = "examples/serde.rs"
-required-features = [
-    "text",
-    "serde",
-]
-
-[[example]]
-name = "terminal"
-path = "examples/terminal.rs"
-required-features = ["text"]
-
-[[example]]
-name = "terminal-inline"
-path = "examples/terminal-inline.rs"
-required-features = [
-    "text",
-    "inline",
-    "bytes",
-]
-
-[[example]]
-name = "udiff"
-path = "examples/udiff.rs"
-required-features = [
-    "text",
-    "bytes",
-]
 
 [dependencies.bstr]
 version = "1.5.0"

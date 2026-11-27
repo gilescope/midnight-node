@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "midnight-zk-stdlib"
 version = "2.4.0"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Standard library of circuits and utilities for Midnight zero-knowledge proofs"
 readme = "README.md"
 license-file = "LICENSE"
@@ -36,91 +36,6 @@ truncated-challenges = [
 name = "midnight_zk_stdlib"
 path = "src/lib.rs"
 bench = false
-
-[[example]]
-name = "bitcoin_ecdsa_threshold"
-path = "examples/bitcoin_ecdsa_threshold.rs"
-
-[[example]]
-name = "bitcoin_signature"
-path = "examples/bitcoin_signature.rs"
-
-[[example]]
-name = "cardano_signature"
-path = "examples/cardano_signature.rs"
-
-[[example]]
-name = "cred_enrollment"
-path = "examples/identity/jwt/enrollment.rs"
-
-[[example]]
-name = "cred_full"
-path = "examples/identity/jwt/full_credential.rs"
-
-[[example]]
-name = "cred_property"
-path = "examples/identity/jwt/property_check.rs"
-
-[[example]]
-name = "ecc_ops"
-path = "examples/ecc_ops.rs"
-
-[[example]]
-name = "ethereum_signature"
-path = "examples/ethereum_signature.rs"
-
-[[example]]
-name = "exposing_types"
-path = "examples/exposing_types.rs"
-
-[[example]]
-name = "hybrid_mt"
-path = "examples/hybrid_mt.rs"
-
-[[example]]
-name = "membership"
-path = "examples/membership.rs"
-
-[[example]]
-name = "native_gadget"
-path = "examples/native_gadget.rs"
-
-[[example]]
-name = "parse_filecoin_srs"
-path = "examples/parse_filecoin_srs.rs"
-
-[[example]]
-name = "poseidon"
-path = "examples/poseidon.rs"
-
-[[example]]
-name = "rsa_signature"
-path = "examples/rsa_signature.rs"
-
-[[example]]
-name = "schnorr_sig"
-path = "examples/schnorr_sig.rs"
-
-[[example]]
-name = "sha_preimage"
-path = "examples/sha_preimage.rs"
-
-[[test]]
-name = "check_vks"
-path = "tests/check_vks.rs"
-
-[[test]]
-name = "public_inputs"
-path = "tests/public_inputs.rs"
-
-[[test]]
-name = "serialization"
-path = "tests/serialization.rs"
-
-[[bench]]
-name = "verify"
-path = "benches/verify.rs"
-harness = false
 
 [dependencies.base64]
 version = "0.13.1"

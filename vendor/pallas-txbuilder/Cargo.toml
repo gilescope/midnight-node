@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "pallas-txbuilder"
 version = "0.33.0"
@@ -19,10 +23,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "An ergonomic Cardano transaction builder"
 homepage = "https://github.com/txpipe/pallas"
 documentation = "https://docs.rs/pallas-txbuilder"

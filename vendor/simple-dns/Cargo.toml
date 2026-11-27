@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "simple-dns"
 version = "0.11.2"
 authors = ["Ilson Roberto Balliego Junior <ilson.balliego@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Rust implementation to parse and write DNS packets"
 readme = "README.md"
 keywords = [
@@ -45,10 +45,6 @@ std = []
 [lib]
 name = "simple_dns"
 path = "src/lib.rs"
-
-[[test]]
-name = "packet_tests"
-path = "tests/packet_tests.rs"
 
 [dependencies.bitflags]
 version = "2.4"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.85.0"
 name = "unicode-segmentation"
@@ -30,10 +34,6 @@ include = [
     "benches/**/*.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 This crate provides Grapheme Cluster, Word and Sentence boundaries
 according to Unicode Standard Annex #29 rules.
@@ -56,30 +56,6 @@ no_std = []
 [lib]
 name = "unicode_segmentation"
 path = "src/lib.rs"
-
-[[test]]
-name = "test"
-path = "tests/test.rs"
-
-[[bench]]
-name = "chars"
-path = "benches/chars.rs"
-harness = false
-
-[[bench]]
-name = "unicode_word_indices"
-path = "benches/unicode_word_indices.rs"
-harness = false
-
-[[bench]]
-name = "word_bounds"
-path = "benches/word_bounds.rs"
-harness = false
-
-[[bench]]
-name = "words"
-path = "benches/words.rs"
-harness = false
 
 [dev-dependencies.criterion]
 version = "0.5"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "ariadne"
 version = "0.6.0"
@@ -20,10 +24,6 @@ exclude = [
     "/misc/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A fancy diagnostics & reporting crate"
 readme = "README.md"
 keywords = [
@@ -51,22 +51,6 @@ auto-color = [
 [lib]
 name = "ariadne"
 path = "src/lib.rs"
-
-[[example]]
-name = "multifile"
-path = "examples/multifile.rs"
-
-[[example]]
-name = "multiline"
-path = "examples/multiline.rs"
-
-[[example]]
-name = "simple"
-path = "examples/simple.rs"
-
-[[example]]
-name = "stresstest"
-path = "examples/stresstest.rs"
 
 [dependencies.concolor]
 version = "0.1"

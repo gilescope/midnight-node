@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "pulley-interpreter"
@@ -17,10 +21,6 @@ version = "36.0.19"
 authors = ["The Pulley Project Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "The Pulley interpreter, its bytecode definition, encoder, decoder, and etc..."
 readme = "README.md"
 license = "Apache-2.0 WITH LLVM-exception"
@@ -54,15 +54,6 @@ std = ["wasmtime-math?/std"]
 [lib]
 name = "pulley_interpreter"
 path = "src/lib.rs"
-
-[[example]]
-name = "profiler-html"
-path = "examples/profiler-html.rs"
-required-features = ["profile"]
-
-[[test]]
-name = "all"
-path = "tests/all/main.rs"
 
 [dependencies.anyhow]
 version = "1.0.93"

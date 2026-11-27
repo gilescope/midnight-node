@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.56.1"
 name = "fixed-hash"
@@ -27,10 +31,6 @@ features = [
     "quickcheck",
     "api-dummy",
 ]
-
-[[bench]]
-name = "cmp"
-harness = false
 
 [dependencies.arbitrary]
 version = "1.0"

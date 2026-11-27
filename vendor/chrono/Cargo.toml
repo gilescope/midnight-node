@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.62.0"
 name = "chrono"
@@ -22,10 +26,6 @@ include = [
     "CITATION.cff",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Date and time library for Rust"
 homepage = "https://github.com/chronotope/chrono"
 documentation = "https://docs.rs/chrono/"
@@ -104,18 +104,6 @@ winapi = ["windows-link"]
 [lib]
 name = "chrono"
 path = "src/lib.rs"
-
-[[test]]
-name = "dateutils"
-path = "tests/dateutils.rs"
-
-[[test]]
-name = "wasm"
-path = "tests/wasm.rs"
-
-[[test]]
-name = "win_bindings"
-path = "tests/win_bindings.rs"
 
 [dependencies.arbitrary]
 version = "1.0.0"

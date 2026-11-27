@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.56.1"
 name = "bitcoin_hashes"
@@ -21,10 +25,6 @@ exclude = [
     "contrib",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Hash functions used by the rust-bitcoin eccosystem"
 documentation = "https://docs.rs/bitcoin_hashes/"
 readme = "README.md"

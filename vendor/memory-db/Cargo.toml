@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "memory-db"
 version = "0.34.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "In-memory implementation of hash-db, useful for tests"
 readme = "README.md"
 license = "Apache-2.0"
@@ -32,11 +32,6 @@ std = ["hash-db/std"]
 [lib]
 name = "memory_db"
 path = "src/lib.rs"
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
 
 [dependencies.foldhash]
 version = "0.1.5"

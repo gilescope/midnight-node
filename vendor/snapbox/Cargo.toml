@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "snapbox"
@@ -24,10 +28,6 @@ include = [
     "examples/**/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Snapshot testing toolbox"
 readme = "README.md"
 keywords = [
@@ -125,19 +125,6 @@ term-svg = [
 [lib]
 name = "snapbox"
 path = "src/lib.rs"
-
-[[bin]]
-name = "snap-fixture"
-path = "src/bin/snap-fixture.rs"
-
-[[example]]
-name = "diff"
-path = "examples/diff.rs"
-required-features = ["diff"]
-
-[[example]]
-name = "snap-example-fixture"
-path = "examples/snap-example-fixture.rs"
 
 [dependencies.anstream]
 version = "1.0.0"

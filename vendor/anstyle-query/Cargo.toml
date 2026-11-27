@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.66.0"
 name = "anstyle-query"
@@ -25,10 +29,6 @@ include = [
     "examples/**/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Look up colored console capabilities"
 readme = "README.md"
 keywords = [
@@ -88,10 +88,6 @@ exactly = 1
 [lib]
 name = "anstyle_query"
 path = "src/lib.rs"
-
-[[example]]
-name = "query"
-path = "examples/query.rs"
 
 [target."cfg(windows)".dependencies.windows-sys]
 version = ">=0.60.2, <0.62"

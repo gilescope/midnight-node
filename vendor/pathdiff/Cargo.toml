@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "pathdiff"
 version = "0.2.3"
 authors = ["Manish Goregaokar <manishsmail@gmail.com>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Library for diffing paths to obtain relative paths"
 documentation = "https://docs.rs/pathdiff/"
 readme = false

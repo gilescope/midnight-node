@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.67.1"
 name = "rust_decimal"
@@ -18,10 +22,6 @@ authors = ["Paul Mason <paul@form1.co.nz>"]
 build = "build.rs"
 exclude = ["tests/generated/*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Decimal number implementation written in pure Rust suitable for financial and fixed-precision calculations."
 documentation = "https://docs.rs/rust_decimal/"
 readme = "README.md"
@@ -133,36 +133,6 @@ wasm = ["dep:wasm-bindgen"]
 [lib]
 name = "rust_decimal"
 path = "src/lib.rs"
-
-[[example]]
-name = "rkyv-remote"
-path = "examples/rkyv-remote.rs"
-required-features = ["macros"]
-
-[[test]]
-name = "decimal_tests"
-path = "tests/decimal_tests.rs"
-
-[[test]]
-name = "macros"
-path = "tests/macros.rs"
-
-[[test]]
-name = "version-numbers"
-path = "tests/version-numbers.rs"
-
-[[test]]
-name = "wasm"
-path = "tests/wasm.rs"
-
-[[bench]]
-name = "comparison"
-path = "benches/comparison.rs"
-harness = false
-
-[[bench]]
-name = "lib_benches"
-path = "benches/lib_benches.rs"
 
 [dependencies.arbitrary]
 version = "1.0"

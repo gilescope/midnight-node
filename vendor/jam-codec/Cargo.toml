@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.79.0"
 name = "jam-codec"
@@ -17,10 +21,6 @@ version = "0.1.1"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Lightweight, efficient, binary codec for JAM"
 readme = "README.md"
 categories = ["encoding"]
@@ -50,75 +50,6 @@ std = [
 name = "jam_codec"
 path = "src/lib.rs"
 bench = false
-
-[[test]]
-name = "bitflags"
-path = "tests/bitflags.rs"
-
-[[test]]
-name = "bounds"
-path = "tests/bounds.rs"
-
-[[test]]
-name = "chain-error"
-path = "tests/chain-error.rs"
-
-[[test]]
-name = "clippy"
-path = "tests/clippy.rs"
-
-[[test]]
-name = "decode_with_mem_tracking_ui"
-path = "tests/decode_with_mem_tracking_ui.rs"
-
-[[test]]
-name = "max_encoded_len"
-path = "tests/max_encoded_len.rs"
-
-[[test]]
-name = "max_encoded_len_ui"
-path = "tests/max_encoded_len_ui.rs"
-
-[[test]]
-name = "mem_tracking"
-path = "tests/mem_tracking.rs"
-
-[[test]]
-name = "mod"
-path = "tests/mod.rs"
-
-[[test]]
-name = "scale_codec_ui"
-path = "tests/scale_codec_ui.rs"
-
-[[test]]
-name = "single_field_struct_encoding"
-path = "tests/single_field_struct_encoding.rs"
-
-[[test]]
-name = "size_hint"
-path = "tests/size_hint.rs"
-
-[[test]]
-name = "skip"
-path = "tests/skip.rs"
-
-[[test]]
-name = "test_vectors"
-path = "tests/test_vectors.rs"
-
-[[test]]
-name = "type_inference"
-path = "tests/type_inference.rs"
-
-[[test]]
-name = "variant_number"
-path = "tests/variant_number.rs"
-
-[[bench]]
-name = "benches"
-path = "benches/benches.rs"
-harness = false
 
 [dependencies.arbitrary]
 version = "1.4.2"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "rusty-fork"
 version = "0.3.1"
@@ -20,10 +24,6 @@ exclude = [
     "/readme-*.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Cross-platform library for running Rust tests in sub-processes using a
 fork-like interface.

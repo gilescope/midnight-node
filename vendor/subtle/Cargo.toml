@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "subtle"
 version = "2.6.1"
@@ -22,10 +26,6 @@ exclude = [
     "**/.gitignore",
     ".travis.yml",
 ]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Pure-Rust traits and utilities for constant-time cryptographic implementations."
 homepage = "https://dalek.rs/"
 documentation = "https://docs.rs/subtle"
@@ -46,10 +46,6 @@ repository = "https://github.com/dalek-cryptography/subtle"
 [lib]
 name = "subtle"
 path = "src/lib.rs"
-
-[[test]]
-name = "mod"
-path = "tests/mod.rs"
 
 [dev-dependencies.rand]
 version = "0.8"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "midnight-curves"
 version = "0.3.1"
@@ -19,10 +23,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Implementation of BLS12 381 and Jubjub curves."
 readme = "README.md"
 categories = [
@@ -57,26 +57,6 @@ std = []
 [lib]
 name = "midnight_curves"
 path = "src/lib.rs"
-
-[[bench]]
-name = "ec"
-path = "benches/ec.rs"
-harness = false
-
-[[bench]]
-name = "field_arith"
-path = "benches/field_arith.rs"
-harness = false
-
-[[bench]]
-name = "msm"
-path = "benches/msm.rs"
-harness = false
-
-[[bench]]
-name = "pairing"
-path = "benches/pairing.rs"
-harness = false
 
 [dependencies.bitvec]
 version = "1.0.1"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "lz4"
 version = "1.28.1"
@@ -23,11 +27,6 @@ documentation = "https://docs.rs/lz4"
 readme = "README.md"
 license = "MIT"
 repository = "https://github.com/10xGenomics/lz4-rs"
-
-[[bin]]
-name = "lz4"
-test = false
-doc = false
 
 [dependencies.lz4-sys]
 version = "1.11.1+lz4-1.10.0"

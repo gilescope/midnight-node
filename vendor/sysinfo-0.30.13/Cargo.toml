@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.69"
 name = "sysinfo"
@@ -17,10 +21,6 @@ version = "0.30.13"
 authors = ["Guillaume Gomez <guillaume1.gomez@gmail.com>"]
 build = false
 exclude = ["/test-unknown"]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Library to get system information such as processes, CPUs, disks, components and networks"
 readme = "README.md"
 categories = [
@@ -47,46 +47,6 @@ targets = [
 [lib]
 name = "sysinfo"
 path = "src/lib.rs"
-
-[[example]]
-name = "simple"
-path = "examples/simple.rs"
-
-[[test]]
-name = "components"
-path = "tests/components.rs"
-
-[[test]]
-name = "cpu"
-path = "tests/cpu.rs"
-
-[[test]]
-name = "disk_list"
-path = "tests/disk_list.rs"
-
-[[test]]
-name = "extras"
-path = "tests/extras.rs"
-
-[[test]]
-name = "network"
-path = "tests/network.rs"
-
-[[test]]
-name = "process"
-path = "tests/process.rs"
-
-[[test]]
-name = "send_sync"
-path = "tests/send_sync.rs"
-
-[[test]]
-name = "system"
-path = "tests/system.rs"
-
-[[bench]]
-name = "basic"
-path = "benches/basic.rs"
 
 [dependencies.cfg-if]
 version = "1.0"

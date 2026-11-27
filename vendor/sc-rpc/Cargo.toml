@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-rpc"
 version = "56.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate Client RPC"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -60,39 +60,39 @@ version = "0.12.1"
 default-features = true
 
 [dependencies.sc-block-builder]
-path = "../block-builder"
+path = "../sc-block-builder"
 default-features = true
 
 [dependencies.sc-chain-spec]
-path = "../chain-spec"
+path = "../sc-chain-spec"
 default-features = true
 
 [dependencies.sc-client-api]
-path = "../api"
+path = "../sc-client-api"
 default-features = true
 
 [dependencies.sc-mixnet]
-path = "../mixnet"
+path = "../sc-mixnet"
 default-features = true
 
 [dependencies.sc-rpc-api]
-path = "../rpc-api"
+path = "../sc-rpc-api"
 default-features = true
 
 [dependencies.sc-statement-store]
-path = "../statement-store"
+path = "../sc-statement-store"
 default-features = true
 
 [dependencies.sc-tracing]
-path = "../tracing"
+path = "../sc-tracing"
 default-features = true
 
 [dependencies.sc-transaction-pool-api]
-path = "../transaction-pool/api"
+path = "../sc-transaction-pool-api"
 default-features = true
 
 [dependencies.sc-utils]
-path = "../utils"
+path = "../sc-utils"
 default-features = true
 
 [dependencies.serde_json]
@@ -100,43 +100,43 @@ version = "1.0.132"
 default-features = true
 
 [dependencies.sp-api]
-path = "../../primitives/api"
+path = "../sp-api"
 default-features = true
 
 [dependencies.sp-blockchain]
-path = "../../primitives/blockchain"
+path = "../sp-blockchain"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-keystore]
-path = "../../primitives/keystore"
+path = "../sp-keystore"
 default-features = true
 
 [dependencies.sp-offchain]
-path = "../../primitives/offchain"
+path = "../sp-offchain"
 default-features = true
 
 [dependencies.sp-rpc]
-path = "../../primitives/rpc"
+path = "../sp-rpc"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dependencies.sp-session]
-path = "../../primitives/session"
+path = "../sp-session"
 default-features = true
 
 [dependencies.sp-statement-store]
-path = "../../primitives/statement-store"
+path = "../sp-statement-store"
 default-features = true
 
 [dependencies.sp-version]
-path = "../../primitives/version"
+path = "../sp-version"
 default-features = true
 
 [dependencies.tokio]
@@ -153,27 +153,27 @@ version = "3.0.2"
 version = "1.3.0"
 
 [dev-dependencies.sc-keystore]
-path = "../keystore"
+path = "../sc-keystore"
 default-features = false
 
 [dev-dependencies.sc-network]
-path = "../network"
+path = "../sc-network"
 default-features = true
 
 [dev-dependencies.sc-transaction-pool]
-path = "../transaction-pool"
+path = "../sc-transaction-pool"
 default-features = true
 
 [dev-dependencies.sp-consensus]
-path = "../../primitives/consensus/common"
+path = "../sp-consensus"
 default-features = true
 
 [dev-dependencies.sp-crypto-hashing]
-path = "../../primitives/crypto/hashing"
+path = "../sp-crypto-hashing"
 default-features = true
 
 [dev-dependencies.substrate-test-runtime-client]
-path = "../../test-utils/runtime/client"
+path = "../substrate-test-runtime-client"
 
 [dev-dependencies.tempfile]
 version = "3.8.1"

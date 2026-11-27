@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.63.0"
 name = "secp256k1"
@@ -37,28 +41,6 @@ all-features = true
 rustdoc-args = [
     "--cfg",
     "docsrs",
-]
-
-[[example]]
-name = "sign_verify_recovery"
-required-features = [
-    "recovery",
-    "hashes",
-    "std",
-]
-
-[[example]]
-name = "sign_verify"
-required-features = [
-    "hashes",
-    "std",
-]
-
-[[example]]
-name = "generate_keys"
-required-features = [
-    "rand",
-    "std",
 ]
 
 [dependencies.hashes]

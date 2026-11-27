@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.59.0"
 name = "multiaddr"
@@ -19,10 +23,6 @@ authors = [
     "Parity Technologies <admin@parity.io>",
 ]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Implementation of the multiaddr format"
 readme = "README.md"
 keywords = [
@@ -38,10 +38,6 @@ all-features = true
 [lib]
 name = "multiaddr"
 path = "src/lib.rs"
-
-[[test]]
-name = "lib"
-path = "tests/lib.rs"
 
 [dependencies.arrayref]
 version = "0.3"

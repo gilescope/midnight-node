@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "simba"
 version = "0.9.1"
 authors = ["sebcrozet <developer@crozet.re>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "SIMD algebra for Rust"
 documentation = "https://docs.rs/simba"
 readme = "README.md"

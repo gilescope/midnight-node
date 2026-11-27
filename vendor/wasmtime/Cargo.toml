@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "wasmtime"
@@ -17,10 +21,6 @@ version = "36.0.19"
 authors = ["The Wasmtime Project Developers"]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "High-level API to expose the Wasmtime runtime"
 documentation = "https://docs.rs/wasmtime"
 readme = "README.md"
@@ -215,24 +215,6 @@ wmemcheck = [
 [lib]
 name = "wasmtime"
 path = "src/lib.rs"
-
-[[test]]
-name = "custom_signal_handler"
-path = "tests/custom_signal_handler.rs"
-
-[[test]]
-name = "host_segfault"
-path = "tests/host_segfault.rs"
-harness = false
-
-[[test]]
-name = "pooling_alloc_near_oom"
-path = "tests/pooling_alloc_near_oom.rs"
-harness = false
-
-[[test]]
-name = "unload-engine"
-path = "tests/unload-engine.rs"
 
 [dependencies.addr2line]
 version = "0.25.0"

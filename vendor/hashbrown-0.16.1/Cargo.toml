@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.65.0"
 name = "hashbrown"
@@ -21,10 +25,6 @@ exclude = [
     "/ci/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A Rust port of Google's SwissTable hash map"
 readme = "README.md"
 keywords = [
@@ -79,42 +79,6 @@ serde = [
 [lib]
 name = "hashbrown"
 path = "src/lib.rs"
-
-[[test]]
-name = "equivalent_trait"
-path = "tests/equivalent_trait.rs"
-
-[[test]]
-name = "hasher"
-path = "tests/hasher.rs"
-
-[[test]]
-name = "rayon"
-path = "tests/rayon.rs"
-
-[[test]]
-name = "serde"
-path = "tests/serde.rs"
-
-[[test]]
-name = "set"
-path = "tests/set.rs"
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-
-[[bench]]
-name = "insert_unique_unchecked"
-path = "benches/insert_unique_unchecked.rs"
-
-[[bench]]
-name = "set_ops"
-path = "benches/set_ops.rs"
-
-[[bench]]
-name = "with_capacity"
-path = "benches/with_capacity.rs"
 
 [dependencies.alloc]
 version = "1.0.0"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "wasmtime-environ"
@@ -17,10 +21,6 @@ version = "36.0.19"
 authors = ["The Wasmtime Project Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Standalone environment support for WebAssembly code in Cranelift"
 documentation = "https://docs.rs/wasmtime-environ/"
 readme = false
@@ -70,14 +70,6 @@ wmemcheck = ["std"]
 [lib]
 name = "wasmtime_environ"
 path = "src/lib.rs"
-
-[[example]]
-name = "factc"
-path = "examples/factc.rs"
-required-features = [
-    "component-model",
-    "compile",
-]
 
 [dependencies.anyhow]
 version = "1.0.93"

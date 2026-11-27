@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.56.1"
 name = "uint"
 version = "0.10.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Large fixed-size integer arithmetic"
 homepage = "http://parity.io"
 readme = "README.md"
@@ -29,20 +29,6 @@ repository = "https://github.com/paritytech/parity-common"
 [lib]
 name = "uint"
 path = "src/lib.rs"
-
-[[example]]
-name = "modular"
-path = "examples/modular.rs"
-
-[[test]]
-name = "uint_tests"
-path = "tests/uint_tests.rs"
-required-features = ["std"]
-
-[[bench]]
-name = "bigint"
-path = "benches/bigint.rs"
-harness = false
 
 [dependencies.arbitrary]
 version = "1.0"

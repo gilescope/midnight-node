@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "wasmtime-internal-cache"
@@ -17,10 +21,6 @@ version = "36.0.19"
 authors = ["The Wasmtime Project Developers"]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "INTERNAL: Support for automatic module caching with Wasmtime"
 documentation = "https://docs.rs/wasmtime-cache/"
 readme = false
@@ -31,10 +31,6 @@ resolver = "2"
 [lib]
 name = "wasmtime_internal_cache"
 path = "src/lib.rs"
-
-[[test]]
-name = "cache_write_default_config"
-path = "tests/cache_write_default_config.rs"
 
 [dependencies.anyhow]
 version = "1.0.93"

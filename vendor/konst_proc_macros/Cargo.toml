@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.89.0"
 name = "konst_proc_macros"
@@ -22,10 +26,6 @@ include = [
     "LICENSE-ZLIB.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Implementation detail of the `konst` crate"
 documentation = "https://docs.rs/konst/"
 readme = false

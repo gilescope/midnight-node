@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "threadpool"
 version = "1.8.1"
 authors = ["The Rust Project Developers", "Corey Farwell <coreyf@rwell.org>", "Stefan Schindler <dns2utf8@estada.ch>"]

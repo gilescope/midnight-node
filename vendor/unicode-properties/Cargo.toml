@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "unicode-properties"
 version = "0.1.4"
@@ -23,10 +27,6 @@ exclude = [
     "Cargo.lock",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Query character Unicode properties according to
 UAX #44 and UTR #51.
@@ -53,13 +53,5 @@ general-category = []
 [lib]
 name = "unicode_properties"
 path = "src/lib.rs"
-
-[[test]]
-name = "emoji"
-path = "tests/emoji.rs"
-
-[[test]]
-name = "general_category"
-path = "tests/general_category.rs"
 
 [dependencies]

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "toml_edit"
@@ -25,10 +29,6 @@ include = [
     "examples/**/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Yet another format-preserving TOML parser."
 readme = "README.md"
 keywords = [
@@ -112,15 +112,6 @@ unbounded = []
 [lib]
 name = "toml_edit"
 path = "src/lib.rs"
-
-[[example]]
-name = "visit"
-path = "examples/visit.rs"
-test = true
-required-features = [
-    "parse",
-    "display",
-]
 
 [dependencies.anstream]
 version = "1.0.0"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.62"
 name = "prettyplease"
@@ -19,10 +23,6 @@ build = "build.rs"
 links = "prettyplease02"
 exclude = ["cargo-expand"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A minimal `syn` syntax tree pretty-printer"
 documentation = "https://docs.rs/prettyplease"
 readme = "README.md"
@@ -49,14 +49,6 @@ verbatim = ["syn/parsing"]
 [lib]
 name = "prettyplease"
 path = "src/lib.rs"
-
-[[test]]
-name = "test"
-path = "tests/test.rs"
-
-[[test]]
-name = "test_precedence"
-path = "tests/test_precedence.rs"
 
 [dependencies.proc-macro2]
 version = "1.0.80"

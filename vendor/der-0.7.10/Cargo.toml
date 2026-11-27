@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.65"
 name = "der"
@@ -17,10 +21,6 @@ version = "0.7.10"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Pure Rust embedded-friendly implementation of the Distinguished Encoding Rules
 (DER) for Abstract Syntax Notation One (ASN.1) as described in ITU X.690 with
@@ -74,22 +74,6 @@ std = ["alloc"]
 [lib]
 name = "der"
 path = "src/lib.rs"
-
-[[test]]
-name = "datetime"
-path = "tests/datetime.rs"
-
-[[test]]
-name = "derive"
-path = "tests/derive.rs"
-
-[[test]]
-name = "pem"
-path = "tests/pem.rs"
-
-[[test]]
-name = "set_of"
-path = "tests/set_of.rs"
 
 [dependencies.arbitrary]
 version = "1.3"

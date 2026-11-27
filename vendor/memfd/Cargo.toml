@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "memfd"
 version = "0.6.5"
@@ -23,10 +27,6 @@ exclude = [
     ".travis.yml",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A pure-Rust library to work with Linux memfd and sealing"
 documentation = "https://docs.rs/memfd"
 readme = "README.md"
@@ -61,18 +61,6 @@ tag-message = "memfd {{version}}"
 [lib]
 name = "memfd"
 path = "src/lib.rs"
-
-[[example]]
-name = "sized"
-path = "examples/sized.rs"
-
-[[test]]
-name = "memfd"
-path = "tests/memfd.rs"
-
-[[test]]
-name = "sealing"
-path = "tests/sealing.rs"
 
 [dependencies.rustix]
 version = "1.0"

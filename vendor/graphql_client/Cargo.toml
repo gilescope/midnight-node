@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.66.0"
 name = "graphql_client"
@@ -17,10 +21,6 @@ version = "0.16.0"
 authors = ["Tom Houlé <tom@tomhoule.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Typed GraphQL requests and responses"
 homepage = "https://github.com/graphql-rust/graphql-client"
 readme = "README.md"
@@ -58,82 +58,6 @@ reqwest-rustls = [
 [lib]
 name = "graphql_client"
 path = "src/lib.rs"
-
-[[test]]
-name = "alias"
-path = "tests/alias.rs"
-
-[[test]]
-name = "custom_scalars"
-path = "tests/custom_scalars.rs"
-
-[[test]]
-name = "default"
-path = "tests/default.rs"
-
-[[test]]
-name = "deprecation"
-path = "tests/deprecation.rs"
-
-[[test]]
-name = "extern_enums"
-path = "tests/extern_enums.rs"
-
-[[test]]
-name = "fragment_chain"
-path = "tests/fragment_chain.rs"
-
-[[test]]
-name = "fragments"
-path = "tests/fragments.rs"
-
-[[test]]
-name = "input_object_variables"
-path = "tests/input_object_variables.rs"
-
-[[test]]
-name = "interfaces"
-path = "tests/interfaces.rs"
-
-[[test]]
-name = "introspection"
-path = "tests/introspection.rs"
-
-[[test]]
-name = "json_schema"
-path = "tests/json_schema.rs"
-
-[[test]]
-name = "more_derives"
-path = "tests/more_derives.rs"
-
-[[test]]
-name = "one_of_input"
-path = "tests/one_of_input.rs"
-
-[[test]]
-name = "operation_selection"
-path = "tests/operation_selection.rs"
-
-[[test]]
-name = "scalar_variables"
-path = "tests/scalar_variables.rs"
-
-[[test]]
-name = "skip_serializing_none"
-path = "tests/skip_serializing_none.rs"
-
-[[test]]
-name = "subscriptions"
-path = "tests/subscriptions.rs"
-
-[[test]]
-name = "type_refining_fragments"
-path = "tests/type_refining_fragments.rs"
-
-[[test]]
-name = "union_query"
-path = "tests/union_query.rs"
 
 [dependencies.graphql_query_derive]
 version = "0.16.0"

@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "conquer-util"
 version = "0.3.0"
@@ -26,9 +30,6 @@ repository = "https://github.com/oliver-giersch/conquer-util.git"
 [package.metadata.docs.rs]
 all-features = true
 
-[[bench]]
-name = "backoff"
-required-features = ["back-off"]
 [dependencies.rand]
 version = "0.7.3"
 features = ["small_rng"]

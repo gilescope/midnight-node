@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.56.1"
 name = "bitcoin-io"
@@ -21,10 +25,6 @@ exclude = [
     "contrib",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Simple I/O traits for no-std (and std) environments"
 documentation = "https://docs.rs/bitcoin-io/"
 readme = "README.md"

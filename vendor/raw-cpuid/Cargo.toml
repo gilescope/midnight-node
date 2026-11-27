@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "raw-cpuid"
 version = "11.6.0"
 authors = ["Gerd Zellweger <mail@gerdzellweger.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A library to parse the x86 CPUID instruction, written in rust with no external dependencies. The implementation closely resembles the Intel CPUID manual description. The library does only depend on libcore."
 homepage = "https://github.com/gz/rust-cpuid"
 documentation = "https://docs.rs/raw-cpuid/"
@@ -58,35 +58,6 @@ std = []
 [lib]
 name = "raw_cpuid"
 path = "src/lib.rs"
-
-[[bin]]
-name = "cpuid"
-path = "src/bin/cpuid.rs"
-required-features = ["cli"]
-
-[[example]]
-name = "cache"
-path = "examples/cache.rs"
-
-[[example]]
-name = "cpu"
-path = "examples/cpu.rs"
-
-[[example]]
-name = "serialize_deserialize"
-path = "examples/serialize_deserialize.rs"
-required-features = [
-    "serde_json",
-    "serialize",
-]
-
-[[example]]
-name = "topology"
-path = "examples/topology.rs"
-
-[[example]]
-name = "tsc_frequency"
-path = "examples/tsc_frequency.rs"
 
 [dependencies.bitflags]
 version = "2.0"

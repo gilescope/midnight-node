@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-proposer-metrics"
 version = "0.17.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Basic metrics for block production."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -38,7 +38,7 @@ version = "0.4.22"
 default-features = true
 
 [dependencies.prometheus-endpoint]
-path = "../../utils/prometheus"
+path = "../substrate-prometheus-endpoint"
 default-features = true
 package = "substrate-prometheus-endpoint"
 

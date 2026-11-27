@@ -11,12 +11,14 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "regex-automata"
 version = "0.1.10"
 authors = ["Andrew Gallant <jamslam@gmail.com>"]
 exclude = ["/.travis.yml", "/appveyor.yml", "/ci/*", "/scripts/*", "/regex-automata-debug"]
-autoexamples = false
-autotests = false
 description = "Automata construction and matching using regular expressions."
 homepage = "https://github.com/BurntSushi/regex-automata"
 documentation = "https://docs.rs/regex-automata"
@@ -42,9 +44,6 @@ debug = true
 [lib]
 bench = false
 
-[[test]]
-name = "default"
-path = "tests/tests.rs"
 [dependencies.fst]
 version = "0.4.0"
 optional = true

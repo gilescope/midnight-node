@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71"
 name = "ryu"
@@ -21,10 +25,6 @@ exclude = [
     "*.png",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Fast floating point to string conversion"
 documentation = "https://docs.rs/ryu"
 readme = "README.md"
@@ -53,47 +53,6 @@ small = []
 [lib]
 name = "ryu"
 path = "src/lib.rs"
-
-[[example]]
-name = "upstream_benchmark"
-path = "examples/upstream_benchmark.rs"
-
-[[test]]
-name = "common_test"
-path = "tests/common_test.rs"
-
-[[test]]
-name = "d2s_intrinsics_test"
-path = "tests/d2s_intrinsics_test.rs"
-
-[[test]]
-name = "d2s_table_test"
-path = "tests/d2s_table_test.rs"
-
-[[test]]
-name = "d2s_test"
-path = "tests/d2s_test.rs"
-
-[[test]]
-name = "exhaustive"
-path = "tests/exhaustive.rs"
-
-[[test]]
-name = "f2s_test"
-path = "tests/f2s_test.rs"
-
-[[test]]
-name = "s2d_test"
-path = "tests/s2d_test.rs"
-
-[[test]]
-name = "s2f_test"
-path = "tests/s2f_test.rs"
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
 
 [dependencies.no-panic]
 version = "0.1"

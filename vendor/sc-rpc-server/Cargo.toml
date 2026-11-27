@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-rpc-server"
 version = "33.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate RPC servers."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -72,16 +72,16 @@ version = "0.13.0"
 default-features = false
 
 [dependencies.prometheus-endpoint]
-path = "../../utils/prometheus"
+path = "../substrate-prometheus-endpoint"
 default-features = true
 package = "substrate-prometheus-endpoint"
 
 [dependencies.sc-rpc-api]
-path = "../rpc-api"
+path = "../sc-rpc-api"
 default-features = false
 
 [dependencies.sc-utils]
-path = "../utils"
+path = "../sc-utils"
 default-features = false
 
 [dependencies.serde]
@@ -93,7 +93,7 @@ version = "1.0.132"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.tokio]

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71.1"
 name = "soketto"
@@ -20,10 +24,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A websocket protocol implementation."
 readme = "README.md"
 keywords = [
@@ -46,19 +46,6 @@ all-features = true
 [lib]
 name = "soketto"
 path = "src/lib.rs"
-
-[[example]]
-name = "autobahn_client"
-path = "examples/autobahn_client.rs"
-
-[[example]]
-name = "autobahn_server"
-path = "examples/autobahn_server.rs"
-
-[[example]]
-name = "hyper_server"
-path = "examples/hyper_server.rs"
-required-features = ["http"]
 
 [dependencies.base64]
 version = "0.22"

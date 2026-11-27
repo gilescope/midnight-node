@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-trie"
 version = "47.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Patricia trie stuff using a parity-scale-codec node format"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sp-trie"
@@ -57,11 +57,6 @@ std = [
 name = "sp_trie"
 path = "src/lib.rs"
 
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
-
 [dependencies.ahash]
 version = "0.8.2"
 optional = true
@@ -97,7 +92,7 @@ optional = true
 default-features = true
 
 [dependencies.prometheus-endpoint]
-path = "../../utils/prometheus"
+path = "../substrate-prometheus-endpoint"
 optional = true
 default-features = true
 package = "substrate-prometheus-endpoint"
@@ -117,11 +112,11 @@ version = "0.2.3"
 optional = true
 
 [dependencies.sp-core]
-path = "../core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.sp-externalities]
-path = "../externalities"
+path = "../sp-externalities"
 default-features = false
 
 [dependencies.thiserror]
@@ -150,7 +145,7 @@ version = "0.5.1"
 default-features = true
 
 [dev-dependencies.sp-runtime]
-path = "../runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dev-dependencies.trie-bench]

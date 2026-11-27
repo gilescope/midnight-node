@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.56.1"
 name = "impl-serde"
 version = "0.5.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Serde serialization support for uint and fixed hash."
 homepage = "https://github.com/paritytech/parity-common"
 readme = false
@@ -28,15 +28,6 @@ license = "MIT OR Apache-2.0"
 [lib]
 name = "impl_serde"
 path = "src/lib.rs"
-
-[[bench]]
-name = "impl_serde"
-path = "benches/impl_serde.rs"
-harness = false
-
-[[bench]]
-name = "input"
-path = "benches/input.rs"
 
 [dependencies.serde]
 version = "1.0.101"

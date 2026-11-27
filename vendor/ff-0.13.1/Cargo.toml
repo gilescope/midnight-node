@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.56"
 name = "ff"
@@ -26,9 +30,6 @@ resolver = "2"
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
 
-[[test]]
-name = "derive"
-required-features = ["derive"]
 [dependencies.bitvec]
 version = "1"
 optional = true

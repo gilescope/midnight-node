@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-network-types"
 version = "0.23.2"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate network types"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sc-network-types"

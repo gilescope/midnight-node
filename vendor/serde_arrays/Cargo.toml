@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "serde_arrays"
 version = "0.2.0"
@@ -17,10 +21,6 @@ authors = ["Travis Veazey <travisvz@gmail.com>"]
 build = false
 exclude = ["/.github/*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A simple module to support serializing and deserializing const generic or arbitrarily-large arrays."
 readme = "README.md"
 keywords = [
@@ -40,18 +40,6 @@ default = []
 [lib]
 name = "serde_arrays"
 path = "src/lib.rs"
-
-[[test]]
-name = "deserialize"
-path = "tests/deserialize.rs"
-
-[[test]]
-name = "serialize"
-path = "tests/serialize.rs"
-
-[[test]]
-name = "serialize_nested"
-path = "tests/serialize_nested.rs"
 
 [dependencies.serde]
 version = "1.0"

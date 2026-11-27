@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "half"
 version = "1.8.3"
@@ -45,10 +49,6 @@ rustc-args = [
     "--cfg",
     "docsrs",
 ]
-
-[[bench]]
-name = "convert"
-harness = false
 
 [dependencies.bytemuck]
 version = "1.4.1"

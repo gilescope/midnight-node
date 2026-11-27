@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "clear_on_drop"
 version = "0.2.5"
@@ -29,14 +33,6 @@ categories = [
 ]
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/cesarb/clear_on_drop"
-
-[[bench]]
-name = "clear_on_drop"
-harness = false
-
-[[bench]]
-name = "clear_stack_on_return"
-harness = false
 
 [dependencies]
 

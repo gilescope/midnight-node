@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.89"
 name = "redb"
@@ -18,10 +22,6 @@ authors = ["Christopher Berner <me@cberner.com>"]
 build = "build.rs"
 exclude = ["fuzz/"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Rust Embedded DataBase"
 homepage = "https://www.redb.org"
 readme = "README.md"
@@ -35,46 +35,6 @@ logging = ["dep:log"]
 [lib]
 name = "redb"
 path = "src/lib.rs"
-
-[[example]]
-name = "bincode_keys"
-path = "examples/bincode_keys.rs"
-
-[[example]]
-name = "derive_value_impl"
-path = "examples/derive_value_impl.rs"
-
-[[example]]
-name = "int_keys"
-path = "examples/int_keys.rs"
-
-[[example]]
-name = "multithread"
-path = "examples/multithread.rs"
-
-[[example]]
-name = "special_values"
-path = "examples/special_values.rs"
-
-[[test]]
-name = "backward_compatibility"
-path = "tests/backward_compatibility.rs"
-
-[[test]]
-name = "basic_tests"
-path = "tests/basic_tests.rs"
-
-[[test]]
-name = "integration_tests"
-path = "tests/integration_tests.rs"
-
-[[test]]
-name = "multimap_tests"
-path = "tests/multimap_tests.rs"
-
-[[test]]
-name = "multithreading_tests"
-path = "tests/multithreading_tests.rs"
 
 [dependencies.chrono_v0_4]
 version = "0.4.41"

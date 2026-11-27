@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "text-size"
 version = "1.1.1"
@@ -22,11 +26,6 @@ documentation = "https://docs.rs/text-size"
 readme = "README.md"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/rust-analyzer/text-size"
-
-[[test]]
-name = "serde"
-path = "tests/serde.rs"
-required-features = ["serde"]
 
 [dependencies.serde]
 version = "1.0"

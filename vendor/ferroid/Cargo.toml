@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85.1"
 name = "ferroid"
@@ -17,10 +21,6 @@ version = "2.0.0"
 authors = ["Nick Angelou <angelou.nick@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "High-performance ULID and Snowflake-style IDs. Unique, monotonic, and lexicographically sortable IDs optimized for low-latency services and async workloads."
 documentation = "https://docs.rs/ferroid"
 readme = "README.md"
@@ -104,11 +104,6 @@ ulid = []
 name = "ferroid"
 crate-type = ["rlib"]
 path = "src/lib.rs"
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
 
 [dependencies.crossbeam-utils]
 version = "0.8"

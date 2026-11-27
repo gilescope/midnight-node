@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "rtoolbox"
 version = "0.0.3"
 authors = ["Conrad Kleinespel <conradk@conradk.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Utility functions for other crates, no backwards compatibility guarantees."
 readme = "README.md"
 license = "Apache-2.0"

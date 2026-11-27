@@ -10,12 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.63.0"
 name = "reqwest"
 version = "0.11.27"
 authors = ["Sean McArthur <sean@seanmonstar.com>"]
-autotests = true
 description = "higher level HTTP client library"
 documentation = "https://docs.rs/reqwest"
 readme = "README.md"
@@ -51,64 +54,6 @@ features = [
     "json",
     "multipart",
 ]
-
-[[example]]
-name = "blocking"
-path = "examples/blocking.rs"
-required-features = ["blocking"]
-
-[[example]]
-name = "json_dynamic"
-path = "examples/json_dynamic.rs"
-required-features = ["json"]
-
-[[example]]
-name = "json_typed"
-path = "examples/json_typed.rs"
-required-features = ["json"]
-
-[[example]]
-name = "tor_socks"
-path = "examples/tor_socks.rs"
-required-features = ["socks"]
-
-[[example]]
-name = "form"
-path = "examples/form.rs"
-
-[[example]]
-name = "simple"
-path = "examples/simple.rs"
-
-[[test]]
-name = "blocking"
-path = "tests/blocking.rs"
-required-features = ["blocking"]
-
-[[test]]
-name = "cookie"
-path = "tests/cookie.rs"
-required-features = ["cookies"]
-
-[[test]]
-name = "gzip"
-path = "tests/gzip.rs"
-required-features = ["gzip"]
-
-[[test]]
-name = "brotli"
-path = "tests/brotli.rs"
-required-features = ["brotli"]
-
-[[test]]
-name = "deflate"
-path = "tests/deflate.rs"
-required-features = ["deflate"]
-
-[[test]]
-name = "multipart"
-path = "tests/multipart.rs"
-required-features = ["multipart"]
 
 [dependencies.base64]
 version = "0.21"

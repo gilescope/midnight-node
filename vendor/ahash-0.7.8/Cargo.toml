@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "ahash"
 version = "0.7.8"
@@ -73,16 +77,6 @@ test = true
 doctest = true
 bench = true
 doc = true
-
-[[bench]]
-name = "ahash"
-path = "tests/bench.rs"
-harness = false
-
-[[bench]]
-name = "map"
-path = "tests/map_tests.rs"
-harness = false
 
 [dev-dependencies.criterion]
 version = "0.3.2"

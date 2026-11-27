@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "substrate-test-runtime-client"
 version = "2.0.0"
@@ -17,10 +21,6 @@ authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 publish = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
 license = "Apache-2.0"
@@ -40,42 +40,42 @@ path = "src/lib.rs"
 version = "0.3.31"
 
 [dependencies.sc-block-builder]
-path = "../../../client/block-builder"
+path = "../sc-block-builder"
 default-features = true
 
 [dependencies.sc-client-api]
-path = "../../../client/api"
+path = "../sc-client-api"
 default-features = true
 
 [dependencies.sc-consensus]
-path = "../../../client/consensus/common"
+path = "../sc-consensus"
 default-features = true
 
 [dependencies.sp-api]
-path = "../../../primitives/api"
+path = "../sp-api"
 default-features = true
 
 [dependencies.sp-blockchain]
-path = "../../../primitives/blockchain"
+path = "../sp-blockchain"
 default-features = true
 
 [dependencies.sp-consensus]
-path = "../../../primitives/consensus/common"
+path = "../sp-consensus"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dependencies.substrate-test-client]
-path = "../../client"
+path = "../substrate-test-client"
 
 [dependencies.substrate-test-runtime]
-path = ".."
+path = "../substrate-test-runtime"
 
 [lints.clippy.all]
 level = "allow"

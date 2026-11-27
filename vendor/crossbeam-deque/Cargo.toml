@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.61"
 name = "crossbeam-deque"
 version = "0.8.6"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Concurrent work-stealing deque"
 homepage = "https://github.com/crossbeam-rs/crossbeam/tree/master/crossbeam-deque"
 readme = "README.md"
@@ -40,22 +40,6 @@ repository = "https://github.com/crossbeam-rs/crossbeam"
 [lib]
 name = "crossbeam_deque"
 path = "src/lib.rs"
-
-[[test]]
-name = "fifo"
-path = "tests/fifo.rs"
-
-[[test]]
-name = "injector"
-path = "tests/injector.rs"
-
-[[test]]
-name = "lifo"
-path = "tests/lifo.rs"
-
-[[test]]
-name = "steal"
-path = "tests/steal.rs"
 
 [dependencies.crossbeam-epoch]
 version = "0.9.17"

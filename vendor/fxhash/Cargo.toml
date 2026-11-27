@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "fxhash"
 version = "0.2.1"
 authors = ["cbreeden <github@u.breeden.cc>"]
@@ -26,9 +30,6 @@ repository = "https://github.com/cbreeden/fxhash"
 name = "fxhash"
 path = "lib.rs"
 
-[[bench]]
-name = "fxhash"
-path = "bench.rs"
 [dependencies.byteorder]
 version = "1.0.0"
 [dev-dependencies.seahash]

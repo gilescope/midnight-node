@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "maestro-rust-sdk"
 version = "1.2.5"
@@ -20,10 +24,6 @@ exclude = [
     ".vscode",
     ".gitignore",
 ]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Rust SDK for the Maestro Dapp Platform"
 documentation = "https://docs.gomaestro.org/"
 readme = "README.md"

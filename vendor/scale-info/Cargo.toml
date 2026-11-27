@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.60.0"
 name = "scale-info"
@@ -25,10 +29,6 @@ include = [
     "README.md",
     "LICENSE",
 ]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Info about SCALE encodable Rust types"
 homepage = "https://www.parity.io/"
 documentation = "https://docs.rs/scale-info"

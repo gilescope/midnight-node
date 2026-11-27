@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.81"
 name = "addr2line"
@@ -25,10 +29,6 @@ include = [
     "/src",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A cross-platform symbolication library written in Rust, using `gimli`"
 documentation = "https://docs.rs/addr2line"
 readme = "README.md"
@@ -81,11 +81,6 @@ wasm = ["object/wasm"]
 [lib]
 name = "addr2line"
 path = "src/lib.rs"
-
-[[bin]]
-name = "addr2line"
-path = "src/bin/addr2line.rs"
-required-features = ["bin"]
 
 [dependencies.alloc]
 version = "1.0.0"

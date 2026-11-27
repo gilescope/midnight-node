@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "try-lock"
 version = "0.2.5"
 authors = ["Sean McArthur <sean@seanmonstar.com>"]

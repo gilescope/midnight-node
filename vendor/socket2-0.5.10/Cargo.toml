@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.63"
 name = "socket2"
@@ -27,10 +31,6 @@ include = [
     "src/**/*.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Utilities for handling networking sockets with a maximal amount of configuration
 possible intended.

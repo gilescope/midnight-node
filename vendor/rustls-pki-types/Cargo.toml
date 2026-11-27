@@ -10,6 +10,9 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
 edition = "2021"
 rust-version = "1.60"
 name = "rustls-pki-types"
@@ -24,10 +27,7 @@ include = [
     "src/data/*.der",
 ]
 autolib = false
-autobins = false
-autoexamples = false
 autotests = false
-autobenches = false
 description = "Shared types for the rustls PKI ecosystem"
 homepage = "https://github.com/rustls/pki-types"
 documentation = "https://docs.rs/rustls-pki-types"

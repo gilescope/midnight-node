@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "str0m-openssl"
@@ -17,10 +21,6 @@ version = "0.6.0"
 authors = ["Martin Algesten <martin@algesten.se>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "OpenSSL backend for str0m WebRTC"
 readme = "README.md"
 license = "MIT OR Apache-2.0"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "tinyvec"
 version = "1.11.0"
@@ -22,10 +26,6 @@ exclude = [
     "/src-backup",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "`tinyvec` provides 100% safe vec-like data structures."
 readme = "README.md"
 keywords = [
@@ -84,39 +84,6 @@ std = ["alloc"]
 [lib]
 name = "tinyvec"
 path = "src/lib.rs"
-
-[[test]]
-name = "arrayvec"
-path = "tests/arrayvec.rs"
-
-[[test]]
-name = "debugger_visualizer"
-path = "tests/debugger_visualizer.rs"
-test = false
-required-features = ["debugger_visualizer"]
-
-[[test]]
-name = "tinyvec"
-path = "tests/tinyvec.rs"
-required-features = [
-    "alloc",
-    "std",
-]
-
-[[bench]]
-name = "macros"
-path = "benches/macros.rs"
-harness = false
-required-features = ["alloc"]
-
-[[bench]]
-name = "smallvec"
-path = "benches/smallvec.rs"
-harness = false
-required-features = [
-    "alloc",
-    "real_blackbox",
-]
 
 [dependencies.arbitrary]
 version = "1"

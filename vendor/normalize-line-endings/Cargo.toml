@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "normalize-line-endings"
 version = "0.3.0"
 authors = ["Richard Dodd <richdodj@gmail.com>"]

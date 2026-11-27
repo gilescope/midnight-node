@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "mockall_derive"
 version = "0.13.1"
 authors = ["Alan Somers <asomers@gmail.com>"]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Procedural macros for Mockall
 """

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "sha2"
@@ -17,10 +21,6 @@ version = "0.11.0"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Pure Rust implementation of the SHA-2 hash function family
 including SHA-224, SHA-256, SHA-384, and SHA-512.
@@ -54,14 +54,6 @@ zeroize = ["digest/zeroize"]
 [lib]
 name = "sha2"
 path = "src/lib.rs"
-
-[[test]]
-name = "mod"
-path = "tests/mod.rs"
-
-[[bench]]
-name = "mod"
-path = "benches/mod.rs"
 
 [dependencies.cfg-if]
 version = "1"

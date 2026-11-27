@@ -1,4 +1,8 @@
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "hamming"
 version = "0.1.3"
 authors = ["Huon Wilson <dbau.pp@gmail.com>"]

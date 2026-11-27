@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "polkadot-runtime-metrics"
 version = "30.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Runtime metric interface for the Polkadot node"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -55,16 +55,16 @@ default-features = false
 package = "parity-scale-codec"
 
 [dependencies.frame-benchmarking]
-path = "../../../substrate/frame/benchmarking"
+path = "../frame-benchmarking"
 optional = true
 default-features = false
 
 [dependencies.polkadot-primitives]
-path = "../../primitives"
+path = "../polkadot-primitives"
 default-features = false
 
 [dependencies.sp-tracing]
-path = "../../../substrate/primitives/tracing"
+path = "../sp-tracing"
 default-features = false
 
 [lints.clippy.all]

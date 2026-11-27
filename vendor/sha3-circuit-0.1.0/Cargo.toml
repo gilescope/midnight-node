@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sha3-circuit"
 version = "0.1.0"
 authors = ["Alexandros Zacharakis"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Lookup based midnight-proofs (halo2 fork) implementation of keccak-f[1600] permutation and gadgets for the sha3-256 and keccak-256 hash functions."
 readme = "README.md"
 keywords = [
@@ -35,19 +35,6 @@ license = "Apache-2.0"
 [lib]
 name = "sha3_circuit"
 path = "src/lib.rs"
-
-[[example]]
-name = "hash_chain"
-path = "examples/hash_chain.rs"
-
-[[test]]
-name = "sha3_preimage"
-path = "tests/sha3_preimage.rs"
-
-[[bench]]
-name = "sha3_preimage"
-path = "benches/sha3_preimage.rs"
-harness = false
 
 [dependencies.blake2b_simd]
 version = "1.0.3"

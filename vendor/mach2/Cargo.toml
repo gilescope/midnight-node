@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2015"
 name = "mach2"
 version = "0.4.3"
@@ -20,10 +24,6 @@ include = [
     "README.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A Rust interface to the user-space API of the Mach 3.0 kernel that underlies OSX."
 readme = "README.md"
 keywords = [

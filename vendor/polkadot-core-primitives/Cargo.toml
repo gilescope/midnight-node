@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "polkadot-core-primitives"
 version = "25.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Core Polkadot types used by Relay Chains and parachains."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -51,11 +51,11 @@ features = ["derive"]
 default-features = false
 
 [dependencies.sp-core]
-path = "../../substrate/primitives/core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../../substrate/primitives/runtime"
+path = "../sp-runtime"
 default-features = false
 
 [lints.clippy.all]

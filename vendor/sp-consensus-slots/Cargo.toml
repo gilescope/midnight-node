@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-consensus-slots"
 version = "0.50.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Primitives for slots-based consensus"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -70,7 +70,7 @@ optional = true
 default-features = false
 
 [dependencies.sp-timestamp]
-path = "../../timestamp"
+path = "../sp-timestamp"
 default-features = false
 
 [lints.clippy.all]

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "combine"
 version = "4.6.7"
@@ -44,52 +48,6 @@ codegen-units = 1
 [lib]
 name = "combine"
 path = "src/lib.rs"
-
-[[example]]
-name = "async"
-required-features = [
-    "std",
-    "tokio",
-]
-
-[[example]]
-name = "date"
-
-[[example]]
-name = "number"
-
-[[example]]
-name = "readme"
-
-[[example]]
-name = "ini"
-
-[[test]]
-name = "async"
-required-features = [
-    "tokio-02",
-    "futures-io-03",
-]
-
-[[bench]]
-name = "json"
-harness = false
-required-features = ["std"]
-
-[[bench]]
-name = "http"
-harness = false
-required-features = ["std"]
-
-[[bench]]
-name = "mp4"
-harness = false
-required-features = ["mp4"]
-
-[[bench]]
-name = "buffers"
-harness = false
-required-features = ["std"]
 
 [dependencies.bytes]
 version = "1"

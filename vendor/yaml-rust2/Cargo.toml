@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.70.0"
 name = "yaml-rust2"
@@ -28,22 +32,6 @@ repository = "https://github.com/Ethiraric/yaml-rust2"
 [profile.release-lto]
 lto = true
 inherits = "release"
-
-[[bin]]
-name = "dump_events"
-path = "tools/dump_events.rs"
-
-[[bin]]
-name = "time_parse"
-path = "tools/time_parse.rs"
-
-[[bin]]
-name = "run_bench"
-path = "tools/run_bench.rs"
-
-[[test]]
-name = "yaml-test-suite"
-harness = false
 
 [dependencies.arraydeque]
 version = "0.5.1"

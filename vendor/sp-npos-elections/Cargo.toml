@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-npos-elections"
 version = "44.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "NPoS election algorithm primitives"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -73,15 +73,15 @@ optional = true
 default-features = false
 
 [dependencies.sp-arithmetic]
-path = "../arithmetic"
+path = "../sp-arithmetic"
 default-features = false
 
 [dependencies.sp-core]
-path = "../core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../runtime"
+path = "../sp-runtime"
 default-features = false
 
 [dev-dependencies.substrate-test-utils]

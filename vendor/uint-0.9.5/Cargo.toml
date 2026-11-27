@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.56.1"
 name = "uint"
@@ -21,17 +25,6 @@ readme = "README.md"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/paritytech/parity-common"
 resolver = "1"
-
-[[example]]
-name = "modular"
-
-[[test]]
-name = "uint_tests"
-required-features = ["std"]
-
-[[bench]]
-name = "bigint"
-harness = false
 
 [dependencies.arbitrary]
 version = "1.0"

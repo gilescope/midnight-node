@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.56"
 name = "inout"
@@ -17,10 +21,6 @@ version = "0.1.4"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Custom reference types for code generic over in-place and buffer-to-buffer modes of operation."
 documentation = "https://docs.rs/inout"
 readme = false

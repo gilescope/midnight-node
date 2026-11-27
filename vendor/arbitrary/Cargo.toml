@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.63.0"
 name = "arbitrary"
@@ -24,10 +28,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "The trait for generating structured data from unstructured data"
 documentation = "https://docs.rs/arbitrary/"
 readme = "README.md"
@@ -45,24 +45,6 @@ derive = ["derive_arbitrary"]
 [lib]
 name = "arbitrary"
 path = "src/lib.rs"
-
-[[example]]
-name = "derive_enum"
-path = "examples/derive_enum.rs"
-required-features = ["derive"]
-
-[[test]]
-name = "bound"
-path = "tests/bound.rs"
-
-[[test]]
-name = "derive"
-path = "tests/derive.rs"
-required-features = ["derive"]
-
-[[test]]
-name = "path"
-path = "tests/path.rs"
 
 [dependencies.derive_arbitrary]
 version = "~1.4.0"

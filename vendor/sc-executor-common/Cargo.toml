@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-executor-common"
 version = "0.29.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A set of common definitions that are needed for defining execution engines."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sc-executor-common/"
@@ -42,15 +42,15 @@ version = "0.35.0"
 default-features = false
 
 [dependencies.sc-allocator]
-path = "../../allocator"
+path = "../sc-allocator"
 default-features = true
 
 [dependencies.sp-maybe-compressed-blob]
-path = "../../../primitives/maybe-compressed-blob"
+path = "../sp-maybe-compressed-blob"
 default-features = true
 
 [dependencies.sp-wasm-interface]
-path = "../../../primitives/wasm-interface"
+path = "../sp-wasm-interface"
 default-features = true
 
 [dependencies.thiserror]

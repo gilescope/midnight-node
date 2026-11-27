@@ -1,4 +1,8 @@
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "build-helper"
 version = "0.1.1"
 authors = ["Daniel Keep <daniel.keep@gmail.com>"]

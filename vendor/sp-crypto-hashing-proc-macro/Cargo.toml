@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-crypto-hashing-proc-macro"
 version = "0.1.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Procedural macros for calculating static hashes."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sp-crypto-hashing-proc-macro"
@@ -39,7 +39,7 @@ proc-macro = true
 version = "1.0.37"
 
 [dependencies.sp-crypto-hashing]
-path = ".."
+path = "../sp-crypto-hashing"
 default-features = false
 
 [dependencies.syn]

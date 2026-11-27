@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.82"
 name = "yoke"
@@ -28,10 +32,6 @@ include = [
     "build.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Abstraction allowing borrowed data to be carried along with the backing data it borrows from"
 readme = "README.md"
 keywords = [
@@ -77,14 +77,6 @@ zerofrom = ["dep:zerofrom"]
 [lib]
 name = "yoke"
 path = "src/lib.rs"
-
-[[test]]
-name = "bincode"
-path = "tests/bincode.rs"
-
-[[test]]
-name = "miri"
-path = "tests/miri.rs"
 
 [dependencies.stable_deref_trait]
 version = "1.2.0"

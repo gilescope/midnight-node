@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "vcpkg"
 version = "0.2.15"
 authors = ["Jim McGrath <jimmc2@gmail.com>"]

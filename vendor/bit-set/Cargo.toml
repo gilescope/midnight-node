@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2015"
 name = "bit-set"
 version = "0.8.0"
 authors = ["Alexis Beingessner <a.beingessner@gmail.com>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A set of bits"
 homepage = "https://github.com/contain-rs/bit-set"
 documentation = "https://docs.rs/bit-set/"
@@ -33,10 +33,6 @@ repository = "https://github.com/contain-rs/bit-set"
 [lib]
 name = "bit_set"
 path = "src/lib.rs"
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
 
 [dependencies.bit-vec]
 version = "0.8.0"

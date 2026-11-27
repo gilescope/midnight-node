@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.87"
 name = "elliptic-curve"
@@ -17,10 +21,6 @@ version = "0.14.3"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 General purpose Elliptic Curve Cryptography (ECC) support, including traits and generic types for
 representing various elliptic curve forms, scalars, points, and public/secret keys composed thereof.
@@ -106,14 +106,6 @@ std = [
 [lib]
 name = "elliptic_curve"
 path = "src/lib.rs"
-
-[[test]]
-name = "pkcs8"
-path = "tests/pkcs8.rs"
-
-[[test]]
-name = "secret_key"
-path = "tests/secret_key.rs"
 
 [dependencies.array]
 version = "0.4.13"

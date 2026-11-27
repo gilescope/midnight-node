@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "pallet-mmr"
 version = "50.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "FRAME Merkle Mountain Range pallet."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -51,7 +51,7 @@ default-features = false
 package = "parity-scale-codec"
 
 [dependencies.frame]
-path = ".."
+path = "../polkadot-sdk-frame"
 features = ["runtime"]
 default-features = false
 package = "polkadot-sdk-frame"
@@ -66,14 +66,14 @@ features = ["derive"]
 default-features = false
 
 [dependencies.sp-mmr-primitives]
-path = "../../primitives/merkle-mountain-range"
+path = "../sp-mmr-primitives"
 default-features = false
 
 [dev-dependencies.itertools]
 version = "0.11"
 
 [dev-dependencies.sp-tracing]
-path = "../../primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [lints.clippy.all]

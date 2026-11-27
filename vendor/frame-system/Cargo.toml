@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "frame-system"
 version = "49.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "FRAME system module"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -57,11 +57,6 @@ try-runtime = [
 name = "frame_system"
 path = "src/lib.rs"
 
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
-
 [dependencies.cfg-if]
 version = "1.0"
 
@@ -75,7 +70,7 @@ package = "parity-scale-codec"
 version = "0.2.9"
 
 [dependencies.frame-support]
-path = "../support"
+path = "../frame-support"
 default-features = false
 
 [dependencies.log]
@@ -99,26 +94,26 @@ features = [
 default-features = false
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-io]
-path = "../../primitives/io"
+path = "../sp-io"
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-version]
-path = "../../primitives/version"
+path = "../sp-version"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-weights]
-path = "../../primitives/weights"
+path = "../sp-weights"
 features = ["serde"]
 default-features = false
 
@@ -127,15 +122,15 @@ version = "0.5.1"
 default-features = true
 
 [dev-dependencies.sp-externalities]
-path = "../../primitives/externalities"
+path = "../sp-externalities"
 default-features = true
 
 [dev-dependencies.sp-tracing]
-path = "../../primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [dev-dependencies.substrate-test-runtime-client]
-path = "../../test-utils/runtime/client"
+path = "../substrate-test-runtime-client"
 
 [lints.clippy.all]
 level = "allow"

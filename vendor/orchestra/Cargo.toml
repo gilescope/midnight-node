@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "orchestra"
 version = "0.4.1"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Generate an orchestra of subsystems from a single struct."
 readme = "README.md"
 license = "MIT OR Apache-2.0"
@@ -28,30 +28,6 @@ repository = "https://github.com/paritytech/orchestra"
 [lib]
 name = "orchestra"
 path = "src/lib.rs"
-
-[[example]]
-name = "backpressure"
-crate-type = ["bin"]
-path = "examples/backpressure.rs"
-
-[[example]]
-name = "dig"
-crate-type = ["bin"]
-path = "examples/dig.rs"
-
-[[example]]
-name = "duo"
-crate-type = ["bin"]
-path = "examples/duo.rs"
-
-[[test]]
-name = "subsystem_with_priority_channel_test"
-path = "tests/subsystem_with_priority_channel_test.rs"
-
-[[bench]]
-name = "bench_main"
-path = "benches/bench_main.rs"
-harness = false
 
 [dependencies.async-trait]
 version = "0.1"

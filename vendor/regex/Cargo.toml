@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.65"
 name = "regex"
@@ -35,10 +39,6 @@ include = [
     "!/tests/fuzz/mod.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 An implementation of regular expressions for Rust. This implementation uses
 finite automata and guarantees linear time matching on all inputs.
@@ -144,10 +144,6 @@ use_std = ["std"]
 [lib]
 name = "regex"
 path = "src/lib.rs"
-
-[[test]]
-name = "integration"
-path = "tests/lib.rs"
 
 [dependencies.aho-corasick]
 version = "1.0.0"

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "httparse"
 version = "1.10.1"
 authors = ["Sean McArthur <sean@seanmonstar.com>"]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A tiny, safe, speedy, zero-copy HTTP/1.x parser."
 documentation = "https://docs.rs/httparse"
 readme = "README.md"
@@ -45,15 +45,6 @@ std = []
 name = "httparse"
 path = "src/lib.rs"
 bench = false
-
-[[test]]
-name = "uri"
-path = "tests/uri.rs"
-
-[[bench]]
-name = "parse"
-path = "benches/parse.rs"
-harness = false
 
 [dev-dependencies.criterion]
 version = "0.3.5"

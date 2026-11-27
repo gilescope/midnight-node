@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "bip39"
 version = "2.2.2"
 authors = ["Steven Roose <steven@stevenroose.org>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Library for BIP-39 Bitcoin mnemonic codes"
 homepage = "https://github.com/rust-bitcoin/rust-bip39/"
 documentation = "https://docs.rs/bip39/"
@@ -76,10 +76,6 @@ std = [
 [lib]
 name = "bip39"
 path = "src/lib.rs"
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
 
 [dependencies.bitcoin_hashes]
 version = ">=0.12,<0.15"

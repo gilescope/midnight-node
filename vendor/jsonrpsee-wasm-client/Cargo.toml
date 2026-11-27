@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.74.0"
 name = "jsonrpsee-wasm-client"
@@ -21,10 +25,6 @@ authors = [
 build = false
 publish = true
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "JSON-RPC WASM client"
 homepage = "https://www.parity.io/"
 documentation = "https://docs.rs/jsonrpsee"

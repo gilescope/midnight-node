@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "atomic"
 version = "0.6.1"
 authors = ["Amanieu d'Antras <amanieu@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Generic Atomic<T> wrapper type"
 readme = "README.md"
 keywords = [

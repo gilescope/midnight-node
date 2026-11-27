@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "cobs"
 version = "0.3.0"
@@ -19,10 +23,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = '''
     This is an implementation of the Consistent Overhead Byte Stuffing (COBS) algorithm.
     COBS is an algorithm for transforming a message into an encoding where a specific value
@@ -46,10 +46,6 @@ rustdoc-args = ["--generate-link-to-definition"]
 [lib]
 name = "cobs"
 path = "src/lib.rs"
-
-[[test]]
-name = "tests"
-path = "tests/tests.rs"
 
 [dependencies.defmt]
 version = "0.3"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.51"
 name = "form_urlencoded"
@@ -17,10 +21,6 @@ version = "1.2.2"
 authors = ["The rust-url developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Parser and serializer for the application/x-www-form-urlencoded syntax, as used by HTML forms."
 readme = false
 categories = ["no-std"]

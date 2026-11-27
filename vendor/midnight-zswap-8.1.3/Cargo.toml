@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "midnight-zswap"
 version = "8.1.3"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Implementation of the Zswap shielded token atomic swap mechanism."
 readme = false
 license = "Apache-2.0"
@@ -32,15 +32,6 @@ proof-verifying = []
 [lib]
 name = "midnight_zswap"
 path = "src/lib.rs"
-
-[[test]]
-name = "state"
-path = "tests/state.rs"
-
-[[bench]]
-name = "benchmarking"
-path = "benches/benchmarking.rs"
-harness = false
 
 [dependencies.base-crypto]
 version = "1.0.2"

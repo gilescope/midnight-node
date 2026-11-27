@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.69"
 name = "nix"
@@ -25,10 +29,6 @@ include = [
     "CHANGELOG.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Rust friendly bindings to *nix APIs"
 readme = "README.md"
 categories = ["os::unix-apis"]
@@ -98,22 +98,6 @@ zerocopy = [
 [lib]
 name = "nix"
 path = "src/lib.rs"
-
-[[test]]
-name = "test"
-path = "test/test.rs"
-
-[[test]]
-name = "test-aio-drop"
-path = "test/sys/test_aio_drop.rs"
-
-[[test]]
-name = "test-clearenv"
-path = "test/test_clearenv.rs"
-
-[[test]]
-name = "test-prctl"
-path = "test/sys/test_prctl.rs"
 
 [dependencies.bitflags]
 version = "2.3.3"

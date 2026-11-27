@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.86"
 name = "icu_collections"
@@ -28,10 +32,6 @@ include = [
     "build.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Collection of API for use in ICU libraries."
 homepage = "https://icu4x.unicode.org"
 readme = "README.md"
@@ -74,29 +74,6 @@ serde = [
 name = "icu_collections"
 path = "src/lib.rs"
 bench = false
-
-[[test]]
-name = "char16trie"
-path = "tests/char16trie.rs"
-
-[[test]]
-name = "cpt"
-path = "tests/cpt.rs"
-
-[[bench]]
-name = "codepointtrie"
-path = "benches/codepointtrie.rs"
-harness = false
-
-[[bench]]
-name = "iai_cpt"
-path = "benches/iai_cpt.rs"
-harness = false
-
-[[bench]]
-name = "inv_list"
-path = "benches/inv_list.rs"
-harness = false
 
 [dependencies.databake]
 version = "0.2.0"

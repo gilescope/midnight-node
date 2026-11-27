@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-blockchain"
 version = "47.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate blockchain traits and primitives."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sp-blockchain"
@@ -51,27 +51,27 @@ default-features = true
 version = "0.2.3"
 
 [dependencies.sp-api]
-path = "../api"
+path = "../sp-api"
 default-features = true
 
 [dependencies.sp-consensus]
-path = "../consensus/common"
+path = "../sp-consensus"
 default-features = true
 
 [dependencies.sp-core]
-path = "../core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-database]
-path = "../database"
+path = "../sp-database"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dependencies.sp-state-machine]
-path = "../state-machine"
+path = "../sp-state-machine"
 default-features = true
 
 [dependencies.thiserror]

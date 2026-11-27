@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-consensus-beefy-rpc"
 version = "40.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "RPC for the BEEFY Client gadget for substrate"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -56,11 +56,11 @@ version = "0.12.1"
 default-features = true
 
 [dependencies.sc-consensus-beefy]
-path = ".."
+path = "../sc-consensus-beefy"
 default-features = true
 
 [dependencies.sc-rpc]
-path = "../../../rpc"
+path = "../sc-rpc"
 default-features = true
 
 [dependencies.serde]
@@ -69,31 +69,31 @@ features = ["derive"]
 default-features = true
 
 [dependencies.sp-application-crypto]
-path = "../../../../primitives/application-crypto"
+path = "../sp-application-crypto"
 default-features = true
 
 [dependencies.sp-consensus-beefy]
-path = "../../../../primitives/consensus/beefy"
+path = "../sp-consensus-beefy"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dependencies.thiserror]
 version = "1.0.64"
 
 [dev-dependencies.sc-rpc]
-path = "../../../rpc"
+path = "../sc-rpc"
 features = ["test-helpers"]
 default-features = true
 
 [dev-dependencies.substrate-test-runtime-client]
-path = "../../../../test-utils/runtime/client"
+path = "../substrate-test-runtime-client"
 
 [dev-dependencies.tokio]
 version = "1.45.0"

@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "tower-layer"
 version = "0.3.3"
 authors = ["Tower Maintainers <team@tower-rs.com>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Decorates a `Service` to allow easy composition between `Service`s.
 """

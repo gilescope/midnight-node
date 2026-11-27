@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "rustls-native-certs"
 version = "0.8.3"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
 autotests = false
-autobenches = false
 description = "rustls-native-certs allows rustls to use the platform native certificate store"
 homepage = "https://github.com/rustls/rustls-native-certs"
 readme = "README.md"
@@ -33,14 +33,6 @@ repository = "https://github.com/rustls/rustls-native-certs"
 [lib]
 name = "rustls_native_certs"
 path = "src/lib.rs"
-
-[[example]]
-name = "google"
-path = "examples/google.rs"
-
-[[example]]
-name = "print-trust-anchors"
-path = "examples/print-trust-anchors.rs"
 
 [[test]]
 name = "compare_mozilla"

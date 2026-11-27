@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-session"
 version = "46.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Primitives for sessions"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -57,24 +57,24 @@ features = ["derive"]
 default-features = false
 
 [dependencies.sp-api]
-path = "../api"
+path = "../sp-api"
 default-features = false
 
 [dependencies.sp-core]
-path = "../core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.sp-keystore]
-path = "../keystore"
+path = "../sp-keystore"
 optional = true
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../runtime"
+path = "../sp-runtime"
 default-features = false
 
 [dependencies.sp-staking]
-path = "../staking"
+path = "../sp-staking"
 default-features = false
 
 [lints.clippy.all]

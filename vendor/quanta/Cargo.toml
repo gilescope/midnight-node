@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.70"
 name = "quanta"
@@ -17,10 +21,6 @@ version = "0.12.6"
 authors = ["Toby Lawrence <toby@nuclearfurnace.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "high-speed timing library"
 homepage = "https://github.com/metrics-rs/quanta"
 documentation = "https://docs.rs/quanta"
@@ -45,16 +45,6 @@ prost = ["prost-types"]
 name = "quanta"
 path = "src/lib.rs"
 bench = false
-
-[[bench]]
-name = "contention"
-path = "benches/contention.rs"
-harness = false
-
-[[bench]]
-name = "timing"
-path = "benches/timing.rs"
-harness = false
 
 [dependencies.crossbeam-utils]
 version = "0.8.5"

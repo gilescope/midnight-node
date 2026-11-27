@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.88"
 name = "hickory-net"
@@ -17,10 +21,6 @@ version = "0.26.3"
 authors = ["The contributors to Hickory DNS"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 hickory-net is a safe and secure low-level DNS library. This is the foundational DNS protocol
 library used by the other higher-level Hickory DNS crates.

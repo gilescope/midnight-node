@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.60"
 name = "quanta"
@@ -32,14 +36,6 @@ all-features = true
 
 [lib]
 bench = false
-
-[[bench]]
-name = "timing"
-harness = false
-
-[[bench]]
-name = "contention"
-harness = false
 
 [dependencies.crossbeam-utils]
 version = "0.8.5"

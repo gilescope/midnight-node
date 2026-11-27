@@ -10,12 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "minimal-lexical"
 version = "0.2.1"
 authors = ["Alex Huszagh <ahuszagh@gmail.com>"]
 exclude = ["assets/*", "ci/*", "docs/*", "etc/*", "fuzz/*", "examples/*", "scripts/*"]
-autoexamples = false
 description = "Fast float parsing conversion routines."
 documentation = "https://docs.rs/minimal-lexical"
 readme = "README.md"

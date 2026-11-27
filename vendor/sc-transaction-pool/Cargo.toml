@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-transaction-pool"
 version = "48.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate transaction pool implementation."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -32,39 +32,6 @@ targets = ["x86_64-unknown-linux-gnu"]
 [lib]
 name = "sc_transaction_pool"
 path = "src/lib.rs"
-
-[[test]]
-name = "fatp"
-path = "tests/fatp.rs"
-
-[[test]]
-name = "fatp_finality_timeout"
-path = "tests/fatp_finality_timeout.rs"
-
-[[test]]
-name = "fatp_invalid"
-path = "tests/fatp_invalid.rs"
-
-[[test]]
-name = "fatp_limits"
-path = "tests/fatp_limits.rs"
-
-[[test]]
-name = "fatp_prios"
-path = "tests/fatp_prios.rs"
-
-[[test]]
-name = "integration"
-path = "tests/integration.rs"
-
-[[test]]
-name = "pool"
-path = "tests/pool.rs"
-
-[[bench]]
-name = "basics"
-path = "benches/basics.rs"
-harness = false
 
 [dependencies.async-trait]
 version = "0.1.88"
@@ -94,12 +61,12 @@ version = "0.12.1"
 default-features = true
 
 [dependencies.prometheus-endpoint]
-path = "../../utils/prometheus"
+path = "../substrate-prometheus-endpoint"
 default-features = true
 package = "substrate-prometheus-endpoint"
 
 [dependencies.sc-client-api]
-path = "../api"
+path = "../sc-client-api"
 default-features = true
 
 [dependencies.sc-transaction-pool-api]
@@ -107,7 +74,7 @@ path = "api"
 default-features = true
 
 [dependencies.sc-utils]
-path = "../utils"
+path = "../sc-utils"
 default-features = true
 
 [dependencies.serde]
@@ -116,31 +83,31 @@ features = ["derive"]
 default-features = true
 
 [dependencies.sp-api]
-path = "../../primitives/api"
+path = "../sp-api"
 default-features = true
 
 [dependencies.sp-blockchain]
-path = "../../primitives/blockchain"
+path = "../sp-blockchain"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-crypto-hashing]
-path = "../../primitives/crypto/hashing"
+path = "../sp-crypto-hashing"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dependencies.sp-tracing]
-path = "../../primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [dependencies.sp-transaction-pool]
-path = "../../primitives/transaction-pool"
+path = "../sp-transaction-pool"
 default-features = true
 
 [dependencies.strum]
@@ -191,7 +158,7 @@ version = "0.11.2"
 version = "0.18.2"
 
 [dev-dependencies.sc-block-builder]
-path = "../block-builder"
+path = "../sc-block-builder"
 default-features = true
 
 [dev-dependencies.serde]
@@ -203,14 +170,14 @@ version = "1.0.132"
 default-features = false
 
 [dev-dependencies.sp-consensus]
-path = "../../primitives/consensus/common"
+path = "../sp-consensus"
 default-features = true
 
 [dev-dependencies.substrate-test-runtime]
-path = "../../test-utils/runtime"
+path = "../substrate-test-runtime"
 
 [dev-dependencies.substrate-test-runtime-client]
-path = "../../test-utils/runtime/client"
+path = "../substrate-test-runtime-client"
 
 [dev-dependencies.substrate-test-runtime-transaction-pool]
 path = "../../test-utils/runtime/transaction-pool"

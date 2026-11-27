@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.81.0"
 name = "derive_more-impl"
@@ -24,10 +28,6 @@ include = [
     "LICENSE",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Internal implementation of `derive_more` crate"
 documentation = "https://docs.rs/derive_more"
 readme = "README.md"

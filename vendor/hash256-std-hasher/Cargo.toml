@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "hash256-std-hasher"
 version = "0.15.2"
 authors = ["Parity Technologies <admin@parity.io>"]
@@ -19,9 +23,6 @@ homepage = "https://github.com/paritytech/trie"
 categories = ["no-std"]
 license = "Apache-2.0"
 
-[[bench]]
-name = "bench"
-harness = false
 [dependencies.crunchy]
 version = "0.2.1"
 [dev-dependencies.criterion]

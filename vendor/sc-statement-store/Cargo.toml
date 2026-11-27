@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-statement-store"
 version = "32.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate statement store."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -40,38 +40,6 @@ test-helpers = [
 [lib]
 name = "sc_statement_store"
 path = "src/lib.rs"
-
-[[example]]
-name = "full_store_memory"
-path = "examples/full_store_memory.rs"
-
-[[example]]
-name = "index_memory"
-path = "examples/index_memory.rs"
-
-[[bench]]
-name = "add_filter"
-path = "benches/add_filter.rs"
-harness = false
-required-features = []
-
-[[bench]]
-name = "enforce_limits"
-path = "benches/enforce_limits.rs"
-harness = false
-required-features = []
-
-[[bench]]
-name = "full_store"
-path = "benches/full_store/main.rs"
-harness = false
-required-features = []
-
-[[bench]]
-name = "statement_store"
-path = "benches/statement_store.rs"
-harness = false
-required-features = []
 
 [dependencies.anyhow]
 version = "1.0.81"
@@ -104,24 +72,24 @@ version = "0.12.1"
 default-features = true
 
 [dependencies.prometheus-endpoint]
-path = "../../utils/prometheus"
+path = "../substrate-prometheus-endpoint"
 default-features = true
 package = "substrate-prometheus-endpoint"
 
 [dependencies.sc-client-api]
-path = "../api"
+path = "../sc-client-api"
 default-features = true
 
 [dependencies.sc-keystore]
-path = "../keystore"
+path = "../sc-keystore"
 default-features = true
 
 [dependencies.sc-network-statement]
-path = "../network/statement"
+path = "../sc-network-statement"
 default-features = true
 
 [dependencies.sc-utils]
-path = "../utils"
+path = "../sc-utils"
 default-features = false
 
 [dependencies.scale-info]
@@ -133,27 +101,27 @@ default-features = true
 version = "0.2.3"
 
 [dependencies.sp-api]
-path = "../../primitives/api"
+path = "../sp-api"
 default-features = true
 
 [dependencies.sp-blockchain]
-path = "../../primitives/blockchain"
+path = "../sp-blockchain"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dependencies.sp-statement-store]
-path = "../../primitives/statement-store"
+path = "../sp-statement-store"
 default-features = true
 
 [dependencies.sp-storage]
-path = "../../primitives/storage"
+path = "../sp-storage"
 default-features = true
 
 [dependencies.subxt]
@@ -180,7 +148,7 @@ version = "0.5.1"
 default-features = true
 
 [dev-dependencies.sp-tracing]
-path = "../../primitives/tracing"
+path = "../sp-tracing"
 default-features = false
 
 [dev-dependencies.tempfile]

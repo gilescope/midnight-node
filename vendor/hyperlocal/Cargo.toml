@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "hyperlocal"
 version = "0.9.1"
@@ -25,21 +29,6 @@ keywords = [
 ]
 license = "MIT"
 repository = "https://github.com/softprops/hyperlocal"
-
-[[example]]
-name = "client"
-required-features = ["client"]
-
-[[example]]
-name = "server"
-required-features = ["server"]
-
-[[test]]
-name = "server_client"
-required-features = [
-    "client",
-    "server",
-]
 
 [dependencies.hex]
 version = "0.4"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "cquisitor-lib"
 version = "0.1.0-beta.25"
@@ -23,10 +27,6 @@ include = [
     "README.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Cardano transaction validation library"
 readme = "README.md"
 license = "Apache-2.0"
@@ -41,10 +41,6 @@ crate-type = [
     "rlib",
 ]
 path = "src/lib.rs"
-
-[[bin]]
-name = "generate_schemas"
-path = "src/bin/generate_schemas.rs"
 
 [dependencies]
 anyhow = "1.0.95"

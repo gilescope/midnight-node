@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "content_inspector"
 version = "0.2.4"
 authors = ["David Peter <mail@david-peter.de>"]

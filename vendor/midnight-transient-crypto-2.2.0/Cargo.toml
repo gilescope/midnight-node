@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "midnight-transient-crypto"
 version = "2.2.0"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Cryptographic primitives for Midnight that may change over time."
 readme = false
 license = "Apache-2.0"
@@ -41,29 +41,6 @@ public-internal-structure = []
 [lib]
 name = "midnight_transient_crypto"
 path = "src/lib.rs"
-
-[[example]]
-name = "calibrate"
-path = "examples/calibrate.rs"
-required-features = ["mock-verify"]
-
-[[example]]
-name = "translate-params"
-path = "examples/translate-params.rs"
-
-[[test]]
-name = "encryption"
-path = "tests/encryption.rs"
-
-[[bench]]
-name = "benchmarking"
-path = "benches/benchmarking.rs"
-harness = false
-
-[[bench]]
-name = "merkle_deserialize"
-path = "benches/merkle_deserialize.rs"
-harness = false
 
 [dependencies.anyhow]
 version = "^1.0.102"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71.1"
 name = "zerofrom-derive"
@@ -17,10 +21,6 @@ version = "0.1.7"
 authors = ["Manish Goregaokar <manishsmail@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Custom derive for the zerofrom crate"
 readme = "README.md"
 keywords = [
@@ -45,10 +45,6 @@ independent = true
 name = "zerofrom_derive"
 path = "src/lib.rs"
 proc-macro = true
-
-[[example]]
-name = "zf_derive"
-path = "examples/zf_derive.rs"
 
 [dependencies.proc-macro2]
 version = "1.0.61"

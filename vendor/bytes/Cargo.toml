@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.57"
 name = "bytes"
@@ -20,10 +24,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Types and traits for working with bytes"
 readme = "README.md"
 keywords = [
@@ -51,66 +51,6 @@ std = []
 [lib]
 name = "bytes"
 path = "src/lib.rs"
-
-[[test]]
-name = "test_buf"
-path = "tests/test_buf.rs"
-
-[[test]]
-name = "test_buf_mut"
-path = "tests/test_buf_mut.rs"
-
-[[test]]
-name = "test_bytes"
-path = "tests/test_bytes.rs"
-
-[[test]]
-name = "test_bytes_odd_alloc"
-path = "tests/test_bytes_odd_alloc.rs"
-
-[[test]]
-name = "test_bytes_vec_alloc"
-path = "tests/test_bytes_vec_alloc.rs"
-
-[[test]]
-name = "test_chain"
-path = "tests/test_chain.rs"
-
-[[test]]
-name = "test_debug"
-path = "tests/test_debug.rs"
-
-[[test]]
-name = "test_iter"
-path = "tests/test_iter.rs"
-
-[[test]]
-name = "test_limit"
-path = "tests/test_limit.rs"
-
-[[test]]
-name = "test_reader"
-path = "tests/test_reader.rs"
-
-[[test]]
-name = "test_serde"
-path = "tests/test_serde.rs"
-
-[[test]]
-name = "test_take"
-path = "tests/test_take.rs"
-
-[[bench]]
-name = "buf"
-path = "benches/buf.rs"
-
-[[bench]]
-name = "bytes"
-path = "benches/bytes.rs"
-
-[[bench]]
-name = "bytes_mut"
-path = "benches/bytes_mut.rs"
 
 [dependencies.extra-platforms]
 version = "1.3"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.65"
 name = "once_cell"
@@ -23,10 +27,6 @@ exclude = [
     "rustfmt.toml",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Single assignment cells and lazy values."
 documentation = "https://docs.rs/once_cell"
 readme = "README.md"
@@ -62,40 +62,6 @@ unstable = []
 [lib]
 name = "once_cell"
 path = "src/lib.rs"
-
-[[example]]
-name = "bench"
-path = "examples/bench.rs"
-required-features = ["std"]
-
-[[example]]
-name = "bench_acquire"
-path = "examples/bench_acquire.rs"
-required-features = ["std"]
-
-[[example]]
-name = "lazy_static"
-path = "examples/lazy_static.rs"
-required-features = ["std"]
-
-[[example]]
-name = "reentrant_init_deadlocks"
-path = "examples/reentrant_init_deadlocks.rs"
-required-features = ["std"]
-
-[[example]]
-name = "regex"
-path = "examples/regex.rs"
-required-features = ["std"]
-
-[[example]]
-name = "test_synchronization"
-path = "examples/test_synchronization.rs"
-required-features = ["std"]
-
-[[test]]
-name = "it"
-path = "tests/it/main.rs"
 
 [dependencies.critical-section]
 version = "1.1.3"

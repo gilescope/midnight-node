@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.79.0"
 name = "jam-codec-derive"
@@ -17,10 +21,6 @@ version = "0.1.1"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Serialization and deserialization derive macro for JAM Codec"
 readme = false
 license = "Apache-2.0"

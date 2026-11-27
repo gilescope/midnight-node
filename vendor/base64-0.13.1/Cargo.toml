@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "base64"
 version = "0.13.1"
@@ -33,10 +37,6 @@ repository = "https://github.com/marshallpierce/rust-base64"
 
 [profile.bench]
 debug = true
-
-[[bench]]
-name = "benchmarks"
-harness = false
 
 [dev-dependencies.criterion]
 version = "=0.3.2"

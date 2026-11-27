@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
 edition = "2021"
 name = "orchestra-proc-macro"
 version = "0.4.1"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
 autotests = false
-autobenches = false
 description = "Generate the actor pattern connectivity graph from a single annotated struct definition - proc-macro"
 readme = "README.md"
 license = "MIT OR Apache-2.0"

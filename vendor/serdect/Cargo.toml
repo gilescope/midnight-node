@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "serdect"
@@ -17,10 +21,6 @@ version = "0.4.3"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Constant-time serde serializer/deserializer helpers for data that potentially
 contains secrets (e.g. cryptographic keys)
@@ -61,26 +61,6 @@ derive = ["serde/derive"]
 [lib]
 name = "serdect"
 path = "src/lib.rs"
-
-[[test]]
-name = "cbor"
-path = "tests/cbor.rs"
-
-[[test]]
-name = "messagepack"
-path = "tests/messagepack.rs"
-
-[[test]]
-name = "serde-json-core"
-path = "tests/serde-json-core.rs"
-
-[[test]]
-name = "serde_json"
-path = "tests/serde_json.rs"
-
-[[test]]
-name = "toml"
-path = "tests/toml.rs"
 
 [dependencies.base16ct]
 version = "1"

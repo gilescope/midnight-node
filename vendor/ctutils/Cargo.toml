@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.87"
 name = "ctutils"
@@ -18,10 +22,6 @@ authors = ["RustCrypto Developers"]
 build = false
 exclude = ["checkct"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Constant-time utility library with selection and equality testing support targeting cryptographic
 applications. Supports `const fn` where appropriate. Built on the `cmov` crate which provides
@@ -51,14 +51,6 @@ subtle = ["dep:subtle"]
 [lib]
 name = "ctutils"
 path = "src/lib.rs"
-
-[[test]]
-name = "primitives"
-path = "tests/primitives.rs"
-
-[[test]]
-name = "proptests"
-path = "tests/proptests.rs"
 
 [dependencies.cmov]
 version = "0.5.4"

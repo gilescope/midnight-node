@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "hex"
 version = "0.4.3"
@@ -26,9 +30,6 @@ repository = "https://github.com/KokaKiwi/rust-hex"
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
 
-[[bench]]
-name = "hex"
-harness = false
 [dependencies.serde]
 version = "1.0"
 optional = true

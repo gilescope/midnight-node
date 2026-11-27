@@ -10,6 +10,9 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
 edition = "2021"
 rust-version = "1.88"
 name = "hickory-proto"
@@ -17,10 +20,7 @@ version = "0.26.3"
 authors = ["The contributors to Hickory DNS"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
 autotests = false
-autobenches = false
 description = """
 hickory-proto is a safe and secure low-level DNS library. This is the foundational DNS protocol
 library used by the other higher-level Hickory DNS crates.
@@ -114,18 +114,6 @@ path = "src/lib.rs"
 [[test]]
 name = "integration"
 path = "tests/integration/main.rs"
-
-[[bench]]
-name = "lib"
-path = "benches/lib.rs"
-
-[[bench]]
-name = "lower_name_benches"
-path = "benches/lower_name_benches.rs"
-
-[[bench]]
-name = "name_benches"
-path = "benches/name_benches.rs"
 
 [dependencies.aws-lc-rs]
 version = "1.12.3"

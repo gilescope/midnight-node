@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.86"
 name = "icu_locale_core"
@@ -28,10 +32,6 @@ include = [
     "build.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "API for managing Unicode Language and Locale Identifiers"
 homepage = "https://icu4x.unicode.org"
 readme = "README.md"
@@ -79,34 +79,6 @@ zerovec = [
 name = "icu_locale_core"
 path = "src/lib.rs"
 bench = false
-
-[[test]]
-name = "langid"
-path = "tests/langid.rs"
-
-[[test]]
-name = "locale"
-path = "tests/locale.rs"
-
-[[bench]]
-name = "iai_langid"
-path = "benches/iai_langid.rs"
-harness = false
-
-[[bench]]
-name = "langid"
-path = "benches/langid.rs"
-harness = false
-
-[[bench]]
-name = "locale"
-path = "benches/locale.rs"
-harness = false
-
-[[bench]]
-name = "subtags"
-path = "benches/subtags.rs"
-harness = false
 
 [dependencies.databake]
 version = "0.2.0"

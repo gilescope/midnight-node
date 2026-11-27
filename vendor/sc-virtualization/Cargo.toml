@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-virtualization"
 version = "0.1.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Host-side PolkaVM backend driving the sp-virtualization host functions"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -33,10 +33,6 @@ targets = ["x86_64-unknown-linux-gnu"]
 name = "sc_virtualization"
 path = "src/lib.rs"
 
-[[test]]
-name = "host_tests"
-path = "tests/host_tests.rs"
-
 [dependencies.log]
 version = "0.4.22"
 default-features = false
@@ -46,19 +42,19 @@ version = "0.35.0"
 default-features = false
 
 [dependencies.sp-virtualization]
-path = "../../primitives/virtualization"
+path = "../sp-virtualization"
 default-features = true
 
 [dev-dependencies.sp-io]
-path = "../../primitives/io"
+path = "../sp-io"
 default-features = true
 
 [dev-dependencies.sp-storage]
-path = "../../primitives/storage"
+path = "../sp-storage"
 default-features = true
 
 [dev-dependencies.sp-tracing]
-path = "../../primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [dev-dependencies.sp-virtualization-test-fixture]

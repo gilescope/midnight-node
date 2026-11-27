@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "rpds"
@@ -25,10 +29,6 @@ include = [
     "/release-notes.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Persistent data structures with structural sharing"
 homepage = "https://github.com/orium/rpds"
 documentation = "https://docs.rs/rpds"
@@ -64,81 +64,6 @@ std = []
 name = "rpds"
 path = "src/lib.rs"
 bench = false
-
-[[bench]]
-name = "rpds_hash_trie_map"
-path = "benches/rpds_hash_trie_map.rs"
-harness = false
-
-[[bench]]
-name = "rpds_hash_trie_map_sync"
-path = "benches/rpds_hash_trie_map_sync.rs"
-harness = false
-
-[[bench]]
-name = "rpds_list"
-path = "benches/rpds_list.rs"
-harness = false
-
-[[bench]]
-name = "rpds_list_sync"
-path = "benches/rpds_list_sync.rs"
-harness = false
-
-[[bench]]
-name = "rpds_queue"
-path = "benches/rpds_queue.rs"
-harness = false
-
-[[bench]]
-name = "rpds_queue_sync"
-path = "benches/rpds_queue_sync.rs"
-harness = false
-
-[[bench]]
-name = "rpds_red_black_tree_map"
-path = "benches/rpds_red_black_tree_map.rs"
-harness = false
-
-[[bench]]
-name = "rpds_red_black_tree_map_sync"
-path = "benches/rpds_red_black_tree_map_sync.rs"
-harness = false
-
-[[bench]]
-name = "rpds_vector"
-path = "benches/rpds_vector.rs"
-harness = false
-
-[[bench]]
-name = "rpds_vector_sync"
-path = "benches/rpds_vector_sync.rs"
-harness = false
-
-[[bench]]
-name = "std_btree_map"
-path = "benches/std_btree_map.rs"
-harness = false
-
-[[bench]]
-name = "std_hash_map"
-path = "benches/std_hash_map.rs"
-harness = false
-
-[[bench]]
-name = "std_linked_list"
-path = "benches/std_linked_list.rs"
-harness = false
-
-[[bench]]
-name = "std_vec"
-path = "benches/std_vec.rs"
-harness = false
-
-[[bench]]
-name = "std_vec_deque"
-path = "benches/std_vec_deque.rs"
-harness = false
 
 [dependencies.archery]
 version = "1.2.2"

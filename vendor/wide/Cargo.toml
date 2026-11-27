@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.61"
 name = "wide"
@@ -17,10 +21,6 @@ version = "0.7.33"
 authors = ["Lokathor <zefria@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A crate to help you go wide."
 readme = "README.md"
 keywords = [
@@ -43,10 +43,6 @@ std = []
 [lib]
 name = "wide"
 path = "src/lib.rs"
-
-[[test]]
-name = "all_tests"
-path = "tests/all_tests/main.rs"
 
 [dependencies.bytemuck]
 version = "1"

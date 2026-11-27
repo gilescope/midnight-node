@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.85.0"
 name = "bincode_derive"
@@ -20,10 +24,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Implementation of #[derive(Encode, Decode)] for bincode"
 documentation = "https://docs.rs/bincode_derive"
 readme = "readme.md"

@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "crypto-mac"
 version = "0.7.0"
 authors = ["RustCrypto Developers"]

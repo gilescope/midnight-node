@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.60"
 name = "event-listener"
@@ -21,10 +25,6 @@ authors = [
 build = false
 exclude = ["/.*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Notify async tasks or threads"
 readme = "README.md"
 keywords = [
@@ -62,23 +62,6 @@ std = [
 name = "event_listener"
 path = "src/lib.rs"
 bench = false
-
-[[example]]
-name = "mutex"
-path = "examples/mutex.rs"
-
-[[test]]
-name = "loom"
-path = "tests/loom.rs"
-
-[[test]]
-name = "notify"
-path = "tests/notify.rs"
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
 
 [dependencies.concurrent-queue]
 version = "2.4.0"

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "frame-election-provider-support"
 version = "49.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "election provider supporting traits"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -70,11 +70,11 @@ path = "solution-type"
 default-features = true
 
 [dependencies.frame-support]
-path = "../support"
+path = "../frame-support"
 default-features = false
 
 [dependencies.frame-system]
-path = "../system"
+path = "../frame-system"
 default-features = false
 
 [dependencies.scale-info]
@@ -83,23 +83,23 @@ features = ["derive"]
 default-features = false
 
 [dependencies.sp-arithmetic]
-path = "../../primitives/arithmetic"
+path = "../sp-arithmetic"
 default-features = false
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.sp-npos-elections]
-path = "../../primitives/npos-elections"
+path = "../sp-npos-elections"
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 default-features = false
 
 [dependencies.sp-std]
-path = "../../primitives/std"
+path = "../sp-std"
 default-features = false
 
 [dev-dependencies.rand]
@@ -108,11 +108,11 @@ features = ["small_rng"]
 default-features = true
 
 [dev-dependencies.sp-io]
-path = "../../primitives/io"
+path = "../sp-io"
 default-features = true
 
 [dev-dependencies.sp-npos-elections]
-path = "../../primitives/npos-elections"
+path = "../sp-npos-elections"
 default-features = true
 
 [lints.clippy.all]

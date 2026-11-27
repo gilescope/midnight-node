@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.66"
 name = "signal-hook"
@@ -31,10 +35,6 @@ include = [
     "examples/**/*.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Unix signal handling"
 documentation = "https://docs.rs/signal-hook"
 readme = "README.md"
@@ -73,22 +73,6 @@ iterator = ["channel"]
 [lib]
 name = "signal_hook"
 path = "src/lib.rs"
-
-[[example]]
-name = "print"
-path = "examples/print.rs"
-
-[[test]]
-name = "default"
-path = "tests/default.rs"
-
-[[test]]
-name = "iterator"
-path = "tests/iterator.rs"
-
-[[test]]
-name = "shutdown"
-path = "tests/shutdown.rs"
 
 [dependencies.libc]
 version = "^0.2"

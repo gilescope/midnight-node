@@ -10,6 +10,9 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71.0"
 name = "aws-lc-rs"
@@ -26,10 +29,7 @@ exclude = [
     "*.bin",
 ]
 autolib = false
-autobins = false
-autoexamples = false
 autotests = false
-autobenches = false
 description = "aws-lc-rs is a cryptographic library using AWS-LC for its cryptographic operations. This library strives to be API-compatible with the popular Rust library named ring."
 homepage = "https://github.com/aws/aws-lc-rs"
 documentation = "https://docs.rs/crate/aws-lc-rs"
@@ -94,14 +94,6 @@ unstable = ["aws-lc-sys?/unstable"]
 [lib]
 name = "aws_lc_rs"
 path = "src/lib.rs"
-
-[[example]]
-name = "cipher"
-path = "examples/cipher.rs"
-
-[[example]]
-name = "digest"
-path = "examples/digest.rs"
 
 [dependencies.aws-lc-fips-sys]
 version = "0.14.2"

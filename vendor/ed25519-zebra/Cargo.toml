@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.85.0"
 name = "ed25519-zebra"
@@ -29,10 +33,6 @@ include = [
     "/benches",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Zcash-flavored Ed25519 for use in Zebra."
 readme = "README.md"
 license = "MIT OR Apache-2.0"
@@ -78,35 +78,6 @@ std = [
 [lib]
 name = "ed25519_zebra"
 path = "src/lib.rs"
-
-[[test]]
-name = "batch"
-path = "tests/batch.rs"
-
-[[test]]
-name = "decoding"
-path = "tests/decoding.rs"
-
-[[test]]
-name = "encoding"
-path = "tests/encoding.rs"
-
-[[test]]
-name = "rfc8032"
-path = "tests/rfc8032.rs"
-
-[[test]]
-name = "small_order"
-path = "tests/small_order.rs"
-
-[[test]]
-name = "unit_tests"
-path = "tests/unit_tests.rs"
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
 
 [dependencies.curve25519-dalek]
 version = ">= 4.0, < 4.2"

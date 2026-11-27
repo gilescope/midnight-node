@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71"
 name = "wasm-bindgen-shared"
@@ -23,10 +27,6 @@ include = [
     "/src",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Shared support between wasm-bindgen and wasm-bindgen cli, an internal
 dependency.

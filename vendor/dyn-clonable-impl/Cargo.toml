@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "dyn-clonable-impl"
 version = "0.9.2"
 authors = ["Jacob Brown <kardeiz@gmail.com>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Attribute wrapper for dyn-clone"
 readme = "README.md"
 license = "MIT"

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "pallet-beefy"
 version = "51.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "BEEFY FRAME pallet"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -74,11 +74,11 @@ default-features = false
 package = "parity-scale-codec"
 
 [dependencies.frame-support]
-path = "../support"
+path = "../frame-support"
 default-features = false
 
 [dependencies.frame-system]
-path = "../system"
+path = "../frame-system"
 default-features = false
 
 [dependencies.log]
@@ -86,11 +86,11 @@ version = "0.4.22"
 default-features = false
 
 [dependencies.pallet-authorship]
-path = "../authorship"
+path = "../pallet-authorship"
 default-features = false
 
 [dependencies.pallet-session]
-path = "../session"
+path = "../pallet-session"
 default-features = false
 
 [dependencies.scale-info]
@@ -107,30 +107,30 @@ optional = true
 default-features = true
 
 [dependencies.sp-consensus-beefy]
-path = "../../primitives/consensus/beefy"
+path = "../sp-consensus-beefy"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-session]
-path = "../../primitives/session"
+path = "../sp-session"
 default-features = false
 
 [dependencies.sp-staking]
-path = "../../primitives/staking"
+path = "../sp-staking"
 features = ["serde"]
 default-features = false
 
 [dev-dependencies.frame-election-provider-support]
-path = "../election-provider-support"
+path = "../frame-election-provider-support"
 default-features = true
 
 [dev-dependencies.pallet-balances]
-path = "../balances"
+path = "../pallet-balances"
 default-features = true
 
 [dev-dependencies.pallet-offences]
@@ -138,7 +138,7 @@ path = "../offences"
 default-features = true
 
 [dev-dependencies.pallet-staking]
-path = "../staking"
+path = "../pallet-staking"
 default-features = true
 
 [dev-dependencies.pallet-staking-reward-curve]
@@ -146,27 +146,27 @@ path = "../staking/reward-curve"
 default-features = true
 
 [dev-dependencies.pallet-timestamp]
-path = "../timestamp"
+path = "../pallet-timestamp"
 default-features = true
 
 [dev-dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dev-dependencies.sp-io]
-path = "../../primitives/io"
+path = "../sp-io"
 default-features = true
 
 [dev-dependencies.sp-staking]
-path = "../../primitives/staking"
+path = "../sp-staking"
 default-features = true
 
 [dev-dependencies.sp-state-machine]
-path = "../../primitives/state-machine"
+path = "../sp-state-machine"
 default-features = false
 
 [dev-dependencies.sp-tracing]
-path = "../../primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [lints.clippy.all]

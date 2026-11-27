@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "staging-xcm-builder"
 version = "30.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Tools & types for building with XCM and its executor."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -71,10 +71,6 @@ std = [
 name = "staging_xcm_builder"
 path = "src/lib.rs"
 
-[[test]]
-name = "scenarios"
-path = "tests/scenarios.rs"
-
 [dependencies.codec]
 version = "3.7.5"
 features = ["derive"]
@@ -86,30 +82,30 @@ version = "1.1.4"
 default-features = false
 
 [dependencies.frame-support]
-path = "../../../substrate/frame/support"
+path = "../frame-support"
 default-features = false
 
 [dependencies.frame-system]
-path = "../../../substrate/frame/system"
+path = "../frame-system"
 default-features = false
 
 [dependencies.impl-trait-for-tuples]
 version = "0.2.2"
 
 [dependencies.pallet-accumulate-and-forward]
-path = "../../../substrate/frame/accumulate-and-forward"
+path = "../pallet-accumulate-and-forward"
 default-features = false
 
 [dependencies.pallet-asset-conversion]
-path = "../../../substrate/frame/asset-conversion"
+path = "../pallet-asset-conversion"
 default-features = false
 
 [dependencies.pallet-transaction-payment]
-path = "../../../substrate/frame/transaction-payment"
+path = "../pallet-transaction-payment"
 default-features = false
 
 [dependencies.polkadot-parachain-primitives]
-path = "../../parachain"
+path = "../polkadot-parachain-primitives"
 default-features = false
 
 [dependencies.scale-info]
@@ -118,23 +114,23 @@ features = ["derive"]
 default-features = false
 
 [dependencies.sp-arithmetic]
-path = "../../../substrate/primitives/arithmetic"
+path = "../sp-arithmetic"
 default-features = false
 
 [dependencies.sp-core]
-path = "../../../substrate/primitives/core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.sp-io]
-path = "../../../substrate/primitives/io"
+path = "../sp-io"
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../../../substrate/primitives/runtime"
+path = "../sp-runtime"
 default-features = false
 
 [dependencies.sp-weights]
-path = "../../../substrate/primitives/weights"
+path = "../sp-weights"
 default-features = false
 
 [dependencies.tracing]
@@ -142,12 +138,12 @@ version = "0.1.37"
 default-features = false
 
 [dependencies.xcm]
-path = ".."
+path = "../staging-xcm"
 default-features = false
 package = "staging-xcm"
 
 [dependencies.xcm-executor]
-path = "../xcm-executor"
+path = "../staging-xcm-executor"
 default-features = false
 package = "staging-xcm-executor"
 
@@ -156,7 +152,7 @@ path = "../../../substrate/frame/assets"
 default-features = true
 
 [dev-dependencies.pallet-balances]
-path = "../../../substrate/frame/balances"
+path = "../pallet-balances"
 default-features = true
 
 [dev-dependencies.pallet-salary]
@@ -168,11 +164,11 @@ path = "../pallet-xcm"
 default-features = true
 
 [dev-dependencies.polkadot-primitives]
-path = "../../primitives"
+path = "../polkadot-primitives"
 default-features = true
 
 [dev-dependencies.polkadot-runtime-parachains]
-path = "../../runtime/parachains"
+path = "../polkadot-runtime-parachains"
 default-features = true
 
 [dev-dependencies.polkadot-test-runtime]
@@ -189,7 +185,7 @@ features = [
 default-features = false
 
 [dev-dependencies.sp-tracing]
-path = "../../../substrate/primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [dev-dependencies.xcm-simulator]

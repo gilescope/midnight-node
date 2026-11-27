@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.47.0"
 name = "unicode-bidi"
@@ -23,10 +27,6 @@ exclude = [
     "tests/**",
     "tools/**",
 ]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Implementation of the Unicode Bidirectional Algorithm"
 documentation = "https://docs.rs/unicode-bidi/"
 readme = "README.md"

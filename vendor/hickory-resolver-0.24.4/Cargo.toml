@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71.1"
 name = "hickory-resolver"
@@ -17,10 +21,6 @@ version = "0.24.4"
 authors = ["The contributors to Hickory DNS"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Hickory DNS is a safe and secure DNS library. This Resolver library  uses the Client library to perform all DNS queries. The Resolver is intended to be a high-level library for any DNS record resolution see Resolver and AsyncResolver for supported resolution types. The Client can be used for other queries.
 """
@@ -53,35 +53,6 @@ targets = [
 [lib]
 name = "hickory_resolver"
 path = "src/lib.rs"
-
-[[example]]
-name = "custom_provider"
-path = "examples/custom_provider.rs"
-required-features = ["tokio-runtime"]
-
-[[example]]
-name = "flush_cache"
-path = "examples/flush_cache.rs"
-required-features = [
-    "tokio-runtime",
-    "system-config",
-]
-
-[[example]]
-name = "global_resolver"
-path = "examples/global_resolver.rs"
-required-features = [
-    "tokio-runtime",
-    "system-config",
-]
-
-[[example]]
-name = "multithreaded_runtime"
-path = "examples/multithreaded_runtime.rs"
-required-features = [
-    "tokio-runtime",
-    "system-config",
-]
 
 [dependencies.backtrace]
 version = "0.3.50"

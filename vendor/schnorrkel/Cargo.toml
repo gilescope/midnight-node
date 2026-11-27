@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "schnorrkel"
 version = "0.11.5"
@@ -20,10 +24,6 @@ exclude = [
     "res/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Schnorr VRF, signatures, etc. using the Ristretto group"
 documentation = "https://docs.rs/schnorrkel"
 readme = "README.md"
@@ -77,11 +77,6 @@ std = [
 [lib]
 name = "schnorrkel"
 path = "src/lib.rs"
-
-[[bench]]
-name = "schnorr_benchmarks"
-path = "benches/schnorr_benchmarks.rs"
-harness = false
 
 [dependencies.aead]
 version = "0.5.2"

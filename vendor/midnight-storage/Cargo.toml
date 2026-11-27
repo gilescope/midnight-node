@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "midnight-storage"
 version = "3.0.0"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Provides data structures and storage primitives for Midnight's ledger."
 readme = false
 license = "Apache-2.0"
@@ -56,53 +56,6 @@ test-utilities = ["storage-core/test-utilities"]
 [lib]
 name = "midnight_storage"
 path = "src/lib.rs"
-
-[[bin]]
-name = "stress"
-path = "bin/stress.rs"
-required-features = ["stress-test"]
-
-[[example]]
-name = "arena-transactions"
-path = "examples/arena-transactions.rs"
-test = true
-doc = true
-
-[[example]]
-name = "state-translation"
-path = "examples/state-translation.rs"
-test = true
-doc = true
-required-features = [
-    "state-translation",
-    "parity-db",
-]
-
-[[test]]
-name = "deep_graph_recursion"
-path = "tests/deep_graph_recursion.rs"
-
-[[test]]
-name = "deserialize"
-path = "tests/deserialize.rs"
-
-[[test]]
-name = "shared_structure_decode"
-path = "tests/shared_structure_decode.rs"
-
-[[test]]
-name = "sp_children"
-path = "tests/sp_children.rs"
-
-[[test]]
-name = "storable_clash"
-path = "tests/storable_clash.rs"
-
-[[bench]]
-name = "benchmarking"
-path = "benches/benchmarking.rs"
-harness = false
-required-features = ["bench"]
 
 [dependencies.base-crypto]
 version = "1.1.1"

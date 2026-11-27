@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.63"
 name = "stacker"
@@ -20,10 +24,6 @@ authors = [
 ]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 A stack growth library useful when implementing deeply recursive algorithms that
 may accidentally blow the stack.
@@ -39,14 +39,6 @@ name = "stacker"
 path = "src/lib.rs"
 test = false
 doctest = false
-
-[[test]]
-name = "simple"
-path = "tests/simple.rs"
-
-[[test]]
-name = "smoke"
-path = "tests/smoke.rs"
 
 [dependencies.cfg-if]
 version = "1.0.0"

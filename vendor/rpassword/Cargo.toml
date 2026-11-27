@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "rpassword"
@@ -18,10 +22,6 @@ authors = ["Conrad Kleinespel <conradk@conradk.com>"]
 build = false
 exclude = ["rpassword.png"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Read passwords in console applications."
 homepage = "https://github.com/conradkleinespel/rpassword"
 documentation = "https://docs.rs/rpassword/"
@@ -39,30 +39,6 @@ repository = "https://github.com/conradkleinespel/rpassword"
 [lib]
 name = "rpassword"
 path = "src/lib.rs"
-
-[[example]]
-name = "discard_output"
-path = "examples/discard_output.rs"
-
-[[example]]
-name = "prompt_password"
-path = "examples/prompt_password.rs"
-
-[[example]]
-name = "prompt_password_with_config"
-path = "examples/prompt_password_with_config.rs"
-
-[[example]]
-name = "read_password"
-path = "examples/read_password.rs"
-
-[[example]]
-name = "read_password_with_config"
-path = "examples/read_password_with_config.rs"
-
-[[test]]
-name = "no-terminal"
-path = "tests/no-terminal.rs"
 
 [dependencies.rtoolbox]
 version = "0.0"

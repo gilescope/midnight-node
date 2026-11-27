@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.74"
 name = "hostname"
 version = "0.4.2"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Cross-platform system's host name functions"
 readme = "README.md"
 keywords = [
@@ -48,18 +48,6 @@ set = []
 [lib]
 name = "hostname"
 path = "src/lib.rs"
-
-[[example]]
-name = "hostname"
-path = "examples/hostname.rs"
-
-[[test]]
-name = "codegen"
-path = "tests/codegen.rs"
-
-[[test]]
-name = "version"
-path = "tests/version.rs"
 
 [dependencies.cfg-if]
 version = "1"

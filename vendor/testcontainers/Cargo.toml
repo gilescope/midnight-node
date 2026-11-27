@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.88"
 name = "testcontainers"
@@ -21,10 +25,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A library for integration-testing against docker containers from within Rust."
 readme = "README.md"
 keywords = [
@@ -73,22 +73,6 @@ watchdog = [
 [lib]
 name = "testcontainers"
 path = "src/lib.rs"
-
-[[test]]
-name = "async_runner"
-path = "tests/async_runner.rs"
-
-[[test]]
-name = "dual_stack_host_ports"
-path = "tests/dual_stack_host_ports.rs"
-
-[[test]]
-name = "host_port_exposure"
-path = "tests/host_port_exposure.rs"
-
-[[test]]
-name = "sync_runner"
-path = "tests/sync_runner.rs"
 
 [dependencies.astral-tokio-tar]
 version = "0.6.1"

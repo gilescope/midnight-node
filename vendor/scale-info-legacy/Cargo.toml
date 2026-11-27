@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "scale-info-legacy"
 version = "0.4.2"
@@ -22,10 +26,6 @@ include = [
     "LICENSE",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Create type information that can be used to decode historic data from Substrate based chains"
 homepage = "https://www.parity.io/"
 documentation = "https://docs.rs/scale-info-legacy"

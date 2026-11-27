@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.74"
 name = "termtree"
@@ -25,10 +29,6 @@ include = [
     "benches/**/*",
     "examples/**/*",
 ]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Visualize tree-like data on the command-line"
 homepage = "https://github.com/rust-cli/termtree"
 documentation = "https://docs.rs/termtree"
@@ -90,14 +90,6 @@ search = "<!-- next-url -->"
 [lib]
 name = "termtree"
 path = "src/lib.rs"
-
-[[example]]
-name = "pretty-test"
-path = "examples/pretty-test.rs"
-
-[[example]]
-name = "tree"
-path = "examples/tree.rs"
 
 [dependencies]
 

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "cranelift-assembler-x64"
 version = "0.123.19"
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A Cranelift-specific x64 assembler"
 readme = "README.md"
 license = "Apache-2.0 WITH LLVM-exception"
@@ -34,10 +34,6 @@ fuzz = [
 [lib]
 name = "cranelift_assembler_x64"
 path = "src/lib.rs"
-
-[[bin]]
-name = "cranelift-assembler-x64"
-path = "src/main.rs"
 
 [dependencies.arbitrary]
 version = "1.4.0"

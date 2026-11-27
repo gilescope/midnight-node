@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.64"
 name = "webpki-root-certs"
 version = "1.0.6"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Mozilla trusted certificate authorities in self-signed X.509 format for use with crates other than webpki"
 homepage = "https://github.com/rustls/webpki-roots"
 readme = "README.md"
@@ -29,14 +29,6 @@ repository = "https://github.com/rustls/webpki-roots"
 [lib]
 name = "webpki_root_certs"
 path = "src/lib.rs"
-
-[[test]]
-name = "codegen"
-path = "tests/codegen.rs"
-
-[[test]]
-name = "smoketest"
-path = "tests/smoketest.rs"
 
 [dependencies.pki-types]
 version = "1.8"

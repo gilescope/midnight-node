@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.81"
 name = "multihash-derive"
 version = "0.9.3"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Proc macro for deriving custom multihash tables."
 readme = false
 license = "MIT"
@@ -32,10 +32,6 @@ std = ["multihash/std"]
 [lib]
 name = "multihash_derive"
 path = "src/lib.rs"
-
-[[test]]
-name = "multihash"
-path = "tests/multihash.rs"
 
 [dependencies.multihash]
 version = "0.19.2"

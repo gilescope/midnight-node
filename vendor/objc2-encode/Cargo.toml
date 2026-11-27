@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71"
 name = "objc2-encode"
@@ -17,10 +21,6 @@ version = "4.1.0"
 authors = ["Mads Marquart <mads@marquart.dk>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Objective-C type-encoding representation and parsing"
 readme = "README.md"
 keywords = [

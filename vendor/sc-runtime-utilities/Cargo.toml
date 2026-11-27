@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-runtime-utilities"
 version = "0.11.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate client utilities for frame runtime functions calls."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sc-metadata"
@@ -40,45 +40,45 @@ default-features = true
 package = "parity-scale-codec"
 
 [dependencies.sc-executor]
-path = "../executor"
+path = "../sc-executor"
 default-features = true
 
 [dependencies.sc-executor-common]
-path = "../executor/common"
+path = "../sc-executor-common"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-crypto-hashing]
-path = "../../primitives/crypto/hashing"
+path = "../sp-crypto-hashing"
 default-features = true
 
 [dependencies.sp-state-machine]
-path = "../../primitives/state-machine"
+path = "../sp-state-machine"
 default-features = true
 
 [dependencies.sp-wasm-interface]
-path = "../../primitives/wasm-interface"
+path = "../sp-wasm-interface"
 default-features = true
 
 [dependencies.thiserror]
 version = "1.0.64"
 
 [dev-dependencies.cumulus-primitives-proof-size-hostfunction]
-path = "../../../cumulus/primitives/proof-size-hostfunction"
+path = "../cumulus-primitives-proof-size-hostfunction"
 default-features = true
 
 [dev-dependencies.cumulus-test-runtime]
 path = "../../../cumulus/test/runtime"
 
 [dev-dependencies.sp-io]
-path = "../../primitives/io"
+path = "../sp-io"
 default-features = true
 
 [dev-dependencies.sp-version]
-path = "../../primitives/version"
+path = "../sp-version"
 default-features = true
 
 [dev-dependencies.subxt]

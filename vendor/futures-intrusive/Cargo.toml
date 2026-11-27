@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "futures-intrusive"
 version = "0.5.0"
@@ -23,26 +27,6 @@ repository = "https://github.com/Matthias247/futures-intrusive"
 
 [lib]
 name = "futures_intrusive"
-
-[[example]]
-name = "cancellation"
-required-features = ["std"]
-
-[[example]]
-name = "philosophers"
-required-features = ["std"]
-
-[[bench]]
-name = "mpmc_channel"
-harness = false
-
-[[bench]]
-name = "mutex"
-harness = false
-
-[[bench]]
-name = "semaphore"
-harness = false
 
 [dependencies.futures-core]
 version = "^0.3"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.64"
 name = "hyper-util"
@@ -17,10 +21,6 @@ version = "0.1.20"
 authors = ["Sean McArthur <sean@seanmonstar.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "hyper utilities"
 homepage = "https://hyper.rs"
 documentation = "https://docs.rs/hyper-util"
@@ -115,41 +115,6 @@ tracing = ["dep:tracing"]
 [lib]
 name = "hyper_util"
 path = "src/lib.rs"
-
-[[example]]
-name = "client"
-path = "examples/client.rs"
-required-features = [
-    "client-legacy",
-    "http1",
-    "tokio",
-]
-
-[[example]]
-name = "server"
-path = "examples/server.rs"
-required-features = [
-    "server",
-    "http1",
-    "tokio",
-]
-
-[[example]]
-name = "server_graceful"
-path = "examples/server_graceful.rs"
-required-features = [
-    "tokio",
-    "server-graceful",
-    "server-auto",
-]
-
-[[test]]
-name = "legacy_client"
-path = "tests/legacy_client.rs"
-
-[[test]]
-name = "proxy"
-path = "tests/proxy.rs"
 
 [dependencies.base64]
 version = "0.22"

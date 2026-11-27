@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "lru-cache"
 version = "0.1.2"
 authors = ["Stepan Koltsov <stepan.koltsov@gmail.com>"]

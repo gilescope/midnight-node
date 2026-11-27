@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "tracing-gum"
 version = "27.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Stick logs together with the TraceID as provided by tempo"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -39,7 +39,7 @@ default-features = true
 package = "tracing-gum-proc-macro"
 
 [dependencies.polkadot-primitives]
-path = "../../primitives"
+path = "../polkadot-primitives"
 features = ["std"]
 default-features = true
 

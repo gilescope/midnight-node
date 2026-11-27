@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.88"
 name = "hickory-resolver"
@@ -17,10 +21,6 @@ version = "0.26.3"
 authors = ["The contributors to Hickory DNS"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 hickory-resolver is a safe and secure DNS stub resolver library intended to be a high-level library
 for DNS record resolution.
@@ -151,48 +151,6 @@ webpki-roots = [
 [lib]
 name = "hickory_resolver"
 path = "src/lib.rs"
-
-[[example]]
-name = "custom_provider"
-path = "examples/custom_provider.rs"
-required-features = ["tokio"]
-
-[[example]]
-name = "flush_cache"
-path = "examples/flush_cache.rs"
-required-features = [
-    "tokio",
-    "system-config",
-]
-
-[[example]]
-name = "global_resolver"
-path = "examples/global_resolver.rs"
-required-features = [
-    "tokio",
-    "system-config",
-]
-
-[[example]]
-name = "multithreaded_runtime"
-path = "examples/multithreaded_runtime.rs"
-required-features = [
-    "tokio",
-    "system-config",
-]
-
-[[test]]
-name = "tests"
-path = "tests/tests.rs"
-
-[[bench]]
-name = "recursor"
-path = "benches/recursor.rs"
-harness = false
-required-features = [
-    "recursor",
-    "tokio",
-]
 
 [dependencies.async-recursion]
 version = "1.0.0"

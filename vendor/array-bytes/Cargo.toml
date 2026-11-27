@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "array-bytes"
 version = "9.3.0"
 authors = ["Xavier Lau <x@acg.box>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A collection of Array/Bytes/Hex utilities with full No-STD compatibility."
 homepage = "https://hack.ink/array-bytes"
 readme = "README.md"
@@ -52,11 +52,6 @@ serde = [
 [lib]
 name = "array_bytes"
 path = "src/lib.rs"
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
 
 [dependencies.serde]
 version = "1.0"

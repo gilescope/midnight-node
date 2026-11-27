@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.95"
 name = "sysinfo"
@@ -18,10 +22,6 @@ authors = ["Guillaume Gomez <guillaume1.gomez@gmail.com>"]
 build = false
 exclude = ["/test-unknown"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Library to get system information such as processes, CPUs, disks, components and networks"
 readme = "README.md"
 keywords = [
@@ -152,52 +152,6 @@ user = [
 [lib]
 name = "sysinfo"
 path = "src/lib.rs"
-
-[[example]]
-name = "simple"
-path = "examples/simple.rs"
-doc-scrape-examples = true
-required-features = ["default"]
-
-[[test]]
-name = "components"
-path = "tests/components.rs"
-
-[[test]]
-name = "cpu"
-path = "tests/cpu.rs"
-
-[[test]]
-name = "disk"
-path = "tests/disk.rs"
-
-[[test]]
-name = "extras"
-path = "tests/extras.rs"
-
-[[test]]
-name = "network"
-path = "tests/network.rs"
-
-[[test]]
-name = "process"
-path = "tests/process.rs"
-
-[[test]]
-name = "send_sync"
-path = "tests/send_sync.rs"
-
-[[test]]
-name = "system"
-path = "tests/system.rs"
-
-[[test]]
-name = "users"
-path = "tests/users.rs"
-
-[[bench]]
-name = "basic"
-path = "benches/basic.rs"
 
 [dependencies.memchr]
 version = "2.5"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.86.0"
 name = "cranelift-bitset"
@@ -17,10 +21,6 @@ version = "0.123.19"
 authors = ["The Cranelift Project Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Various bitset stuff for use inside Cranelift"
 documentation = "https://docs.rs/cranelift-bitset"
 readme = false
@@ -38,10 +38,6 @@ enable-serde = [
 [lib]
 name = "cranelift_bitset"
 path = "src/lib.rs"
-
-[[test]]
-name = "bitset"
-path = "tests/bitset.rs"
 
 [dependencies.arbitrary]
 version = "1.4.0"

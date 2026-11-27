@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.73.0"
 name = "libp2p-identity"
 version = "0.2.13"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Data structures and algorithms for identifying peers in libp2p."
 readme = false
 keywords = [
@@ -78,19 +78,6 @@ secp256k1 = [
 [lib]
 name = "libp2p_identity"
 path = "src/lib.rs"
-
-[[test]]
-name = "keypair_api"
-path = "tests/keypair_api.rs"
-
-[[test]]
-name = "serde"
-path = "tests/serde.rs"
-
-[[bench]]
-name = "peer_id"
-path = "benches/peer_id.rs"
-harness = false
 
 [dependencies.asn1_der]
 version = "0.7.6"

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "pallas-applying"
 version = "0.33.0"
 authors = ["Maico Leberle <maico.leberle@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Logic for validating and applying new blocks and txs to the chain state"
 homepage = "https://github.com/MaicoLeberle/pallas"
 readme = "README.md"
@@ -30,26 +30,6 @@ repository = "https://github.com/MaicoLeberle/pallas"
 name = "pallas_applying"
 path = "src/lib.rs"
 doctest = false
-
-[[test]]
-name = "alonzo"
-path = "tests/alonzo.rs"
-
-[[test]]
-name = "babbage"
-path = "tests/babbage.rs"
-
-[[test]]
-name = "byron"
-path = "tests/byron.rs"
-
-[[test]]
-name = "common"
-path = "tests/common.rs"
-
-[[test]]
-name = "shelley_ma"
-path = "tests/shelley_ma.rs"
 
 [dependencies.chrono]
 version = "0.4.39"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.60.0"
 name = "ahash"
@@ -20,10 +24,6 @@ exclude = [
     "/smhasher",
     "/benchmark_tools",
 ]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A non-cryptographic hash function using AES-NI for high performance"
 documentation = "https://docs.rs/ahash"
 readme = "README.md"
@@ -78,28 +78,6 @@ test = true
 doctest = true
 bench = true
 doc = true
-
-[[test]]
-name = "bench"
-path = "tests/bench.rs"
-
-[[test]]
-name = "map_tests"
-path = "tests/map_tests.rs"
-
-[[test]]
-name = "nopanic"
-path = "tests/nopanic.rs"
-
-[[bench]]
-name = "ahash"
-path = "tests/bench.rs"
-harness = false
-
-[[bench]]
-name = "map"
-path = "tests/map_tests.rs"
-harness = false
 
 [dependencies.cfg-if]
 version = "1.0"

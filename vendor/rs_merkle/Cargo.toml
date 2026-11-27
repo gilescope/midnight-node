@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "rs_merkle"
 version = "1.5.0"
@@ -22,10 +26,6 @@ exclude = [
     "/bors.toml",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "The most advanced Merkle Tree library for Rust. Supports creating and verifying proofs, multi-proofs, as well as advanced features, such as tree diffs, transactional changes, and rollbacks"
 documentation = "https://docs.rs/rs_merkle/"
 readme = "README.md"
@@ -51,18 +51,6 @@ std = ["sha2/std"]
 [lib]
 name = "rs_merkle"
 path = "src/lib.rs"
-
-[[test]]
-name = "common"
-path = "tests/common.rs"
-
-[[test]]
-name = "merkle_proof_test"
-path = "tests/merkle_proof_test.rs"
-
-[[test]]
-name = "merkle_tree_test"
-path = "tests/merkle_tree_test.rs"
 
 [dependencies.parity-scale-codec]
 version = "3.7.5"

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.63"
 name = "find-msvc-tools"
 version = "0.1.9"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Find windows-specific tools, read MSVC versions from the registry and from COM interfaces"
 documentation = "https://docs.rs/find-msvc-tools"
 readme = "README.md"

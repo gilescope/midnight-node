@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.60"
 name = "zeroize"
@@ -17,10 +21,6 @@ version = "1.8.2"
 authors = ["The RustCrypto Project Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Securely clear secrets from memory with a simple trait built on
 stable Rust primitives which guarantee memory is zeroed using an
@@ -64,14 +64,6 @@ std = ["alloc"]
 [lib]
 name = "zeroize"
 path = "src/lib.rs"
-
-[[test]]
-name = "zeroize"
-path = "tests/zeroize.rs"
-
-[[test]]
-name = "zeroize_derive"
-path = "tests/zeroize_derive.rs"
 
 [dependencies.serde]
 version = "1.0"

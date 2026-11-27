@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.60"
 name = "secrecy"
 version = "0.10.3"
 authors = ["Tony Arcieri <tony@iqlusion.io>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Wrapper types and traits for secret management which help ensure
 they aren't accidentally copied, logged, or otherwise exposed

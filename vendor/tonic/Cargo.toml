@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.75"
 name = "tonic"
@@ -18,10 +22,6 @@ authors = ["Lucio Franco <luciofranco14@gmail.com>"]
 build = false
 exclude = ["benches-disabled"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 A gRPC over HTTP/2 implementation focused on high performance, interoperability, and flexibility.
 """
@@ -149,11 +149,6 @@ zstd = ["dep:zstd"]
 [lib]
 name = "tonic"
 path = "src/lib.rs"
-
-[[bench]]
-name = "decode"
-path = "benches/decode.rs"
-harness = false
 
 [dependencies.async-trait]
 version = "0.1.13"

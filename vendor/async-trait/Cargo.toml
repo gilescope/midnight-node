@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.56"
 name = "async-trait"
@@ -18,10 +22,6 @@ authors = ["David Tolnay <dtolnay@gmail.com>"]
 build = false
 exclude = ["build.rs"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Type erasure for async trait methods"
 documentation = "https://docs.rs/async-trait"
 readme = "README.md"
@@ -47,14 +47,6 @@ rustdoc-args = [
 name = "async_trait"
 path = "src/lib.rs"
 proc-macro = true
-
-[[test]]
-name = "compiletest"
-path = "tests/compiletest.rs"
-
-[[test]]
-name = "test"
-path = "tests/test.rs"
 
 [dependencies.proc-macro2]
 version = "1.0.74"

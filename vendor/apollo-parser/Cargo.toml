@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "apollo-parser"
 version = "0.8.7"
 authors = ["Irina Shestak <shestak.irina@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Spec-compliant GraphQL parser."
 documentation = "https://docs.rs/apollo-parser"
 readme = "README.md"
@@ -42,28 +42,6 @@ repository = "https://github.com/apollographql/apollo-rs"
 [lib]
 name = "apollo_parser"
 path = "src/lib.rs"
-
-[[example]]
-name = "annotate_snippet"
-path = "examples/annotate_snippet.rs"
-
-[[example]]
-name = "ariadne"
-path = "examples/ariadne.rs"
-
-[[example]]
-name = "unused_vars"
-path = "examples/unused_vars.rs"
-
-[[bench]]
-name = "query"
-path = "benches/query.rs"
-harness = false
-
-[[bench]]
-name = "supergraph"
-path = "benches/supergraph.rs"
-harness = false
 
 [dependencies.memchr]
 version = "2.6.1"

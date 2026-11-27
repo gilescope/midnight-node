@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.75.0"
 name = "libp2p-swarm"
 version = "0.45.1"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "The libp2p swarm"
 readme = false
 keywords = [
@@ -40,24 +40,6 @@ all-features = true
 [lib]
 name = "libp2p_swarm"
 path = "src/lib.rs"
-
-[[test]]
-name = "connection_close"
-path = "tests/connection_close.rs"
-
-[[test]]
-name = "listener"
-path = "tests/listener.rs"
-
-[[test]]
-name = "swarm_derive"
-path = "tests/swarm_derive.rs"
-required-features = ["macros"]
-
-[[bench]]
-name = "connection_handler"
-path = "benches/connection_handler.rs"
-harness = false
 
 [dependencies.either]
 version = "1.11.0"

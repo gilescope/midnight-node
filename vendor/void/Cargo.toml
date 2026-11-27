@@ -1,4 +1,8 @@
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 
 name = "void"
 version = "1.0.2"

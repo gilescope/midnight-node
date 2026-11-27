@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "spki"
@@ -17,10 +21,6 @@ version = "0.8.1"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 X.509 Subject Public Key Info (RFC5280) describing public keys as well as their
 associated AlgorithmIdentifiers (i.e. OIDs)
@@ -71,18 +71,6 @@ std = [
 [lib]
 name = "spki"
 path = "src/lib.rs"
-
-[[test]]
-name = "spki"
-path = "tests/spki.rs"
-
-[[test]]
-name = "traits"
-path = "tests/traits.rs"
-
-[[bench]]
-name = "mod"
-path = "benches/mod.rs"
 
 [dependencies.arbitrary]
 version = "1.4"

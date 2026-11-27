@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.80.0"
 name = "openssl"
@@ -17,10 +21,6 @@ version = "0.10.80"
 authors = ["Steven Fackler <sfackler@gmail.com>"]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "OpenSSL bindings"
 readme = "README.md"
 keywords = [
@@ -51,10 +51,6 @@ vendored = ["ffi/vendored"]
 [lib]
 name = "openssl"
 path = "src/lib.rs"
-
-[[example]]
-name = "mk_certs"
-path = "examples/mk_certs.rs"
 
 [dependencies.bitflags]
 version = "2.2.1"

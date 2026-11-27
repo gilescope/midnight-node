@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "mmr-gadget"
 version = "55.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "MMR Client gadget for substrate"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -43,39 +43,39 @@ version = "0.4.22"
 default-features = true
 
 [dependencies.sc-client-api]
-path = "../api"
+path = "../sc-client-api"
 default-features = true
 
 [dependencies.sc-offchain]
-path = "../offchain"
+path = "../sc-offchain"
 default-features = true
 
 [dependencies.sp-api]
-path = "../../primitives/api"
+path = "../sp-api"
 default-features = true
 
 [dependencies.sp-blockchain]
-path = "../../primitives/blockchain"
+path = "../sp-blockchain"
 default-features = true
 
 [dependencies.sp-consensus]
-path = "../../primitives/consensus/common"
+path = "../sp-consensus"
 default-features = true
 
 [dependencies.sp-consensus-beefy]
-path = "../../primitives/consensus/beefy"
+path = "../sp-consensus-beefy"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-mmr-primitives]
-path = "../../primitives/merkle-mountain-range"
+path = "../sp-mmr-primitives"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dev-dependencies.parking_lot]
@@ -83,15 +83,15 @@ version = "0.12.1"
 default-features = true
 
 [dev-dependencies.sc-block-builder]
-path = "../block-builder"
+path = "../sc-block-builder"
 default-features = true
 
 [dev-dependencies.sp-tracing]
-path = "../../primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [dev-dependencies.substrate-test-runtime-client]
-path = "../../test-utils/runtime/client"
+path = "../substrate-test-runtime-client"
 
 [dev-dependencies.tokio]
 version = "1.45.0"

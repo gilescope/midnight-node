@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.75"
 name = "netlink-proto"
@@ -17,10 +21,6 @@ version = "0.12.0"
 authors = ["Corentin Henry <corentinhenry@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "async netlink protocol"
 homepage = "https://github.com/rust-netlink/netlink-proto"
 readme = "README.md"
@@ -40,19 +40,6 @@ tokio_socket = ["netlink-sys/tokio_socket"]
 [lib]
 name = "netlink_proto"
 path = "src/lib.rs"
-
-[[example]]
-name = "audit_netlink_events"
-path = "examples/audit_netlink_events.rs"
-
-[[example]]
-name = "dump_links"
-path = "examples/dump_links.rs"
-
-[[example]]
-name = "dump_links_async"
-path = "examples/dump_links_async.rs"
-required-features = ["tokio_socket"]
 
 [dependencies.bytes]
 version = "1.0"

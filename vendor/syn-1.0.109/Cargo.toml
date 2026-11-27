@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.31"
 name = "syn"
@@ -58,21 +62,6 @@ features = [
 
 [lib]
 doc-scrape-examples = false
-
-[[bench]]
-name = "rust"
-harness = false
-required-features = [
-    "full",
-    "parsing",
-]
-
-[[bench]]
-name = "file"
-required-features = [
-    "full",
-    "parsing",
-]
 
 [dependencies.proc-macro2]
 version = "1.0.46"

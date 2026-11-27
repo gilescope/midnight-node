@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.63.0"
 name = "tracing-serde"
 version = "0.2.0"
 authors = ["Tokio Contributors <team@tokio.rs>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 A compatibility layer for serializing trace data with `serde`
 """

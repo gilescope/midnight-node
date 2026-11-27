@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.76"
 name = "triomphe"
@@ -20,10 +24,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A fork of std::sync::Arc with some extra functionality and without weak references (originally servo_arc)"
 readme = "README.md"
 keywords = [

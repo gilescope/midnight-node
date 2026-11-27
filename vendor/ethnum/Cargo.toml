@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "ethnum"
 version = "1.5.3"
 authors = ["Nicholas Rodrigues Lordello <nlordell@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "256-bit integer implementation"
 homepage = "https://github.com/nlordell/ethnum-rs"
 documentation = "https://docs.rs/ethnum"

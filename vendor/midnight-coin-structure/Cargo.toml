@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "midnight-coin-structure"
 version = "3.0.1"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Describes low-level address format and shielded token representations for Midnight."
 readme = false
 license = "Apache-2.0"

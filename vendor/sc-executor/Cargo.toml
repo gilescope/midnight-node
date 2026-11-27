@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-executor"
 version = "0.51.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A crate that provides means of executing/dispatching calls into the runtime."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sc-executor"
@@ -53,11 +53,6 @@ wasm-extern-trace = []
 name = "sc_executor"
 path = "src/lib.rs"
 
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
-
 [dependencies.codec]
 version = "3.7.5"
 default-features = true
@@ -83,39 +78,39 @@ default-features = true
 version = "0.2.3"
 
 [dependencies.sp-api]
-path = "../../primitives/api"
+path = "../sp-api"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-externalities]
-path = "../../primitives/externalities"
+path = "../sp-externalities"
 default-features = true
 
 [dependencies.sp-io]
-path = "../../primitives/io"
+path = "../sp-io"
 default-features = true
 
 [dependencies.sp-panic-handler]
-path = "../../primitives/panic-handler"
+path = "../sp-panic-handler"
 default-features = true
 
 [dependencies.sp-runtime-interface]
-path = "../../primitives/runtime-interface"
+path = "../sp-runtime-interface"
 default-features = true
 
 [dependencies.sp-trie]
-path = "../../primitives/trie"
+path = "../sp-trie"
 default-features = true
 
 [dependencies.sp-version]
-path = "../../primitives/version"
+path = "../sp-version"
 default-features = true
 
 [dependencies.sp-wasm-interface]
-path = "../../primitives/wasm-interface"
+path = "../sp-wasm-interface"
 default-features = true
 
 [dependencies.tracing]
@@ -144,35 +139,35 @@ default-features = true
 path = "runtime-test"
 
 [dev-dependencies.sc-tracing]
-path = "../tracing"
+path = "../sc-tracing"
 default-features = true
 
 [dev-dependencies.sc-virtualization]
-path = "../virtualization"
+path = "../sc-virtualization"
 default-features = true
 
 [dev-dependencies.sp-crypto-hashing]
-path = "../../primitives/crypto/hashing"
+path = "../sp-crypto-hashing"
 default-features = true
 
 [dev-dependencies.sp-maybe-compressed-blob]
-path = "../../primitives/maybe-compressed-blob"
+path = "../sp-maybe-compressed-blob"
 default-features = true
 
 [dev-dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dev-dependencies.sp-state-machine]
-path = "../../primitives/state-machine"
+path = "../sp-state-machine"
 default-features = true
 
 [dev-dependencies.sp-tracing]
-path = "../../primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [dev-dependencies.sp-virtualization]
-path = "../../primitives/virtualization"
+path = "../sp-virtualization"
 default-features = true
 
 [dev-dependencies.sp-virtualization-test-fixture]
@@ -180,7 +175,7 @@ path = "../../primitives/virtualization/test-fixture"
 default-features = false
 
 [dev-dependencies.substrate-test-runtime]
-path = "../../test-utils/runtime"
+path = "../substrate-test-runtime"
 
 [dev-dependencies.tempfile]
 version = "3.8.1"

@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "finality-grandpa"
 version = "0.16.3"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "PBFT-based finality gadget for blockchains"
 readme = "README.md"
 license = "Apache-2.0"

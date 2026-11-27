@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-inherents"
 version = "44.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Provides types and traits for creating and checking inherents."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sp-inherents"
@@ -63,7 +63,7 @@ features = ["derive"]
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../runtime"
+path = "../sp-runtime"
 optional = true
 default-features = false
 

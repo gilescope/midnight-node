@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "if-watch"
 version = "3.2.2"
@@ -19,10 +23,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "crossplatform asynchronous network watcher"
 readme = "README.md"
 keywords = [
@@ -49,11 +49,6 @@ crate-type = [
     "lib",
 ]
 path = "src/lib.rs"
-
-[[example]]
-name = "if_watch"
-path = "examples/if_watch.rs"
-required-features = ["smol"]
 
 [dependencies.fnv]
 version = "1.0.7"

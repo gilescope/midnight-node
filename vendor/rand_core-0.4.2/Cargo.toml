@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "rand_core"
 version = "0.4.2"
 authors = ["The Rand Project Developers", "The Rust Project Developers"]

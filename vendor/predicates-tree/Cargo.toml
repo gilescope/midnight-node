@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.74"
 name = "predicates-tree"
@@ -25,10 +29,6 @@ include = [
     "examples/**/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Render boolean-valued predicate functions results as a tree."
 readme = "README.md"
 keywords = [
@@ -87,10 +87,6 @@ exactly = 1
 [lib]
 name = "predicates_tree"
 path = "src/lib.rs"
-
-[[example]]
-name = "failures"
-path = "examples/failures.rs"
 
 [dependencies.predicates-core]
 version = "1.0"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.67.1"
 name = "x509-parser"
@@ -36,10 +40,6 @@ include = [
     "examples/*.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Parser for the X.509 v3 format (RFC 5280 certificates)"
 homepage = "https://github.com/rusticata/x509-parser"
 readme = "README.md"
@@ -66,42 +66,6 @@ rustdoc-args = [
 [lib]
 name = "x509_parser"
 path = "src/lib.rs"
-
-[[example]]
-name = "print-cert"
-path = "examples/print-cert.rs"
-
-[[example]]
-name = "print-crl"
-path = "examples/print-crl.rs"
-
-[[test]]
-name = "pem"
-path = "tests/pem.rs"
-
-[[test]]
-name = "readcert"
-path = "tests/readcert.rs"
-
-[[test]]
-name = "readcrl"
-path = "tests/readcrl.rs"
-
-[[test]]
-name = "readcsr"
-path = "tests/readcsr.rs"
-
-[[test]]
-name = "run_all_fuzz_files"
-path = "tests/run_all_fuzz_files.rs"
-
-[[test]]
-name = "test01"
-path = "tests/test01.rs"
-
-[[test]]
-name = "verify"
-path = "tests/verify.rs"
 
 [dependencies.asn1-rs]
 version = "0.7.0"

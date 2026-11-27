@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-rpc-api"
 version = "0.60.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate RPC interfaces."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -47,15 +47,15 @@ features = [
 ]
 
 [dependencies.sc-chain-spec]
-path = "../chain-spec"
+path = "../sc-chain-spec"
 default-features = true
 
 [dependencies.sc-mixnet]
-path = "../mixnet"
+path = "../sc-mixnet"
 default-features = true
 
 [dependencies.sc-transaction-pool-api]
-path = "../transaction-pool/api"
+path = "../sc-transaction-pool-api"
 default-features = true
 
 [dependencies.scale-info]
@@ -73,24 +73,24 @@ version = "1.0.132"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-rpc]
-path = "../../primitives/rpc"
+path = "../sp-rpc"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dependencies.sp-statement-store]
-path = "../../primitives/statement-store"
+path = "../sp-statement-store"
 features = ["serde"]
 default-features = true
 
 [dependencies.sp-version]
-path = "../../primitives/version"
+path = "../sp-version"
 default-features = true
 
 [dependencies.thiserror]

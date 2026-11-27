@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.85"
 name = "rustls-platform-verifier"
 version = "0.7.0"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "rustls-platform-verifier supports verifying TLS certificates in rustls with the operating system verifier"
 readme = "README.md"
 keywords = [
@@ -57,10 +57,6 @@ ffi-testing = [
 [lib]
 name = "rustls_platform_verifier"
 path = "src/lib.rs"
-
-[[example]]
-name = "update-certs"
-path = "examples/update-certs.rs"
 
 [dependencies.base64]
 version = "0.22"

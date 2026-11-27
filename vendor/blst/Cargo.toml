@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "blst"
 version = "0.3.16"
@@ -29,10 +33,6 @@ include = [
     "/blst/bindings/blst.hpp",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Bindings for blst BLS12-381 library"
 readme = "README.md"
 keywords = [
@@ -59,11 +59,6 @@ serde-secret = ["serde"]
 [lib]
 name = "blst"
 path = "src/lib.rs"
-
-[[bench]]
-name = "blst_benches"
-path = "benches/blst_benches.rs"
-harness = false
 
 [dependencies.serde]
 version = "1.0.152"

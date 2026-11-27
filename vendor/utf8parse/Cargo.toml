@@ -10,6 +10,9 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
 edition = "2018"
 name = "utf8parse"
 version = "0.2.2"
@@ -18,10 +21,7 @@ authors = [
     "Christian Duerr <contact@christianduerr.com>",
 ]
 build = false
-autobins = false
-autoexamples = false
 autotests = false
-autobenches = false
 description = "Table-driven UTF-8 parser"
 documentation = "https://docs.rs/utf8parse/"
 readme = false

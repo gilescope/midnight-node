@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "wait-timeout"
 version = "0.2.1"
 authors = ["Alex Crichton <alex@alexcrichton.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 A crate to wait on a child process with a timeout specified across Unix and
 Windows platforms.
@@ -33,22 +33,6 @@ repository = "https://github.com/alexcrichton/wait-timeout"
 [lib]
 name = "wait_timeout"
 path = "src/lib.rs"
-
-[[bin]]
-name = "exit"
-path = "src/bin/exit.rs"
-
-[[bin]]
-name = "reader"
-path = "src/bin/reader.rs"
-
-[[bin]]
-name = "sleep"
-path = "src/bin/sleep.rs"
-
-[[test]]
-name = "smoke"
-path = "tests/smoke.rs"
 
 [target."cfg(unix)".dependencies.libc]
 version = "0.2.56"

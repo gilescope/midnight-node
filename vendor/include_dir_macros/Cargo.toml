@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.64"
 name = "include_dir_macros"
 version = "0.7.4"
 authors = ["Michael Bryan <michaelfbryan@gmail.com>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "The procedural macro used by include_dir"
 readme = "README.md"
 license = "MIT"

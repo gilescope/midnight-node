@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "local-ip-address"
 version = "0.6.11"
 authors = ["Leo Borai <estebanborai@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Retrieve system's local IP address and Network Interfaces/Adapters on Linux, macOS and Windows."
 homepage = "https://github.com/LeoBorai/local-ip-address"
 readme = "README.md"
@@ -40,10 +40,6 @@ repository = "https://github.com/LeoBorai/local-ip-address"
 [lib]
 name = "local_ip_address"
 path = "src/lib.rs"
-
-[[example]]
-name = "example"
-path = "examples/show_ip_and_ifs.rs"
 
 [dependencies]
 

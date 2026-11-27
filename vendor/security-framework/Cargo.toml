@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "security-framework"
@@ -21,10 +25,6 @@ authors = [
 build = false
 exclude = ["test/*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Security.framework bindings for macOS and iOS"
 homepage = "https://lib.rs/crates/security_framework"
 documentation = "https://docs.rs/security_framework"
@@ -75,18 +75,6 @@ sync-keychain = ["OSX_10_13"]
 [lib]
 name = "security_framework"
 path = "src/lib.rs"
-
-[[example]]
-name = "client"
-path = "examples/client.rs"
-
-[[example]]
-name = "find_internet_password"
-path = "examples/find_internet_password.rs"
-
-[[example]]
-name = "set_internet_password"
-path = "examples/set_internet_password.rs"
 
 [dependencies.bitflags]
 version = "2.11"

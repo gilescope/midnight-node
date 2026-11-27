@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.57.0"
 name = "atoi"
@@ -24,9 +28,6 @@ license = "MIT"
 repository = "https://github.com/pacman82/atoi-rs"
 resolver = "2"
 
-[[bench]]
-name = "benches"
-harness = false
 [dependencies.num-traits]
 version = "0.2.14"
 default-features = false

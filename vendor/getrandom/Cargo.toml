@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "getrandom"
@@ -18,10 +22,6 @@ authors = ["The Rand Project Developers"]
 build = "build.rs"
 exclude = [".*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A small cross-platform library for retrieving random data from system source"
 documentation = "https://docs.rs/getrandom"
 readme = "README.md"
@@ -63,18 +63,6 @@ wasm_js = [
 [lib]
 name = "getrandom"
 path = "src/lib.rs"
-
-[[test]]
-name = "mod"
-path = "tests/mod.rs"
-
-[[test]]
-name = "sys_rng"
-path = "tests/sys_rng.rs"
-
-[[bench]]
-name = "buffer"
-path = "benches/buffer.rs"
 
 [dependencies.cfg-if]
 version = "1"

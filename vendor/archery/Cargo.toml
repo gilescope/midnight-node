@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "archery"
@@ -24,10 +28,6 @@ include = [
     "/release-notes.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Abstract over the atomicity of reference-counting pointers"
 homepage = "https://github.com/orium/archery"
 documentation = "https://docs.rs/archery"

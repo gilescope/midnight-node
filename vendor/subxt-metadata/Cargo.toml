@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "subxt-metadata"
@@ -18,10 +22,6 @@ authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 publish = true
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Command line utilities for checking metadata compatibility between nodes."
 homepage = "https://www.parity.io/"
 documentation = "https://docs.rs/subxt"
@@ -51,11 +51,6 @@ std = [
 name = "subxt_metadata"
 path = "src/lib.rs"
 bench = false
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
 
 [dependencies.codec]
 version = "3.7.4"

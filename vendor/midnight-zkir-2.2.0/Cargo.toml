@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "midnight-zkir"
 version = "2.2.0"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Zero-knowledge intermediate representation used for Midnight."
 readme = false
 license = "Apache-2.0"
@@ -52,23 +52,6 @@ proptest = [
 [lib]
 name = "midnight_zkir"
 path = "src/lib.rs"
-
-[[bin]]
-name = "zkir"
-path = "src/main.rs"
-required-features = ["binary"]
-
-[[test]]
-name = "precompile_hashes"
-path = "tests/precompile_hashes.rs"
-
-[[test]]
-name = "proofs"
-path = "tests/proofs.rs"
-
-[[test]]
-name = "proofs_v2"
-path = "tests/proofs_v2.rs"
 
 [dependencies.anyhow]
 version = "^1.0.102"

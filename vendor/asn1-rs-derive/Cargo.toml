@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "asn1-rs-derive"
 version = "0.6.0"
 authors = ["Pierre Chifflier <chifflier@wzdftpd.net>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Derive macros for the `asn1-rs` crate"
 homepage = "https://github.com/rusticata/asn1-rs"
 readme = false

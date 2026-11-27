@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-rpc-spec-v2"
 version = "0.61.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate RPC interface v2."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -86,7 +86,7 @@ version = "0.12.1"
 default-features = true
 
 [dependencies.prometheus-endpoint]
-path = "../../utils/prometheus"
+path = "../substrate-prometheus-endpoint"
 default-features = true
 package = "substrate-prometheus-endpoint"
 
@@ -95,23 +95,23 @@ version = "0.8.5"
 default-features = true
 
 [dependencies.sc-chain-spec]
-path = "../chain-spec"
+path = "../sc-chain-spec"
 default-features = true
 
 [dependencies.sc-client-api]
-path = "../api"
+path = "../sc-client-api"
 default-features = true
 
 [dependencies.sc-rpc]
-path = "../rpc"
+path = "../sc-rpc"
 default-features = true
 
 [dependencies.sc-statement-store]
-path = "../statement-store"
+path = "../sc-statement-store"
 default-features = true
 
 [dependencies.sc-transaction-pool-api]
-path = "../transaction-pool/api"
+path = "../sc-transaction-pool-api"
 default-features = true
 
 [dependencies.schnellru]
@@ -122,36 +122,36 @@ version = "1.0.214"
 default-features = true
 
 [dependencies.sp-api]
-path = "../../primitives/api"
+path = "../sp-api"
 default-features = true
 
 [dependencies.sp-blockchain]
-path = "../../primitives/blockchain"
+path = "../sp-blockchain"
 default-features = true
 
 [dependencies.sp-consensus]
-path = "../../primitives/consensus/common"
+path = "../sp-consensus"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-rpc]
-path = "../../primitives/rpc"
+path = "../sp-rpc"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dependencies.sp-statement-store]
-path = "../../primitives/statement-store"
+path = "../sp-statement-store"
 features = ["serde"]
 default-features = true
 
 [dependencies.sp-version]
-path = "../../primitives/version"
+path = "../sp-version"
 default-features = true
 
 [dependencies.thiserror]
@@ -183,28 +183,28 @@ features = [
 version = "1.3.0"
 
 [dev-dependencies.sc-block-builder]
-path = "../block-builder"
+path = "../sc-block-builder"
 default-features = true
 
 [dev-dependencies.sc-keystore]
-path = "../keystore"
+path = "../sc-keystore"
 default-features = true
 
 [dev-dependencies.sc-rpc]
-path = "../rpc"
+path = "../sc-rpc"
 features = ["test-helpers"]
 default-features = true
 
 [dev-dependencies.sc-service]
-path = "../service"
+path = "../sc-service"
 default-features = true
 
 [dev-dependencies.sc-transaction-pool]
-path = "../transaction-pool"
+path = "../sc-transaction-pool"
 default-features = true
 
 [dev-dependencies.sc-utils]
-path = "../utils"
+path = "../sc-utils"
 default-features = true
 
 [dev-dependencies.serde_json]
@@ -212,22 +212,22 @@ version = "1.0.132"
 default-features = true
 
 [dev-dependencies.sp-crypto-hashing]
-path = "../../primitives/crypto/hashing"
+path = "../sp-crypto-hashing"
 default-features = true
 
 [dev-dependencies.sp-externalities]
-path = "../../primitives/externalities"
+path = "../sp-externalities"
 default-features = true
 
 [dev-dependencies.sp-maybe-compressed-blob]
-path = "../../primitives/maybe-compressed-blob"
+path = "../sp-maybe-compressed-blob"
 default-features = true
 
 [dev-dependencies.substrate-test-runtime]
-path = "../../test-utils/runtime"
+path = "../substrate-test-runtime"
 
 [dev-dependencies.substrate-test-runtime-client]
-path = "../../test-utils/runtime/client"
+path = "../substrate-test-runtime-client"
 
 [dev-dependencies.substrate-test-runtime-transaction-pool]
 path = "../../test-utils/runtime/transaction-pool"

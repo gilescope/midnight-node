@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.49"
 name = "http-body"
@@ -20,10 +24,6 @@ authors = [
     "Sean McArthur <sean@seanmonstar.com>",
 ]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Trait representing an asynchronous, streaming, HTTP request or response body.
 """
@@ -37,10 +37,6 @@ repository = "https://github.com/hyperium/http-body"
 [lib]
 name = "http_body"
 path = "src/lib.rs"
-
-[[test]]
-name = "is_end_stream"
-path = "tests/is_end_stream.rs"
 
 [dependencies.bytes]
 version = "1"

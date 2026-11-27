@@ -1,6 +1,0 @@
-mutation SkipSerializingNoneMutation($param: Param, $optionalInt: Int, $optionalList: [Int!], $nonOptionalInt: Int!, $nonOptionalList: [Int!]!) {
-  optInput(query: $param) {
-    name
-    __typename
-  }
-}

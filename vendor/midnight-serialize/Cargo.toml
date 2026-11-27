@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "midnight-serialize"
 version = "1.2.1"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Serialization primitives for Midnight's ledger."
 readme = "README.md"
 license = "Apache-2.0"
@@ -35,10 +35,6 @@ proptest = [
 [lib]
 name = "midnight_serialize"
 path = "src/lib.rs"
-
-[[test]]
-name = "serialize"
-path = "tests/serialize.rs"
 
 [dependencies.crypto]
 version = "0.5.1"

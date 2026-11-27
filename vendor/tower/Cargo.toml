@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.64.0"
 name = "tower"
@@ -17,10 +21,6 @@ version = "0.5.3"
 authors = ["Tower Maintainers <team@tower-rs.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Tower is a library of modular and reusable components for building robust
 clients and servers.
@@ -158,59 +158,6 @@ util = [
 [lib]
 name = "tower"
 path = "src/lib.rs"
-
-[[example]]
-name = "tower-balance"
-path = "examples/tower-balance.rs"
-required-features = ["full"]
-
-[[test]]
-name = "balance"
-path = "tests/balance/main.rs"
-
-[[test]]
-name = "buffer"
-path = "tests/buffer/main.rs"
-
-[[test]]
-name = "builder"
-path = "tests/builder.rs"
-
-[[test]]
-name = "hedge"
-path = "tests/hedge/main.rs"
-
-[[test]]
-name = "limit"
-path = "tests/limit/main.rs"
-
-[[test]]
-name = "load_shed"
-path = "tests/load_shed/main.rs"
-
-[[test]]
-name = "ready_cache"
-path = "tests/ready_cache/main.rs"
-
-[[test]]
-name = "retry"
-path = "tests/retry/main.rs"
-
-[[test]]
-name = "spawn_ready"
-path = "tests/spawn_ready/main.rs"
-
-[[test]]
-name = "steer"
-path = "tests/steer/main.rs"
-
-[[test]]
-name = "support"
-path = "tests/support.rs"
-
-[[test]]
-name = "util"
-path = "tests/util/main.rs"
 
 [dependencies.futures-core]
 version = "0.3.22"

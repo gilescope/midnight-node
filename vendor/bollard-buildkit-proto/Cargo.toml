@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "bollard-buildkit-proto"
 version = "0.8.1"
 authors = ["Bollard contributors"]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Protobuf definitions to interact with buildkit using Bollard"
 readme = "README.md"
 license = "Apache-2.0"
@@ -36,16 +36,6 @@ fetch = [
 [lib]
 name = "bollard_buildkit_proto"
 path = "src/lib.rs"
-
-[[bin]]
-name = "fetch"
-path = "src/bin/fetch.rs"
-required-features = ["fetch"]
-
-[[bin]]
-name = "gen"
-path = "src/bin/gen.rs"
-required-features = ["build"]
 
 [dependencies.prost]
 version = "0.14"

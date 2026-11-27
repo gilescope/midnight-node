@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "staging-xcm"
 version = "25.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "The basic XCM datastructures."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -80,7 +80,7 @@ version = "1.1.4"
 default-features = false
 
 [dependencies.frame-support]
-path = "../../substrate/frame/support"
+path = "../frame-support"
 default-features = false
 
 [dependencies.hex-literal]
@@ -113,11 +113,11 @@ features = [
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../../substrate/primitives/runtime"
+path = "../sp-runtime"
 default-features = false
 
 [dependencies.sp-weights]
-path = "../../substrate/primitives/weights"
+path = "../sp-weights"
 features = ["serde"]
 default-features = false
 
@@ -130,7 +130,7 @@ path = "procedural"
 default-features = true
 
 [dev-dependencies.sp-io]
-path = "../../substrate/primitives/io"
+path = "../sp-io"
 default-features = true
 
 [lints.clippy.all]

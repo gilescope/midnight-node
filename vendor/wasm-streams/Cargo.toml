@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "wasm-streams"
 version = "0.5.0"
@@ -20,10 +24,6 @@ exclude = [
     "tests/panic-unwind/",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Bridging between web streams and Rust streams using WebAssembly
 """
@@ -41,18 +41,6 @@ crate-type = [
     "rlib",
 ]
 path = "src/lib.rs"
-
-[[example]]
-name = "fetch_as_stream"
-path = "examples/fetch_as_stream.rs"
-
-[[test]]
-name = "unit"
-path = "tests/unit.rs"
-
-[[test]]
-name = "web"
-path = "tests/web.rs"
 
 [dependencies.futures-util]
 version = "^0.3.31"

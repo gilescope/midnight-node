@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "linked_hash_set"
 version = "0.1.6"
 authors = ["Alex Butler <alexheretic@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "HashSet with insertion ordering"
 readme = "README.md"
 keywords = ["data-structures"]

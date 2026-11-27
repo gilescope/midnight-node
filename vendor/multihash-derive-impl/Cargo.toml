@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.81"
 name = "multihash-derive-impl"
@@ -17,10 +21,6 @@ version = "0.1.3"
 authors = ["David Craven <david@craven.ch>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Internal proc-macro crate for the MultihashDigest derive"
 readme = false
 license = "MIT"

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-externalities"
 version = "0.25.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate externalities abstraction"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sp-externalities"
@@ -52,7 +52,7 @@ version = "1.1.4"
 default-features = false
 
 [dependencies.sp-storage]
-path = "../storage"
+path = "../sp-storage"
 default-features = false
 
 [lints.clippy.all]

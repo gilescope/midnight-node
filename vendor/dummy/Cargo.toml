@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.63"
 name = "dummy"
 version = "0.8.0"
 authors = ["cksac <cs.cksac@gmail.com>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Macros implementation of #[derive(Dummy)]"
 homepage = "https://github.com/cksac/fake-rs"
 readme = "README.md"

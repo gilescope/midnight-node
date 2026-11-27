@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-core"
 version = "28.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Shareable Substrate types."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sp-core"
@@ -99,11 +99,6 @@ std = [
 name = "sp_core"
 path = "src/lib.rs"
 bench = false
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
 
 [dependencies.ark-vrf]
 version = "0.5.3"
@@ -259,24 +254,24 @@ optional = true
 default-features = false
 
 [dependencies.sp-crypto-hashing]
-path = "../crypto/hashing"
+path = "../sp-crypto-hashing"
 default-features = false
 
 [dependencies.sp-debug-derive]
-path = "../debug-derive"
+path = "../sp-debug-derive"
 default-features = false
 
 [dependencies.sp-externalities]
-path = "../externalities"
+path = "../sp-externalities"
 optional = true
 default-features = false
 
 [dependencies.sp-std]
-path = "../std"
+path = "../sp-std"
 default-features = false
 
 [dependencies.sp-storage]
-path = "../storage"
+path = "../sp-storage"
 default-features = false
 
 [dependencies.ss58-registry]
@@ -284,7 +279,7 @@ version = "1.34.0"
 default-features = false
 
 [dependencies.substrate-bip39]
-path = "../../utils/substrate-bip39"
+path = "../substrate-bip39"
 default-features = false
 
 [dependencies.thiserror]
@@ -324,7 +319,7 @@ version = "0.3.31"
 features = ["alloc"]
 
 [target."cfg(not(substrate_runtime))".dependencies.sp-externalities]
-path = "../externalities"
+path = "../sp-externalities"
 default-features = false
 
 [lints.clippy.all]

@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "impl-trait-for-tuples"
 version = "0.2.3"
 authors = ["Bastian Köcher <git@kchr.de>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Attribute macro to implement a trait for tuples
 """
@@ -39,18 +39,6 @@ repository = "https://github.com/bkchr/impl-trait-for-tuples"
 name = "impl_trait_for_tuples"
 path = "src/lib.rs"
 proc-macro = true
-
-[[test]]
-name = "codegen"
-path = "tests/codegen.rs"
-
-[[test]]
-name = "fail"
-path = "tests/fail.rs"
-
-[[test]]
-name = "ui"
-path = "tests/ui.rs"
 
 [dependencies.proc-macro2]
 version = "1.0.91"

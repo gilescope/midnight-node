@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-io"
 version = "49.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "I/O for Substrate runtimes"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sp-io"
@@ -89,37 +89,37 @@ optional = true
 default-features = true
 
 [dependencies.sp-core]
-path = "../core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.sp-crypto-hashing]
-path = "../crypto/hashing"
+path = "../sp-crypto-hashing"
 default-features = false
 
 [dependencies.sp-externalities]
-path = "../externalities"
+path = "../sp-externalities"
 default-features = false
 
 [dependencies.sp-keystore]
-path = "../keystore"
+path = "../sp-keystore"
 optional = true
 default-features = false
 
 [dependencies.sp-runtime-interface]
-path = "../runtime-interface"
+path = "../sp-runtime-interface"
 default-features = false
 
 [dependencies.sp-state-machine]
-path = "../state-machine"
+path = "../sp-state-machine"
 optional = true
 default-features = false
 
 [dependencies.sp-tracing]
-path = "../tracing"
+path = "../sp-tracing"
 default-features = false
 
 [dependencies.sp-trie]
-path = "../trie"
+path = "../sp-trie"
 optional = true
 default-features = false
 
@@ -162,15 +162,15 @@ features = [
 default-features = false
 
 [target."cfg(not(substrate_runtime))".dependencies.sp-keystore]
-path = "../keystore"
+path = "../sp-keystore"
 default-features = false
 
 [target."cfg(not(substrate_runtime))".dependencies.sp-state-machine]
-path = "../state-machine"
+path = "../sp-state-machine"
 default-features = false
 
 [target."cfg(not(substrate_runtime))".dependencies.sp-trie]
-path = "../trie"
+path = "../sp-trie"
 default-features = false
 
 [lints.clippy.all]

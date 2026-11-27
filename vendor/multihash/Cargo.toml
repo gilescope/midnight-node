@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.81"
 name = "multihash"
@@ -21,10 +25,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Implementation of the multihash format"
 readme = "README.md"
 keywords = [
@@ -56,10 +56,6 @@ std = [
 [lib]
 name = "multihash"
 path = "src/lib.rs"
-
-[[example]]
-name = "identity"
-path = "examples/identity.rs"
 
 [dependencies.arbitrary]
 version = "1.1.0"

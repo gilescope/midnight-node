@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.88.0"
 name = "time"
@@ -25,10 +29,6 @@ include = [
     "README.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Date and time library. Fully interoperable with the standard library. Mostly compatible with #![no_std]."
 homepage = "https://time-rs.github.io"
 readme = "README.md"
@@ -110,15 +110,6 @@ wasm-bindgen = ["dep:js-sys"]
 name = "time"
 path = "src/lib.rs"
 bench = false
-
-[[test]]
-name = "tests"
-path = "tests/integration/main.rs"
-
-[[bench]]
-name = "benchmarks"
-path = "benchmarks/main.rs"
-harness = false
 
 [dependencies.deranged]
 version = "0.5.2"

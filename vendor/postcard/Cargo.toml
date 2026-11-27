@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "postcard"
 version = "1.1.3"
 authors = ["James Munns <james@onevariable.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A no_std + serde compatible message library for Rust"
 documentation = "https://docs.rs/postcard/"
 readme = "README.md"
@@ -75,22 +75,6 @@ use-std = [
 [lib]
 name = "postcard"
 path = "src/lib.rs"
-
-[[test]]
-name = "accumulator"
-path = "tests/accumulator.rs"
-
-[[test]]
-name = "crc"
-path = "tests/crc.rs"
-
-[[test]]
-name = "loopback"
-path = "tests/loopback.rs"
-
-[[test]]
-name = "max_size"
-path = "tests/max_size.rs"
 
 [dependencies.cobs]
 version = "0.3.0"

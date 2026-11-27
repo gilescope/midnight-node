@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "if-addrs"
 version = "0.15.0"
@@ -19,10 +23,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Return interface IP addresses on Posix and windows systems"
 readme = "README.md"
 license = "MIT OR BSD-3-Clause"
@@ -54,14 +54,6 @@ link-local = []
 [lib]
 name = "if_addrs"
 path = "src/lib.rs"
-
-[[example]]
-name = "detect_interface_changes"
-path = "examples/detect_interface_changes.rs"
-
-[[example]]
-name = "list_interfaces"
-path = "examples/list_interfaces.rs"
 
 [target.'cfg(not(target_os = "windows"))'.dependencies.libc]
 version = "0.2"

@@ -10,25 +10,21 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "v8-to-v9-state-translation"
 version = "0.1.0"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 readme = false
 license = "Apache-2.0"
 
 [lib]
 name = "v8_to_v9_state_translation"
 path = "src/lib.rs"
-
-[[test]]
-name = "state_translation"
-path = "tests/state_translation.rs"
 
 [dependencies.base-crypto]
 version = "1.1.1"

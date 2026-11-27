@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.64.0"
 name = "system-configuration"
@@ -17,10 +21,6 @@ version = "0.7.0"
 authors = ["Mullvad VPN"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Bindings to SystemConfiguration framework for macOS"
 readme = "README.md"
 keywords = [
@@ -39,14 +39,6 @@ repository = "https://github.com/mullvad/system-configuration-rs"
 [lib]
 name = "system_configuration"
 path = "src/lib.rs"
-
-[[example]]
-name = "set_dns"
-path = "examples/set_dns.rs"
-
-[[example]]
-name = "watch_dns"
-path = "examples/watch_dns.rs"
 
 [dependencies.bitflags]
 version = "2"

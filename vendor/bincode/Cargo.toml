@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.85.0"
 name = "bincode"
@@ -28,10 +32,6 @@ exclude = [
 ]
 publish = true
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A binary serialization / deserialization strategy for transforming structs into bytes and vice versa!"
 documentation = "https://docs.rs/bincode"
 readme = "readme.md"
@@ -71,65 +71,6 @@ std = [
 [lib]
 name = "bincode"
 path = "src/lib.rs"
-
-[[test]]
-name = "alloc"
-path = "tests/alloc.rs"
-
-[[test]]
-name = "atomic"
-path = "tests/atomic.rs"
-
-[[test]]
-name = "basic_types"
-path = "tests/basic_types.rs"
-
-[[test]]
-name = "context"
-path = "tests/context.rs"
-
-[[test]]
-name = "derive"
-path = "tests/derive.rs"
-
-[[test]]
-name = "derive_rename"
-path = "tests/derive_rename.rs"
-
-[[test]]
-name = "error_size"
-path = "tests/error_size.rs"
-
-[[test]]
-name = "issues"
-path = "tests/issues.rs"
-
-[[test]]
-name = "serde"
-path = "tests/serde.rs"
-
-[[test]]
-name = "std"
-path = "tests/std.rs"
-
-[[test]]
-name = "utils"
-path = "tests/utils.rs"
-
-[[bench]]
-name = "inline"
-path = "benches/inline.rs"
-harness = false
-
-[[bench]]
-name = "string"
-path = "benches/string.rs"
-harness = false
-
-[[bench]]
-name = "varint"
-path = "benches/varint.rs"
-harness = false
 
 [dependencies.bincode_derive]
 version = "2.0.1"

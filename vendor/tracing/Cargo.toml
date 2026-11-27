@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.65.0"
 name = "tracing"
@@ -20,10 +24,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Application-level tracing for Rust.
 """
@@ -87,131 +87,6 @@ valuable = ["tracing-core/valuable"]
 [lib]
 name = "tracing"
 path = "src/lib.rs"
-
-[[test]]
-name = "enabled"
-path = "tests/enabled.rs"
-
-[[test]]
-name = "event"
-path = "tests/event.rs"
-
-[[test]]
-name = "filter_caching_is_lexically_scoped"
-path = "tests/filter_caching_is_lexically_scoped.rs"
-
-[[test]]
-name = "filters_are_not_reevaluated_for_the_same_span"
-path = "tests/filters_are_not_reevaluated_for_the_same_span.rs"
-
-[[test]]
-name = "filters_are_reevaluated_for_different_call_sites"
-path = "tests/filters_are_reevaluated_for_different_call_sites.rs"
-
-[[test]]
-name = "filters_dont_leak"
-path = "tests/filters_dont_leak.rs"
-
-[[test]]
-name = "future_send"
-path = "tests/future_send.rs"
-
-[[test]]
-name = "instrument"
-path = "tests/instrument.rs"
-
-[[test]]
-name = "macro_imports"
-path = "tests/macro_imports.rs"
-
-[[test]]
-name = "macros"
-path = "tests/macros.rs"
-
-[[test]]
-name = "macros_incompatible_concat"
-path = "tests/macros_incompatible_concat.rs"
-
-[[test]]
-name = "max_level_hint"
-path = "tests/max_level_hint.rs"
-
-[[test]]
-name = "missed_register_callsite"
-path = "tests/missed_register_callsite.rs"
-
-[[test]]
-name = "multiple_max_level_hints"
-path = "tests/multiple_max_level_hints.rs"
-
-[[test]]
-name = "no_subscriber"
-path = "tests/no_subscriber.rs"
-
-[[test]]
-name = "register_callsite_deadlock"
-path = "tests/register_callsite_deadlock.rs"
-
-[[test]]
-name = "scoped_clobbers_default"
-path = "tests/scoped_clobbers_default.rs"
-
-[[test]]
-name = "span"
-path = "tests/span.rs"
-
-[[test]]
-name = "subscriber"
-path = "tests/subscriber.rs"
-
-[[bench]]
-name = "baseline"
-path = "benches/baseline.rs"
-harness = false
-
-[[bench]]
-name = "dispatch_get_clone"
-path = "benches/dispatch_get_clone.rs"
-harness = false
-
-[[bench]]
-name = "dispatch_get_ref"
-path = "benches/dispatch_get_ref.rs"
-harness = false
-
-[[bench]]
-name = "empty_span"
-path = "benches/empty_span.rs"
-harness = false
-
-[[bench]]
-name = "enter_span"
-path = "benches/enter_span.rs"
-harness = false
-
-[[bench]]
-name = "event"
-path = "benches/event.rs"
-harness = false
-
-[[bench]]
-name = "shared"
-path = "benches/shared.rs"
-
-[[bench]]
-name = "span_fields"
-path = "benches/span_fields.rs"
-harness = false
-
-[[bench]]
-name = "span_no_fields"
-path = "benches/span_no_fields.rs"
-harness = false
-
-[[bench]]
-name = "span_repeated"
-path = "benches/span_repeated.rs"
-harness = false
 
 [dependencies.log]
 version = "0.4.17"

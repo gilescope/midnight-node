@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "midnight-ledger"
 version = "8.1.3"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Provides the transaction format and semantics for Midnight."
 readme = false
 license = "Apache-2.0"
@@ -45,71 +45,6 @@ unstable = []
 [lib]
 name = "midnight_ledger"
 path = "src/lib.rs"
-
-[[example]]
-name = "output-params"
-path = "examples/output-params.rs"
-
-[[test]]
-name = "composable"
-path = "tests/composable.rs"
-
-[[test]]
-name = "contract_deployment"
-path = "tests/contract_deployment.rs"
-
-[[test]]
-name = "dust"
-path = "tests/dust.rs"
-
-[[test]]
-name = "fallible"
-path = "tests/fallible.rs"
-
-[[test]]
-name = "intent"
-path = "tests/intent.rs"
-
-[[test]]
-name = "maintenance"
-path = "tests/maintenance.rs"
-
-[[test]]
-name = "malicious_imbalance"
-path = "tests/malicious_imbalance.rs"
-
-[[test]]
-name = "micro-dao"
-path = "tests/micro-dao.rs"
-
-[[test]]
-name = "noop-dos"
-path = "tests/noop-dos.rs"
-
-[[test]]
-name = "simple-merkle-tree"
-path = "tests/simple-merkle-tree.rs"
-
-[[test]]
-name = "system_tx"
-path = "tests/system_tx.rs"
-
-[[test]]
-name = "token_vault_common"
-path = "tests/token_vault_common.rs"
-
-[[test]]
-name = "token_vault_shielded"
-path = "tests/token_vault_shielded.rs"
-
-[[test]]
-name = "token_vault_unshielded"
-path = "tests/token_vault_unshielded.rs"
-
-[[bench]]
-name = "benchmarking"
-path = "benches/benchmarking.rs"
-harness = false
 
 [dependencies.anyhow]
 version = "^1.0.102"

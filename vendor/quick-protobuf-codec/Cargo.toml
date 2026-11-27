@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.73.0"
 name = "quick-protobuf-codec"
@@ -31,10 +35,6 @@ rustdoc-args = [
     "--cfg",
     "docsrs",
 ]
-
-[[bench]]
-name = "codec"
-harness = false
 
 [dependencies.asynchronous-codec]
 version = "0.7.0"

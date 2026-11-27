@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.78"
 name = "axum"
 version = "0.8.8"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Web framework that focuses on ergonomics and modularity"
 homepage = "https://github.com/tokio-rs/axum"
 readme = "README.md"
@@ -141,15 +141,6 @@ ws = [
 [lib]
 name = "axum"
 path = "src/lib.rs"
-
-[[test]]
-name = "panic_location"
-path = "tests/panic_location.rs"
-
-[[bench]]
-name = "benches"
-path = "benches/benches.rs"
-harness = false
 
 [dependencies.axum-core]
 version = "0.5.5"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71.1"
 name = "prost-build"
@@ -22,10 +26,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Generate Prost annotated Rust types from Protocol Buffers files."
 readme = "README.md"
 license = "Apache-2.0"

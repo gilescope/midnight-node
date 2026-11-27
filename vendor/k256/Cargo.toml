@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "k256"
@@ -17,10 +21,6 @@ version = "0.14.0"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 secp256k1 elliptic curve library written in pure Rust with support for ECDSA
 signing/verification/public-key recovery, Taproot Schnorr signatures (BIP340),
@@ -138,40 +138,6 @@ test-vectors = ["hex-literal"]
 [lib]
 name = "k256"
 path = "src/lib.rs"
-
-[[test]]
-name = "projective"
-path = "tests/projective.rs"
-
-[[bench]]
-name = "ecdsa"
-path = "benches/ecdsa.rs"
-harness = false
-required-features = [
-    "ecdsa",
-    "sha256",
-]
-
-[[bench]]
-name = "field"
-path = "benches/field.rs"
-harness = false
-
-[[bench]]
-name = "point"
-path = "benches/point.rs"
-harness = false
-
-[[bench]]
-name = "scalar"
-path = "benches/scalar.rs"
-harness = false
-
-[[bench]]
-name = "schnorr"
-path = "benches/schnorr.rs"
-harness = false
-required-features = ["schnorr"]
 
 [dependencies.cpubits]
 version = "0.1"

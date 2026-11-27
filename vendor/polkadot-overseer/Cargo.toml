@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "polkadot-overseer"
 version = "34.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "System overseer of the Polkadot node"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -39,10 +39,6 @@ jemalloc-allocator = ["dep:tikv-jemalloc-ctl"]
 name = "polkadot_overseer"
 path = "src/lib.rs"
 
-[[example]]
-name = "minimal-example"
-path = "examples/minimal-example.rs"
-
 [dependencies.async-trait]
 version = "0.1.88"
 
@@ -53,7 +49,7 @@ version = "0.3.31"
 version = "3.0.2"
 
 [dependencies.gum]
-path = "../gum"
+path = "../tracing-gum"
 default-features = true
 package = "tracing-gum"
 
@@ -63,31 +59,31 @@ features = ["futures_channel"]
 default-features = false
 
 [dependencies.polkadot-node-metrics]
-path = "../metrics"
+path = "../polkadot-node-metrics"
 default-features = true
 
 [dependencies.polkadot-node-network-protocol]
-path = "../network/protocol"
+path = "../polkadot-node-network-protocol"
 default-features = true
 
 [dependencies.polkadot-node-primitives]
-path = "../primitives"
+path = "../polkadot-node-primitives"
 default-features = true
 
 [dependencies.polkadot-node-subsystem-types]
-path = "../subsystem-types"
+path = "../polkadot-node-subsystem-types"
 default-features = true
 
 [dependencies.polkadot-primitives]
-path = "../../primitives"
+path = "../polkadot-primitives"
 default-features = true
 
 [dependencies.sc-client-api]
-path = "../../../substrate/client/api"
+path = "../sc-client-api"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../../substrate/primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.tikv-jemalloc-ctl]

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71"
 name = "objc2-foundation"
 version = "0.3.2"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Bindings to the Foundation framework"
 readme = "README.md"
 keywords = [
@@ -443,10 +443,6 @@ unstable-static-nsstring = []
 [lib]
 name = "objc2_foundation"
 path = "src/lib.rs"
-
-[[test]]
-name = "glob_import"
-path = "tests/glob_import.rs"
 
 [dependencies.bitflags]
 version = "2.5.0"

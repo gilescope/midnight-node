@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "pallas-traverse"
 version = "0.33.0"
 authors = ["Santiago Carmuega <santiago@carmuega.me>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Utilities to traverse over multi-era block data"
 homepage = "https://github.com/txpipe/pallas"
 documentation = "https://docs.rs/pallas-traverse"

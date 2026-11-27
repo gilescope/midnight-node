@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "midnight-onchain-runtime"
 version = "3.1.2"
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "The full smart contract runtime for Midnight's ledger."
 readme = "README.md"
 license = "Apache-2.0"
@@ -39,19 +39,6 @@ vendored = []
 [lib]
 name = "midnight_onchain_runtime"
 path = "src/lib.rs"
-
-[[bin]]
-name = "midnight-onchain-runtime"
-path = "src/main.rs"
-
-[[test]]
-name = "vm"
-path = "tests/vm.rs"
-
-[[bench]]
-name = "benchmarking"
-path = "benches/benchmarking.rs"
-harness = false
 
 [dependencies.base-crypto]
 version = "1.0.2"

@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "docify"
 version = "0.2.9"
 authors = ["sam0x17"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Docify allows you to live-embed at compile time pieces of code from throughout your project as rust doc examples."
 homepage = "https://sam0x17.dev"
 readme = "README.md"
@@ -40,14 +40,6 @@ repository = "https://github.com/sam0x17/docify"
 [lib]
 name = "docify"
 path = "src/lib.rs"
-
-[[example]]
-name = "integration"
-path = "examples/integration.rs"
-
-[[example]]
-name = "samples"
-path = "examples/samples.rs"
 
 [dependencies.docify_macros]
 version = "0.2.9"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "console_error_panic_hook"
 version = "0.1.7"
 authors = ["Nick Fitzgerald <fitzgen@gmail.com>"]

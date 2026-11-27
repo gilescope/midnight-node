@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-network-transactions"
 version = "0.59.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate transaction protocol"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sc-network-transactions"
@@ -52,36 +52,36 @@ version = "0.4.22"
 default-features = true
 
 [dependencies.prometheus-endpoint]
-path = "../../../utils/prometheus"
+path = "../substrate-prometheus-endpoint"
 default-features = true
 package = "substrate-prometheus-endpoint"
 
 [dependencies.sc-network]
-path = ".."
+path = "../sc-network"
 default-features = true
 
 [dependencies.sc-network-common]
-path = "../common"
+path = "../sc-network-common"
 default-features = true
 
 [dependencies.sc-network-sync]
-path = "../sync"
+path = "../sc-network-sync"
 default-features = true
 
 [dependencies.sc-network-types]
-path = "../types"
+path = "../sc-network-types"
 default-features = true
 
 [dependencies.sc-utils]
-path = "../../utils"
+path = "../sc-utils"
 default-features = true
 
 [dependencies.sp-consensus]
-path = "../../../primitives/consensus/common"
+path = "../sp-consensus"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [lints.clippy.all]

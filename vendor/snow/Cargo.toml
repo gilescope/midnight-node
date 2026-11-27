@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "snow"
 version = "0.9.6"
@@ -37,10 +41,6 @@ features = [
     "libsodium-resolver",
 ]
 no-default-features = false
-
-[[bench]]
-name = "benches"
-harness = false
 
 [dependencies.aes-gcm]
 version = "0.10"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.72"
 name = "handlebars"
@@ -45,18 +49,6 @@ rustdoc-args = [
 [lib]
 name = "handlebars"
 path = "src/lib.rs"
-
-[[bin]]
-name = "handlebars-cli"
-path = "src/cli.rs"
-
-[[example]]
-name = "script"
-required-features = ["script_helper"]
-
-[[bench]]
-name = "bench"
-harness = false
 
 [dependencies.heck]
 version = "0.5"

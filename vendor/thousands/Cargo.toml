@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "thousands"
 version = "0.2.0"
 authors = ["Jesse A. Tov <jesse.tov@gmail.com>"]

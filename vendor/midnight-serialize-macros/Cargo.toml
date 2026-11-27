@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "midnight-serialize-macros"
 version = "1.0.0"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Derive macros for `midnight-serialize`, a serialization crate for the Midnight blockchain."
 readme = false
 license = "Apache-2.0"

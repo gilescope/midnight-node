@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "polkadot-ckb-merkle-mountain-range"
 version = "0.8.2"
@@ -20,10 +24,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A generalized merkle mountain range implementation (polkadot fork)"
 readme = "README.md"
 license = "MIT"
@@ -36,16 +36,6 @@ std = []
 [lib]
 name = "polkadot_ckb_merkle_mountain_range"
 path = "src/lib.rs"
-
-[[bench]]
-name = "helper_benchmark"
-path = "benches/helper_benchmark.rs"
-harness = false
-
-[[bench]]
-name = "mmr_benchmark"
-path = "benches/mmr_benchmark.rs"
-harness = false
 
 [dependencies.cfg-if]
 version = "1.0"

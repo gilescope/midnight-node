@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "synstructure"
 version = "0.13.2"
@@ -22,10 +26,6 @@ include = [
     "LICENSE",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Helper methods and macros for custom derives"
 documentation = "https://docs.rs/synstructure"
 readme = "README.md"

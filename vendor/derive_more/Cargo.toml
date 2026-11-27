@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.81.0"
 name = "derive_more"
@@ -26,10 +30,6 @@ include = [
     "examples/**/*.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Adds #[derive(x)] macros for more traits"
 documentation = "https://docs.rs/derive_more"
 readme = "README.md"
@@ -129,180 +129,6 @@ unwrap = ["derive_more-impl/unwrap"]
 [lib]
 name = "derive_more"
 path = "src/lib.rs"
-
-[[example]]
-name = "deny_missing_docs"
-path = "examples/deny_missing_docs.rs"
-required-features = ["full"]
-
-[[test]]
-name = "add"
-path = "tests/add.rs"
-required-features = ["add"]
-
-[[test]]
-name = "add_assign"
-path = "tests/add_assign.rs"
-required-features = ["add_assign"]
-
-[[test]]
-name = "as_mut"
-path = "tests/as_mut.rs"
-required-features = ["as_ref"]
-
-[[test]]
-name = "as_ref"
-path = "tests/as_ref.rs"
-required-features = ["as_ref"]
-
-[[test]]
-name = "boats_display_derive"
-path = "tests/boats_display_derive.rs"
-required-features = ["display"]
-
-[[test]]
-name = "compile_fail"
-path = "tests/compile_fail/mod.rs"
-required-features = [
-    "as_ref",
-    "debug",
-    "display",
-    "from",
-    "into",
-    "is_variant",
-    "try_from",
-    "try_into",
-]
-
-[[test]]
-name = "constructor"
-path = "tests/constructor.rs"
-required-features = ["constructor"]
-
-[[test]]
-name = "debug"
-path = "tests/debug.rs"
-required-features = ["debug"]
-
-[[test]]
-name = "deref"
-path = "tests/deref.rs"
-required-features = ["deref"]
-
-[[test]]
-name = "deref_mut"
-path = "tests/deref_mut.rs"
-required-features = ["deref_mut"]
-
-[[test]]
-name = "display"
-path = "tests/display.rs"
-required-features = ["display"]
-
-[[test]]
-name = "eq"
-path = "tests/eq.rs"
-required-features = ["eq"]
-
-[[test]]
-name = "error"
-path = "tests/error_tests.rs"
-required-features = ["error"]
-
-[[test]]
-name = "from"
-path = "tests/from.rs"
-required-features = ["from"]
-
-[[test]]
-name = "from_str"
-path = "tests/from_str.rs"
-required-features = ["from_str"]
-
-[[test]]
-name = "generics"
-path = "tests/generics.rs"
-required-features = ["full"]
-
-[[test]]
-name = "index"
-path = "tests/index.rs"
-required-features = ["index"]
-
-[[test]]
-name = "index_mut"
-path = "tests/index_mut.rs"
-required-features = ["index_mut"]
-
-[[test]]
-name = "into"
-path = "tests/into.rs"
-required-features = ["into"]
-
-[[test]]
-name = "into_iterator"
-path = "tests/into_iterator.rs"
-required-features = ["into_iterator"]
-
-[[test]]
-name = "is_variant"
-path = "tests/is_variant.rs"
-required-features = ["is_variant"]
-
-[[test]]
-name = "lib"
-path = "tests/lib.rs"
-required-features = ["full"]
-
-[[test]]
-name = "mul"
-path = "tests/mul.rs"
-required-features = ["mul"]
-
-[[test]]
-name = "mul_assign"
-path = "tests/mul_assign.rs"
-required-features = ["mul_assign"]
-
-[[test]]
-name = "no_std"
-path = "tests/no_std.rs"
-required-features = ["full"]
-
-[[test]]
-name = "not"
-path = "tests/not.rs"
-required-features = ["not"]
-
-[[test]]
-name = "partial_eq"
-path = "tests/partial_eq.rs"
-required-features = ["eq"]
-
-[[test]]
-name = "sum"
-path = "tests/sum.rs"
-required-features = ["sum"]
-
-[[test]]
-name = "try_from"
-path = "tests/try_from.rs"
-required-features = ["try_from"]
-
-[[test]]
-name = "try_into"
-path = "tests/try_into.rs"
-required-features = ["try_into"]
-
-[[test]]
-name = "try_unwrap"
-path = "tests/try_unwrap.rs"
-required-features = ["try_unwrap"]
-
-[[test]]
-name = "unwrap"
-path = "tests/unwrap.rs"
-required-features = ["unwrap"]
 
 [dependencies.derive_more-impl]
 version = "=2.1.1"

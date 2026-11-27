@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.65.0"
 name = "tracing-attributes"
@@ -21,10 +25,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Procedural macro attributes for automatically instrumenting functions.
 """
@@ -56,58 +56,6 @@ async-await = []
 name = "tracing_attributes"
 path = "src/lib.rs"
 proc-macro = true
-
-[[test]]
-name = "async_fn"
-path = "tests/async_fn.rs"
-
-[[test]]
-name = "dead_code"
-path = "tests/dead_code.rs"
-
-[[test]]
-name = "destructuring"
-path = "tests/destructuring.rs"
-
-[[test]]
-name = "err"
-path = "tests/err.rs"
-
-[[test]]
-name = "fields"
-path = "tests/fields.rs"
-
-[[test]]
-name = "follows_from"
-path = "tests/follows_from.rs"
-
-[[test]]
-name = "instrument"
-path = "tests/instrument.rs"
-
-[[test]]
-name = "levels"
-path = "tests/levels.rs"
-
-[[test]]
-name = "names"
-path = "tests/names.rs"
-
-[[test]]
-name = "parents"
-path = "tests/parents.rs"
-
-[[test]]
-name = "ret"
-path = "tests/ret.rs"
-
-[[test]]
-name = "targets"
-path = "tests/targets.rs"
-
-[[test]]
-name = "ui"
-path = "tests/ui.rs"
 
 [dependencies.proc-macro2]
 version = "1.0.60"

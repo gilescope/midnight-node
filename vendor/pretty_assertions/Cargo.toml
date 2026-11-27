@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "pretty_assertions"
 version = "1.4.1"
@@ -19,10 +23,6 @@ authors = [
     "Tom Milligan <code@tommilligan.net>",
 ]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Overwrite `assert_eq!` and `assert_ne!` with drop-in replacements, adding colorful diffs."
 documentation = "https://docs.rs/pretty_assertions"
 readme = "README.md"
@@ -42,18 +42,6 @@ all-features = true
 [lib]
 name = "pretty_assertions"
 path = "src/lib.rs"
-
-[[example]]
-name = "pretty_assertion"
-path = "examples/pretty_assertion.rs"
-
-[[example]]
-name = "standard_assertion"
-path = "examples/standard_assertion.rs"
-
-[[test]]
-name = "macros"
-path = "tests/macros.rs"
 
 [dependencies.diff]
 version = "0.1.12"

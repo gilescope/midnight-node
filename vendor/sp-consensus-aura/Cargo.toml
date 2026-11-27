@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-consensus-aura"
 version = "0.50.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Primitives for Aura consensus"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -68,27 +68,27 @@ features = ["derive"]
 default-features = false
 
 [dependencies.sp-api]
-path = "../../api"
+path = "../sp-api"
 default-features = false
 
 [dependencies.sp-application-crypto]
-path = "../../application-crypto"
+path = "../sp-application-crypto"
 default-features = false
 
 [dependencies.sp-consensus-slots]
-path = "../slots"
+path = "../sp-consensus-slots"
 default-features = false
 
 [dependencies.sp-inherents]
-path = "../../inherents"
+path = "../sp-inherents"
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../../runtime"
+path = "../sp-runtime"
 default-features = false
 
 [dependencies.sp-timestamp]
-path = "../../timestamp"
+path = "../sp-timestamp"
 default-features = false
 
 [lints.clippy.all]

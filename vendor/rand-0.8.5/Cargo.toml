@@ -10,12 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "rand"
 version = "0.8.5"
 authors = ["The Rand Project Developers", "The Rust Project Developers"]
 include = ["src/", "LICENSE-*", "README.md", "CHANGELOG.md", "COPYRIGHT"]
-autobenches = true
 description = "Random number generators and other randomness functionality.\n"
 homepage = "https://rust-random.github.io/book"
 documentation = "https://docs.rs/rand"

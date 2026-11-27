@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "whisky-common"
 version = "1.0.16"
@@ -19,10 +23,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "The Cardano Rust SDK, inspired by MeshJS"
 readme = "../../README.md"
 license = "Apache-2.0"
@@ -30,10 +30,6 @@ license = "Apache-2.0"
 [lib]
 name = "whisky_common"
 path = "src/lib.rs"
-
-[[test]]
-name = "mod"
-path = "tests/mod.rs"
 
 [dependencies]
 async-trait = "0.1.79"

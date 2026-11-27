@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-weights"
 version = "37.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Types and traits for interfacing between the host and the wasm runtime."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sp-wasm-interface"
@@ -87,11 +87,11 @@ version = "1.11.0"
 default-features = true
 
 [dependencies.sp-arithmetic]
-path = "../arithmetic"
+path = "../sp-arithmetic"
 default-features = false
 
 [dependencies.sp-debug-derive]
-path = "../debug-derive"
+path = "../sp-debug-derive"
 default-features = false
 
 [lints.clippy.all]

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.37"
 name = "pin-project-lite"
@@ -21,10 +25,6 @@ exclude = [
     "/DEVELOPMENT.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 A lightweight version of pin-project written with declarative macros.
 """
@@ -51,26 +51,6 @@ allowed_external_types = []
 name = "pin_project_lite"
 path = "src/lib.rs"
 doc-scrape-examples = false
-
-[[test]]
-name = "compiletest"
-path = "tests/compiletest.rs"
-
-[[test]]
-name = "drop_order"
-path = "tests/drop_order.rs"
-
-[[test]]
-name = "expandtest"
-path = "tests/expandtest.rs"
-
-[[test]]
-name = "proper_unpin"
-path = "tests/proper_unpin.rs"
-
-[[test]]
-name = "test"
-path = "tests/test.rs"
 
 [dev-dependencies.rustversion]
 version = "1"

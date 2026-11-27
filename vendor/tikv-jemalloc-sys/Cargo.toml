@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.71.0"
 name = "tikv-jemalloc-sys"
@@ -22,10 +26,6 @@ authors = [
 build = "build.rs"
 links = "jemalloc"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Rust FFI bindings to jemalloc
 """
@@ -72,18 +72,6 @@ unprefixed_malloc_on_supported_platforms = []
 [lib]
 name = "tikv_jemalloc_sys"
 path = "src/lib.rs"
-
-[[test]]
-name = "malloc_conf_empty"
-path = "tests/malloc_conf_empty.rs"
-
-[[test]]
-name = "malloc_conf_set"
-path = "tests/malloc_conf_set.rs"
-
-[[test]]
-name = "unprefixed_malloc"
-path = "tests/unprefixed_malloc.rs"
 
 [dependencies.libc]
 version = "^0.2.8"

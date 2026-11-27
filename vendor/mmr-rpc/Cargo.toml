@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "mmr-rpc"
 version = "48.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Node-specific RPC methods for interaction with Merkle Mountain Range pallet."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -52,23 +52,23 @@ features = ["derive"]
 default-features = true
 
 [dependencies.sp-api]
-path = "../../../primitives/api"
+path = "../sp-api"
 default-features = true
 
 [dependencies.sp-blockchain]
-path = "../../../primitives/blockchain"
+path = "../sp-blockchain"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-mmr-primitives]
-path = "../../../primitives/merkle-mountain-range"
+path = "../sp-mmr-primitives"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dev-dependencies.serde_json]

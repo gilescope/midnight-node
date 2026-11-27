@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.70.0"
 name = "num_enum_derive"
@@ -21,10 +25,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Internal implementation details for ::num_enum (Procedural macros to make inter-operation between primitives and enums easier)"
 readme = "README.md"
 keywords = []

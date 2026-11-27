@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71"
 name = "pin-project"
@@ -21,10 +25,6 @@ exclude = [
     "/DEVELOPMENT.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 A crate for safe and ergonomic pin-projection.
 """
@@ -52,90 +52,6 @@ allowed_external_types = ["pin_project_internal::*"]
 name = "pin_project"
 path = "src/lib.rs"
 doc-scrape-examples = false
-
-[[example]]
-name = "enum-default"
-path = "examples/enum-default.rs"
-
-[[example]]
-name = "enum-default-expanded"
-path = "examples/enum-default-expanded.rs"
-
-[[example]]
-name = "not_unpin"
-path = "examples/not_unpin.rs"
-
-[[example]]
-name = "not_unpin-expanded"
-path = "examples/not_unpin-expanded.rs"
-
-[[example]]
-name = "pinned_drop"
-path = "examples/pinned_drop.rs"
-
-[[example]]
-name = "pinned_drop-expanded"
-path = "examples/pinned_drop-expanded.rs"
-
-[[example]]
-name = "project_replace"
-path = "examples/project_replace.rs"
-
-[[example]]
-name = "project_replace-expanded"
-path = "examples/project_replace-expanded.rs"
-
-[[example]]
-name = "struct-default"
-path = "examples/struct-default.rs"
-
-[[example]]
-name = "struct-default-expanded"
-path = "examples/struct-default-expanded.rs"
-
-[[example]]
-name = "unsafe_unpin"
-path = "examples/unsafe_unpin.rs"
-
-[[example]]
-name = "unsafe_unpin-expanded"
-path = "examples/unsafe_unpin-expanded.rs"
-
-[[test]]
-name = "cfg"
-path = "tests/cfg.rs"
-
-[[test]]
-name = "compiletest"
-path = "tests/compiletest.rs"
-
-[[test]]
-name = "drop_order"
-path = "tests/drop_order.rs"
-
-[[test]]
-name = "expandtest"
-path = "tests/expandtest.rs"
-
-[[test]]
-name = "pin_project"
-path = "tests/pin_project.rs"
-
-[[test]]
-name = "pinned_drop"
-path = "tests/pinned_drop.rs"
-
-[[test]]
-name = "proper_unpin"
-path = "tests/proper_unpin.rs"
-
-[[test]]
-name = "repr_packed"
-path = "tests/repr_packed.rs"
-
-[[test]]
-name = "unsafe_unpin"
-path = "tests/unsafe_unpin.rs"
 
 [dependencies.pin-project-internal]
 version = "=1.1.11"

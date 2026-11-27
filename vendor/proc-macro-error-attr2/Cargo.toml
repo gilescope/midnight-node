@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.61"
 name = "proc-macro-error-attr2"
@@ -19,10 +23,6 @@ authors = [
     "GnomedDev <david2005thomas@gmail.com>",
 ]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Attribute macro for the proc-macro-error2 crate"
 readme = false
 license = "MIT OR Apache-2.0"

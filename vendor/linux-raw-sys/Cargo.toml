@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.63"
 name = "linux-raw-sys"
@@ -21,10 +25,6 @@ exclude = [
     "/.*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Generated bindings for Linux's userspace API"
 documentation = "https://docs.rs/linux-raw-sys"
 readme = "README.md"

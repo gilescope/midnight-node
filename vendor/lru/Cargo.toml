@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 rust-version = "1.85.0"
 name = "lru"
 version = "0.18.2"
 authors = ["Jerome Froelich <jeromefroelic@hotmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A LRU cache implementation"
 homepage = "https://github.com/jeromefroe/lru-rs"
 documentation = "https://docs.rs/lru/"

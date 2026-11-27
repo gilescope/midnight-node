@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.67"
 name = "codespan-reporting"
@@ -18,10 +22,6 @@ authors = ["Brendan Zabarauskas <bjzaba@yahoo.com.au>"]
 build = false
 exclude = ["assets/**"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Beautiful diagnostic reporting for text-based programming languages"
 homepage = "https://github.com/brendanzab/codespan"
 documentation = "https://docs.rs/codespan-reporting"
@@ -50,30 +50,6 @@ termcolor = [
 [lib]
 name = "codespan_reporting"
 path = "src/lib.rs"
-
-[[example]]
-name = "custom_files"
-path = "examples/custom_files.rs"
-
-[[example]]
-name = "peg_calculator"
-path = "examples/peg_calculator.rs"
-
-[[example]]
-name = "readme_preview"
-path = "examples/readme_preview.rs"
-
-[[example]]
-name = "reusable_diagnostic"
-path = "examples/reusable_diagnostic.rs"
-
-[[example]]
-name = "term"
-path = "examples/term.rs"
-
-[[test]]
-name = "term"
-path = "tests/term.rs"
 
 [dependencies.serde]
 version = "1"

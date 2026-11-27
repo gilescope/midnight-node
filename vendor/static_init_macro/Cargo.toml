@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "static_init_macro"
 version = "1.0.4"
 authors = ["Olivier Kannengieser <okannen@gmail.com>"]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Attribute macros for static_init crate"
 readme = "README.md"
 keywords = [

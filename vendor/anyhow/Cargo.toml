@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.68"
 name = "anyhow"
@@ -17,10 +21,6 @@ version = "1.0.103"
 authors = ["David Tolnay <dtolnay@gmail.com>"]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Flexible concrete Error type built on std::error::Error"
 documentation = "https://docs.rs/anyhow"
 readme = "README.md"
@@ -53,62 +53,6 @@ std = []
 [lib]
 name = "anyhow"
 path = "src/lib.rs"
-
-[[test]]
-name = "compiletest"
-path = "tests/compiletest.rs"
-
-[[test]]
-name = "test_autotrait"
-path = "tests/test_autotrait.rs"
-
-[[test]]
-name = "test_backtrace"
-path = "tests/test_backtrace.rs"
-
-[[test]]
-name = "test_boxed"
-path = "tests/test_boxed.rs"
-
-[[test]]
-name = "test_chain"
-path = "tests/test_chain.rs"
-
-[[test]]
-name = "test_context"
-path = "tests/test_context.rs"
-
-[[test]]
-name = "test_convert"
-path = "tests/test_convert.rs"
-
-[[test]]
-name = "test_downcast"
-path = "tests/test_downcast.rs"
-
-[[test]]
-name = "test_ensure"
-path = "tests/test_ensure.rs"
-
-[[test]]
-name = "test_ffi"
-path = "tests/test_ffi.rs"
-
-[[test]]
-name = "test_fmt"
-path = "tests/test_fmt.rs"
-
-[[test]]
-name = "test_macros"
-path = "tests/test_macros.rs"
-
-[[test]]
-name = "test_repr"
-path = "tests/test_repr.rs"
-
-[[test]]
-name = "test_source"
-path = "tests/test_source.rs"
 
 [dev-dependencies.futures]
 version = "0.3"

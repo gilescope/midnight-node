@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.74"
 name = "predicates"
@@ -26,10 +30,6 @@ include = [
     "examples/**/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "An implementation of boolean-valued predicate functions."
 homepage = "https://github.com/assert-rs/predicates-rs"
 documentation = "https://docs.rs/predicates"
@@ -114,10 +114,6 @@ unstable = []
 [lib]
 name = "predicates"
 path = "src/lib.rs"
-
-[[example]]
-name = "case_tree"
-path = "examples/case_tree.rs"
 
 [dependencies.anstyle]
 version = "1.0.0"

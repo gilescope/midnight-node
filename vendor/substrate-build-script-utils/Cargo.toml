@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "substrate-build-script-utils"
 version = "11.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Crate with utility functions for `build.rs` scripts."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"

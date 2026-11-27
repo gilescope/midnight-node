@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.82"
 name = "static_init"
@@ -17,10 +21,6 @@ version = "1.0.4"
 authors = ["Olivier Kannengieser <okannen@gmail.com>"]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Safe mutable static and non const static initialization, and code execution at program startup/exit."
 readme = "README.md"
 keywords = [
@@ -61,131 +61,6 @@ thread_local = []
 [lib]
 name = "static_init"
 path = "src/lib.rs"
-
-[[test]]
-name = "bad_cyclic_lazy"
-path = "tests/bad_cyclic_lazy.rs"
-
-[[test]]
-name = "bad_cyclic_thread_local_lazy"
-path = "tests/bad_cyclic_thread_local_lazy.rs"
-
-[[test]]
-name = "bad_drop_order"
-path = "tests/bad_drop_order.rs"
-
-[[test]]
-name = "bad_drop_unordered"
-path = "tests/bad_drop_unordered.rs"
-
-[[test]]
-name = "bad_init_order"
-path = "tests/bad_init_order.rs"
-
-[[test]]
-name = "bad_init_unordered"
-path = "tests/bad_init_unordered.rs"
-
-[[test]]
-name = "initialization"
-path = "tests/initialization.rs"
-
-[[test]]
-name = "lazy"
-path = "tests/lazy.rs"
-
-[[test]]
-name = "lazy_finalize"
-path = "tests/lazy_finalize.rs"
-
-[[test]]
-name = "lesser_lazy"
-path = "tests/lesser_lazy.rs"
-
-[[test]]
-name = "lesser_lazy_finalize"
-path = "tests/lesser_lazy_finalize.rs"
-
-[[test]]
-name = "lesser_locked_lazy"
-path = "tests/lesser_locked_lazy.rs"
-
-[[test]]
-name = "lesser_locked_lazy_drop"
-path = "tests/lesser_locked_lazy_drop.rs"
-
-[[test]]
-name = "lesser_locked_lazy_finalize"
-path = "tests/lesser_locked_lazy_finalize.rs"
-
-[[test]]
-name = "locked_lazy"
-path = "tests/locked_lazy.rs"
-
-[[test]]
-name = "locked_lazy_drop"
-path = "tests/locked_lazy_drop.rs"
-
-[[test]]
-name = "locked_lazy_finalize"
-path = "tests/locked_lazy_finalize.rs"
-
-[[test]]
-name = "macro"
-path = "tests/macro.rs"
-
-[[test]]
-name = "primed_lesser_locked_lazy"
-path = "tests/primed_lesser_locked_lazy.rs"
-
-[[test]]
-name = "primed_lesser_locked_lazy_drop"
-path = "tests/primed_lesser_locked_lazy_drop.rs"
-
-[[test]]
-name = "primed_locked_lazy"
-path = "tests/primed_locked_lazy.rs"
-
-[[test]]
-name = "primed_locked_lazy_drop"
-path = "tests/primed_locked_lazy_drop.rs"
-
-[[test]]
-name = "unsync_lazy"
-path = "tests/unsync_lazy.rs"
-
-[[test]]
-name = "unsync_lazy_drop"
-path = "tests/unsync_lazy_drop.rs"
-
-[[test]]
-name = "unsync_lazy_finalize"
-path = "tests/unsync_lazy_finalize.rs"
-
-[[test]]
-name = "unsync_locked_lazy"
-path = "tests/unsync_locked_lazy.rs"
-
-[[test]]
-name = "unsync_locked_lazy_drop"
-path = "tests/unsync_locked_lazy_drop.rs"
-
-[[test]]
-name = "unsync_locked_lazy_finalize"
-path = "tests/unsync_locked_lazy_finalize.rs"
-
-[[test]]
-name = "unsync_primed_locked_lazy"
-path = "tests/unsync_primed_locked_lazy.rs"
-
-[[test]]
-name = "unsync_primed_locked_lazy_drop"
-path = "tests/unsync_primed_locked_lazy_drop.rs"
-
-[[bench]]
-name = "multi_threaded"
-path = "benches/multi_threaded/main.rs"
-harness = false
 
 [dependencies.bitflags]
 version = "1"

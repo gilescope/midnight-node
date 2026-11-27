@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.46.0"
 name = "similar-asserts"
@@ -18,10 +22,6 @@ authors = ["Armin Ronacher <armin.ronacher@active-4.com>"]
 build = false
 exclude = ["assets/*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "provides assert_eq! like macros with colorized diff output"
 readme = "README.md"
 keywords = [
@@ -42,47 +42,6 @@ unicode = ["similar/unicode"]
 [lib]
 name = "similar_asserts"
 path = "src/lib.rs"
-
-[[example]]
-name = "basic"
-path = "examples/basic.rs"
-
-[[example]]
-name = "custom"
-path = "examples/custom.rs"
-
-[[example]]
-name = "extended"
-path = "examples/extended.rs"
-
-[[example]]
-name = "long"
-path = "examples/long.rs"
-
-[[example]]
-name = "newlines-matter"
-path = "examples/newlines-matter.rs"
-
-[[example]]
-name = "no-debug"
-path = "examples/no-debug.rs"
-
-[[example]]
-name = "serde"
-path = "examples/serde.rs"
-required-features = ["serde"]
-
-[[example]]
-name = "str"
-path = "examples/str.rs"
-
-[[example]]
-name = "string"
-path = "examples/string.rs"
-
-[[test]]
-name = "test_unsized"
-path = "tests/test_unsized.rs"
 
 [dependencies.console]
 version = "0.15.0"

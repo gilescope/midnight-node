@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.56"
 name = "serde_core"
@@ -20,10 +24,6 @@ authors = [
 ]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Serde traits only, with no support for derive -- use the `serde` crate instead"
 homepage = "https://serde.rs"
 documentation = "https://docs.rs/serde_core"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.81.0"
 name = "scale-value"
@@ -23,10 +27,6 @@ include = [
     "LICENSE",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Encode and decode values of arbitrary shapes to SCALE bytes"
 homepage = "https://www.parity.io/"
 documentation = "https://docs.rs/scale-value"

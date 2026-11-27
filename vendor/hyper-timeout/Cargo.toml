@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "hyper-timeout"
 version = "0.5.2"
 authors = ["Herman J. Radtke III <herman@hermanradtke.com>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A connect, read and write timeout aware connector to be used with hyper Client."
 homepage = "https://github.com/hjr3/hyper-timeout"
 documentation = "https://github.com/hjr3/hyper-timeout"
@@ -29,14 +29,6 @@ repository = "https://github.com/hjr3/hyper-timeout"
 [lib]
 name = "hyper_timeout"
 path = "src/lib.rs"
-
-[[example]]
-name = "client"
-path = "examples/client.rs"
-
-[[test]]
-name = "client_upload"
-path = "tests/client_upload.rs"
 
 [dependencies.hyper]
 version = "1.1"

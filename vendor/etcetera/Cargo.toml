@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.87.0"
 name = "etcetera"
 version = "0.11.0"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "An unopinionated library for obtaining configuration, data, cache, & other directories"
 homepage = "https://github.com/lunacookies/etcetera"
 documentation = "https://docs.rs/etcetera"

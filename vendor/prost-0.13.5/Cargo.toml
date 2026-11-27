@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71.1"
 name = "prost"
@@ -22,10 +26,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A Protocol Buffers implementation for the Rust Language."
 readme = "README.md"
 keywords = [
@@ -50,11 +50,6 @@ std = []
 name = "prost"
 path = "src/lib.rs"
 bench = false
-
-[[bench]]
-name = "varint"
-path = "benches/varint.rs"
-harness = false
 
 [dependencies.bytes]
 version = "1"

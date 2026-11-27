@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "cpufeatures"
 version = "0.2.17"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Lightweight runtime CPU feature detection for aarch64, loongarch64, and x86/x86_64 targets, 
 with no_std support and support for mobile targets including Android and iOS
@@ -41,18 +41,6 @@ resolver = "2"
 [lib]
 name = "cpufeatures"
 path = "src/lib.rs"
-
-[[test]]
-name = "aarch64"
-path = "tests/aarch64.rs"
-
-[[test]]
-name = "loongarch64"
-path = "tests/loongarch64.rs"
-
-[[test]]
-name = "x86"
-path = "tests/x86.rs"
 
 [target.aarch64-linux-android.dependencies.libc]
 version = "0.2.155"

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "pallet-proxy"
 version = "50.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "FRAME proxying pallet"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -58,7 +58,7 @@ default-features = false
 package = "parity-scale-codec"
 
 [dependencies.frame]
-path = ".."
+path = "../polkadot-sdk-frame"
 features = ["runtime"]
 default-features = false
 package = "polkadot-sdk-frame"
@@ -69,11 +69,11 @@ features = ["derive"]
 default-features = false
 
 [dev-dependencies.pallet-balances]
-path = "../balances"
+path = "../pallet-balances"
 default-features = true
 
 [dev-dependencies.pallet-utility]
-path = "../utility"
+path = "../pallet-utility"
 default-features = true
 
 [lints.clippy.all]

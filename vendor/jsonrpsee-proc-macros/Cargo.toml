@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.74.0"
 name = "jsonrpsee-proc-macros"
@@ -21,10 +25,6 @@ authors = [
 build = false
 publish = true
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Procedueral macros for jsonrpsee"
 homepage = "https://www.parity.io/"
 documentation = "https://docs.rs/jsonrpsee"
@@ -43,10 +43,6 @@ repository = "https://github.com/paritytech/jsonrpsee"
 name = "jsonrpsee_proc_macros"
 path = "src/lib.rs"
 proc-macro = true
-
-[[test]]
-name = "ui"
-path = "tests/ui.rs"
 
 [dependencies.heck]
 version = "0.5.0"

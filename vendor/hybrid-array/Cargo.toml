@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "hybrid-array"
@@ -17,10 +21,6 @@ version = "0.4.15"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Hybrid typenum-based and const generic array types designed to provide the
 flexibility of typenum-based expressions while also allowing interoperability
@@ -46,18 +46,6 @@ extra-sizes = []
 [lib]
 name = "hybrid_array"
 path = "src/lib.rs"
-
-[[test]]
-name = "ctutils"
-path = "tests/ctutils.rs"
-
-[[test]]
-name = "mod"
-path = "tests/mod.rs"
-
-[[test]]
-name = "subtle"
-path = "tests/subtle.rs"
 
 [dependencies.arbitrary]
 version = "1"

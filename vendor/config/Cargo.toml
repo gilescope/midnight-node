@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.75.0"
 name = "config"
@@ -25,10 +29,6 @@ include = [
     "benches/**/*",
     "examples/**/*",
 ]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Layered configuration system for Rust applications."
 readme = "README.md"
 keywords = [
@@ -89,50 +89,6 @@ search = "<!-- next-url -->"
 [lib]
 name = "config"
 path = "src/lib.rs"
-
-[[example]]
-name = "async_source"
-path = "examples/async_source/main.rs"
-required-features = [
-    "json",
-    "async",
-]
-
-[[example]]
-name = "custom_file_format"
-path = "examples/custom_file_format/main.rs"
-
-[[example]]
-name = "custom_str_format"
-path = "examples/custom_str_format/main.rs"
-
-[[example]]
-name = "env-list"
-path = "examples/env-list/main.rs"
-
-[[example]]
-name = "glob"
-path = "examples/glob/main.rs"
-
-[[example]]
-name = "global"
-path = "examples/global/main.rs"
-
-[[example]]
-name = "hierarchical-env"
-path = "examples/hierarchical-env/main.rs"
-
-[[example]]
-name = "simple"
-path = "examples/simple/main.rs"
-
-[[example]]
-name = "static_env"
-path = "examples/static_env.rs"
-
-[[example]]
-name = "watch"
-path = "examples/watch/main.rs"
 
 [dependencies.async-trait]
 version = "0.1"

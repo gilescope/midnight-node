@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.41.0"
 name = "typenum"
@@ -28,10 +32,6 @@ exclude = [
     "/.envrc",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Typenum is a Rust library for type-level numbers evaluated at
     compile time. It currently supports bits, unsigned integers, and signed
@@ -68,10 +68,6 @@ strict = []
 [lib]
 name = "typenum"
 path = "src/lib.rs"
-
-[[test]]
-name = "generated"
-path = "tests/generated.rs"
 
 [dependencies.scale-info]
 version = "1.0"

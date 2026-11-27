@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "xcm-procedural"
 version = "7.0.0"
@@ -17,10 +21,6 @@ authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 publish = true
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Procedural macros for XCM"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -31,22 +31,6 @@ repository = "https://github.com/paritytech/polkadot-sdk.git"
 name = "xcm_procedural"
 path = "src/lib.rs"
 proc-macro = true
-
-[[test]]
-name = "builder_pattern"
-path = "tests/builder_pattern.rs"
-
-[[test]]
-name = "conversion_functions"
-path = "tests/conversion_functions.rs"
-
-[[test]]
-name = "enum_variants"
-path = "tests/enum_variants.rs"
-
-[[test]]
-name = "ui"
-path = "tests/ui.rs"
 
 [dependencies.Inflector]
 version = "0.11.4"
@@ -61,7 +45,7 @@ version = "1.0.37"
 version = "2.0.87"
 
 [dev-dependencies.frame-support]
-path = "../../../substrate/frame/support"
+path = "../frame-support"
 default-features = false
 
 [dev-dependencies.trybuild]
@@ -69,7 +53,7 @@ version = "1.0.103"
 features = ["diff"]
 
 [dev-dependencies.xcm]
-path = ".."
+path = "../staging-xcm"
 features = ["std"]
 default-features = true
 package = "staging-xcm"

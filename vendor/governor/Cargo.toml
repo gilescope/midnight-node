@@ -10,11 +10,14 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "governor"
 version = "0.6.3"
 authors = ["Andreas Fuchs <asf@boinkor.net>"]
-autobenches = false
 description = "A rate-limiting implementation in Rust"
 homepage = "https://github.com/boinkor-net/governor"
 documentation = "https://docs.rs/governor"
@@ -36,10 +39,6 @@ repository = "https://github.com/boinkor-net/governor.git"
 
 [lib]
 bench = false
-
-[[bench]]
-name = "governor_criterion_benches"
-harness = false
 
 [dependencies.cfg-if]
 version = "1.0"

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-keystore"
 version = "0.34.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Keystore primitives."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sp-core"
@@ -57,11 +57,11 @@ optional = true
 default-features = false
 
 [dependencies.sp-core]
-path = "../core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.sp-externalities]
-path = "../externalities"
+path = "../sp-externalities"
 default-features = false
 
 [lints.clippy.all]

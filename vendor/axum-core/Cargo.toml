@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.78"
 name = "axum-core"
 version = "0.5.6"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Core types and traits for axum"
 homepage = "https://github.com/tokio-rs/axum"
 readme = "README.md"

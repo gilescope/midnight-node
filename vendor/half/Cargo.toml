@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.81"
 name = "half"
@@ -22,10 +26,6 @@ exclude = [
     ".circleci",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Half-precision floating point f16 and bf16 types for Rust implementing the IEEE 754-2008 standard binary16 and bfloat16 types."
 readme = "README.md"
 keywords = [
@@ -63,11 +63,6 @@ zerocopy = []
 [lib]
 name = "half"
 path = "src/lib.rs"
-
-[[bench]]
-name = "convert"
-path = "benches/convert.rs"
-harness = false
 
 [dependencies.arbitrary]
 version = "1.4.1"

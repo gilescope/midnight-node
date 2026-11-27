@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.56.1"
 name = "impl-codec"
 version = "0.7.1"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Parity Codec serialization support for uint and fixed hash."
 homepage = "https://github.com/paritytech/parity-common"
 readme = false

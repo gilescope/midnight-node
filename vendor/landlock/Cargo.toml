@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71"
 name = "landlock"
@@ -17,10 +21,6 @@ version = "0.4.7"
 build = false
 exclude = [".gitignore"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Landlock LSM helpers"
 homepage = "https://landlock.io"
 readme = "README.md"
@@ -42,10 +42,6 @@ repository = "https://github.com/landlock-lsm/rust-landlock"
 [lib]
 name = "landlock"
 path = "src/lib.rs"
-
-[[example]]
-name = "sandboxer"
-path = "examples/sandboxer.rs"
 
 [dependencies.enumflags2]
 version = "0.7"

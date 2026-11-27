@@ -10,6 +10,9 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "tokio-rustls"
@@ -21,10 +24,7 @@ exclude = [
     "/scripts",
 ]
 autolib = false
-autobins = false
-autoexamples = false
 autotests = false
-autobenches = false
 description = "Asynchronous TLS/SSL streams for Tokio using Rustls."
 homepage = "https://github.com/rustls/tokio-rustls"
 documentation = "https://docs.rs/tokio-rustls"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.65.0"
 name = "nom"
@@ -27,10 +31,6 @@ include = [
     "tests/*.rs",
     "doc/nom_recipes.md",
 ]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A byte-oriented, zero-copy, parser combinators library"
 documentation = "https://docs.rs/nom"
 readme = "README.md"
@@ -62,78 +62,6 @@ debug = 2
 [lib]
 name = "nom"
 path = "src/lib.rs"
-
-[[test]]
-name = "arithmetic"
-path = "tests/arithmetic.rs"
-
-[[test]]
-name = "arithmetic_ast"
-path = "tests/arithmetic_ast.rs"
-required-features = ["alloc"]
-
-[[test]]
-name = "css"
-path = "tests/css.rs"
-
-[[test]]
-name = "custom_errors"
-path = "tests/custom_errors.rs"
-
-[[test]]
-name = "escaped"
-path = "tests/escaped.rs"
-
-[[test]]
-name = "expression_ast"
-path = "tests/expression_ast.rs"
-required-features = ["alloc"]
-
-[[test]]
-name = "float"
-path = "tests/float.rs"
-
-[[test]]
-name = "fnmut"
-path = "tests/fnmut.rs"
-required-features = ["alloc"]
-
-[[test]]
-name = "ini"
-path = "tests/ini.rs"
-required-features = ["alloc"]
-
-[[test]]
-name = "ini_str"
-path = "tests/ini_str.rs"
-required-features = ["alloc"]
-
-[[test]]
-name = "issues"
-path = "tests/issues.rs"
-required-features = ["alloc"]
-
-[[test]]
-name = "json"
-path = "tests/json.rs"
-
-[[test]]
-name = "mp4"
-path = "tests/mp4.rs"
-required-features = ["alloc"]
-
-[[test]]
-name = "multiline"
-path = "tests/multiline.rs"
-required-features = ["alloc"]
-
-[[test]]
-name = "overflow"
-path = "tests/overflow.rs"
-
-[[test]]
-name = "reborrow_fold"
-path = "tests/reborrow_fold.rs"
 
 [dependencies.memchr]
 version = "2.3"

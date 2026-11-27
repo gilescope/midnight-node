@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71.1"
 name = "schnellru"
@@ -23,10 +27,6 @@ repository = "https://github.com/koute/schnellru"
 
 [package.metadata.docs.rs]
 targets = ["x86_64-unknown-linux-gnu"]
-
-[[bench]]
-name = "benches"
-harness = false
 
 [dependencies.ahash]
 version = "0.8.2"

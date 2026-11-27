@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.65"
 name = "regex-automata"
@@ -35,10 +39,6 @@ include = [
     "!/tests/fuzz/mod.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Automata construction and matching using regular expressions."
 homepage = "https://github.com/rust-lang/regex/tree/master/regex-automata"
 documentation = "https://docs.rs/regex-automata"
@@ -158,10 +158,6 @@ unicode-word-boundary = []
 name = "regex_automata"
 path = "src/lib.rs"
 bench = false
-
-[[test]]
-name = "integration"
-path = "tests/lib.rs"
 
 [dependencies.aho-corasick]
 version = "1.0.0"

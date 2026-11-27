@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.60"
 name = "dyn-clone"
@@ -17,10 +21,6 @@ version = "1.0.20"
 authors = ["David Tolnay <dtolnay@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Clone trait that is dyn-compatible"
 documentation = "https://docs.rs/dyn-clone"
 readme = "README.md"
@@ -49,22 +49,6 @@ rustdoc-args = [
 [lib]
 name = "dyn_clone"
 path = "src/lib.rs"
-
-[[example]]
-name = "readme"
-path = "examples/readme.rs"
-
-[[test]]
-name = "compiletest"
-path = "tests/compiletest.rs"
-
-[[test]]
-name = "macros"
-path = "tests/macros.rs"
-
-[[test]]
-name = "trait"
-path = "tests/trait.rs"
 
 [dev-dependencies.rustversion]
 version = "1.0"

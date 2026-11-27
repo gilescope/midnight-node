@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.70"
 name = "fastbloom"
@@ -17,10 +21,6 @@ version = "0.17.0"
 authors = ["tomtomwombat"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "The fastest Bloom filter in Rust. No accuracy compromises. Full concurrency support and compatible with any hasher."
 homepage = "https://github.com/tomtomwombat/fastbloom/"
 readme = "README.md"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "derive_builder_macro"
 version = "0.20.2"
@@ -20,10 +24,6 @@ authors = [
     "Ted Driggs <ted.driggs@outlook.com>",
 ]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Rust macro to automatically implement the builder pattern for arbitrary structs."
 documentation = "https://docs.rs/derive_builder_macro/0.20.2"
 readme = "README.md"

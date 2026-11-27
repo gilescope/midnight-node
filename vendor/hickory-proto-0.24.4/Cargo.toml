@@ -10,6 +10,9 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71.1"
 name = "hickory-proto"
@@ -17,10 +20,7 @@ version = "0.24.4"
 authors = ["The contributors to Hickory DNS"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
 autotests = false
-autobenches = false
 description = """
 Hickory DNS is a safe and secure DNS library. This is the foundational DNS protocol library for all Hickory DNS projects.
 """
@@ -61,18 +61,6 @@ path = "tests/dnssec_presentation_format_tests.rs"
 [[test]]
 name = "openssl_tests"
 path = "tests/openssl_tests.rs"
-
-[[bench]]
-name = "lib"
-path = "benches/lib.rs"
-
-[[bench]]
-name = "lower_name_benches"
-path = "benches/lower_name_benches.rs"
-
-[[bench]]
-name = "name_benches"
-path = "benches/name_benches.rs"
 
 [dependencies.async-trait]
 version = "0.1.43"

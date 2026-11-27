@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "backoff"
 version = "0.4.0"
@@ -26,15 +30,6 @@ repository = "https://github.com/ihrwein/backoff"
 features = ["tokio"]
 rustdoc-args = ["--cfg", "docsrs"]
 
-[[example]]
-name = "async"
-required-features = ["tokio"]
-
-[[example]]
-name = "permanent_error"
-
-[[example]]
-name = "retry"
 [dependencies.async_std_1]
 version = "1.9"
 optional = true

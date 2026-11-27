@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.49.0"
 name = "tower"
@@ -45,11 +49,6 @@ rustdoc-args = [
 
 [package.metadata.playground]
 features = ["full"]
-
-[[example]]
-name = "tower-balance"
-path = "examples/tower-balance.rs"
-required-features = ["full"]
 
 [dependencies.futures-core]
 version = "0.3"

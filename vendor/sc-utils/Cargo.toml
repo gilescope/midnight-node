@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-utils"
 version = "24.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "I/O for Substrate runtimes"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -56,7 +56,7 @@ version = "0.13.0"
 default-features = false
 
 [dependencies.sp-arithmetic]
-path = "../../primitives/arithmetic"
+path = "../sp-arithmetic"
 default-features = false
 
 [dev-dependencies.tokio-test]

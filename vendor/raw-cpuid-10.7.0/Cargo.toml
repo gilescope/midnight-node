@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "raw-cpuid"
 version = "10.7.0"
@@ -27,11 +31,6 @@ keywords = [
 ]
 license = "MIT"
 repository = "https://github.com/gz/rust-cpuid"
-
-[[bin]]
-name = "cpuid"
-path = "src/bin/cpuid.rs"
-required-features = ["cli"]
 
 [dependencies.bitflags]
 version = "1.2"

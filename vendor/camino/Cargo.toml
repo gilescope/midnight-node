@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.61.0"
 name = "camino"
@@ -26,10 +30,6 @@ exclude = [
     ".github/**/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "UTF-8 paths"
 documentation = "https://docs.rs/camino"
 readme = "README.md"
@@ -58,10 +58,6 @@ serde1 = ["dep:serde_core"]
 [lib]
 name = "camino"
 path = "src/lib.rs"
-
-[[test]]
-name = "integration_tests"
-path = "tests/integration_tests.rs"
 
 [dependencies.proptest]
 version = "1.0.0"

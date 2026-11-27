@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.82"
 name = "tinystr"
@@ -28,10 +32,6 @@ include = [
     "build.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A small ASCII-only bounded length string representation."
 readme = "README.md"
 keywords = [
@@ -68,32 +68,6 @@ zerovec = ["dep:zerovec"]
 name = "tinystr"
 path = "src/lib.rs"
 bench = false
-
-[[test]]
-name = "serde"
-path = "tests/serde.rs"
-required-features = ["serde"]
-
-[[bench]]
-name = "construct"
-path = "benches/construct.rs"
-harness = false
-
-[[bench]]
-name = "overview"
-path = "benches/overview.rs"
-harness = false
-
-[[bench]]
-name = "read"
-path = "benches/read.rs"
-harness = false
-
-[[bench]]
-name = "serde"
-path = "benches/serde.rs"
-harness = false
-required-features = ["serde"]
 
 [dependencies.databake]
 version = "0.2.0"

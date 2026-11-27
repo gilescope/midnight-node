@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.83.0"
 name = "astral-tokio-tar"
@@ -22,10 +26,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 A Rust implementation of an async TAR file reader and writer. This library does not
 currently handle compression, but it is abstract over all I/O readers and
@@ -49,30 +49,6 @@ default = ["xattr"]
 [lib]
 name = "tokio_tar"
 path = "src/lib.rs"
-
-[[example]]
-name = "extract_file"
-path = "examples/extract_file.rs"
-
-[[example]]
-name = "list"
-path = "examples/list.rs"
-
-[[example]]
-name = "raw_list"
-path = "examples/raw_list.rs"
-
-[[example]]
-name = "write"
-path = "examples/write.rs"
-
-[[test]]
-name = "all"
-path = "tests/all.rs"
-
-[[test]]
-name = "entry"
-path = "tests/entry.rs"
 
 [dependencies.filetime]
 version = "0.2"

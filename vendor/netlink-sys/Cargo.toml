@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "netlink-sys"
 version = "0.8.8"
 authors = ["Corentin Henry <corentinhenry@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "netlink sockets, with optional integration with tokio"
 homepage = "https://github.com/rust-netlink/netlink-sys"
 readme = "README.md"
@@ -46,25 +46,6 @@ tokio_socket = [
 [lib]
 name = "netlink_sys"
 path = "src/lib.rs"
-
-[[example]]
-name = "audit_events"
-path = "examples/audit_events.rs"
-
-[[example]]
-name = "audit_events_async_std"
-path = "examples/audit_events_async_std.rs"
-required-features = ["smol_socket"]
-
-[[example]]
-name = "audit_events_tokio"
-path = "examples/audit_events_tokio.rs"
-required-features = ["tokio_socket"]
-
-[[example]]
-name = "audit_events_tokio_manual_thread_builder"
-path = "examples/audit_events_tokio_manual_thread_builder.rs"
-required-features = ["tokio_socket"]
 
 [dependencies.async-io]
 version = "2"

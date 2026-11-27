@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "xattr"
 version = "1.6.1"
 authors = ["Steven Allen <steven@stebalien.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "unix extended filesystem attributes"
 documentation = "https://docs.rs/xattr"
 readme = "README.md"
@@ -38,10 +38,6 @@ unsupported = []
 [lib]
 name = "xattr"
 path = "src/lib.rs"
-
-[[test]]
-name = "main"
-path = "tests/main.rs"
 
 [dev-dependencies.tempfile]
 version = "3"

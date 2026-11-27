@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.65"
 name = "object"
@@ -26,10 +30,6 @@ include = [
     "/tests",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A unified interface for reading and writing object file formats."
 readme = "README.md"
 keywords = [
@@ -49,14 +49,6 @@ features = ["doc"]
 [lib]
 name = "object"
 path = "src/lib.rs"
-
-[[test]]
-name = "integration"
-path = "tests/integration.rs"
-
-[[test]]
-name = "parse_self"
-path = "tests/parse_self.rs"
 
 [dependencies.alloc]
 version = "1.0.0"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.57.0"
 name = "http"
@@ -21,10 +25,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 A set of types for representing HTTP requests and responses.
 """
@@ -42,18 +42,6 @@ std = []
 [lib]
 name = "http"
 path = "src/lib.rs"
-
-[[test]]
-name = "header_map"
-path = "tests/header_map.rs"
-
-[[test]]
-name = "header_map_fuzz"
-path = "tests/header_map_fuzz.rs"
-
-[[test]]
-name = "status_code"
-path = "tests/status_code.rs"
 
 [dependencies.bytes]
 version = "1"

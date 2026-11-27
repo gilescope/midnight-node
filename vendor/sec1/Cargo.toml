@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "sec1"
@@ -17,10 +21,6 @@ version = "0.8.1"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Pure Rust implementation of SEC1: Elliptic Curve Cryptography encoding formats including ASN.1 DER
 encoded private keys as well as the Elliptic-Curve-Point-to-Octet-String encoding
@@ -81,14 +81,6 @@ zeroize = [
 [lib]
 name = "sec1"
 path = "src/lib.rs"
-
-[[test]]
-name = "private_key"
-path = "tests/private_key.rs"
-
-[[test]]
-name = "traits"
-path = "tests/traits.rs"
 
 [dependencies.base16ct]
 version = "1"

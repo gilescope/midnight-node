@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.85.0"
 name = "quickcheck_macros"
@@ -17,10 +21,6 @@ version = "1.2.0"
 authors = ["Andrew Gallant <jamslam@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A macro attribute for quickcheck."
 homepage = "https://github.com/BurntSushi/quickcheck"
 documentation = "https://docs.rs/quickcheck"
@@ -39,10 +39,6 @@ repository = "https://github.com/BurntSushi/quickcheck"
 name = "quickcheck_macros"
 path = "src/lib.rs"
 proc-macro = true
-
-[[example]]
-name = "attribute"
-path = "examples/attribute.rs"
 
 [dependencies.proc-macro2]
 version = "1.0"

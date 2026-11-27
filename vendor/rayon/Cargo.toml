@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.80"
 name = "rayon"
@@ -20,10 +24,6 @@ exclude = [
     "/.github/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Simple work-stealing parallelism for Rust"
 documentation = "https://docs.rs/rayon/"
 readme = "README.md"
@@ -47,70 +47,6 @@ web_spin_lock = [
 [lib]
 name = "rayon"
 path = "src/lib.rs"
-
-[[test]]
-name = "chars"
-path = "tests/chars.rs"
-
-[[test]]
-name = "clones"
-path = "tests/clones.rs"
-
-[[test]]
-name = "collect"
-path = "tests/collect.rs"
-
-[[test]]
-name = "cross-pool"
-path = "tests/cross-pool.rs"
-
-[[test]]
-name = "debug"
-path = "tests/debug.rs"
-
-[[test]]
-name = "drain_vec"
-path = "tests/drain_vec.rs"
-
-[[test]]
-name = "intersperse"
-path = "tests/intersperse.rs"
-
-[[test]]
-name = "issue671"
-path = "tests/issue671.rs"
-
-[[test]]
-name = "issue671-unzip"
-path = "tests/issue671-unzip.rs"
-
-[[test]]
-name = "iter_panic"
-path = "tests/iter_panic.rs"
-
-[[test]]
-name = "named-threads"
-path = "tests/named-threads.rs"
-
-[[test]]
-name = "octillion"
-path = "tests/octillion.rs"
-
-[[test]]
-name = "par_bridge_recursion"
-path = "tests/par_bridge_recursion.rs"
-
-[[test]]
-name = "producer_split_at"
-path = "tests/producer_split_at.rs"
-
-[[test]]
-name = "sort-panic-safe"
-path = "tests/sort-panic-safe.rs"
-
-[[test]]
-name = "str"
-path = "tests/str.rs"
 
 [dependencies.either]
 version = "1"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71"
 name = "env_logger"
@@ -25,10 +29,6 @@ include = [
     "examples/**/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 A logging implementation for `log` which is configured via an environment
 variable.
@@ -104,34 +104,6 @@ unstable-kv = ["kv"]
 [lib]
 name = "env_logger"
 path = "src/lib.rs"
-
-[[example]]
-name = "custom_default_format"
-path = "examples/custom_default_format.rs"
-
-[[example]]
-name = "custom_format"
-path = "examples/custom_format.rs"
-
-[[example]]
-name = "default"
-path = "examples/default.rs"
-
-[[example]]
-name = "direct_logger"
-path = "examples/direct_logger.rs"
-
-[[example]]
-name = "filters_from_code"
-path = "examples/filters_from_code.rs"
-
-[[example]]
-name = "in_tests"
-path = "examples/in_tests.rs"
-
-[[example]]
-name = "syslog_friendly_format"
-path = "examples/syslog_friendly_format.rs"
 
 [dependencies.anstream]
 version = "1.0.0"

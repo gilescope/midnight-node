@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "directories-next"
 version = "2.0.0"
@@ -22,9 +26,6 @@ keywords = ["xdg", "basedir", "app_dirs", "path", "folder"]
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/xdg-rs/dirs/tree/master/directories"
 
-[[bench]]
-name = "constructors"
-harness = false
 [dependencies.cfg-if]
 version = "1.0.0"
 

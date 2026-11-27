@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.60"
 name = "iri-string"
@@ -17,10 +21,6 @@ version = "0.7.12"
 authors = ["YOSHIOKA Takuma <nop_thread@nops.red>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "IRI as string types"
 readme = "README.md"
 keywords = [
@@ -53,66 +53,6 @@ std = [
 name = "iri_string"
 path = "src/lib.rs"
 bench = false
-
-[[example]]
-name = "flamegraph-parse"
-path = "examples/flamegraph-parse.rs"
-
-[[example]]
-name = "flamegraph-resolve"
-path = "examples/flamegraph-resolve.rs"
-required-features = ["alloc"]
-
-[[example]]
-name = "normalize"
-path = "examples/normalize.rs"
-required-features = ["std"]
-
-[[example]]
-name = "parse"
-path = "examples/parse.rs"
-required-features = ["std"]
-
-[[example]]
-name = "resolve"
-path = "examples/resolve.rs"
-required-features = ["std"]
-
-[[test]]
-name = "build"
-path = "tests/build.rs"
-
-[[test]]
-name = "gh-issues"
-path = "tests/gh-issues.rs"
-
-[[test]]
-name = "iri"
-path = "tests/iri.rs"
-
-[[test]]
-name = "normalize"
-path = "tests/normalize.rs"
-
-[[test]]
-name = "percent_encode"
-path = "tests/percent_encode.rs"
-
-[[test]]
-name = "resolve"
-path = "tests/resolve.rs"
-
-[[test]]
-name = "serde"
-path = "tests/serde.rs"
-
-[[test]]
-name = "string_types_interop"
-path = "tests/string_types_interop.rs"
-
-[[test]]
-name = "template"
-path = "tests/template.rs"
 
 [dependencies.memchr]
 version = "2.4.1"

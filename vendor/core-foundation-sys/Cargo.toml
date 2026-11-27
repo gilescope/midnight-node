@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "core-foundation-sys"
 version = "0.8.7"
 authors = ["The Servo Project Developers"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Bindings to Core Foundation for macOS"
 homepage = "https://github.com/servo/core-foundation-rs"
 readme = false

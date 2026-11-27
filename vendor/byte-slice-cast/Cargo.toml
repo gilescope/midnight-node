@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.51.0"
 name = "byte-slice-cast"
@@ -24,10 +28,6 @@ include = [
     "CHANGELOG.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Safely cast bytes slices from/to slices of built-in fundamental numeric types"
 readme = "README.md"
 keywords = ["no_std"]

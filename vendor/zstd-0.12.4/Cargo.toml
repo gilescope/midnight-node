@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.43"
 name = "zstd"
@@ -38,10 +42,6 @@ features = [
     "zdict_builder",
     "doc-cfg",
 ]
-
-[[example]]
-name = "train"
-required-features = ["zdict_builder"]
 
 [dependencies.zstd-safe]
 version = "6.0.3"

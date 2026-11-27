@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "staging-xcm-executor"
 version = "29.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "An abstract and configurable XCM message executor."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -64,12 +64,12 @@ version = "1.1.4"
 default-features = false
 
 [dependencies.frame-benchmarking]
-path = "../../../substrate/frame/benchmarking"
+path = "../frame-benchmarking"
 optional = true
 default-features = false
 
 [dependencies.frame-support]
-path = "../../../substrate/frame/support"
+path = "../frame-support"
 default-features = false
 
 [dependencies.impl-trait-for-tuples]
@@ -84,23 +84,23 @@ features = [
 default-features = false
 
 [dependencies.sp-arithmetic]
-path = "../../../substrate/primitives/arithmetic"
+path = "../sp-arithmetic"
 default-features = false
 
 [dependencies.sp-core]
-path = "../../../substrate/primitives/core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.sp-io]
-path = "../../../substrate/primitives/io"
+path = "../sp-io"
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../../../substrate/primitives/runtime"
+path = "../sp-runtime"
 default-features = false
 
 [dependencies.sp-weights]
-path = "../../../substrate/primitives/weights"
+path = "../sp-weights"
 default-features = false
 
 [dependencies.tracing]
@@ -108,7 +108,7 @@ version = "0.1.37"
 default-features = false
 
 [dependencies.xcm]
-path = ".."
+path = "../staging-xcm"
 default-features = false
 package = "staging-xcm"
 

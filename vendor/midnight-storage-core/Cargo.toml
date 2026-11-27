@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "midnight-storage-core"
 version = "1.2.3"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Provides the low-level storage primitives for Midnight's ledger."
 readme = false
 license = "Apache-2.0"
@@ -55,15 +55,6 @@ test-utilities = []
 [lib]
 name = "midnight_storage_core"
 path = "src/lib.rs"
-
-[[test]]
-name = "inline_recursion"
-path = "tests/inline_recursion.rs"
-
-[[bench]]
-name = "deserialize_fanin"
-path = "benches/deserialize_fanin.rs"
-harness = false
 
 [dependencies.archery]
 version = "^1.2.2"

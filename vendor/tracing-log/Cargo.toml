@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.56.0"
 name = "tracing-log"
@@ -38,10 +42,6 @@ rustdoc-args = [
     "--cfg",
     "docsrs",
 ]
-
-[[bench]]
-name = "logging"
-harness = false
 
 [dependencies.ahash]
 version = "0.7.6"

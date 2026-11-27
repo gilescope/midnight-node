@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "str0m-proto"
@@ -17,10 +21,6 @@ version = "0.7.0"
 authors = ["Martin Algesten <martin@algesten.se>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Internal crate for str0m. Not intended for direct use."
 readme = "README.md"
 license = "MIT OR Apache-2.0"

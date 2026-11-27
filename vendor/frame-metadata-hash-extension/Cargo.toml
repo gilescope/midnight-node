@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "frame-metadata-hash-extension"
 version = "0.17.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "FRAME signed extension for verifying the metadata hash"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -60,11 +60,11 @@ default-features = false
 version = "0.2.9"
 
 [dependencies.frame-support]
-path = "../support"
+path = "../frame-support"
 default-features = false
 
 [dependencies.frame-system]
-path = "../system"
+path = "../frame-system"
 default-features = false
 
 [dependencies.log]
@@ -80,7 +80,7 @@ features = [
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 features = ["serde"]
 default-features = false
 
@@ -96,21 +96,21 @@ default-features = true
 version = "0.5.0"
 
 [dev-dependencies.sp-api]
-path = "../../primitives/api"
+path = "../sp-api"
 default-features = true
 
 [dev-dependencies.sp-tracing]
-path = "../../primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [dev-dependencies.sp-transaction-pool]
-path = "../../primitives/transaction-pool"
+path = "../sp-transaction-pool"
 default-features = true
 
 [dev-dependencies.substrate-test-runtime-client]
-path = "../../test-utils/runtime/client"
+path = "../substrate-test-runtime-client"
 
 [dev-dependencies.substrate-wasm-builder]
-path = "../../utils/wasm-builder"
+path = "../substrate-wasm-builder"
 features = ["metadata-hash"]
 default-features = true

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.64"
 name = "include_dir"
 version = "0.7.4"
 authors = ["Michael Bryan <michaelfbryan@gmail.com>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Embed the contents of a directory in your binary"
 readme = "README.md"
 keywords = [
@@ -42,10 +42,6 @@ all-features = true
 [lib]
 name = "include_dir"
 path = "src/lib.rs"
-
-[[test]]
-name = "integration_test"
-path = "tests/integration_test.rs"
 
 [dependencies.glob]
 version = "0.3"

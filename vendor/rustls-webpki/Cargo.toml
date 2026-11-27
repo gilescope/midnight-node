@@ -10,6 +10,9 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
 edition = "2021"
 rust-version = "1.71"
 name = "rustls-webpki"
@@ -46,10 +49,7 @@ include = [
     "src/lib.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
 autotests = false
-autobenches = false
 description = "Web PKI X.509 Certificate Verification."
 readme = "README.md"
 categories = [

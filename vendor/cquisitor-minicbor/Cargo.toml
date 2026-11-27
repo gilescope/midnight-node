@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "cquisitor-minicbor"
 version = "0.19.0"
 authors = ["Toralf Wittner <tw@dtex.org>"]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A small CBOR codec suitable for no_std environments."
 documentation = "https://twittner.gitlab.io/minicbor/minicbor/"
 readme = "README.md"
@@ -53,14 +53,6 @@ std = [
 [lib]
 name = "cquisitor_minicbor"
 path = "src/lib.rs"
-
-[[bin]]
-name = "cbor-display"
-path = "src/bin/cbor-display.rs"
-required-features = [
-    "std",
-    "half",
-]
 
 [dependencies.half]
 version = "1"

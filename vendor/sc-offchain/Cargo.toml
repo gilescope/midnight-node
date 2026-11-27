@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-offchain"
 version = "55.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate offchain workers"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -113,47 +113,47 @@ features = [
 default-features = false
 
 [dependencies.sc-client-api]
-path = "../api"
+path = "../sc-client-api"
 default-features = true
 
 [dependencies.sc-network]
-path = "../network"
+path = "../sc-network"
 default-features = true
 
 [dependencies.sc-network-types]
-path = "../network/types"
+path = "../sc-network-types"
 default-features = true
 
 [dependencies.sc-transaction-pool-api]
-path = "../transaction-pool/api"
+path = "../sc-transaction-pool-api"
 default-features = true
 
 [dependencies.sc-utils]
-path = "../utils"
+path = "../sc-utils"
 default-features = true
 
 [dependencies.sp-api]
-path = "../../primitives/api"
+path = "../sp-api"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-externalities]
-path = "../../primitives/externalities"
+path = "../sp-externalities"
 default-features = true
 
 [dependencies.sp-keystore]
-path = "../../primitives/keystore"
+path = "../sp-keystore"
 default-features = true
 
 [dependencies.sp-offchain]
-path = "../../primitives/offchain"
+path = "../sp-offchain"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dependencies.threadpool]
@@ -167,27 +167,27 @@ default-features = true
 version = "0.1.88"
 
 [dev-dependencies.sc-block-builder]
-path = "../block-builder"
+path = "../sc-block-builder"
 default-features = true
 
 [dev-dependencies.sc-client-db]
-path = "../db"
+path = "../sc-client-db"
 default-features = true
 
 [dev-dependencies.sc-transaction-pool]
-path = "../transaction-pool"
+path = "../sc-transaction-pool"
 default-features = true
 
 [dev-dependencies.sp-consensus]
-path = "../../primitives/consensus/common"
+path = "../sp-consensus"
 default-features = true
 
 [dev-dependencies.sp-tracing]
-path = "../../primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [dev-dependencies.substrate-test-runtime-client]
-path = "../../test-utils/runtime/client"
+path = "../substrate-test-runtime-client"
 
 [dev-dependencies.tokio]
 version = "1.45.0"

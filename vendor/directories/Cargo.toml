@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "directories"
 version = "5.0.1"
 authors = ["Simon Ochsenreither <simon@ochsenreither.de>"]
@@ -24,10 +28,6 @@ keywords = [
 ]
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/soc/directories-rs"
-
-[[bench]]
-name = "constructors"
-harness = false
 
 [dependencies.dirs-sys]
 version = "0.4.1"

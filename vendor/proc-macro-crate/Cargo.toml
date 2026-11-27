@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.82.0"
 name = "proc-macro-crate"
@@ -17,10 +21,6 @@ version = "3.5.0"
 authors = ["Bastian Köcher <git@kchr.de>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Replacement for crate (macro_rules keyword) in proc-macros
 """
@@ -39,10 +39,6 @@ repository = "https://github.com/bkchr/proc-macro-crate"
 [lib]
 name = "proc_macro_crate"
 path = "src/lib.rs"
-
-[[test]]
-name = "workspace_deps"
-path = "tests/workspace_deps.rs"
 
 [dependencies.toml_edit]
 version = "0.25.0"

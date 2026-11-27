@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.75.0"
 name = "libp2p-mdns"
@@ -30,14 +34,6 @@ repository = "https://github.com/libp2p/rust-libp2p"
 
 [package.metadata.docs.rs]
 all-features = true
-
-[[test]]
-name = "use-async-std"
-required-features = ["async-io"]
-
-[[test]]
-name = "use-tokio"
-required-features = ["tokio"]
 
 [dependencies.async-io]
 version = "2.3.3"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.88"
 name = "serde_with_macros"
@@ -25,10 +29,6 @@ include = [
     "CHANGELOG.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "proc-macro library for serde_with"
 documentation = "https://docs.rs/serde_with_macros/"
 readme = "README.md"
@@ -88,30 +88,6 @@ schemars_1 = []
 name = "serde_with_macros"
 path = "src/lib.rs"
 proc-macro = true
-
-[[test]]
-name = "apply"
-path = "tests/apply.rs"
-
-[[test]]
-name = "compiler-messages"
-path = "tests/compiler-messages.rs"
-
-[[test]]
-name = "serde_as_issue_267"
-path = "tests/serde_as_issue_267.rs"
-
-[[test]]
-name = "serde_as_issue_538"
-path = "tests/serde_as_issue_538.rs"
-
-[[test]]
-name = "skip_serializing_null"
-path = "tests/skip_serializing_null.rs"
-
-[[test]]
-name = "version_numbers"
-path = "tests/version_numbers.rs"
 
 [dependencies.darling]
 version = "0.23.0"

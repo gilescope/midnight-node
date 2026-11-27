@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.60"
 name = "async-channel"
@@ -18,10 +22,6 @@ authors = ["Stjepan Glavina <stjepang@gmail.com>"]
 build = false
 exclude = ["/.*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Async multi-producer multi-consumer channel"
 readme = "README.md"
 keywords = [
@@ -54,14 +54,6 @@ std = [
 [lib]
 name = "async_channel"
 path = "src/lib.rs"
-
-[[test]]
-name = "bounded"
-path = "tests/bounded.rs"
-
-[[test]]
-name = "unbounded"
-path = "tests/unbounded.rs"
 
 [dependencies.concurrent-queue]
 version = "2.5"

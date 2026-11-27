@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.82.0"
 name = "backtrace"
@@ -18,10 +22,6 @@ authors = ["The Rust Project Developers"]
 build = false
 exclude = ["/ci/"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 A library to acquire a stack trace (backtrace) at runtime in a Rust program.
 """
@@ -47,58 +47,6 @@ unix-backtrace = []
 [lib]
 name = "backtrace"
 path = "src/lib.rs"
-
-[[example]]
-name = "backtrace"
-path = "examples/backtrace.rs"
-required-features = ["std"]
-
-[[example]]
-name = "raw"
-path = "examples/raw.rs"
-required-features = ["std"]
-
-[[test]]
-name = "accuracy"
-path = "tests/accuracy/main.rs"
-required-features = ["std"]
-edition = "2021"
-
-[[test]]
-name = "concurrent-panics"
-path = "tests/concurrent-panics.rs"
-harness = false
-required-features = ["std"]
-
-[[test]]
-name = "current-exe-mismatch"
-path = "tests/current-exe-mismatch.rs"
-harness = false
-required-features = ["std"]
-
-[[test]]
-name = "long_fn_name"
-path = "tests/long_fn_name.rs"
-required-features = ["std"]
-
-[[test]]
-name = "sgx-image-base"
-path = "tests/sgx-image-base.rs"
-
-[[test]]
-name = "skip_inner_frames"
-path = "tests/skip_inner_frames.rs"
-required-features = ["std"]
-
-[[test]]
-name = "smoke"
-path = "tests/smoke.rs"
-required-features = ["std"]
-edition = "2021"
-
-[[bench]]
-name = "benchmarks"
-path = "benches/benchmarks.rs"
 
 [dependencies.cfg-if]
 version = "1.0"

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "netlink-packet-core"
 version = "0.8.1"
 authors = ["Corentin Henry <corentinhenry@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "netlink packet types"
 homepage = "https://github.com/rust-netlink/netlink-packet-core"
 readme = "README.md"
@@ -33,14 +33,6 @@ repository = "https://github.com/rust-netlink/netlink-packet-core"
 [lib]
 name = "netlink_packet_core"
 path = "src/lib.rs"
-
-[[example]]
-name = "protocol"
-path = "examples/protocol.rs"
-
-[[example]]
-name = "rtnetlink"
-path = "examples/rtnetlink.rs"
 
 [dependencies.paste]
 version = "1"

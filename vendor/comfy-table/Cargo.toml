@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "comfy-table"
 version = "7.2.2"
 authors = ["Arne Beer <contact@arne.beer>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "An easy to use library for building beautiful tables with automatic content wrapping"
 homepage = "https://github.com/nukesor/comfy-table"
 documentation = "https://docs.rs/comfy-table/"
@@ -50,33 +50,6 @@ tty = ["dep:crossterm"]
 [lib]
 name = "comfy_table"
 path = "src/lib.rs"
-
-[[example]]
-name = "inner_style"
-path = "examples/inner_style.rs"
-required-features = ["custom_styling"]
-
-[[example]]
-name = "no_tty"
-path = "examples/readme_table_no_tty.rs"
-
-[[example]]
-name = "readme_table"
-path = "examples/readme_table.rs"
-
-[[test]]
-name = "all_tests"
-path = "tests/all_tests.rs"
-
-[[bench]]
-name = "build_large_table"
-path = "benches/build_large_table.rs"
-harness = false
-
-[[bench]]
-name = "build_tables"
-path = "benches/build_tables.rs"
-harness = false
 
 [dependencies.ansi-str]
 version = "0.9"

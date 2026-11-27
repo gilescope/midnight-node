@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "litep2p"
 version = "0.15.3"
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Peer-to-peer networking library"
 readme = "README.md"
 license = "MIT"
@@ -53,56 +53,6 @@ websocket = ["dep:tokio-tungstenite"]
 [lib]
 name = "litep2p"
 path = "src/lib.rs"
-
-[[example]]
-name = "custom_executor"
-path = "examples/custom_executor.rs"
-
-[[example]]
-name = "custom_protocol"
-path = "examples/custom_protocol.rs"
-
-[[example]]
-name = "echo_notification"
-path = "examples/echo_notification.rs"
-required-features = ["quic"]
-
-[[example]]
-name = "gossiping"
-path = "examples/gossiping.rs"
-
-[[example]]
-name = "mdns_and_ping"
-path = "examples/mdns_and_ping.rs"
-
-[[example]]
-name = "syncing"
-path = "examples/syncing.rs"
-required-features = ["quic"]
-
-[[test]]
-name = "custom_executor"
-path = "tests/custom_executor.rs"
-
-[[test]]
-name = "mod"
-path = "tests/mod.rs"
-
-[[test]]
-name = "substream"
-path = "tests/substream.rs"
-
-[[test]]
-name = "user_protocol"
-path = "tests/user_protocol.rs"
-
-[[test]]
-name = "user_protocol_2"
-path = "tests/user_protocol_2.rs"
-
-[[test]]
-name = "webrtc"
-path = "tests/webrtc.rs"
 
 [dependencies.async-trait]
 version = "0.1.88"

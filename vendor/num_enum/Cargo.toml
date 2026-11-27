@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.70.0"
 name = "num_enum"
@@ -21,10 +25,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Procedural macros to make inter-operation between primitives and enums easier."
 readme = "README.md"
 keywords = [
@@ -53,34 +53,6 @@ std = ["num_enum_derive/std"]
 [lib]
 name = "num_enum"
 path = "src/lib.rs"
-
-[[test]]
-name = "default"
-path = "tests/default.rs"
-
-[[test]]
-name = "from_primitive"
-path = "tests/from_primitive.rs"
-
-[[test]]
-name = "into_primitive"
-path = "tests/into_primitive.rs"
-
-[[test]]
-name = "renamed_num_enum"
-path = "tests/renamed_num_enum.rs"
-
-[[test]]
-name = "try_build"
-path = "tests/try_build.rs"
-
-[[test]]
-name = "try_from_primitive"
-path = "tests/try_from_primitive.rs"
-
-[[test]]
-name = "unsafe_from_primitive"
-path = "tests/unsafe_from_primitive.rs"
 
 [dependencies.num_enum_derive]
 version = "=0.7.6"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.63.0"
 name = "either"
@@ -17,10 +21,6 @@ version = "1.15.0"
 authors = ["bluss"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 The enum `Either` with variants `Left` and `Right` is a general purpose sum type with two cases.
 """

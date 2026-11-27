@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.63"
 name = "rand_xorshift"
@@ -20,10 +24,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Xorshift random number generator
 """
@@ -48,10 +48,6 @@ serde = ["dep:serde"]
 [lib]
 name = "rand_xorshift"
 path = "src/lib.rs"
-
-[[test]]
-name = "mod"
-path = "tests/mod.rs"
 
 [dependencies.rand_core]
 version = "0.9.0"

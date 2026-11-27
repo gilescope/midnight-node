@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.63"
 name = "h2"
@@ -24,10 +28,6 @@ exclude = [
     "ci/**",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "An HTTP/2 client and server"
 documentation = "https://docs.rs/h2"
 readme = "README.md"
@@ -54,23 +54,6 @@ unstable = []
 [lib]
 name = "h2"
 path = "src/lib.rs"
-
-[[example]]
-name = "akamai"
-path = "examples/akamai.rs"
-
-[[example]]
-name = "client"
-path = "examples/client.rs"
-
-[[example]]
-name = "server"
-path = "examples/server.rs"
-
-[[bench]]
-name = "main"
-path = "benches/main.rs"
-harness = false
 
 [dependencies.atomic-waker]
 version = "1.0.0"

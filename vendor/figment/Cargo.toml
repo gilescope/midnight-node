@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "figment"
 version = "0.10.19"
 authors = ["Sergio Benitez <sb@sergio.bz>"]
 build = "build.rs"
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A configuration library so con-free, it's unreal."
 documentation = "https://docs.rs/figment/0.10"
 readme = "README.md"
@@ -39,38 +39,6 @@ all-features = true
 [lib]
 name = "figment"
 path = "src/lib.rs"
-
-[[test]]
-name = "tuple-struct"
-path = "tests/tuple-struct.rs"
-
-[[test]]
-name = "lossy_values"
-path = "tests/lossy_values.rs"
-
-[[test]]
-name = "cargo"
-path = "tests/cargo.rs"
-
-[[test]]
-name = "empty-env-vars"
-path = "tests/empty-env-vars.rs"
-
-[[test]]
-name = "camel-case"
-path = "tests/camel-case.rs"
-
-[[test]]
-name = "enum"
-path = "tests/enum.rs"
-
-[[test]]
-name = "yaml-enum"
-path = "tests/yaml-enum.rs"
-
-[[test]]
-name = "tagged"
-path = "tests/tagged.rs"
 
 [dependencies.parking_lot]
 version = "0.12"

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "graphql_query_derive"
 version = "0.16.0"
 authors = ["Tom Houlé <tom@tomhoule.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Utility crate for graphql_client"
 readme = false
 license = "Apache-2.0 OR MIT"

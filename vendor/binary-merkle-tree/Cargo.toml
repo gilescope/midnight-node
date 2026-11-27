@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "binary-merkle-tree"
 version = "16.1.2"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A no-std/Substrate compatible library to construct binary merkle tree."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -72,11 +72,11 @@ version = "6.2.2"
 default-features = true
 
 [dev-dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dev-dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [lints.clippy.all]

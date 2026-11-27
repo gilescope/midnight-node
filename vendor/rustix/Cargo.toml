@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.63"
 name = "rustix"
@@ -29,10 +33,6 @@ include = [
     "benches",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Safe Rust bindings to POSIX/Unix/Linux/Winsock-like syscalls"
 documentation = "https://docs.rs/rustix"
 readme = "README.md"
@@ -149,11 +149,6 @@ use-libc-auxv = []
 [lib]
 name = "rustix"
 path = "src/lib.rs"
-
-[[bench]]
-name = "mod"
-path = "benches/mod.rs"
-harness = false
 
 [dependencies.bitflags]
 version = "2.4.0"

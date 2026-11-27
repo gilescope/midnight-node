@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "simd-adler32"
 version = "0.3.9"
@@ -17,10 +21,6 @@ authors = ["Marvin Countryman <me@maar.vin>"]
 build = false
 exclude = ["bench"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A SIMD-accelerated Adler-32 hash algorithm implementation."
 readme = "README.md"
 keywords = [

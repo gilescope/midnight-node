@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "parse-display"
@@ -17,10 +21,6 @@ version = "0.11.0"
 authors = ["frozenlib"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Procedural macro to implement Display and FromStr using common settings."
 documentation = "https://docs.rs/parse-display/"
 readme = "README.md"
@@ -50,42 +50,6 @@ std = [
 [lib]
 name = "parse_display"
 path = "src/lib.rs"
-
-[[test]]
-name = "both"
-path = "tests/both.rs"
-
-[[test]]
-name = "clippy_self"
-path = "tests/clippy_self.rs"
-
-[[test]]
-name = "compile_fail"
-path = "tests/compile_fail.rs"
-
-[[test]]
-name = "compile_warn"
-path = "tests/compile_warn.rs"
-
-[[test]]
-name = "display"
-path = "tests/display.rs"
-
-[[test]]
-name = "display_std"
-path = "tests/display_std.rs"
-
-[[test]]
-name = "from_str"
-path = "tests/from_str.rs"
-
-[[test]]
-name = "from_str_regex"
-path = "tests/from_str_regex.rs"
-
-[[test]]
-name = "lib"
-path = "tests/lib.rs"
 
 [dependencies.parse-display-derive]
 version = "=0.11.0"

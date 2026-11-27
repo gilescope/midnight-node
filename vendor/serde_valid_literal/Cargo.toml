@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "serde_valid_literal"
 version = "2.0.1"
 authors = ["ya7010 <ya7010@outlook.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Literal Value type based JSON."
 readme = false
 keywords = [

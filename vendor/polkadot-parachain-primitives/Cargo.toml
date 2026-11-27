@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "polkadot-parachain-primitives"
 version = "24.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Types and utilities for creating and working with parachains"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -65,7 +65,7 @@ version = "0.99.17"
 default-features = true
 
 [dependencies.polkadot-core-primitives]
-path = "../core-primitives"
+path = "../polkadot-core-primitives"
 default-features = false
 
 [dependencies.scale-info]
@@ -85,17 +85,17 @@ features = [
 default-features = false
 
 [dependencies.sp-core]
-path = "../../substrate/primitives/core"
+path = "../sp-core"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../../substrate/primitives/runtime"
+path = "../sp-runtime"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-weights]
-path = "../../substrate/primitives/weights"
+path = "../sp-weights"
 default-features = false
 
 [lints.clippy.all]

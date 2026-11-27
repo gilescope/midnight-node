@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "assert_matches"
 version = "1.5.0"
 authors = ["Murarth <murarth@gmail.com>"]

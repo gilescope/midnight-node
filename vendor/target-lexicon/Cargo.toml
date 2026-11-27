@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "target-lexicon"
 version = "0.13.5"
@@ -23,10 +27,6 @@ include = [
     "src/**/*.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "LLVM target triple types"
 documentation = "https://docs.rs/target-lexicon/"
 readme = "README.md"

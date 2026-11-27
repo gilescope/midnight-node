@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "multibase"
 version = "0.9.2"
 authors = ["Friedel Ziegelmayer <dignifiedquire@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "multibase in rust"
 homepage = "https://github.com/multiformats/rust-multibase"
 readme = "README.md"
@@ -40,15 +40,6 @@ std = ["data-encoding/std"]
 [lib]
 name = "multibase"
 path = "src/lib.rs"
-
-[[test]]
-name = "lib"
-path = "tests/lib.rs"
-
-[[bench]]
-name = "multibase"
-path = "benches/multibase.rs"
-harness = false
 
 [dependencies.base-x]
 version = "0.2.7"

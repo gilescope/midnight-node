@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "trycmd"
@@ -24,10 +28,6 @@ include = [
     "examples/**/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Snapshot testing for a herd of CLI tests"
 readme = "README.md"
 keywords = [
@@ -106,15 +106,6 @@ schema = [
 [lib]
 name = "trycmd"
 path = "src/lib.rs"
-
-[[bin]]
-name = "bin-fixture"
-path = "src/bin/bin-fixture.rs"
-
-[[bin]]
-name = "trycmd-schema"
-path = "src/bin/trycmd-schema.rs"
-required-features = ["schema"]
 
 [dependencies.anstream]
 version = "1.0.0"

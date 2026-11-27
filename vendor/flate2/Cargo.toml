@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.67.0"
 name = "flate2"
@@ -21,10 +25,6 @@ authors = [
 build = false
 exclude = [".*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 DEFLATE compression and decompression exposed as Read/BufRead/Write streams.
 Supports miniz_oxide and multiple zlib implementations. Supports zlib, gzip,
@@ -102,118 +102,6 @@ zlib-rs = [
 [lib]
 name = "flate2"
 path = "src/lib.rs"
-
-[[example]]
-name = "compress_file"
-path = "examples/compress_file.rs"
-
-[[example]]
-name = "decompress_file"
-path = "examples/decompress_file.rs"
-
-[[example]]
-name = "deflatedecoder-bufread"
-path = "examples/deflatedecoder-bufread.rs"
-
-[[example]]
-name = "deflatedecoder-read"
-path = "examples/deflatedecoder-read.rs"
-
-[[example]]
-name = "deflatedecoder-write"
-path = "examples/deflatedecoder-write.rs"
-
-[[example]]
-name = "deflateencoder-bufread"
-path = "examples/deflateencoder-bufread.rs"
-
-[[example]]
-name = "deflateencoder-read"
-path = "examples/deflateencoder-read.rs"
-
-[[example]]
-name = "deflateencoder-write"
-path = "examples/deflateencoder-write.rs"
-
-[[example]]
-name = "gzbuilder"
-path = "examples/gzbuilder.rs"
-
-[[example]]
-name = "gzdecoder-bufread"
-path = "examples/gzdecoder-bufread.rs"
-
-[[example]]
-name = "gzdecoder-read"
-path = "examples/gzdecoder-read.rs"
-
-[[example]]
-name = "gzdecoder-write"
-path = "examples/gzdecoder-write.rs"
-
-[[example]]
-name = "gzencoder-bufread"
-path = "examples/gzencoder-bufread.rs"
-
-[[example]]
-name = "gzencoder-read"
-path = "examples/gzencoder-read.rs"
-
-[[example]]
-name = "gzencoder-write"
-path = "examples/gzencoder-write.rs"
-
-[[example]]
-name = "gzmultidecoder-bufread"
-path = "examples/gzmultidecoder-bufread.rs"
-
-[[example]]
-name = "gzmultidecoder-read"
-path = "examples/gzmultidecoder-read.rs"
-
-[[example]]
-name = "zlibdecoder-bufread"
-path = "examples/zlibdecoder-bufread.rs"
-
-[[example]]
-name = "zlibdecoder-read"
-path = "examples/zlibdecoder-read.rs"
-
-[[example]]
-name = "zlibdecoder-write"
-path = "examples/zlibdecoder-write.rs"
-
-[[example]]
-name = "zlibencoder-bufread"
-path = "examples/zlibencoder-bufread.rs"
-
-[[example]]
-name = "zlibencoder-read"
-path = "examples/zlibencoder-read.rs"
-
-[[example]]
-name = "zlibencoder-write"
-path = "examples/zlibencoder-write.rs"
-
-[[test]]
-name = "capabilities"
-path = "tests/capabilities.rs"
-
-[[test]]
-name = "early-flush"
-path = "tests/early-flush.rs"
-
-[[test]]
-name = "empty-read"
-path = "tests/empty-read.rs"
-
-[[test]]
-name = "gunzip"
-path = "tests/gunzip.rs"
-
-[[test]]
-name = "zero-write"
-path = "tests/zero-write.rs"
 
 [dependencies.cloudflare-zlib-sys]
 version = "0.3.6"

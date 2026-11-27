@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.66.0"
 name = "anstream"
@@ -25,10 +29,6 @@ include = [
     "examples/**/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "IO stream adapters for writing colored text that will gracefully degrade according to your terminal's capabilities."
 readme = "README.md"
 keywords = [
@@ -97,16 +97,6 @@ wincon = ["dep:anstyle-wincon"]
 [lib]
 name = "anstream"
 path = "src/lib.rs"
-
-[[example]]
-name = "dump-stream"
-path = "examples/dump-stream.rs"
-required-features = ["auto"]
-
-[[example]]
-name = "query-stream"
-path = "examples/query-stream.rs"
-required-features = ["auto"]
 
 [dependencies.anstyle]
 version = "1.0.0"

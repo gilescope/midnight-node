@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "cpp_demangle"
 version = "0.4.5"
@@ -24,10 +28,6 @@ exclude = [
     "in/**",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A crate for demangling C++ symbols"
 documentation = "https://docs.rs/cpp_demangle"
 readme = "README.md"
@@ -55,20 +55,6 @@ std = ["alloc"]
 [lib]
 name = "cpp_demangle"
 path = "src/lib.rs"
-
-[[bin]]
-name = "afl_runner"
-path = "src/bin/afl_runner.rs"
-required-features = ["afl"]
-
-[[example]]
-name = "cppfilt"
-path = "examples/cppfilt.rs"
-
-[[example]]
-name = "simple"
-path = "examples/simple.rs"
-required-features = ["std"]
 
 [dependencies.afl]
 version = "0.15"

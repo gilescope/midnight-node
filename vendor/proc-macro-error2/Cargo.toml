@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.61"
 name = "proc-macro-error2"
@@ -19,10 +23,6 @@ authors = [
     "GnomedDev <david2005thomas@gmail.com>",
 ]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Almost drop-in replacement to panics in proc-macros"
 readme = "README.md"
 keywords = [
@@ -37,18 +37,6 @@ repository = "https://github.com/GnomedDev/proc-macro-error-2"
 [lib]
 name = "proc_macro_error2"
 path = "src/lib.rs"
-
-[[test]]
-name = "macro-errors"
-path = "tests/macro-errors.rs"
-
-[[test]]
-name = "ok"
-path = "tests/ok.rs"
-
-[[test]]
-name = "runtime-errors"
-path = "tests/runtime-errors.rs"
 
 [dependencies.proc-macro-error-attr2]
 version = "=2.0.0"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "substrate-test-runtime"
 version = "2.0.0"
@@ -17,10 +21,6 @@ authors = ["Parity Technologies <admin@parity.io>"]
 build = "build.rs"
 publish = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
 license = "Apache-2.0"
@@ -95,23 +95,23 @@ default-features = false
 package = "parity-scale-codec"
 
 [dependencies.frame-executive]
-path = "../../frame/executive"
+path = "../frame-executive"
 default-features = false
 
 [dependencies.frame-metadata-hash-extension]
-path = "../../frame/metadata-hash-extension"
+path = "../frame-metadata-hash-extension"
 default-features = false
 
 [dependencies.frame-support]
-path = "../../frame/support"
+path = "../frame-support"
 default-features = false
 
 [dependencies.frame-system]
-path = "../../frame/system"
+path = "../frame-system"
 default-features = false
 
 [dependencies.frame-system-rpc-runtime-api]
-path = "../../frame/system/rpc/runtime-api"
+path = "../frame-system-rpc-runtime-api"
 default-features = false
 
 [dependencies.log]
@@ -119,23 +119,23 @@ version = "0.4.22"
 default-features = false
 
 [dependencies.pallet-babe]
-path = "../../frame/babe"
+path = "../pallet-babe"
 default-features = false
 
 [dependencies.pallet-balances]
-path = "../../frame/balances"
+path = "../pallet-balances"
 default-features = false
 
 [dependencies.pallet-timestamp]
-path = "../../frame/timestamp"
+path = "../pallet-timestamp"
 default-features = false
 
 [dependencies.pallet-utility]
-path = "../../frame/utility"
+path = "../pallet-utility"
 default-features = false
 
 [dependencies.sc-service]
-path = "../../client/service"
+path = "../sc-service"
 optional = true
 default-features = false
 
@@ -150,97 +150,97 @@ features = ["alloc"]
 default-features = false
 
 [dependencies.sp-api]
-path = "../../primitives/api"
+path = "../sp-api"
 default-features = false
 
 [dependencies.sp-application-crypto]
-path = "../../primitives/application-crypto"
+path = "../sp-application-crypto"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-block-builder]
-path = "../../primitives/block-builder"
+path = "../sp-block-builder"
 default-features = false
 
 [dependencies.sp-consensus-aura]
-path = "../../primitives/consensus/aura"
+path = "../sp-consensus-aura"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-consensus-babe]
-path = "../../primitives/consensus/babe"
+path = "../sp-consensus-babe"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-consensus-grandpa]
-path = "../../primitives/consensus/grandpa"
+path = "../sp-consensus-grandpa"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-crypto-hashing]
-path = "../../primitives/crypto/hashing"
+path = "../sp-crypto-hashing"
 default-features = false
 
 [dependencies.sp-debug-derive]
-path = "../../primitives/debug-derive"
+path = "../sp-debug-derive"
 default-features = false
 
 [dependencies.sp-externalities]
-path = "../../primitives/externalities"
+path = "../sp-externalities"
 default-features = false
 
 [dependencies.sp-genesis-builder]
-path = "../../primitives/genesis-builder"
+path = "../sp-genesis-builder"
 default-features = false
 
 [dependencies.sp-inherents]
-path = "../../primitives/inherents"
+path = "../sp-inherents"
 default-features = false
 
 [dependencies.sp-io]
-path = "../../primitives/io"
+path = "../sp-io"
 default-features = false
 
 [dependencies.sp-keyring]
-path = "../../primitives/keyring"
+path = "../sp-keyring"
 default-features = false
 
 [dependencies.sp-offchain]
-path = "../../primitives/offchain"
+path = "../sp-offchain"
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-session]
-path = "../../primitives/session"
+path = "../sp-session"
 default-features = false
 
 [dependencies.sp-state-machine]
-path = "../../primitives/state-machine"
+path = "../sp-state-machine"
 default-features = false
 
 [dependencies.sp-statement-store]
-path = "../../primitives/statement-store"
+path = "../sp-statement-store"
 default-features = false
 
 [dependencies.sp-transaction-pool]
-path = "../../primitives/transaction-pool"
+path = "../sp-transaction-pool"
 default-features = false
 
 [dependencies.sp-trie]
-path = "../../primitives/trie"
+path = "../sp-trie"
 default-features = false
 
 [dependencies.sp-version]
-path = "../../primitives/version"
+path = "../sp-version"
 default-features = false
 
 [dependencies.tracing]
@@ -258,19 +258,19 @@ version = "0.3.31"
 version = "1.3.0"
 
 [dev-dependencies.sc-block-builder]
-path = "../../client/block-builder"
+path = "../sc-block-builder"
 default-features = true
 
 [dev-dependencies.sc-chain-spec]
-path = "../../client/chain-spec"
+path = "../sc-chain-spec"
 default-features = true
 
 [dev-dependencies.sc-executor]
-path = "../../client/executor"
+path = "../sc-executor"
 default-features = true
 
 [dev-dependencies.sc-executor-common]
-path = "../../client/executor/common"
+path = "../sc-executor-common"
 default-features = true
 
 [dev-dependencies.serde]
@@ -282,18 +282,18 @@ features = [
 default-features = false
 
 [dev-dependencies.sp-consensus]
-path = "../../primitives/consensus/common"
+path = "../sp-consensus"
 default-features = true
 
 [dev-dependencies.sp-tracing]
-path = "../../primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [dev-dependencies.substrate-test-runtime-client]
 path = "client"
 
 [build-dependencies.substrate-wasm-builder]
-path = "../../utils/wasm-builder"
+path = "../substrate-wasm-builder"
 features = ["metadata-hash"]
 optional = true
 default-features = true

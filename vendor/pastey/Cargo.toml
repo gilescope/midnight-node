@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.54"
 name = "pastey"
@@ -28,10 +32,6 @@ include = [
     "src/**/*.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Macros for all your token pasting needs. Successor of paste."
 readme = "README.md"
 keywords = ["macros"]

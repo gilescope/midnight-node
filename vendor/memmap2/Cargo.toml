@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.63"
 name = "memmap2"
@@ -21,10 +25,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Cross-platform Rust API for memory-mapped file IO"
 documentation = "https://docs.rs/memmap2"
 readme = "README.md"
@@ -40,10 +40,6 @@ repository = "https://github.com/RazrFalcon/memmap2-rs"
 [lib]
 name = "memmap2"
 path = "src/lib.rs"
-
-[[example]]
-name = "cat"
-path = "examples/cat.rs"
 
 [dependencies.stable_deref_trait]
 version = "1.0"

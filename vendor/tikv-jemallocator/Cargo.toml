@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "tikv-jemallocator"
 version = "0.6.1"
@@ -22,10 +26,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 A Rust allocator backed by jemalloc
 """
@@ -86,47 +86,6 @@ name = "tikv_jemallocator"
 path = "src/lib.rs"
 test = false
 bench = false
-
-[[test]]
-name = "background_thread_defaults"
-path = "tests/background_thread_defaults.rs"
-
-[[test]]
-name = "background_thread_enabled"
-path = "tests/background_thread_enabled.rs"
-
-[[test]]
-name = "ffi"
-path = "tests/ffi.rs"
-required-features = ["stats"]
-
-[[test]]
-name = "grow_in_place"
-path = "tests/grow_in_place.rs"
-
-[[test]]
-name = "malloctl"
-path = "tests/malloctl.rs"
-
-[[test]]
-name = "shrink_in_place"
-path = "tests/shrink_in_place.rs"
-
-[[test]]
-name = "smoke"
-path = "tests/smoke.rs"
-
-[[test]]
-name = "smoke_ffi"
-path = "tests/smoke_ffi.rs"
-
-[[test]]
-name = "usable_size"
-path = "tests/usable_size.rs"
-
-[[bench]]
-name = "roundtrip"
-path = "benches/roundtrip.rs"
 
 [dependencies.libc]
 version = "^0.2.8"

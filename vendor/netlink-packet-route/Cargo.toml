@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.77"
 name = "netlink-packet-route"
@@ -17,10 +21,6 @@ version = "0.28.0"
 authors = ["Corentin Henry <corentinhenry@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "netlink packet types"
 homepage = "https://github.com/rust-netlink/netlink-packet-route"
 readme = "README.md"
@@ -37,34 +37,6 @@ rich_nlas = []
 [lib]
 name = "netlink_packet_route"
 path = "src/lib.rs"
-
-[[example]]
-name = "dump_neighbour_tables"
-path = "examples/dump_neighbour_tables.rs"
-
-[[example]]
-name = "dump_neighbours"
-path = "examples/dump_neighbours.rs"
-
-[[example]]
-name = "dump_packet_link_bridge_vlan"
-path = "examples/dump_packet_link_bridge_vlan.rs"
-
-[[example]]
-name = "dump_packet_links"
-path = "examples/dump_packet_links.rs"
-
-[[example]]
-name = "dump_routes"
-path = "examples/dump_routes.rs"
-
-[[example]]
-name = "dump_rules"
-path = "examples/dump_rules.rs"
-
-[[example]]
-name = "new_rule"
-path = "examples/new_rule.rs"
 
 [dependencies.bitflags]
 version = "2"

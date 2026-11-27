@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "version_check"
 version = "0.9.5"
 authors = ["Sergio Benitez <sb@sergio.bz>"]
 build = false
 exclude = ["static"]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Tiny crate to check the version of the installed/running rustc."
 documentation = "https://docs.rs/version_check/"
 readme = "README.md"

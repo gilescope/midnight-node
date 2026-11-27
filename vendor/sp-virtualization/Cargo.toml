@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-virtualization"
 version = "1.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Spawn a new polkavm instance from within the runtime/pvf"
 readme = false
 license = "Apache-2.0"
@@ -54,7 +54,7 @@ version = "0.7.5"
 default-features = false
 
 [dependencies.sp-runtime-interface]
-path = "../runtime-interface"
+path = "../sp-runtime-interface"
 default-features = false
 
 [dependencies.strum]
@@ -63,11 +63,11 @@ features = ["derive"]
 default-features = false
 
 [target."cfg(not(substrate_runtime))".dependencies.sp-externalities]
-path = "../externalities"
+path = "../sp-externalities"
 default-features = true
 
 [target."cfg(not(substrate_runtime))".dependencies.sp-storage]
-path = "../storage"
+path = "../sp-storage"
 default-features = true
 
 [lints.clippy.all]

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-runtime-interface"
 version = "37.0.1"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate runtime interface"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sp-runtime-interface/"
@@ -50,10 +50,6 @@ std = [
 name = "sp_runtime_interface"
 path = "src/lib.rs"
 
-[[test]]
-name = "ui"
-path = "tests/ui.rs"
-
 [dependencies.bytes]
 version = "1.4.0"
 default-features = false
@@ -68,7 +64,7 @@ package = "parity-scale-codec"
 version = "0.2.2"
 
 [dependencies.sp-externalities]
-path = "../externalities"
+path = "../sp-externalities"
 default-features = false
 
 [dependencies.sp-runtime-interface-proc-macro]
@@ -76,33 +72,33 @@ path = "proc-macro"
 default-features = true
 
 [dependencies.sp-std]
-path = "../std"
+path = "../sp-std"
 default-features = false
 
 [dependencies.sp-storage]
-path = "../storage"
+path = "../sp-storage"
 default-features = false
 
 [dependencies.sp-tracing]
-path = "../tracing"
+path = "../sp-tracing"
 default-features = false
 
 [dependencies.sp-wasm-interface]
-path = "../wasm-interface"
+path = "../sp-wasm-interface"
 default-features = false
 
 [dev-dependencies.rustversion]
 version = "1.0.17"
 
 [dev-dependencies.sp-io]
-path = "../io"
+path = "../sp-io"
 default-features = true
 
 [dev-dependencies.sp-runtime-interface-test-wasm]
 path = "test-wasm"
 
 [dev-dependencies.sp-state-machine]
-path = "../state-machine"
+path = "../sp-state-machine"
 default-features = true
 
 [dev-dependencies.trybuild]

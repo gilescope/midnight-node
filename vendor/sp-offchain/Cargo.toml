@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-offchain"
 version = "44.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate offchain workers primitives"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -42,15 +42,15 @@ name = "sp_offchain"
 path = "src/lib.rs"
 
 [dependencies.sp-api]
-path = "../api"
+path = "../sp-api"
 default-features = false
 
 [dependencies.sp-core]
-path = "../core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../runtime"
+path = "../sp-runtime"
 default-features = false
 
 [lints.clippy.all]

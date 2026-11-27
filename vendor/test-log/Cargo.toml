@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71"
 name = "test-log"
@@ -23,10 +27,6 @@ include = [
     "CHANGELOG.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 A replacement of the #[test] attribute that initializes logging and/or
 tracing infrastructure before running tests.

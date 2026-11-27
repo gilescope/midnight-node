@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "lru"
 version = "0.12.5"
 authors = ["Jerome Froelich <jeromefroelic@hotmail.com>"]

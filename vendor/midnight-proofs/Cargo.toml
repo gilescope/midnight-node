@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.76.0"
 name = "midnight-proofs"
 version = "0.8.2"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Fast PLONK-based zero-knowledge proving system
 """
@@ -58,50 +58,6 @@ truncated-challenges = []
 name = "midnight_proofs"
 path = "src/lib.rs"
 bench = false
-
-[[example]]
-name = "proof-size"
-path = "examples/proof-size.rs"
-
-[[example]]
-name = "serialization"
-path = "examples/serialization.rs"
-
-[[example]]
-name = "simple-example"
-path = "examples/simple-example.rs"
-
-[[example]]
-name = "two-chip"
-path = "examples/two-chip.rs"
-
-[[example]]
-name = "vector-mul"
-path = "examples/vector-mul.rs"
-
-[[example]]
-name = "vector-ops-unblinded"
-path = "examples/vector-ops-unblinded.rs"
-
-[[test]]
-name = "plonk_api"
-path = "tests/plonk_api.rs"
-
-[[bench]]
-name = "commit_zk"
-path = "benches/commit_zk.rs"
-harness = false
-
-[[bench]]
-name = "plonk"
-path = "benches/plonk.rs"
-harness = false
-
-[[bench]]
-name = "zswap_output"
-path = "benches/zswap_output.rs"
-harness = false
-required-features = ["bench-internal"]
 
 [dependencies.blake2b_simd]
 version = "1"

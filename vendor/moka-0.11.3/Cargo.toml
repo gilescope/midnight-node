@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.65"
 name = "moka"
@@ -42,22 +46,6 @@ rustdoc-args = [
     "--cfg",
     "docsrs",
 ]
-
-[[example]]
-name = "async_example"
-required-features = ["future"]
-
-[[example]]
-name = "sync_example"
-required-features = ["sync"]
-
-[[example]]
-name = "eviction_listener"
-required-features = ["sync"]
-
-[[example]]
-name = "size_aware_eviction"
-required-features = ["sync"]
 
 [dependencies.async-io]
 version = "1.4"

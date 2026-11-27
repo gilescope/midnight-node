@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 rust-version = "1.0"
 name = "autocfg"
 version = "1.5.0"
@@ -17,10 +21,6 @@ authors = ["Josh Stone <cuviper@gmail.com>"]
 build = false
 exclude = ["/.github/**"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Automatic cfg for Rust compiler features"
 documentation = "https://docs.rs/autocfg/"
 readme = "README.md"
@@ -36,41 +36,5 @@ repository = "https://github.com/cuviper/autocfg"
 [lib]
 name = "autocfg"
 path = "src/lib.rs"
-
-[[example]]
-name = "integers"
-path = "examples/integers.rs"
-
-[[example]]
-name = "nightly"
-path = "examples/nightly.rs"
-
-[[example]]
-name = "paths"
-path = "examples/paths.rs"
-
-[[example]]
-name = "traits"
-path = "examples/traits.rs"
-
-[[example]]
-name = "versions"
-path = "examples/versions.rs"
-
-[[test]]
-name = "no_std"
-path = "tests/no_std.rs"
-
-[[test]]
-name = "rustflags"
-path = "tests/rustflags.rs"
-
-[[test]]
-name = "tests"
-path = "tests/tests.rs"
-
-[[test]]
-name = "wrappers"
-path = "tests/wrappers.rs"
 
 [dependencies]

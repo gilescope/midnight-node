@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.51"
 name = "slab"
@@ -18,10 +22,6 @@ authors = ["Carl Lerche <me@carllerche.com>"]
 build = false
 exclude = ["/.*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Pre-allocated storage for a uniform data type"
 readme = "README.md"
 keywords = [
@@ -44,14 +44,6 @@ std = []
 [lib]
 name = "slab"
 path = "src/lib.rs"
-
-[[test]]
-name = "serde"
-path = "tests/serde.rs"
-
-[[test]]
-name = "slab"
-path = "tests/slab.rs"
 
 [dependencies.serde]
 version = "1.0.95"

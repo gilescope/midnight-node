@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "chacha20"
@@ -17,10 +21,6 @@ version = "0.10.0"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 The ChaCha20 stream cipher (RFC 8439) implemented in pure Rust using traits
 from the RustCrypto `cipher` crate, with optional architecture-specific
@@ -61,18 +61,6 @@ xchacha = ["cipher"]
 [lib]
 name = "chacha20"
 path = "src/lib.rs"
-
-[[test]]
-name = "kats"
-path = "tests/kats.rs"
-
-[[test]]
-name = "rng"
-path = "tests/rng.rs"
-
-[[bench]]
-name = "mod"
-path = "benches/mod.rs"
 
 [dependencies.cfg-if]
 version = "1"

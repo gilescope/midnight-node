@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-network-statement"
 version = "0.43.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate statement protocol"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sc-network-statement"
@@ -36,12 +36,6 @@ test-helpers = []
 [lib]
 name = "sc_network_statement"
 path = "src/lib.rs"
-
-[[bench]]
-name = "statement_network"
-path = "benches/statement_network.rs"
-harness = false
-required-features = ["test-helpers"]
 
 [dependencies.array-bytes]
 version = "6.2.2"
@@ -71,7 +65,7 @@ version = "0.4.22"
 default-features = true
 
 [dependencies.prometheus-endpoint]
-path = "../../../utils/prometheus"
+path = "../substrate-prometheus-endpoint"
 default-features = true
 package = "substrate-prometheus-endpoint"
 
@@ -80,31 +74,31 @@ version = "0.8.5"
 default-features = true
 
 [dependencies.sc-network]
-path = ".."
+path = "../sc-network"
 default-features = true
 
 [dependencies.sc-network-common]
-path = "../common"
+path = "../sc-network-common"
 default-features = true
 
 [dependencies.sc-network-sync]
-path = "../sync"
+path = "../sc-network-sync"
 default-features = true
 
 [dependencies.sc-network-types]
-path = "../types"
+path = "../sc-network-types"
 default-features = true
 
 [dependencies.sp-consensus]
-path = "../../../primitives/consensus/common"
+path = "../sp-consensus"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dependencies.sp-statement-store]
-path = "../../../primitives/statement-store"
+path = "../sp-statement-store"
 default-features = true
 
 [dependencies.tokio]
@@ -119,35 +113,35 @@ version = "0.5.1"
 default-features = true
 
 [dev-dependencies.sc-keystore]
-path = "../../keystore"
+path = "../sc-keystore"
 default-features = true
 
 [dev-dependencies.sc-statement-store]
-path = "../../statement-store"
+path = "../sc-statement-store"
 default-features = true
 
 [dev-dependencies.sp-api]
-path = "../../../primitives/api"
+path = "../sp-api"
 default-features = true
 
 [dev-dependencies.sp-blockchain]
-path = "../../../primitives/blockchain"
+path = "../sp-blockchain"
 default-features = true
 
 [dev-dependencies.sp-core]
-path = "../../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dev-dependencies.sp-crypto-hashing]
-path = "../../../primitives/crypto/hashing"
+path = "../sp-crypto-hashing"
 default-features = true
 
 [dev-dependencies.sp-keyring]
-path = "../../../primitives/keyring"
+path = "../sp-keyring"
 default-features = true
 
 [dev-dependencies.substrate-test-runtime-client]
-path = "../../../test-utils/runtime/client"
+path = "../substrate-test-runtime-client"
 
 [dev-dependencies.tempfile]
 version = "3.8.1"

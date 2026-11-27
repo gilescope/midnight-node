@@ -11,6 +11,9 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
 edition = "2018"
 name = "tracing-futures"
 version = "0.2.5"

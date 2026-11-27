@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "docify_macros"
 version = "0.2.9"
 authors = ["sam0x17"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Support macros for docify."
 homepage = "https://sam0x17.dev"
 readme = false

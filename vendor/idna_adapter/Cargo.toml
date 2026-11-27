@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.82"
 name = "idna_adapter"
@@ -17,10 +21,6 @@ version = "1.2.1"
 authors = ["The rust-url developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Back end adapter for idna"
 homepage = "https://docs.rs/crate/idna_adapter/latest"
 documentation = "https://docs.rs/idna_adapter/latest/idna_adapter/"

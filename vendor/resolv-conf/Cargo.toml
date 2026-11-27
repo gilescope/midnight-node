@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.61"
 name = "resolv-conf"
 version = "0.7.6"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "The resolv.conf file parser"
 homepage = "https://github.com/hickory-dns/resolv-conf"
 documentation = "https://docs.rs/resolv-conf/"
@@ -41,10 +41,3 @@ system = []
 name = "resolv_conf"
 path = "src/lib.rs"
 
-[[example]]
-name = "parse"
-path = "examples/parse.rs"
-
-[[test]]
-name = "lib"
-path = "tests/lib.rs"

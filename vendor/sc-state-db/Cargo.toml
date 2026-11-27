@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-state-db"
 version = "0.30.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "State database maintenance. Handles canonicalization and pruning in the database."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -48,7 +48,7 @@ version = "0.12.1"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [lints.clippy.all]

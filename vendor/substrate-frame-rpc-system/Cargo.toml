@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "substrate-frame-rpc-system"
 version = "55.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "FRAME's system exposed over Substrate RPC"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -42,7 +42,7 @@ package = "parity-scale-codec"
 version = "0.2.9"
 
 [dependencies.frame-system-rpc-runtime-api]
-path = "../../../../frame/system/rpc/runtime-api"
+path = "../frame-system-rpc-runtime-api"
 default-features = true
 
 [dependencies.futures]
@@ -61,46 +61,46 @@ version = "0.4.22"
 default-features = true
 
 [dependencies.sc-rpc-api]
-path = "../../../../client/rpc-api"
+path = "../sc-rpc-api"
 default-features = true
 
 [dependencies.sc-transaction-pool-api]
-path = "../../../../client/transaction-pool/api"
+path = "../sc-transaction-pool-api"
 default-features = true
 
 [dependencies.sp-api]
-path = "../../../../primitives/api"
+path = "../sp-api"
 default-features = true
 
 [dependencies.sp-block-builder]
-path = "../../../../primitives/block-builder"
+path = "../sp-block-builder"
 default-features = true
 
 [dependencies.sp-blockchain]
-path = "../../../../primitives/blockchain"
+path = "../sp-blockchain"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dev-dependencies.assert_matches]
 version = "1.5.0"
 
 [dev-dependencies.sc-transaction-pool]
-path = "../../../../client/transaction-pool"
+path = "../sc-transaction-pool"
 default-features = true
 
 [dev-dependencies.sp-tracing]
-path = "../../../../primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [dev-dependencies.substrate-test-runtime-client]
-path = "../../../../test-utils/runtime/client"
+path = "../substrate-test-runtime-client"
 
 [dev-dependencies.tokio]
 version = "1.45.0"

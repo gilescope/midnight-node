@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.60.0"
 name = "curve25519-dalek"
@@ -53,14 +57,6 @@ rustdoc-args = [
     "docs/assets/rustdoc-include-katex-header.html",
     "--cfg",
     "docsrs",
-]
-
-[[bench]]
-name = "dalek_benchmarks"
-harness = false
-required-features = [
-    "alloc",
-    "rand_core",
 ]
 
 [dependencies.cfg-if]

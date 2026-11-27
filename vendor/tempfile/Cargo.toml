@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.63"
 name = "tempfile"
@@ -30,10 +34,6 @@ include = [
     "tests/**/*.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A library for managing temporary files and directories."
 homepage = "https://stebalien.com/projects/tempfile-rs/"
 documentation = "https://docs.rs/tempfile"
@@ -56,26 +56,6 @@ nightly = []
 [lib]
 name = "tempfile"
 path = "src/lib.rs"
-
-[[test]]
-name = "env"
-path = "tests/env.rs"
-
-[[test]]
-name = "namedtempfile"
-path = "tests/namedtempfile.rs"
-
-[[test]]
-name = "spooled"
-path = "tests/spooled.rs"
-
-[[test]]
-name = "tempdir"
-path = "tests/tempdir.rs"
-
-[[test]]
-name = "tempfile"
-path = "tests/tempfile.rs"
 
 [dependencies.fastrand]
 version = "2.1.1"

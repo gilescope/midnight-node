@@ -11,6 +11,10 @@
 # will likely look very different (and much more reasonable)
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "utf-8"
 version = "0.7.6"
 authors = ["Simon Sapin <simon.sapin@exyr.org>"]

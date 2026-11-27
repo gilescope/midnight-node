@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "proc-macro-warning"
 version = "1.84.1"
 authors = ["Oliver Tale-Yazdi <oliver@tasty.limo>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Emit warnings from inside proc macros."
 readme = "README.md"
 license = "GPL-3.0 OR Apache-2.0"

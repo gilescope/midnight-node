@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.63"
 name = "hyper"
@@ -22,10 +26,6 @@ include = [
     "src/**/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A protective and efficient HTTP library for all."
 homepage = "https://hyper.rs"
 documentation = "https://docs.rs/hyper"

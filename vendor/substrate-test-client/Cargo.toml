@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "substrate-test-client"
 version = "2.0.1"
@@ -17,10 +21,6 @@ authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 publish = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Client testing utilities"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -50,24 +50,24 @@ package = "parity-scale-codec"
 version = "0.3.31"
 
 [dependencies.sc-client-api]
-path = "../../client/api"
+path = "../sc-client-api"
 default-features = true
 
 [dependencies.sc-client-db]
-path = "../../client/db"
+path = "../sc-client-db"
 features = ["test-helpers"]
 default-features = false
 
 [dependencies.sc-consensus]
-path = "../../client/consensus/common"
+path = "../sc-consensus"
 default-features = true
 
 [dependencies.sc-executor]
-path = "../../client/executor"
+path = "../sc-executor"
 default-features = true
 
 [dependencies.sc-service]
-path = "../../client/service"
+path = "../sc-service"
 default-features = false
 
 [dependencies.serde]
@@ -79,27 +79,27 @@ version = "1.0.132"
 default-features = true
 
 [dependencies.sp-blockchain]
-path = "../../primitives/blockchain"
+path = "../sp-blockchain"
 default-features = true
 
 [dependencies.sp-consensus]
-path = "../../primitives/consensus/common"
+path = "../sp-consensus"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-keyring]
-path = "../../primitives/keyring"
+path = "../sp-keyring"
 default-features = true
 
 [dependencies.sp-keystore]
-path = "../../primitives/keystore"
+path = "../sp-keystore"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dependencies.tokio]

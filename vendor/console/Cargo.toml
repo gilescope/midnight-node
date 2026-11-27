@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71"
 name = "console"
@@ -23,10 +27,6 @@ include = [
     "src/**/*.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A terminal and console abstraction for Rust"
 homepage = "https://github.com/console-rs/console"
 documentation = "https://docs.rs/console"

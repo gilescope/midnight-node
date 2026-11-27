@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-keyring"
 version = "49.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Keyring support code for the runtime. A set of test accounts."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sp-keyring"
@@ -44,11 +44,11 @@ name = "sp_keyring"
 path = "src/lib.rs"
 
 [dependencies.sp-core]
-path = "../core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../runtime"
+path = "../sp-runtime"
 default-features = false
 
 [dependencies.strum]

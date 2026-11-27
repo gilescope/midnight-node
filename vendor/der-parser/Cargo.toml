@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.63"
 name = "der-parser"
@@ -32,10 +36,6 @@ include = [
     "der-oid-macro/src/*.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Parser/encoder for ASN.1 BER/DER data"
 homepage = "https://github.com/rusticata/der-parser"
 readme = "README.md"
@@ -69,50 +69,6 @@ rustdoc-args = [
 [lib]
 name = "der_parser"
 path = "src/lib.rs"
-
-[[example]]
-name = "dump-der"
-path = "examples/dump-der.rs"
-
-[[test]]
-name = "ber_parser"
-path = "tests/ber_parser.rs"
-
-[[test]]
-name = "constructed"
-path = "tests/constructed.rs"
-
-[[test]]
-name = "custom_error"
-path = "tests/custom_error.rs"
-
-[[test]]
-name = "der_constructed"
-path = "tests/der_constructed.rs"
-
-[[test]]
-name = "der_parser"
-path = "tests/der_parser.rs"
-
-[[test]]
-name = "fuzz01"
-path = "tests/fuzz01.rs"
-
-[[test]]
-name = "fuzz02"
-path = "tests/fuzz02.rs"
-
-[[test]]
-name = "issue-76"
-path = "tests/issue-76.rs"
-
-[[test]]
-name = "oid"
-path = "tests/oid.rs"
-
-[[test]]
-name = "primitive"
-path = "tests/primitive.rs"
 
 [dependencies.asn1-rs]
 version = "0.7"

@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "pallet-babe"
 version = "50.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Consensus extension module for BABE consensus. Collects on-chain randomness from VRF outputs and manages epoch transitions."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -90,16 +90,16 @@ default-features = false
 package = "parity-scale-codec"
 
 [dependencies.frame-benchmarking]
-path = "../benchmarking"
+path = "../frame-benchmarking"
 optional = true
 default-features = false
 
 [dependencies.frame-support]
-path = "../support"
+path = "../frame-support"
 default-features = false
 
 [dependencies.frame-system]
-path = "../system"
+path = "../frame-system"
 default-features = false
 
 [dependencies.log]
@@ -107,15 +107,15 @@ version = "0.4.22"
 default-features = false
 
 [dependencies.pallet-authorship]
-path = "../authorship"
+path = "../pallet-authorship"
 default-features = false
 
 [dependencies.pallet-session]
-path = "../session"
+path = "../pallet-session"
 default-features = false
 
 [dependencies.pallet-timestamp]
-path = "../timestamp"
+path = "../pallet-timestamp"
 default-features = false
 
 [dependencies.scale-info]
@@ -127,44 +127,44 @@ features = [
 default-features = false
 
 [dependencies.sp-application-crypto]
-path = "../../primitives/application-crypto"
+path = "../sp-application-crypto"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-consensus-babe]
-path = "../../primitives/consensus/babe"
+path = "../sp-consensus-babe"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-io]
-path = "../../primitives/io"
+path = "../sp-io"
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 features = ["serde"]
 default-features = false
 
 [dependencies.sp-session]
-path = "../../primitives/session"
+path = "../sp-session"
 default-features = false
 
 [dependencies.sp-staking]
-path = "../../primitives/staking"
+path = "../sp-staking"
 features = ["serde"]
 default-features = false
 
 [dev-dependencies.frame-election-provider-support]
-path = "../election-provider-support"
+path = "../frame-election-provider-support"
 default-features = true
 
 [dev-dependencies.pallet-balances]
-path = "../balances"
+path = "../pallet-balances"
 default-features = true
 
 [dev-dependencies.pallet-offences]
@@ -172,7 +172,7 @@ path = "../offences"
 default-features = true
 
 [dev-dependencies.pallet-staking]
-path = "../staking"
+path = "../pallet-staking"
 default-features = true
 
 [dev-dependencies.pallet-staking-reward-curve]
@@ -180,11 +180,11 @@ path = "../staking/reward-curve"
 default-features = true
 
 [dev-dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dev-dependencies.sp-tracing]
-path = "../../primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [lints.clippy.all]

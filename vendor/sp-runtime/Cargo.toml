@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-runtime"
 version = "49.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Runtime Modules shared primitive types."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sp-runtime"
@@ -81,7 +81,7 @@ name = "sp_runtime"
 path = "src/lib.rs"
 
 [dependencies.binary-merkle-tree]
-path = "../../utils/binary-merkle-tree"
+path = "../binary-merkle-tree"
 default-features = false
 
 [dependencies.bytes]
@@ -147,31 +147,31 @@ version = "0.1.1"
 optional = true
 
 [dependencies.sp-application-crypto]
-path = "../application-crypto"
+path = "../sp-application-crypto"
 default-features = false
 
 [dependencies.sp-arithmetic]
-path = "../arithmetic"
+path = "../sp-arithmetic"
 default-features = false
 
 [dependencies.sp-core]
-path = "../core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.sp-io]
-path = "../io"
+path = "../sp-io"
 default-features = false
 
 [dependencies.sp-std]
-path = "../std"
+path = "../sp-std"
 default-features = false
 
 [dependencies.sp-trie]
-path = "../trie"
+path = "../sp-trie"
 default-features = false
 
 [dependencies.sp-weights]
-path = "../weights"
+path = "../sp-weights"
 default-features = false
 
 [dependencies.strum]
@@ -197,23 +197,23 @@ version = "1.0.132"
 default-features = true
 
 [dev-dependencies.sp-api]
-path = "../api"
+path = "../sp-api"
 default-features = true
 
 [dev-dependencies.sp-keystore]
-path = "../keystore"
+path = "../sp-keystore"
 default-features = true
 
 [dev-dependencies.sp-state-machine]
-path = "../state-machine"
+path = "../sp-state-machine"
 default-features = true
 
 [dev-dependencies.sp-tracing]
-path = "../tracing"
+path = "../sp-tracing"
 default-features = true
 
 [dev-dependencies.substrate-test-runtime-client]
-path = "../../test-utils/runtime/client"
+path = "../substrate-test-runtime-client"
 
 [dev-dependencies.zstd]
 version = "0.12.4"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "base64ct"
@@ -17,10 +21,6 @@ version = "1.8.3"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Pure Rust implementation of Base64 (RFC 4648) which avoids any usages of
 data-dependent branches/LUTs and thereby provides portable "best effort"
@@ -59,38 +59,6 @@ std = ["alloc"]
 [lib]
 name = "base64ct"
 path = "src/lib.rs"
-
-[[test]]
-name = "bcrypt"
-path = "tests/bcrypt.rs"
-
-[[test]]
-name = "crypt"
-path = "tests/crypt.rs"
-
-[[test]]
-name = "pbkdf2"
-path = "tests/pbkdf2.rs"
-
-[[test]]
-name = "proptests"
-path = "tests/proptests.rs"
-
-[[test]]
-name = "shacrypt"
-path = "tests/shacrypt.rs"
-
-[[test]]
-name = "standard"
-path = "tests/standard.rs"
-
-[[test]]
-name = "url"
-path = "tests/url.rs"
-
-[[bench]]
-name = "mod"
-path = "benches/mod.rs"
 
 [dev-dependencies.base64]
 version = "0.22"

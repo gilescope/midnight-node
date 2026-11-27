@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "keccak"
 version = "0.1.6"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Pure Rust implementation of the Keccak sponge function including the keccak-f
 and keccak-p variants
@@ -48,10 +48,6 @@ simd = []
 [lib]
 name = "keccak"
 path = "src/lib.rs"
-
-[[bench]]
-name = "mod"
-path = "benches/mod.rs"
 
 [target.'cfg(target_arch = "aarch64")'.dependencies.cpufeatures]
 version = "0.2"

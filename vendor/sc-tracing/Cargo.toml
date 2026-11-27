@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-tracing"
 version = "48.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Instrumentation implementation for substrate."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -32,26 +32,6 @@ targets = ["x86_64-unknown-linux-gnu"]
 [lib]
 name = "sc_tracing"
 path = "src/lib.rs"
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
-
-[[bench]]
-name = "interest_cache_diverse"
-path = "benches/interest_cache_diverse.rs"
-harness = false
-
-[[bench]]
-name = "interest_cache_multithreaded"
-path = "benches/interest_cache_multithreaded.rs"
-harness = false
-
-[[bench]]
-name = "interest_cache_realistic"
-path = "benches/interest_cache_realistic.rs"
-harness = false
 
 [dependencies.chrono]
 version = "0.4.31"
@@ -82,7 +62,7 @@ default-features = true
 version = "1.1.0"
 
 [dependencies.sc-client-api]
-path = "../api"
+path = "../sc-client-api"
 default-features = true
 
 [dependencies.sc-tracing-proc-macro]
@@ -94,27 +74,27 @@ version = "1.0.214"
 default-features = true
 
 [dependencies.sp-api]
-path = "../../primitives/api"
+path = "../sp-api"
 default-features = true
 
 [dependencies.sp-blockchain]
-path = "../../primitives/blockchain"
+path = "../sp-blockchain"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-rpc]
-path = "../../primitives/rpc"
+path = "../sp-rpc"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dependencies.sp-tracing]
-path = "../../primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [dependencies.thiserror]

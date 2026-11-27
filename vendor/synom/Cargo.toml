@@ -1,4 +1,8 @@
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "synom"
 version = "0.11.3"
 authors = ["David Tolnay <dtolnay@gmail.com>"]

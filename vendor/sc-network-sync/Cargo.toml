@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-network-sync"
 version = "0.59.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate sync network protocol"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sc-network-sync"
@@ -51,7 +51,7 @@ default-features = true
 package = "parity-scale-codec"
 
 [dependencies.fork-tree]
-path = "../../../utils/fork-tree"
+path = "../fork-tree"
 default-features = true
 
 [dependencies.futures]
@@ -65,7 +65,7 @@ default-features = true
 version = "0.13.1"
 
 [dependencies.prometheus-endpoint]
-path = "../../../utils/prometheus"
+path = "../substrate-prometheus-endpoint"
 default-features = true
 package = "substrate-prometheus-endpoint"
 
@@ -73,27 +73,27 @@ package = "substrate-prometheus-endpoint"
 version = "0.12.4"
 
 [dependencies.sc-client-api]
-path = "../../api"
+path = "../sc-client-api"
 default-features = true
 
 [dependencies.sc-consensus]
-path = "../../consensus/common"
+path = "../sc-consensus"
 default-features = true
 
 [dependencies.sc-network]
-path = ".."
+path = "../sc-network"
 default-features = true
 
 [dependencies.sc-network-common]
-path = "../common"
+path = "../sc-network-common"
 default-features = true
 
 [dependencies.sc-network-types]
-path = "../types"
+path = "../sc-network-types"
 default-features = true
 
 [dependencies.sc-utils]
-path = "../../utils"
+path = "../sc-utils"
 default-features = true
 
 [dependencies.schnellru]
@@ -104,23 +104,23 @@ version = "1.11.0"
 default-features = true
 
 [dependencies.sp-arithmetic]
-path = "../../../primitives/arithmetic"
+path = "../sp-arithmetic"
 default-features = true
 
 [dependencies.sp-blockchain]
-path = "../../../primitives/blockchain"
+path = "../sp-blockchain"
 default-features = true
 
 [dependencies.sp-consensus]
-path = "../../../primitives/consensus/common"
+path = "../sp-consensus"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dependencies.thiserror]
@@ -145,18 +145,18 @@ default-features = false
 version = "0.18.2"
 
 [dev-dependencies.sc-block-builder]
-path = "../../block-builder"
+path = "../sc-block-builder"
 default-features = true
 
 [dev-dependencies.sp-test-primitives]
 path = "../../../primitives/test-primitives"
 
 [dev-dependencies.sp-tracing]
-path = "../../../primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [dev-dependencies.substrate-test-runtime-client]
-path = "../../../test-utils/runtime/client"
+path = "../substrate-test-runtime-client"
 
 [build-dependencies.prost-build]
 version = "0.13.2"

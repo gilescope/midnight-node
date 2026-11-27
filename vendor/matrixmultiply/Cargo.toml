@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "matrixmultiply"
 version = "0.3.10"
@@ -20,10 +24,6 @@ authors = [
 build = "build.rs"
 exclude = ["docs/*"]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 General matrix multiplication for f32 and f64 matrices. Operates on matrices with general layout (they can use arbitrary row and column stride). Detects and uses AVX or SSE2 on x86 platforms transparently for higher performance. Uses a microkernel strategy, so that the implementation is easy to parallelize and optimize.
 
@@ -66,23 +66,6 @@ threading = [
 name = "matrixmultiply"
 path = "src/lib.rs"
 bench = false
-
-[[example]]
-name = "benchmark"
-path = "examples/benchmark.rs"
-
-[[example]]
-name = "usegemm"
-path = "examples/usegemm.rs"
-
-[[test]]
-name = "sgemm"
-path = "tests/sgemm.rs"
-
-[[bench]]
-name = "benchmarks"
-path = "benches/benchmarks.rs"
-harness = false
 
 [dependencies.num_cpus]
 version = "1.13"

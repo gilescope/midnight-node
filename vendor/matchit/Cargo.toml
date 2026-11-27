@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "matchit"
 version = "0.8.4"
@@ -34,10 +38,6 @@ repository = "https://github.com/ibraheemdev/matchit"
 opt-level = 3
 lto = true
 codegen-units = 1
-
-[[bench]]
-name = "bench"
-harness = false
 
 [dependencies]
 

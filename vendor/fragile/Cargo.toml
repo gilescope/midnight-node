@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.56.0"
 name = "fragile"
@@ -17,10 +21,6 @@ version = "2.1.0"
 authors = ["Armin Ronacher <armin.ronacher@active-4.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Provides wrapper types for sending non-send values to other threads."
 homepage = "https://github.com/mitsuhiko/fragile"
 readme = "README.md"
@@ -45,14 +45,6 @@ stream = [
 [lib]
 name = "fragile"
 path = "src/lib.rs"
-
-[[example]]
-name = "basic-fragile"
-path = "examples/basic-fragile.rs"
-
-[[example]]
-name = "basic-sticky"
-path = "examples/basic-sticky.rs"
 
 [dependencies.futures-core]
 version = "0.3.11"

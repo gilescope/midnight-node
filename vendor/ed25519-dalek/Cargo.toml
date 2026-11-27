@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.81"
 name = "ed25519-dalek"
@@ -27,10 +31,6 @@ exclude = [
     "res/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Fast and efficient ed25519 EdDSA key generations, signing, and verification in pure Rust."
 homepage = "https://github.com/dalek-cryptography/curve25519-dalek"
 documentation = "https://docs.rs/ed25519-dalek"
@@ -111,28 +111,6 @@ zeroize = [
 [lib]
 name = "ed25519_dalek"
 path = "src/lib.rs"
-
-[[test]]
-name = "ed25519"
-path = "tests/ed25519.rs"
-
-[[test]]
-name = "pkcs8"
-path = "tests/pkcs8.rs"
-
-[[test]]
-name = "validation_criteria"
-path = "tests/validation_criteria.rs"
-
-[[test]]
-name = "x25519"
-path = "tests/x25519.rs"
-
-[[bench]]
-name = "ed25519_benchmarks"
-path = "benches/ed25519_benchmarks.rs"
-harness = false
-required-features = ["rand_core"]
 
 [dependencies.curve25519-dalek]
 version = "4"

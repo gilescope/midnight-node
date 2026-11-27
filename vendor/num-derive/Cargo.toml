@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.56.0"
 name = "num-derive"
@@ -35,22 +39,6 @@ repository = "https://github.com/rust-num/num-derive"
 name = "num_derive"
 test = false
 proc-macro = true
-
-[[test]]
-name = "newtype-2015"
-edition = "2015"
-
-[[test]]
-name = "newtype-2018"
-edition = "2018"
-
-[[test]]
-name = "trivial-2015"
-edition = "2015"
-
-[[test]]
-name = "trivial-2018"
-edition = "2018"
 
 [dependencies.proc-macro2]
 version = "1"

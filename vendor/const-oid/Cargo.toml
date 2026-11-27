@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "const-oid"
@@ -17,10 +21,6 @@ version = "0.10.2"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Const-friendly implementation of the ISO/IEC Object Identifier (OID) standard
 as defined in ITU X.660, with support for BER/DER encoding/decoding as well as
@@ -59,18 +59,6 @@ db = []
 [lib]
 name = "const_oid"
 path = "src/lib.rs"
-
-[[test]]
-name = "oid"
-path = "tests/oid.rs"
-
-[[test]]
-name = "oid_ref"
-path = "tests/oid_ref.rs"
-
-[[test]]
-name = "proptests"
-path = "tests/proptests.rs"
 
 [dependencies.arbitrary]
 version = "1.4"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "stringprep"
 version = "0.1.5"
 authors = ["Steven Fackler <sfackler@gmail.com>"]

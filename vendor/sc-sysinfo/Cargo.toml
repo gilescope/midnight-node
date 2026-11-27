@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-sysinfo"
 version = "51.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = "build.rs"
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A crate that provides basic hardware and software telemetry information."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sc-sysinfo"
@@ -59,7 +59,7 @@ version = "0.3.1"
 version = "1.10.2"
 
 [dependencies.sc-telemetry]
-path = "../telemetry"
+path = "../sc-telemetry"
 default-features = true
 
 [dependencies.serde]
@@ -72,19 +72,19 @@ version = "1.0.132"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-crypto-hashing]
-path = "../../primitives/crypto/hashing"
+path = "../sp-crypto-hashing"
 default-features = true
 
 [dependencies.sp-io]
-path = "../../primitives/io"
+path = "../sp-io"
 default-features = true
 
 [dev-dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [lints.clippy.all]

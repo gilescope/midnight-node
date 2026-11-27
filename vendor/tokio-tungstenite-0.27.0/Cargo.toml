@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.63"
 name = "tokio-tungstenite"
@@ -27,10 +31,6 @@ include = [
     "CHANGELOG.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Tokio binding for Tungstenite, the Lightweight stream-based WebSocket implementation"
 homepage = "https://github.com/snapview/tokio-tungstenite"
 documentation = "https://docs.rs/tokio-tungstenite/0.27.0"
@@ -97,46 +97,6 @@ url = ["tungstenite/url"]
 [lib]
 name = "tokio_tungstenite"
 path = "src/lib.rs"
-
-[[example]]
-name = "autobahn-client"
-path = "examples/autobahn-client.rs"
-required-features = ["connect"]
-
-[[example]]
-name = "autobahn-server"
-path = "examples/autobahn-server.rs"
-required-features = ["handshake"]
-
-[[example]]
-name = "client"
-path = "examples/client.rs"
-required-features = ["connect"]
-
-[[example]]
-name = "echo-server"
-path = "examples/echo-server.rs"
-required-features = ["handshake"]
-
-[[example]]
-name = "interval-server"
-path = "examples/interval-server.rs"
-required-features = ["handshake"]
-
-[[example]]
-name = "server"
-path = "examples/server.rs"
-required-features = ["handshake"]
-
-[[example]]
-name = "server-custom-accept"
-path = "examples/server-custom-accept.rs"
-required-features = ["handshake"]
-
-[[example]]
-name = "server-headers"
-path = "examples/server-headers.rs"
-required-features = ["handshake"]
 
 [dependencies.futures-util]
 version = "0.3.28"

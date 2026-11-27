@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 name = "fraction"
 version = "0.15.3"
 authors = ["dnsl48 <dnsl48@gmail.com>"]
@@ -33,10 +37,6 @@ all-features = true
 
 [profile.test]
 opt-level = 3
-
-[[bench]]
-name = "bench_fraction"
-harness = false
 
 [dependencies.byteorder]
 version = "1"

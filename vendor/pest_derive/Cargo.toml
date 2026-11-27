@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.83"
 name = "pest_derive"
@@ -17,10 +21,6 @@ version = "2.8.6"
 authors = ["Dragoș Tiselice <dragostiselice@gmail.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "pest's derive macro"
 homepage = "https://pest.rs/"
 documentation = "https://docs.rs/pest"
@@ -48,46 +48,6 @@ std = [
 name = "pest_derive"
 path = "src/lib.rs"
 proc-macro = true
-
-[[example]]
-name = "calc"
-path = "examples/calc.rs"
-
-[[example]]
-name = "help-menu"
-path = "examples/help-menu.rs"
-
-[[test]]
-name = "grammar"
-path = "tests/grammar.rs"
-
-[[test]]
-name = "grammar_inline"
-path = "tests/grammar_inline.rs"
-
-[[test]]
-name = "implicit"
-path = "tests/implicit.rs"
-
-[[test]]
-name = "lists"
-path = "tests/lists.rs"
-
-[[test]]
-name = "oneormore"
-path = "tests/oneormore.rs"
-
-[[test]]
-name = "opt"
-path = "tests/opt.rs"
-
-[[test]]
-name = "reporting"
-path = "tests/reporting.rs"
-
-[[test]]
-name = "surround"
-path = "tests/surround.rs"
 
 [dependencies.pest]
 version = "2.8.6"

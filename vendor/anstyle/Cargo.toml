@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.66.0"
 name = "anstyle"
@@ -25,10 +29,6 @@ include = [
     "examples/**/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "ANSI text styling"
 readme = "README.md"
 keywords = [
@@ -90,10 +90,6 @@ std = []
 [lib]
 name = "anstyle"
 path = "src/lib.rs"
-
-[[example]]
-name = "dump-style"
-path = "examples/dump-style.rs"
 
 [dependencies]
 

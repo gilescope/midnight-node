@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.86"
 name = "icu_normalizer"
@@ -28,10 +32,6 @@ include = [
     "build.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "API for normalizing text into Unicode Normalization Forms"
 homepage = "https://icu4x.unicode.org"
 readme = "README.md"
@@ -94,47 +94,6 @@ write16 = []
 [lib]
 name = "icu_normalizer"
 path = "src/lib.rs"
-
-[[test]]
-name = "tests"
-path = "tests/tests.rs"
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
-required-features = [
-    "utf16_iter",
-    "utf8_iter",
-]
-
-[[bench]]
-name = "canonical_composition"
-path = "benches/canonical_composition.rs"
-
-[[bench]]
-name = "canonical_decomposition"
-path = "benches/canonical_decomposition.rs"
-
-[[bench]]
-name = "composing_normalizer_nfc"
-path = "benches/composing_normalizer_nfc.rs"
-
-[[bench]]
-name = "composing_normalizer_nfkc"
-path = "benches/composing_normalizer_nfkc.rs"
-
-[[bench]]
-name = "decomposing_normalizer_nfd"
-path = "benches/decomposing_normalizer_nfd.rs"
-
-[[bench]]
-name = "decomposing_normalizer_nfkd"
-path = "benches/decomposing_normalizer_nfkd.rs"
-
-[[bench]]
-name = "utf16_throughput"
-path = "benches/utf16_throughput.rs"
 
 [dependencies.databake]
 version = "0.2.0"

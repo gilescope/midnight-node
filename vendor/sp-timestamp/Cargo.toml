@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-timestamp"
 version = "44.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Substrate core types and inherents for timestamps."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -54,11 +54,11 @@ default-features = false
 package = "parity-scale-codec"
 
 [dependencies.sp-inherents]
-path = "../inherents"
+path = "../sp-inherents"
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../runtime"
+path = "../sp-runtime"
 default-features = false
 
 [dependencies.thiserror]

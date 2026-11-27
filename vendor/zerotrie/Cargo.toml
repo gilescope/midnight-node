@@ -10,6 +10,9 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
 edition = "2021"
 rust-version = "1.82"
 name = "zerotrie"
@@ -28,10 +31,7 @@ include = [
     "build.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
 autotests = false
-autobenches = false
 description = "A data structure that efficiently maps strings to integers"
 homepage = "https://icu4x.unicode.org"
 readme = "README.md"
@@ -84,10 +84,6 @@ name = "zerotrie"
 path = "src/lib.rs"
 bench = false
 
-[[example]]
-name = "first_weekday_for_region"
-path = "examples/first_weekday_for_region.rs"
-
 [[test]]
 name = "asciitrie_test"
 path = "tests/asciitrie_test.rs"
@@ -123,15 +119,6 @@ path = "tests/ignorecase_test.rs"
 [[test]]
 name = "locale_aux_test"
 path = "tests/locale_aux_test.rs"
-required-features = [
-    "alloc",
-    "litemap",
-]
-
-[[bench]]
-name = "overview"
-path = "benches/overview.rs"
-harness = false
 required-features = [
     "alloc",
     "litemap",

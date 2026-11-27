@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "cumulus-test-relay-sproof-builder"
 version = "0.28.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Mocked relay state proof builder for testing Cumulus."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -52,39 +52,39 @@ default-features = false
 package = "parity-scale-codec"
 
 [dependencies.cumulus-primitives-core]
-path = "../../primitives/core"
+path = "../cumulus-primitives-core"
 default-features = false
 
 [dependencies.polkadot-primitives]
-path = "../../../polkadot/primitives"
+path = "../polkadot-primitives"
 default-features = false
 
 [dependencies.sp-consensus-babe]
-path = "../../../substrate/primitives/consensus/babe"
+path = "../sp-consensus-babe"
 default-features = false
 
 [dependencies.sp-core]
-path = "../../../substrate/primitives/core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.sp-io]
-path = "../../../substrate/primitives/io"
+path = "../sp-io"
 default-features = false
 
 [dependencies.sp-keyring]
-path = "../../../substrate/primitives/keyring"
+path = "../sp-keyring"
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../../../substrate/primitives/runtime"
+path = "../sp-runtime"
 default-features = false
 
 [dependencies.sp-state-machine]
-path = "../../../substrate/primitives/state-machine"
+path = "../sp-state-machine"
 default-features = false
 
 [dependencies.sp-trie]
-path = "../../../substrate/primitives/trie"
+path = "../sp-trie"
 default-features = false
 
 [dev-dependencies.proptest]

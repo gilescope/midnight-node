@@ -10,15 +10,15 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 name = "midnight-onchain-vm"
 version = "4.0.1"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Implements the onchain VM for Midnight's ledger."
 readme = false
 license = "Apache-2.0"
@@ -36,10 +36,6 @@ proptest = [
 [lib]
 name = "midnight_onchain_vm"
 path = "src/lib.rs"
-
-[[test]]
-name = "shared_push_decode"
-path = "tests/shared_push_decode.rs"
 
 [dependencies.base-crypto]
 version = "1.1.1"

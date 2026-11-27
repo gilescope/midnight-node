@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.63"
 name = "is-terminal"
@@ -28,10 +32,6 @@ include = [
     "/*.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Test whether a given stream is a terminal"
 documentation = "https://docs.rs/is-terminal"
 readme = "README.md"

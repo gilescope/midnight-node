@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "bytemuck"
 version = "1.25.0"
@@ -21,10 +25,6 @@ exclude = [
     "contiguous_bitset/",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A crate for mucking around with piles of bytes."
 readme = "README.md"
 keywords = [
@@ -102,42 +102,6 @@ zeroable_unwind_fn = []
 [lib]
 name = "bytemuck"
 path = "src/lib.rs"
-
-[[test]]
-name = "array_tests"
-path = "tests/array_tests.rs"
-
-[[test]]
-name = "cast_slice_tests"
-path = "tests/cast_slice_tests.rs"
-
-[[test]]
-name = "checked_tests"
-path = "tests/checked_tests.rs"
-
-[[test]]
-name = "derive"
-path = "tests/derive.rs"
-
-[[test]]
-name = "doc_tests"
-path = "tests/doc_tests.rs"
-
-[[test]]
-name = "offset_of_tests"
-path = "tests/offset_of_tests.rs"
-
-[[test]]
-name = "std_tests"
-path = "tests/std_tests.rs"
-
-[[test]]
-name = "transparent"
-path = "tests/transparent.rs"
-
-[[test]]
-name = "wrapper_forgets"
-path = "tests/wrapper_forgets.rs"
 
 [dependencies.bytemuck_derive]
 version = "1.10.2"

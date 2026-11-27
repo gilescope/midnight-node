@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 rust-version = "1.17"
 name = "unicode-xid"
 version = "0.2.6"
@@ -23,10 +27,6 @@ exclude = [
     "/.github/**",
     "/scripts/*",
 ]
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Determine whether characters have the XID_Start
 or XID_Continue properties according to
@@ -46,15 +46,6 @@ repository = "https://github.com/unicode-rs/unicode-xid"
 [lib]
 name = "unicode_xid"
 path = "src/lib.rs"
-
-[[test]]
-name = "exhaustive_tests"
-path = "tests/exhaustive_tests.rs"
-
-[[bench]]
-name = "xid"
-path = "benches/xid.rs"
-harness = false
 
 [dev-dependencies.criterion]
 version = "0.3"

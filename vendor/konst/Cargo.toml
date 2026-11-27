@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.89.0"
 name = "konst"
@@ -23,10 +27,6 @@ include = [
     "LICENSE-ZLIB.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Const equivalents of std features: comparison, destructuring, iteration, and parsing"
 documentation = "https://docs.rs/konst/"
 readme = "README.md"

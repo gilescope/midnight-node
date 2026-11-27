@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.57.0"
 name = "const_format_proc_macros"
@@ -23,10 +27,6 @@ include = [
     "LICENSE-ZLIB.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Implementation detail of the `const_format` crate"
 readme = false
 keywords = [

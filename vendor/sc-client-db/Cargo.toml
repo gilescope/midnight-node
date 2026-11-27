@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sc-client-db"
 version = "0.55.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Client backend that uses RocksDB database as storage."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = "README.md"
@@ -46,11 +46,6 @@ test-helpers = []
 name = "sc_client_db"
 path = "src/lib.rs"
 bench = false
-
-[[bench]]
-name = "state_access"
-path = "benches/state_access.rs"
-harness = false
 
 [dependencies.codec]
 version = "3.7.5"
@@ -87,47 +82,47 @@ version = "0.12.1"
 default-features = true
 
 [dependencies.prometheus-endpoint]
-path = "../../utils/prometheus"
+path = "../substrate-prometheus-endpoint"
 default-features = true
 package = "substrate-prometheus-endpoint"
 
 [dependencies.sc-client-api]
-path = "../api"
+path = "../sc-client-api"
 default-features = true
 
 [dependencies.sc-state-db]
-path = "../state-db"
+path = "../sc-state-db"
 default-features = true
 
 [dependencies.schnellru]
 version = "0.2.3"
 
 [dependencies.sp-arithmetic]
-path = "../../primitives/arithmetic"
+path = "../sp-arithmetic"
 default-features = true
 
 [dependencies.sp-blockchain]
-path = "../../primitives/blockchain"
+path = "../sp-blockchain"
 default-features = true
 
 [dependencies.sp-core]
-path = "../../primitives/core"
+path = "../sp-core"
 default-features = true
 
 [dependencies.sp-database]
-path = "../../primitives/database"
+path = "../sp-database"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../../primitives/runtime"
+path = "../sp-runtime"
 default-features = true
 
 [dependencies.sp-state-machine]
-path = "../../primitives/state-machine"
+path = "../sp-state-machine"
 default-features = true
 
 [dependencies.sp-trie]
-path = "../../primitives/trie"
+path = "../sp-trie"
 default-features = true
 
 [dependencies.sysinfo]
@@ -155,16 +150,16 @@ default-features = true
 version = "0.18.2"
 
 [dev-dependencies.sp-database]
-path = "../../primitives/database"
+path = "../sp-database"
 features = ["rocksdb"]
 default-features = true
 
 [dev-dependencies.sp-tracing]
-path = "../../primitives/tracing"
+path = "../sp-tracing"
 default-features = true
 
 [dev-dependencies.substrate-test-runtime-client]
-path = "../../test-utils/runtime/client"
+path = "../substrate-test-runtime-client"
 
 [dev-dependencies.tempfile]
 version = "3.8.1"

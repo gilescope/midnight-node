@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.63"
 name = "fake"
 version = "2.10.0"
 authors = ["cksac <cs.cksac@gmail.com>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "An easy to use library for generating fake data like name, number, address, lorem, dates, etc."
 homepage = "https://github.com/cksac/fake-rs"
 readme = "README.md"
@@ -38,60 +38,6 @@ all-features = true
 [lib]
 name = "fake"
 path = "src/lib.rs"
-
-[[example]]
-name = "basic"
-path = "examples/basic.rs"
-required-features = ["derive"]
-
-[[example]]
-name = "collections"
-path = "examples/collections.rs"
-
-[[example]]
-name = "derive"
-path = "examples/derive.rs"
-required-features = [
-    "derive",
-    "http",
-    "chrono",
-    "uuid",
-    "random_color",
-    "rust_decimal",
-]
-
-[[example]]
-name = "fakers"
-path = "examples/fakers.rs"
-
-[[example]]
-name = "opt"
-path = "examples/opt.rs"
-
-[[example]]
-name = "primitives"
-path = "examples/primitives.rs"
-
-[[example]]
-name = "usage"
-path = "examples/usage.rs"
-required-features = ["derive"]
-
-[[example]]
-name = "utils"
-path = "examples/utils.rs"
-
-[[test]]
-name = "always-true"
-path = "tests/always-true.rs"
-
-[[test]]
-name = "derive_macros"
-path = "tests/derive_macros.rs"
-
-[[test]]
-name = "determinism"
-path = "tests/determinism.rs"
 
 [dependencies.bigdecimal-rs]
 version = "0.4"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "ecdsa"
@@ -17,10 +21,6 @@ version = "0.17.0"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Pure Rust implementation of the Elliptic Curve Digital Signature Algorithm (ECDSA) as specified in
 FIPS 186-4 (Digital Signature Standard), implemented generically over elliptic curves, providing
@@ -92,10 +92,6 @@ std = [
 [lib]
 name = "ecdsa"
 path = "src/lib.rs"
-
-[[test]]
-name = "lib"
-path = "tests/lib.rs"
 
 [dependencies.der]
 version = "0.8"

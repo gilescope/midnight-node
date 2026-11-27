@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "sp-version"
 version = "47.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Version module for the Substrate runtime; Provides a function that returns the runtime version."
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 documentation = "https://docs.rs/sp-version"
@@ -83,19 +83,19 @@ optional = true
 default-features = false
 
 [dependencies.sp-core]
-path = "../core"
+path = "../sp-core"
 default-features = false
 
 [dependencies.sp-crypto-hashing-proc-macro]
-path = "../crypto/hashing/proc-macro"
+path = "../sp-crypto-hashing-proc-macro"
 default-features = true
 
 [dependencies.sp-runtime]
-path = "../runtime"
+path = "../sp-runtime"
 default-features = false
 
 [dependencies.sp-std]
-path = "../std"
+path = "../sp-std"
 default-features = false
 
 [dependencies.sp-version-proc-macro]

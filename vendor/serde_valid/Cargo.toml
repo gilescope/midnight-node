@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "serde_valid"
 version = "2.0.1"
 authors = ["ya7010 <ya7010@outlook.com>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "JSON Schema based validation tool using serde."
 readme = "README.md"
 keywords = [
@@ -48,102 +48,6 @@ yaml = ["serde_yaml"]
 [lib]
 name = "serde_valid"
 path = "src/lib.rs"
-
-[[test]]
-name = "array_test"
-path = "tests/array_test.rs"
-
-[[test]]
-name = "complex_test"
-path = "tests/complex_test.rs"
-
-[[test]]
-name = "custom_duration_test"
-path = "tests/custom_duration_test.rs"
-
-[[test]]
-name = "custom_test"
-path = "tests/custom_test.rs"
-
-[[test]]
-name = "deserialize_test"
-path = "tests/deserialize_test.rs"
-
-[[test]]
-name = "empty_test"
-path = "tests/empty_test.rs"
-
-[[test]]
-name = "enum_test"
-path = "tests/enum_test.rs"
-
-[[test]]
-name = "enumerate_test"
-path = "tests/enumerate_test.rs"
-
-[[test]]
-name = "fluent_test"
-path = "tests/fluent_test.rs"
-
-[[test]]
-name = "hashmap_test"
-path = "tests/hashmap_test.rs"
-
-[[test]]
-name = "issues_test"
-path = "tests/issues_test.rs"
-
-[[test]]
-name = "items_test"
-path = "tests/items_test.rs"
-
-[[test]]
-name = "length_test"
-path = "tests/length_test.rs"
-
-[[test]]
-name = "message_l10n_fluent_test"
-path = "tests/message_l10n_fluent_test.rs"
-
-[[test]]
-name = "multiple_of_test"
-path = "tests/multiple_of_test.rs"
-
-[[test]]
-name = "nested_struct_test"
-path = "tests/nested_struct_test.rs"
-
-[[test]]
-name = "pattern_test"
-path = "tests/pattern_test.rs"
-
-[[test]]
-name = "properties_test"
-path = "tests/properties_test.rs"
-
-[[test]]
-name = "range_test"
-path = "tests/range_test.rs"
-
-[[test]]
-name = "serde_rename_test"
-path = "tests/serde_rename_test.rs"
-
-[[test]]
-name = "serialize_test"
-path = "tests/serialize_test.rs"
-
-[[test]]
-name = "specific_test"
-path = "tests/specific_test.rs"
-
-[[test]]
-name = "struct_unnamed_fields_test"
-path = "tests/struct_unnamed_fields_test.rs"
-
-[[test]]
-name = "unique_items_test"
-path = "tests/unique_items_test.rs"
 
 [dependencies.fluent]
 version = "^0.16.0"

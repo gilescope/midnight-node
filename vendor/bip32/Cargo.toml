@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.65"
 name = "bip32"
@@ -17,10 +21,6 @@ version = "0.5.3"
 authors = ["Tony Arcieri <tony@iqlusion.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 BIP32 hierarchical key derivation implemented in a generic, no_std-friendly
 manner. Supports deriving keys using the pure Rust k256 crate or the
@@ -52,14 +52,6 @@ rustdoc-args = [
 [lib]
 name = "bip32"
 path = "src/lib.rs"
-
-[[test]]
-name = "bip32_vectors"
-path = "tests/bip32_vectors.rs"
-
-[[test]]
-name = "bip39_vectors"
-path = "tests/bip39_vectors.rs"
 
 [dependencies.bs58]
 version = "0.5"

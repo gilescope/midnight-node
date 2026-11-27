@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71"
 name = "objc2-io-kit"
 version = "0.3.2"
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Bindings to the IOKit framework"
 readme = "README.md"
 keywords = [
@@ -135,14 +135,6 @@ usb = []
 [lib]
 name = "objc2_io_kit"
 path = "src/lib.rs"
-
-[[test]]
-name = "alignment"
-path = "tests/alignment.rs"
-
-[[test]]
-name = "invalid_kernel_object"
-path = "tests/invalid_kernel_object.rs"
 
 [dependencies.bitflags]
 version = "2.5.0"

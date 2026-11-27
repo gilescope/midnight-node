@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.66.0"
 name = "anstyle-parse"
@@ -25,10 +29,6 @@ include = [
     "examples/**/*",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Parse ANSI Style Escapes"
 readme = "README.md"
 keywords = [
@@ -92,10 +92,6 @@ utf8 = ["dep:utf8parse"]
 [lib]
 name = "anstyle_parse"
 path = "src/lib.rs"
-
-[[example]]
-name = "parselog"
-path = "examples/parselog.rs"
 
 [dependencies.arrayvec]
 version = "0.7.6"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "pkcs8"
@@ -17,10 +21,6 @@ version = "0.11.0"
 authors = ["RustCrypto Developers"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Pure Rust implementation of Public-Key Cryptography Standards (PKCS) #8:
 Private-Key Information Syntax Specification (RFC 5208), with additional
@@ -91,18 +91,6 @@ std = [
 [lib]
 name = "pkcs8"
 path = "src/lib.rs"
-
-[[test]]
-name = "encrypted_private_key"
-path = "tests/encrypted_private_key.rs"
-
-[[test]]
-name = "private_key"
-path = "tests/private_key.rs"
-
-[[test]]
-name = "traits"
-path = "tests/traits.rs"
 
 [dependencies.ctutils]
 version = "0.4"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 name = "unsigned-varint"
 version = "0.7.2"
@@ -21,10 +25,6 @@ repository = "https://github.com/paritytech/unsigned-varint"
 
 [package.metadata.docs.rs]
 all-features = true
-
-[[bench]]
-name = "benchmark"
-harness = false
 
 [dependencies.asynchronous-codec]
 version = "0.6"

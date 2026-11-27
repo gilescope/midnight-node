@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.60.0"
 name = "primitive-types"
 version = "0.13.1"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Primitive types shared by Ethereum and Substrate"
 homepage = "https://github.com/paritytech/parity-common"
 readme = false
@@ -29,21 +29,6 @@ repository = "https://github.com/paritytech/parity-common"
 [lib]
 name = "primitive_types"
 path = "src/lib.rs"
-
-[[test]]
-name = "fp_conversion"
-path = "tests/fp_conversion.rs"
-required-features = ["fp-conversion"]
-
-[[test]]
-name = "num_traits"
-path = "tests/num_traits.rs"
-required-features = ["num-traits"]
-
-[[test]]
-name = "scale_info"
-path = "tests/scale_info.rs"
-required-features = ["scale-info"]
 
 [dependencies.fixed-hash]
 version = "0.8"

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.60"
 name = "num-bigint"
@@ -48,22 +52,6 @@ rustdoc-args = [
     "--cfg",
     "docsrs",
 ]
-
-[[bench]]
-name = "bigint"
-
-[[bench]]
-name = "factorial"
-
-[[bench]]
-name = "gcd"
-
-[[bench]]
-name = "roots"
-
-[[bench]]
-name = "shootout-pidigits"
-harness = false
 
 [dependencies.arbitrary]
 version = "1"

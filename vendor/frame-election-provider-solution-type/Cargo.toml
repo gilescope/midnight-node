@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "frame-election-provider-solution-type"
 version = "13.0.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "NPoS Solution Type"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -56,12 +56,12 @@ default-features = true
 package = "parity-scale-codec"
 
 [dev-dependencies.frame-election-provider-support]
-path = ".."
+path = "../frame-election-provider-support"
 features = ["std"]
 default-features = true
 
 [dev-dependencies.frame-support]
-path = "../../support"
+path = "../frame-support"
 default-features = true
 
 [dev-dependencies.scale-info]
@@ -69,7 +69,7 @@ version = "2.11.6"
 default-features = true
 
 [dev-dependencies.sp-arithmetic]
-path = "../../../primitives/arithmetic"
+path = "../sp-arithmetic"
 default-features = true
 
 [dev-dependencies.trybuild]

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2018"
 rust-version = "1.48"
 name = "data-encoding-macro-internal"
@@ -23,10 +27,6 @@ include = [
     "src/lib.rs",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Internal library for data-encoding-macro"
 readme = "README.md"
 license = "MIT"

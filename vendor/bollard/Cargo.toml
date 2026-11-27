@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "bollard"
 version = "0.21.1"
 authors = ["Bollard contributors"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "An asynchronous Docker daemon API"
 homepage = "https://github.com/fussybeaver/bollard"
 documentation = "https://docs.rs/bollard"
@@ -127,143 +127,6 @@ websocket = ["tokio-tungstenite"]
 [lib]
 name = "bollard"
 path = "src/lib.rs"
-
-[[example]]
-name = "attach_container"
-path = "examples/attach_container.rs"
-
-[[example]]
-name = "build"
-path = "examples/build.rs"
-
-[[example]]
-name = "build_buildkit"
-path = "examples/build_buildkit.rs"
-
-[[example]]
-name = "build_buildkit_with_cache"
-path = "examples/build_buildkit_with_cache.rs"
-
-[[example]]
-name = "error"
-path = "examples/error.rs"
-
-[[example]]
-name = "exec"
-path = "examples/exec.rs"
-
-[[example]]
-name = "exec_term"
-path = "examples/exec_term.rs"
-
-[[example]]
-name = "export_oci_image"
-path = "examples/export_oci_image.rs"
-
-[[example]]
-name = "hoover"
-path = "examples/hoover.rs"
-
-[[example]]
-name = "image_from_scratch"
-path = "examples/image_from_scratch.rs"
-
-[[example]]
-name = "info"
-path = "examples/info.rs"
-
-[[example]]
-name = "kafka"
-path = "examples/kafka.rs"
-
-[[example]]
-name = "post_dockerfile"
-path = "examples/post_dockerfile.rs"
-
-[[example]]
-name = "stats"
-path = "examples/stats.rs"
-
-[[example]]
-name = "top"
-path = "examples/top.rs"
-
-[[example]]
-name = "websocket_attach"
-path = "examples/websocket_attach.rs"
-required-features = ["websocket"]
-
-[[test]]
-name = "config_test"
-path = "tests/config_test.rs"
-
-[[test]]
-name = "container_test"
-path = "tests/container_test.rs"
-
-[[test]]
-name = "distribution"
-path = "tests/distribution.rs"
-
-[[test]]
-name = "exec_test"
-path = "tests/exec_test.rs"
-
-[[test]]
-name = "export_test"
-path = "tests/export_test.rs"
-
-[[test]]
-name = "image_test"
-path = "tests/image_test.rs"
-
-[[test]]
-name = "network_test"
-path = "tests/network_test.rs"
-
-[[test]]
-name = "node_test"
-path = "tests/node_test.rs"
-
-[[test]]
-name = "plugin_test"
-path = "tests/plugin_test.rs"
-
-[[test]]
-name = "podman_test"
-path = "tests/podman_test.rs"
-
-[[test]]
-name = "race_test"
-path = "tests/race_test.rs"
-
-[[test]]
-name = "secret_test"
-path = "tests/secret_test.rs"
-
-[[test]]
-name = "service_test"
-path = "tests/service_test.rs"
-
-[[test]]
-name = "swarm_test"
-path = "tests/swarm_test.rs"
-
-[[test]]
-name = "system_test"
-path = "tests/system_test.rs"
-
-[[test]]
-name = "task_test"
-path = "tests/task_test.rs"
-
-[[test]]
-name = "version_test"
-path = "tests/version_test.rs"
-
-[[test]]
-name = "volume_test"
-path = "tests/volume_test.rs"
 
 [dependencies.async-stream]
 version = "0.3.5"

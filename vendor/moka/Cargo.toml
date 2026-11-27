@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.71.1"
 name = "moka"
@@ -30,10 +34,6 @@ exclude = [
     "tests/compile_tests/",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A fast and concurrent cache library inspired by Java Caffeine"
 documentation = "https://docs.rs/moka/"
 readme = "README.md"
@@ -74,34 +74,6 @@ unstable-debug-counters = ["future"]
 [lib]
 name = "moka"
 path = "src/lib.rs"
-
-[[test]]
-name = "and_compute_with_race"
-path = "tests/and_compute_with_race.rs"
-
-[[test]]
-name = "entry_api_actix_rt2"
-path = "tests/entry_api_actix_rt2.rs"
-
-[[test]]
-name = "entry_api_sync"
-path = "tests/entry_api_sync.rs"
-
-[[test]]
-name = "entry_api_tokio"
-path = "tests/entry_api_tokio.rs"
-
-[[test]]
-name = "runtime_actix_rt2"
-path = "tests/runtime_actix_rt2.rs"
-
-[[test]]
-name = "runtime_tokio"
-path = "tests/runtime_tokio.rs"
-
-[[test]]
-name = "timer_wheel_panic_test"
-path = "tests/timer_wheel_panic_test.rs"
 
 [dependencies.async-lock]
 version = "3.3"

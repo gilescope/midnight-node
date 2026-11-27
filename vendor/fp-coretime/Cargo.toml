@@ -10,16 +10,16 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 name = "fp-coretime"
 version = "0.2.0"
 authors = ["Parity Technologies <admin@parity.io>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Primitives for Polkadot Coretime"
 homepage = "https://paritytech.github.io/polkadot-sdk/"
 readme = false
@@ -54,11 +54,11 @@ features = ["derive"]
 default-features = false
 
 [dependencies.sp-runtime]
-path = "../../../primitives/runtime"
+path = "../sp-runtime"
 default-features = false
 
 [dependencies.sp-weights]
-path = "../../../primitives/weights"
+path = "../sp-weights"
 default-features = false
 
 [lints.clippy.all]

@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85.0"
 name = "constant_time_eq"
@@ -17,10 +21,6 @@ version = "0.4.2"
 authors = ["Cesar Eduardo Barros <cesarb@cesarb.eti.br>"]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "Compares two equal-sized byte strings in constant time."
 documentation = "https://docs.rs/constant_time_eq"
 readme = "README"
@@ -40,37 +40,6 @@ std = []
 [lib]
 name = "constant_time_eq"
 path = "src/lib.rs"
-
-[[test]]
-name = "count_instructions"
-path = "tests/count_instructions.rs"
-
-[[test]]
-name = "count_instructions_classic"
-path = "tests/count_instructions_classic.rs"
-
-[[test]]
-name = "count_instructions_generic"
-path = "tests/count_instructions_generic.rs"
-
-[[test]]
-name = "exhaustive"
-path = "tests/exhaustive.rs"
-
-[[bench]]
-name = "bench"
-path = "benches/bench.rs"
-harness = false
-
-[[bench]]
-name = "bench_classic"
-path = "benches/bench_classic.rs"
-harness = false
-
-[[bench]]
-name = "bench_generic"
-path = "benches/bench_generic.rs"
-harness = false
 
 [dev-dependencies.count_instructions]
 version = "0.2.0"

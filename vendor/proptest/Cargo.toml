@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2021"
 rust-version = "1.85"
 name = "proptest"
@@ -21,10 +25,6 @@ exclude = [
     "/readme-*.md",
 ]
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = """
 Hypothesis-like property-based testing and shrinking.
 """
@@ -93,34 +93,6 @@ unstable = ["f16"]
 [lib]
 name = "proptest"
 path = "src/lib.rs"
-
-[[example]]
-name = "config-defaults"
-path = "examples/config-defaults.rs"
-
-[[example]]
-name = "dateparser_v1"
-path = "examples/dateparser_v1.rs"
-
-[[example]]
-name = "dateparser_v2"
-path = "examples/dateparser_v2.rs"
-
-[[example]]
-name = "fib"
-path = "examples/fib.rs"
-
-[[example]]
-name = "tutorial-simplify-play"
-path = "examples/tutorial-simplify-play.rs"
-
-[[example]]
-name = "tutorial-strategy-play"
-path = "examples/tutorial-strategy-play.rs"
-
-[[test]]
-name = "attr_macro"
-path = "tests/attr_macro.rs"
 
 [dependencies.bit-set]
 version = "0.8.0"

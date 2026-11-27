@@ -10,6 +10,10 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
+autobins = false
+autoexamples = false
+autobenches = false
+autotests = false
 edition = "2024"
 rust-version = "1.85"
 name = "sctp-proto"
@@ -20,10 +24,6 @@ authors = [
 ]
 build = false
 autolib = false
-autobins = false
-autoexamples = false
-autotests = false
-autobenches = false
 description = "A pure Rust implementation of SCTP in Sans-IO style"
 homepage = "https://github.com/algesten/sctp-proto"
 documentation = "https://docs.rs/sctp-proto"
