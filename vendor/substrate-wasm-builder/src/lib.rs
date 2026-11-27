@@ -435,7 +435,9 @@ impl RuntimeTarget {
 		if value == "wasm" {
 			Self::Wasm
 		} else if value == "riscv" {
-			Self::Riscv
+			// The PolkaVM linker is not vendored: midnight builds wasm runtimes only.
+			build_helper::warning!("RUNTIME_TARGET=riscv is not supported by this build");
+			std::process::exit(1);
 		} else {
 			build_helper::warning!(
 				"RUNTIME_TARGET environment variable must be set to either \"wasm\" or \"riscv\""
@@ -454,12 +456,7 @@ impl RuntimeTarget {
 					"wasm32-unknown-unknown".into()
 				}
 			},
-			RuntimeTarget::Riscv => {
-				let mut args = polkavm_linker::TargetJsonArgs::default();
-				args.is_64_bit = true;
-				let path = polkavm_linker::target_json_path(args).expect("riscv not found");
-				path.into_os_string().into_string().unwrap()
-			},
+			RuntimeTarget::Riscv => unreachable!("RuntimeTarget::new rejects riscv"),
 		}
 	}
 

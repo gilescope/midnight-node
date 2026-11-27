@@ -25,7 +25,6 @@ use build_helper::rerun_if_changed;
 use cargo_metadata::{DependencyKind, Metadata, MetadataCommand};
 use console::style;
 use parity_wasm::elements::{deserialize_buffer, Module};
-use polkavm_linker::TargetInstructionSet;
 use std::{
 	borrow::ToOwned,
 	collections::HashSet,
@@ -1050,48 +1049,7 @@ fn build_bloaty_blob(
 		.join(target.rustc_target_dir(&cargo_cmd))
 		.join(blob_build_profile.directory());
 	match target {
-		RuntimeTarget::Riscv => {
-			let elf_path = target_directory.join(&blob_name);
-			let elf_metadata = match elf_path.metadata() {
-				Ok(path) => path,
-				Err(error) => {
-					panic!("internal error: couldn't read the metadata of {elf_path:?}: {error}")
-				},
-			};
-
-			let polkavm_path = target_directory.join(format!("{}.polkavm", blob_name));
-			if polkavm_path
-				.metadata()
-				.map(|polkavm_metadata| {
-					polkavm_metadata.modified().unwrap() < elf_metadata.modified().unwrap()
-				})
-				.unwrap_or(true)
-			{
-				let blob_bytes =
-					std::fs::read(elf_path).expect("binary always exists after its built");
-
-				let mut config = polkavm_linker::Config::default();
-				config.set_strip(true); // TODO: This shouldn't always be done.
-
-				let program = match polkavm_linker::program_from_elf(
-					config,
-					TargetInstructionSet::JamV1,
-					&blob_bytes,
-				) {
-					Ok(program) => program,
-					Err(error) => {
-						println!("Failed to link the runtime blob; this is probably a bug!");
-						println!("Linking error: {error}");
-						process::exit(1);
-					},
-				};
-
-				std::fs::write(&polkavm_path, program)
-					.expect("writing the blob to a file always works");
-			}
-
-			polkavm_path
-		},
+		RuntimeTarget::Riscv => unreachable!("RuntimeTarget::new rejects riscv"),
 		RuntimeTarget::Wasm => target_directory.join(format!("{}.wasm", blob_name)),
 	}
 }

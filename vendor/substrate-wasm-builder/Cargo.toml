@@ -88,9 +88,6 @@ optional = true
 [dependencies.parity-wasm]
 version = "0.45.0"
 
-[dependencies.polkavm-linker]
-version = "0.35.0"
-
 [dependencies.sc-executor]
 path = "../sc-executor"
 optional = true
