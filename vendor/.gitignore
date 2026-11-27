@@ -1,0 +1,2 @@
+# Vendored trees keep every upstream file; the repo-level ignores (target/, *.bin, ...) must not apply.
+!*
