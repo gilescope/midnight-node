@@ -244,7 +244,6 @@
 
 mod behaviour;
 mod ipfs_block_provider;
-mod litep2p;
 mod protocol;
 
 #[cfg(test)]
@@ -265,7 +264,6 @@ pub mod types;
 pub mod utils;
 mod webrtc;
 
-pub use crate::litep2p::Litep2pNetworkBackend;
 pub use event::{DhtEvent, Event};
 pub use ipfs_block_provider::{
 	BlockProvider as IpfsBlockProvider, IndexedTransactions as IpfsIndexedTransactions,

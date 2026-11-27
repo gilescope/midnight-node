@@ -19,7 +19,6 @@
 use crate::{multihash::Multihash, PeerId};
 use bytes::Bytes;
 use libp2p_kad::RecordKey as Libp2pKey;
-use litep2p::protocol::libp2p::kademlia::{Record as Litep2pRecord, RecordKey as Litep2pKey};
 use std::{error::Error, fmt, time::Instant};
 
 /// The (opaque) key of a record.
@@ -56,17 +55,7 @@ impl From<Multihash> for Key {
 	}
 }
 
-impl From<Litep2pKey> for Key {
-	fn from(key: Litep2pKey) -> Self {
-		Self::from(key.to_vec())
-	}
-}
 
-impl From<Key> for Litep2pKey {
-	fn from(key: Key) -> Self {
-		Self::from(key.to_vec())
-	}
-}
 
 impl From<Libp2pKey> for Key {
 	fn from(key: Libp2pKey) -> Self {
@@ -114,14 +103,6 @@ impl From<libp2p_kad::Record> for Record {
 	}
 }
 
-impl From<Record> for Litep2pRecord {
-	fn from(val: Record) -> Self {
-		let vec: Vec<u8> = val.key.to_vec();
-		let key: Litep2pKey = vec.into();
-		let publisher = val.publisher.map(Into::into);
-		Litep2pRecord { key, value: val.value, publisher, expires: val.expires }
-	}
-}
 
 impl From<Record> for libp2p_kad::Record {
 	fn from(a: Record) -> libp2p_kad::Record {

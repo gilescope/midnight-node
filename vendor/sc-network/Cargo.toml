@@ -76,9 +76,6 @@ version = "0.3.31"
 [dependencies.futures-timer]
 version = "3.0.2"
 
-[dependencies.hmac]
-version = "0.12.1"
-
 [dependencies.ip_network]
 version = "0.4.1"
 
@@ -102,24 +99,12 @@ features = [
 [dependencies.linked_hash_set]
 version = "0.1.4"
 
-[dependencies.litep2p]
-version = "0.15.3"
-features = [
-    "rsa",
-    "webrtc",
-    "websocket",
-]
-
 [dependencies.log]
 version = "0.4.22"
 default-features = true
 
 [dependencies.mockall]
 version = "0.13.1"
-
-[dependencies.p256]
-version = "0.13.2"
-default-features = true
 
 [dependencies.parking_lot]
 version = "0.12.1"
@@ -178,11 +163,6 @@ default-features = true
 version = "1.0.132"
 default-features = true
 
-[dependencies.sha2]
-version = "0.10.7"
-features = ["oid"]
-default-features = true
-
 [dependencies.smallvec]
 version = "1.11.0"
 default-features = true
@@ -229,11 +209,6 @@ version = "1.0.2"
 
 [dependencies.wasm-timer]
 version = "0.2.5"
-
-[dependencies.x509-cert]
-version = "0.2.5"
-features = ["std"]
-default-features = false
 
 [dependencies.zeroize]
 version = "1.7.0"

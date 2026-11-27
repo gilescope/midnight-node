@@ -35,7 +35,6 @@ pub use crate::{
 	types::ProtocolName,
 };
 
-pub use litep2p::protocol::libp2p::bitswap::BitswapHandle as Litep2pBitswapHandle;
 pub use sc_network_types::{build_multiaddr, ed25519};
 use sc_network_types::{
 	multiaddr::{self, Multiaddr},
@@ -793,18 +792,15 @@ impl NetworkConfiguration {
 			(false, true) => Err(crate::error::Error::WebRtcTransportNotConfigured),
 			// The node listens for WebRTC, so it presents a certificate which can be
 			// appended to public addresses.
+			// No WebRTC transport is built in (litep2p removed), and the libp2p worker cannot
+			// listen on these: drop them here rather than fail to listen later.
 			(true, _) => {
-				let keypair = self.node_key.clone().into_keypair()?;
-				// Pin the resolved key, so that each following `into_keypair()` returns
-				// the same secret key.
-				self.node_key = NodeKeyConfig::Ed25519(Secret::Input(keypair.secret()));
-				let certificate = webrtc::derive_certificate(keypair.secret().into())
-					.map_err(crate::error::Error::Litep2p)?;
-				webrtc::validate_and_complete_addresses(
-					&self.listen_addresses,
-					&mut self.public_addresses,
-					certificate.certhash().into(),
-				)
+				log::warn!(
+					target: crate::LOG_TARGET,
+					"dropping webrtc-direct addresses: this build has no WebRTC transport",
+				);
+				self.remove_webrtc_addresses();
+				Ok(())
 			},
 		}
 	}
@@ -831,8 +827,6 @@ impl NetworkConfiguration {
 
 /// IPFS server configuration.
 pub struct IpfsConfig {
-	/// Litep2p Bitswap protocol config, consumed by the litep2p network backend.
-	pub litep2p_bitswap_config: litep2p::protocol::libp2p::bitswap::Config,
 	/// Indexed transactions provider.
 	pub block_provider: Box<dyn crate::IpfsBlockProvider>,
 	/// IPFS bootstrap nodes.
@@ -840,14 +834,12 @@ pub struct IpfsConfig {
 }
 
 impl IpfsConfig {
-	/// Construct an [`IpfsConfig`] together with the litep2p transport-side Bitswap handle.
+	/// Construct an [`IpfsConfig`].
 	pub fn new(
 		block_provider: Box<dyn crate::IpfsBlockProvider>,
 		bootnodes: Vec<MultiaddrWithPeerId>,
-	) -> (Self, Litep2pBitswapHandle) {
-		let (litep2p_bitswap_config, litep2p_handle) =
-			litep2p::protocol::libp2p::bitswap::Config::new();
-		(Self { litep2p_bitswap_config, block_provider, bootnodes }, litep2p_handle)
+	) -> Self {
+		Self { block_provider, bootnodes }
 	}
 }
 

@@ -17,9 +17,9 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 //! [`Multihash`] implemenattion used by substrate. Currently it's a wrapper over
-//! multihash used by litep2p, but it can be switched to other implementation if needed.
+//! the `multihash` crate, but it can be switched to other implementation if needed.
 
-use litep2p::types::multihash::{Code as LiteP2pCode, MultihashDigest as _};
+use multihash_codetable::{Code as LiteP2pCode, MultihashDigest as _};
 use multihash::Multihash as LiteP2pMultihash;
 use std::fmt::{self, Debug};
 

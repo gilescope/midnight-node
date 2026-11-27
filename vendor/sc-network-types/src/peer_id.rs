@@ -159,29 +159,9 @@ impl From<&PeerId> for libp2p_identity::PeerId {
 	}
 }
 
-impl From<litep2p::PeerId> for PeerId {
-	fn from(peer_id: litep2p::PeerId) -> Self {
-		PeerId { multihash: Multihash::from_bytes(&peer_id.to_bytes()).expect("to succeed") }
-	}
-}
 
-impl From<PeerId> for litep2p::PeerId {
-	fn from(peer_id: PeerId) -> Self {
-		litep2p::PeerId::from_bytes(&peer_id.to_bytes()).expect("to succeed")
-	}
-}
 
-impl From<&litep2p::PeerId> for PeerId {
-	fn from(peer_id: &litep2p::PeerId) -> Self {
-		PeerId { multihash: Multihash::from_bytes(&peer_id.to_bytes()).expect("to succeed") }
-	}
-}
 
-impl From<&PeerId> for litep2p::PeerId {
-	fn from(peer_id: &PeerId) -> Self {
-		litep2p::PeerId::from_bytes(&peer_id.to_bytes()).expect("to succeed")
-	}
-}
 
 /// Error when parsing a [`PeerId`] from string or bytes.
 #[derive(Debug, thiserror::Error)]
@@ -240,15 +220,15 @@ mod tests {
 
 	#[test]
 	fn from_ed25519() {
-		let keypair = litep2p::crypto::ed25519::Keypair::generate();
-		let original_peer_id = litep2p::PeerId::from_public_key(
-			&litep2p::crypto::PublicKey::Ed25519(keypair.public()),
-		);
+		let keypair = libp2p_identity::ed25519::Keypair::generate();
+		let original_peer_id =
+			libp2p_identity::PeerId::from_public_key(&libp2p_identity::PublicKey::from(keypair.public()));
 
 		let peer_id: PeerId = original_peer_id.into();
 		assert_eq!(original_peer_id.to_bytes(), peer_id.to_bytes());
 
 		let key = peer_id.into_ed25519().unwrap();
 		assert_eq!(PeerId::from_ed25519(&key).unwrap(), original_peer_id.into());
+		assert_eq!(crate::ed25519::PublicKey::try_from_bytes(&key).unwrap().to_peer_id(), peer_id);
 	}
 }

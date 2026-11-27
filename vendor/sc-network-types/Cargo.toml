@@ -41,6 +41,7 @@ default-features = false
 
 [dependencies.ed25519-dalek]
 version = "2.1"
+features = ["rand_core"]
 default-features = true
 
 [dependencies.libp2p-identity]
@@ -55,20 +56,17 @@ features = [
 version = "0.46.2"
 default-features = false
 
-[dependencies.litep2p]
-version = "0.15.3"
-features = [
-    "rsa",
-    "webrtc",
-    "websocket",
-]
-
 [dependencies.log]
 version = "0.4.22"
 default-features = true
 
 [dependencies.multiaddr]
 version = "0.18.1"
+
+[dependencies.multihash-codetable]
+version = "0.2.1"
+features = ["sha2"]
+default-features = false
 
 [dependencies.multihash]
 version = "0.19.1"

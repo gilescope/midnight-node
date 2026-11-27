@@ -16,7 +16,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-use litep2p::types::multiaddr::{
+use multiaddr::{
 	Error as LiteP2pError, Iter as LiteP2pIter, Multiaddr as LiteP2pMultiaddr,
 	Protocol as LiteP2pProtocol,
 };
@@ -34,7 +34,7 @@ pub use protocol::Protocol;
 pub use crate::build_multiaddr as multiaddr;
 
 /// [`Multiaddr`] type used in Substrate. Converted to libp2p's `Multiaddr`
-/// or litep2p's `Multiaddr` when passed to the corresponding network backend.
+/// when passed to the network backend.
 
 #[derive(PartialEq, Eq, PartialOrd, Ord, Clone, Hash, SerializeDisplay, DeserializeFromStr)]
 pub struct Multiaddr {

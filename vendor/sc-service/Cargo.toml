@@ -118,10 +118,6 @@ default-features = true
 path = "../sc-network"
 default-features = true
 
-[dependencies.sc-network-bitswap]
-path = "../sc-network-bitswap"
-default-features = true
-
 [dependencies.sc-network-common]
 path = "../sc-network-common"
 default-features = true

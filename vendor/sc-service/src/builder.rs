@@ -49,7 +49,7 @@ use sc_network::{
 		traits::{PeerStore, RequestResponseConfig},
 		NotificationMetrics,
 	},
-	IpfsIndexedTransactions, NetworkBackend, NetworkStateInfo,
+	NetworkBackend, NetworkStateInfo,
 };
 use sc_network_common::role::{Role, Roles};
 use sc_network_light::light_client_requests::handler::LightClientRequestHandler;
@@ -103,7 +103,6 @@ use std::{
 
 /// Cap the maximum number of blocks advertized to IPFS to two weeks at 6-second block time.
 /// Block pruning depth will be used if it is shorter.
-const IPFS_MAX_BLOCKS: u32 = 201600;
 
 /// Full client type.
 pub type TFullClient<TBl, TRtApi, TExec> =
@@ -1023,7 +1022,8 @@ pub fn build_network<Block, Net, TxPool, IQ, Client>(
 		TracingUnboundedSender<sc_rpc::system::Request<Block>>,
 		sc_network_transactions::TransactionsHandlerController<<Block as BlockT>::Hash>,
 		Arc<SyncingService<Block>>,
-		Option<sc_network_bitswap::BitswapHandle>,
+		// Always `None`: Bitswap needed the litep2p backend, which this build drops.
+		Option<std::convert::Infallible>,
 	),
 	Error,
 >
@@ -1196,7 +1196,8 @@ pub fn build_network_advanced<Block, Net, TxPool, IQ, Client>(
 		TracingUnboundedSender<sc_rpc::system::Request<Block>>,
 		sc_network_transactions::TransactionsHandlerController<<Block as BlockT>::Hash>,
 		Arc<SyncingService<Block>>,
-		Option<sc_network_bitswap::BitswapHandle>,
+		// Always `None`: Bitswap needed the litep2p backend, which this build drops.
+		Option<std::convert::Infallible>,
 	),
 	Error,
 >
@@ -1248,36 +1249,13 @@ where
 	// install request handlers to `FullNetworkConfiguration`
 	net_config.add_request_response_protocol(light_client_request_protocol_config);
 
-	let (ipfs_config, bitswap) = if net_config.network_config.ipfs_server {
-		if !Net::SUPPORTS_IPFS {
-			return Err(Error::Other(
-				"the selected network backend does not support Bitswap; \
-					 set --network-backend litep2p or disable --ipfs-server"
-					.into(),
-			));
-		}
-
-		let ipfs_num_blocks = match blocks_pruning {
-			BlocksPruning::KeepAll | BlocksPruning::KeepFinalized => IPFS_MAX_BLOCKS,
-			BlocksPruning::Some(num) => std::cmp::min(num, IPFS_MAX_BLOCKS),
-		};
-
-		let (ipfs_config, litep2p_bitswap_handle) = IpfsConfig::new(
-			Box::new(IpfsIndexedTransactions::new(client.clone(), ipfs_num_blocks)),
-			net_config.network_config.ipfs_bootnodes.clone(),
-		);
-
-		let (handler, handle) = sc_network_bitswap::start::<Block, _>(
-			client.clone(),
-			&*sync_service,
-			litep2p_bitswap_handle,
-			metrics_registry,
-		);
-
-		(Some(ipfs_config), Some((handler, handle)))
-	} else {
-		(None, None)
-	};
+	// Bitswap was served only by the litep2p backend, which this build drops.
+	if net_config.network_config.ipfs_server {
+		return Err(Error::Other(
+			"this build has no Bitswap-capable network backend; disable --ipfs-server".into(),
+		));
+	}
+	let ipfs_config: Option<IpfsConfig> = None;
 
 	// Create transactions protocol and add it to the list of supported protocols of
 	let (transactions_handler_proto, transactions_config) =
@@ -1316,12 +1294,7 @@ where
 	let network_mut = Net::new(network_params)?;
 	let network = network_mut.network_service().clone();
 
-	// Essential: on storage chains block import depends on the bitswap actor, so its
-	// death must shut the node down instead of stalling sync silently.
-	let bitswap_handle = bitswap.map(|(handler, handle)| {
-		spawn_essential_handle.spawn("bitswap-service", Some("networking"), handler);
-		handle
-	});
+	let bitswap_handle = None;
 
 	let (tx_handler, tx_handler_controller) = transactions_handler_proto.build(
 		network.clone(),

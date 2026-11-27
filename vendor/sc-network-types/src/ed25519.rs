@@ -22,7 +22,6 @@ use crate::PeerId;
 use core::{cmp, fmt, hash};
 use ed25519_dalek::{self as ed25519, Signer as _, Verifier as _};
 use libp2p_identity::ed25519 as libp2p_ed25519;
-use litep2p::crypto::ed25519 as litep2p_ed25519;
 use zeroize::Zeroize;
 
 /// An Ed25519 keypair.
@@ -80,19 +79,7 @@ impl fmt::Debug for Keypair {
 	}
 }
 
-impl From<litep2p_ed25519::Keypair> for Keypair {
-	fn from(kp: litep2p_ed25519::Keypair) -> Self {
-		Self::try_from_bytes(&mut kp.to_bytes())
-			.expect("ed25519_dalek in substrate & litep2p to use the same format")
-	}
-}
 
-impl From<Keypair> for litep2p_ed25519::Keypair {
-	fn from(kp: Keypair) -> Self {
-		Self::try_from_bytes(&mut kp.to_bytes())
-			.expect("ed25519_dalek in substrate & litep2p to use the same format")
-	}
-}
 
 impl From<libp2p_ed25519::Keypair> for Keypair {
 	fn from(kp: libp2p_ed25519::Keypair) -> Self {
@@ -185,23 +172,13 @@ impl PublicKey {
 
 	/// Convert public key to `PeerId`.
 	pub fn to_peer_id(&self) -> PeerId {
-		litep2p::PeerId::from(litep2p::crypto::PublicKey::Ed25519(self.clone().into())).into()
+		let public = libp2p_identity::ed25519::PublicKey::try_from_bytes(&self.to_bytes())
+			.expect("ed25519_dalek and libp2p-identity share the 32-byte encoding");
+		libp2p_identity::PublicKey::from(public).to_peer_id().into()
 	}
 }
 
-impl From<litep2p_ed25519::PublicKey> for PublicKey {
-	fn from(k: litep2p_ed25519::PublicKey) -> Self {
-		Self::try_from_bytes(&k.to_bytes())
-			.expect("ed25519_dalek in substrate & litep2p to use the same format")
-	}
-}
 
-impl From<PublicKey> for litep2p_ed25519::PublicKey {
-	fn from(k: PublicKey) -> Self {
-		Self::try_from_bytes(&k.to_bytes())
-			.expect("ed25519_dalek in substrate & litep2p to use the same format")
-	}
-}
 
 impl From<libp2p_ed25519::PublicKey> for PublicKey {
 	fn from(k: libp2p_ed25519::PublicKey) -> Self {
@@ -264,18 +241,7 @@ impl Drop for SecretKey {
 	}
 }
 
-impl From<litep2p_ed25519::SecretKey> for SecretKey {
-	fn from(sk: litep2p_ed25519::SecretKey) -> Self {
-		Self::try_from_bytes(&mut sk.to_bytes()).expect("Ed25519 key to be 32 bytes length")
-	}
-}
 
-impl From<SecretKey> for litep2p_ed25519::SecretKey {
-	fn from(sk: SecretKey) -> Self {
-		Self::try_from_bytes(&mut sk.to_bytes())
-			.expect("litep2p `SecretKey` to accept 32 bytes as Ed25519 key")
-	}
-}
 
 impl From<libp2p_ed25519::SecretKey> for SecretKey {
 	fn from(sk: libp2p_ed25519::SecretKey) -> Self {
@@ -350,63 +316,7 @@ mod tests {
 		assert!(!pk.verify(invalid_msg, &sig));
 	}
 
-	#[test]
-	fn substrate_kp_to_libs() {
-		let kp = Keypair::generate();
-		let kp_bytes = kp.to_bytes();
-		let kp1: libp2p_ed25519::Keypair = kp.clone().into();
-		let kp2: litep2p_ed25519::Keypair = kp.clone().into();
-		let kp3 = libp2p_ed25519::Keypair::try_from_bytes(&mut kp_bytes.clone()).unwrap();
-		let kp4 = litep2p_ed25519::Keypair::try_from_bytes(&mut kp_bytes.clone()).unwrap();
 
-		assert_eq!(kp_bytes, kp1.to_bytes());
-		assert_eq!(kp_bytes, kp2.to_bytes());
-
-		let msg = "hello world".as_bytes();
-		let sig = kp.sign(msg);
-		let sig1 = kp1.sign(msg);
-		let sig2 = kp2.sign(msg);
-		let sig3 = kp3.sign(msg);
-		let sig4 = kp4.sign(msg);
-
-		assert_eq!(sig, sig1);
-		assert_eq!(sig, sig2);
-		assert_eq!(sig, sig3);
-		assert_eq!(sig, sig4);
-
-		let pk1 = kp1.public();
-		let pk2 = kp2.public();
-		let pk3 = kp3.public();
-		let pk4 = kp4.public();
-
-		assert!(pk1.verify(msg, &sig));
-		assert!(pk2.verify(msg, &sig));
-		assert!(pk3.verify(msg, &sig));
-		assert!(pk4.verify(msg, &sig));
-	}
-
-	#[test]
-	fn litep2p_kp_to_substrate_kp() {
-		let kp = litep2p_ed25519::Keypair::generate();
-		let kp1: Keypair = kp.clone().into();
-		let kp2 = Keypair::try_from_bytes(&mut kp.to_bytes()).unwrap();
-
-		assert_eq!(kp.to_bytes(), kp1.to_bytes());
-
-		let msg = "hello world".as_bytes();
-		let sig = kp.sign(msg);
-		let sig1 = kp1.sign(msg);
-		let sig2 = kp2.sign(msg);
-
-		assert_eq!(sig, sig1);
-		assert_eq!(sig, sig2);
-
-		let pk1 = kp1.public();
-		let pk2 = kp2.public();
-
-		assert!(pk1.verify(msg, &sig));
-		assert!(pk2.verify(msg, &sig));
-	}
 
 	#[test]
 	fn libp2p_kp_to_substrate_kp() {
@@ -431,46 +341,7 @@ mod tests {
 		assert!(pk2.verify(msg, &sig));
 	}
 
-	#[test]
-	fn substrate_pk_to_libs() {
-		let kp = Keypair::generate();
-		let pk = kp.public();
-		let pk_bytes = pk.to_bytes();
-		let pk1: libp2p_ed25519::PublicKey = pk.clone().into();
-		let pk2: litep2p_ed25519::PublicKey = pk.clone().into();
-		let pk3 = libp2p_ed25519::PublicKey::try_from_bytes(&pk_bytes).unwrap();
-		let pk4 = litep2p_ed25519::PublicKey::try_from_bytes(&pk_bytes).unwrap();
 
-		assert_eq!(pk_bytes, pk1.to_bytes());
-		assert_eq!(pk_bytes, pk2.to_bytes());
-
-		let msg = "hello world".as_bytes();
-		let sig = kp.sign(msg);
-
-		assert!(pk.verify(msg, &sig));
-		assert!(pk1.verify(msg, &sig));
-		assert!(pk2.verify(msg, &sig));
-		assert!(pk3.verify(msg, &sig));
-		assert!(pk4.verify(msg, &sig));
-	}
-
-	#[test]
-	fn litep2p_pk_to_substrate_pk() {
-		let kp = litep2p_ed25519::Keypair::generate();
-		let pk = kp.public();
-		let pk_bytes = pk.clone().to_bytes();
-		let pk1: PublicKey = pk.clone().into();
-		let pk2 = PublicKey::try_from_bytes(&pk_bytes).unwrap();
-
-		assert_eq!(pk_bytes, pk1.to_bytes());
-
-		let msg = "hello world".as_bytes();
-		let sig = kp.sign(msg);
-
-		assert!(pk.verify(msg, &sig));
-		assert!(pk1.verify(msg, &sig));
-		assert!(pk2.verify(msg, &sig));
-	}
 
 	#[test]
 	fn libp2p_pk_to_substrate_pk() {
@@ -490,46 +361,7 @@ mod tests {
 		assert!(pk2.verify(msg, &sig));
 	}
 
-	#[test]
-	fn substrate_sk_to_libs() {
-		let sk = SecretKey::generate();
-		let sk_bytes = sk.to_bytes();
-		let sk1: libp2p_ed25519::SecretKey = sk.clone().into();
-		let sk2: litep2p_ed25519::SecretKey = sk.clone().into();
-		let sk3 = libp2p_ed25519::SecretKey::try_from_bytes(&mut sk_bytes.clone()).unwrap();
-		let sk4 = litep2p_ed25519::SecretKey::try_from_bytes(&mut sk_bytes.clone()).unwrap();
 
-		let kp: Keypair = sk.into();
-		let kp1: libp2p_ed25519::Keypair = sk1.into();
-		let kp2: litep2p_ed25519::Keypair = sk2.into();
-		let kp3: libp2p_ed25519::Keypair = sk3.into();
-		let kp4: litep2p_ed25519::Keypair = sk4.into();
-
-		let msg = "hello world".as_bytes();
-		let sig = kp.sign(msg);
-
-		assert_eq!(sig, kp1.sign(msg));
-		assert_eq!(sig, kp2.sign(msg));
-		assert_eq!(sig, kp3.sign(msg));
-		assert_eq!(sig, kp4.sign(msg));
-	}
-
-	#[test]
-	fn litep2p_sk_to_substrate_sk() {
-		let sk = litep2p_ed25519::SecretKey::generate();
-		let sk1: SecretKey = sk.clone().into();
-		let sk2 = SecretKey::try_from_bytes(&mut sk.to_bytes()).unwrap();
-
-		let kp: litep2p_ed25519::Keypair = sk.into();
-		let kp1: Keypair = sk1.into();
-		let kp2: Keypair = sk2.into();
-
-		let msg = "hello world".as_bytes();
-		let sig = kp.sign(msg);
-
-		assert_eq!(sig, kp1.sign(msg));
-		assert_eq!(sig, kp2.sign(msg));
-	}
 
 	#[test]
 	fn libp2p_sk_to_substrate_sk() {
@@ -547,5 +379,65 @@ mod tests {
 
 		assert_eq!(sig, kp1.sign(msg));
 		assert_eq!(sig, kp2.sign(msg));
+	}
+
+	#[test]
+	fn substrate_kp_to_libs() {
+		let kp = Keypair::generate();
+		let kp_bytes = kp.to_bytes();
+		let kp1: libp2p_ed25519::Keypair = kp.clone().into();
+		let kp3 = libp2p_ed25519::Keypair::try_from_bytes(&mut kp_bytes.clone()).unwrap();
+
+		assert_eq!(kp_bytes, kp1.to_bytes());
+
+		let msg = "hello world".as_bytes();
+		let sig = kp.sign(msg);
+		let sig1 = kp1.sign(msg);
+		let sig3 = kp3.sign(msg);
+
+		assert_eq!(sig, sig1);
+		assert_eq!(sig, sig3);
+
+		let pk1 = kp1.public();
+		let pk3 = kp3.public();
+
+		assert!(pk1.verify(msg, &sig));
+		assert!(pk3.verify(msg, &sig));
+	}
+
+	#[test]
+	fn substrate_pk_to_libs() {
+		let kp = Keypair::generate();
+		let pk = kp.public();
+		let pk_bytes = pk.to_bytes();
+		let pk1: libp2p_ed25519::PublicKey = pk.clone().into();
+		let pk3 = libp2p_ed25519::PublicKey::try_from_bytes(&pk_bytes).unwrap();
+
+		assert_eq!(pk_bytes, pk1.to_bytes());
+
+		let msg = "hello world".as_bytes();
+		let sig = kp.sign(msg);
+
+		assert!(pk.verify(msg, &sig));
+		assert!(pk1.verify(msg, &sig));
+		assert!(pk3.verify(msg, &sig));
+	}
+
+	#[test]
+	fn substrate_sk_to_libs() {
+		let sk = SecretKey::generate();
+		let sk_bytes = sk.to_bytes();
+		let sk1: libp2p_ed25519::SecretKey = sk.clone().into();
+		let sk3 = libp2p_ed25519::SecretKey::try_from_bytes(&mut sk_bytes.clone()).unwrap();
+
+		let kp: Keypair = sk.into();
+		let kp1: libp2p_ed25519::Keypair = sk1.into();
+		let kp3: libp2p_ed25519::Keypair = sk3.into();
+
+		let msg = "hello world".as_bytes();
+		let sig = kp.sign(msg);
+
+		assert_eq!(sig, kp1.sign(msg));
+		assert_eq!(sig, kp3.sign(msg));
 	}
 }
