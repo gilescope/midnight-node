@@ -505,7 +505,7 @@ where
 }
 
     // Returns the `CursorMut` over the _guard_ node.
-    fn cursor_mut(&mut self) -> CursorMut<K, V, S> { unreachable!() 
+    
 
 
 
@@ -514,7 +514,7 @@ where
 
 
 
-}
+
 
     /// Returns the `CursorMut` over the front node.
     ///
@@ -1409,39 +1409,39 @@ pub struct Drain<'a, K, V> {
 }
 
 impl<K, V> IterMut<'_, K, V> {
-    #[inline]
-    pub(crate) fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
 }
 
 impl<K, V> IntoIter<K, V> {
-    #[inline]
-    pub(crate) fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
 }
 
 impl<K, V> Drain<'_, K, V> {
-    #[inline]
-    pub(crate) fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
 }
 
 unsafe impl<'a, K, V> Send for Iter<'a, K, V>
@@ -1792,8 +1792,7 @@ impl<'a, K, V, S> CursorMut<'a, K, V, S> {
 }
 
     // Retrieves the element without advancing current position to it.
-    #[inline]
-    fn peek(&mut self, at: NonNull<Node<K, V>>) -> Option<(&K, &mut V)> { unreachable!() 
+    
 
 
 
@@ -1807,7 +1806,8 @@ impl<'a, K, V, S> CursorMut<'a, K, V, S> {
 
 
 
-}
+
+
 
     /// Updates the pointer to the current element to the next element in the
     /// list (that is, moving towards the end).
@@ -1826,10 +1826,10 @@ impl<'a, K, V, S> CursorMut<'a, K, V, S> {
 }
 
     // Updates the pointer to the current element to the one returned by the at closure function.
-    #[inline]
-    fn muv(&mut self, at: NonNull<Node<K, V>>) { unreachable!() 
+    
 
-}
+
+
 
     /// Inserts the provided key and value before the current element. It checks if an entry
     /// with the given key exists and, if so, replaces its value with the provided `key`
@@ -1866,12 +1866,7 @@ impl<'a, K, V, S> CursorMut<'a, K, V, S> {
 }
 
     // Inserts an element immediately before the given `before` node.
-    #[inline]
-    fn insert(&mut self, key: K, value: V, before: NonNull<Node<K, V>>) -> Option<V>
-    where
-        K: Eq + Hash,
-        S: BuildHasher,
-    { unreachable!() 
+    
 
 
 
@@ -1900,7 +1895,12 @@ impl<'a, K, V, S> CursorMut<'a, K, V, S> {
 
 
 
-}
+
+
+
+
+
+
 }
 
 pub struct Keys<'a, K, V> {
@@ -2214,14 +2214,14 @@ unsafe fn detach_node<K, V>(mut node: NonNull<Node<K, V>>) {
     node.as_mut().links.value.next.as_mut().links.value.prev = node.as_ref().links.value.prev;
 }
 
-#[inline]
-unsafe fn push_free<K, V>(
-    free_list: &mut Option<NonNull<Node<K, V>>>,
-    mut node: NonNull<Node<K, V>>,
-) { unreachable!() 
 
 
-}
+
+
+
+
+
+
 
 #[inline]
 unsafe fn pop_free<K, V>(
@@ -2279,24 +2279,24 @@ unsafe fn drop_free_nodes<K, V>(mut free: Option<NonNull<Node<K, V>>>) {
     }
 }
 
-#[inline]
-unsafe fn remove_node<K, V>(
-    free_list: &mut Option<NonNull<Node<K, V>>>,
-    mut node: NonNull<Node<K, V>>,
-) -> (K, V) { unreachable!() 
 
 
 
-}
 
-#[inline]
-unsafe fn hash_node<S, K, V>(s: &S, node: NonNull<Node<K, V>>) -> u64
-where
-    S: BuildHasher,
-    K: Hash,
-{ unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[inline]
 fn hash_key<S, Q>(s: &S, k: &Q) -> u64
@@ -2322,13 +2322,13 @@ struct DropFilteredValues<'a, K, V> {
 }
 
 impl<'a, K, V> DropFilteredValues<'a, K, V> {
-    #[inline]
-    fn drop_later(&mut self, node: NonNull<Node<K, V>>) { unreachable!() 
+    
 
 
 
 
-}
+
+
 }
 
 impl<'a, K, V> Drop for DropFilteredValues<'a, K, V> {

@@ -1,5 +1,5 @@
 use crate::map::Map;
-use crate::value::{to_value, Value};
+use crate::value::Value;
 use crate::{lib::*, ByteString};
 use serde::de::Unexpected;
 use serde::ser::{Impossible, Serialize};
@@ -421,11 +421,11 @@ impl serde::ser::SerializeMap for SerializeMap {
 
 struct MapKeySerializer;
 
-fn key_must_be_a_string() -> Error { unreachable!() 
 
 
 
-}
+
+
 
 impl serde::Serializer for MapKeySerializer {
     type Ok = String;

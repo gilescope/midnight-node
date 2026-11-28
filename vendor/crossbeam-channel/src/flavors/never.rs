@@ -19,13 +19,13 @@ pub(crate) struct Channel<T> {
 }
 
 impl<T> Channel<T> {
-    /// Creates a channel that never delivers messages.
-    #[inline]
-    pub(crate) fn new() -> Self { unreachable!() 
+    
 
 
 
-}
+
+
+
 
     /// Attempts to receive a message without blocking.
     #[inline]
@@ -33,30 +33,30 @@ impl<T> Channel<T> {
         Err(TryRecvError::Empty)
     }
 
-    /// Receives a message from the channel.
-    #[inline]
-    pub(crate) fn recv(&self, deadline: Option<Instant>) -> Result<T, RecvTimeoutError> { unreachable!() 
+    
 
 
-}
 
-    /// Reads a message from the channel.
-    #[inline]
-    pub(crate) unsafe fn read(&self, _token: &mut Token) -> Result<T, ()> { unreachable!() 
 
-}
 
-    /// Returns `true` if the channel is empty.
-    #[inline]
-    pub(crate) fn is_empty(&self) -> bool { unreachable!() 
 
-}
+    
 
-    /// Returns `true` if the channel is full.
-    #[inline]
-    pub(crate) fn is_full(&self) -> bool { unreachable!() 
 
-}
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+
 
     /// Returns the number of messages in the channel.
     #[inline]
@@ -64,11 +64,11 @@ impl<T> Channel<T> {
         0
     }
 
-    /// Returns the capacity of the channel.
-    #[inline]
-    pub(crate) fn capacity(&self) -> Option<usize> { unreachable!() 
+    
 
-}
+
+
+
 }
 
 impl<T> SelectHandle for Channel<T> {

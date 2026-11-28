@@ -1,4 +1,4 @@
-use std::{env::var, fmt::Debug, time::Duration};
+use std::{fmt::Debug, time::Duration};
 
 pub use exit_strategy::ExitWaitStrategy;
 pub use health_strategy::HealthWaitStrategy;

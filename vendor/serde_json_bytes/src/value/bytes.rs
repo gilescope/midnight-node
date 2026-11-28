@@ -1,4 +1,4 @@
-use crate::{bytestring::ByteString, map::Map, value::Value};
+use crate::{bytestring::ByteString, value::Value};
 use bytes::Bytes;
 use serde::de::SeqAccess;
 use serde::de::{DeserializeSeed, Deserializer, MapAccess, Visitor};

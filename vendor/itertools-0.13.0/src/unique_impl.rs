@@ -26,31 +26,31 @@ where
     debug_fmt_fields!(UniqueBy, iter, used);
 }
 
-/// Create a new `UniqueBy` iterator.
-pub fn unique_by<I, V, F>(iter: I, f: F) -> UniqueBy<I, V, F>
-where
-    V: Eq + Hash,
-    F: FnMut(&I::Item) -> V,
-    I: Iterator,
-{ unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
 
 // count the number of new unique keys in iterable (`used` is the set already seen)
-fn count_new_keys<I, K>(mut used: HashMap<K, ()>, iterable: I) -> usize
-where
-    I: IntoIterator<Item = K>,
-    K: Hash + Eq,
-{ unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
 
 impl<I, V, F> Iterator for UniqueBy<I, V, F>
 where
@@ -173,11 +173,6 @@ where
     debug_fmt_fields!(Unique, iter);
 }
 
-pub fn unique<I>(iter: I) -> Unique<I>
-where
-    I: Iterator,
-    I::Item: Eq + Hash + Clone,
-{ unreachable!() 
 
 
 
@@ -185,4 +180,9 @@ where
 
 
 
-}
+
+
+
+
+
+

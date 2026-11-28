@@ -684,7 +684,7 @@ impl sealed::BytesAdapter for Vec<u8> {
 }
 
 pub mod bytes {
-    use crate::error::DecodeErrorKind;
+    
 
     use super::*;
 
@@ -866,7 +866,7 @@ pub mod message {
 }
 
 pub mod group {
-    use crate::error::DecodeErrorKind;
+    
 
     use super::*;
 

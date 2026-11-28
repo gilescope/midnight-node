@@ -27,30 +27,7 @@ pub struct TraceDecodingError<Val> {
 }
 
 impl<Val> TraceDecodingError<Val> {
-    pub(crate) fn map_decoded_so_far<NewVal>(
-        self,
-        f: impl FnOnce(Val) -> NewVal,
-    ) -> TraceDecodingError<NewVal> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-    pub(crate) fn with_outer_context<NewVal>(
-        self,
-        outer_path: impl FnOnce() -> Path,
-        default_outer_value: impl FnOnce() -> NewVal,
-        into_outer_value: impl FnOnce(Val) -> NewVal,
-    ) -> TraceDecodingError<NewVal> { unreachable!() 
+    
 
 
 
@@ -68,8 +45,31 @@ impl<Val> TraceDecodingError<Val> {
 
 
 
+    
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<Val> From<TraceDecodingErrorInner<Val>> for TraceDecodingError<Val> {
@@ -123,10 +123,6 @@ impl<TypeId> From<codec::Error> for TraceDecodingError<TypeId> {
 }
 }
 
-fn display_value_with_typeid<Id: core::fmt::Debug>(
-    f: &mut core::fmt::Formatter<'_>,
-    value: &Value<Id>,
-) -> core::fmt::Result { unreachable!() 
 
 
 
@@ -134,4 +130,8 @@ fn display_value_with_typeid<Id: core::fmt::Debug>(
 
 
 
-}
+
+
+
+
+

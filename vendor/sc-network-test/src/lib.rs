@@ -45,13 +45,13 @@ use log::trace;
 use parking_lot::Mutex;
 use sc_block_builder::{BlockBuilder, BlockBuilderBuilder};
 use sc_client_api::{
-	backend::{AuxStore, Backend, Finalizer},
+	backend::{Backend, Finalizer},
 	BlockBackend, BlockImportNotification, BlockchainEvents, FinalityNotification,
 	FinalityNotifications, ImportNotifications,
 };
 use sc_consensus::{
 	BasicQueue, BlockCheckParams, BlockImport, BlockImportParams, BoxJustificationImport,
-	ForkChoiceStrategy, ImportQueue, ImportResult, JustificationImport, JustificationSyncLink,
+	ForkChoiceStrategy, ImportQueue, ImportResult, JustificationImport,
 	LongestChain, Verifier,
 };
 use sc_network::{
@@ -62,7 +62,7 @@ use sc_network::{
 	peer_store::PeerStore,
 	request_responses::ProtocolConfig as RequestResponseConfig,
 	types::ProtocolName,
-	NetworkBlock, NetworkService, NetworkStateInfo, NetworkSyncForkRequest, NetworkWorker,
+	NetworkBlock, NetworkService, NetworkStateInfo, NetworkWorker,
 	NotificationMetrics, NotificationService,
 };
 use sc_network_common::role::Roles;
@@ -492,17 +492,7 @@ where
 
 }
 
-	/// Push blocks/headers to the peer (simplified: with or without a TX) starting from
-	/// given hash.
-	fn generate_tx_blocks_at(
-		&mut self,
-		at: BlockId<Block>,
-		count: usize,
-		with_tx: bool,
-		headers_only: bool,
-		inform_sync_about_new_best_block: bool,
-		announce_block: bool,
-	) -> Vec<H256> { unreachable!() 
+	
 
 
 
@@ -537,7 +527,17 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 	/// Get a reference to the client.
 	pub fn client(&self) -> &PeersClient { unreachable!() 

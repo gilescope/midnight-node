@@ -11,7 +11,7 @@ use group::Group;
 use rand_core::RngCore;
 use subtle::{Choice, ConstantTimeEq};
 
-use super::{fp::Fp, fp12::Fp12, fp2::Fp2, fp6::Fp6, Fq};
+use super::{fp12::Fp12, Fq};
 
 /// This is an element of $\mathbb{G}_T$, the target group of the pairing
 /// function. As with $\mathbb{G}_1$ and $\mathbb{G}_2$ this group has order

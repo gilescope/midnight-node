@@ -17,7 +17,7 @@ use super::storage_encoder::encode_storage_key_prefix;
 use super::storage_type_info::{StorageHasher, StorageInfo, StorageTypeInfo};
 use crate::methods::storage_type_info::StorageInfoError;
 use crate::utils::{
-    DecodableValues, DecodeErrorTrace, IntoDecodableValues, decode_with_error_tracing,
+    DecodeErrorTrace, IntoDecodableValues,
 };
 use alloc::vec;
 use alloc::vec::Vec;

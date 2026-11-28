@@ -22,24 +22,24 @@ use crate::prelude::*;
 pub struct Path(Vec<PathSegment>);
 
 impl Path {
-    pub fn new() -> Path { unreachable!() 
+    
 
-}
-    pub fn at_idx(&self, idx: usize) -> Path { unreachable!() 
 
-}
-    pub fn at_field(&self, field: String) -> Path { unreachable!() 
+    
 
-}
-    pub fn at_variant(&self, variant: String) -> Path { unreachable!() 
 
-}
+    
 
-    fn at(&self, segment: PathSegment) -> Path { unreachable!() 
+
+    
 
 
 
-}
+    
+
+
+
+
 }
 
 impl core::fmt::Display for Path {

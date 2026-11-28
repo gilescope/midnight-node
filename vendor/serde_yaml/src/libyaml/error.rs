@@ -37,7 +37,7 @@ impl Error {
         }
     }
 
-    pub unsafe fn emit_error(emitter: *const sys::yaml_emitter_t) -> Self { unreachable!() 
+    
 
 
 
@@ -55,7 +55,7 @@ impl Error {
 
 
 
-}
+
 
     pub fn mark(&self) -> Mark {
         self.problem_mark
@@ -120,9 +120,9 @@ pub(crate) struct Mark {
 }
 
 impl Mark {
-    pub fn index(&self) -> u64 { unreachable!() 
+    
 
-}
+
 
     pub fn line(&self) -> u64 {
         self.sys.line

@@ -15,7 +15,7 @@ use zeroize::Zeroize;
 #[cfg(feature = "alloc")]
 use {
     crate::DerivationPath,
-    alloc::string::{String, ToString},
+    alloc::string::String,
     zeroize::Zeroizing,
 };
 

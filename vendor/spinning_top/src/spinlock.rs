@@ -4,7 +4,7 @@
 // https://github.com/mvdnes/spin-rs/tree/7516c8037d3d15712ba4d8499ab075e97a19d778
 
 use core::marker::PhantomData;
-use core::sync::atomic::{AtomicBool, Ordering};
+use core::sync::atomic::AtomicBool;
 use lock_api::{GuardSend, RawMutex};
 
 use crate::relax::{Backoff, Relax, Spin};
@@ -35,13 +35,13 @@ pub struct RawSpinlock<R: Relax = Spin> {
 impl<R: Relax> RawSpinlock<R> {
     // Can fail to lock even if the spinlock is not locked. May be more efficient than `try_lock`
     // when called in a loop.
-    #[inline]
-    fn try_lock_weak(&self) -> bool { unreachable!() 
+    
 
 
 
 
-}
+
+
 }
 
 unsafe impl<R: Relax> RawMutex for RawSpinlock<R> {

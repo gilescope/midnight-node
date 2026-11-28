@@ -6,8 +6,8 @@ use simba::simd::{PrimitiveSimdValue, SimdRealField};
 
 use crate::base::{Matrix2, Matrix3, Scalar};
 use crate::geometry::{
-    AbstractRotation, Isometry, Rotation2, Similarity, SuperTCategoryOf, TAffine, Transform,
-    Translation, UnitComplex,
+    AbstractRotation, Isometry, Rotation2, Similarity, SuperTCategoryOf, TAffine, Transform
+, UnitComplex,
 };
 
 /*

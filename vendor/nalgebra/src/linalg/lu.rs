@@ -139,22 +139,22 @@ where
 
 }
 
-    /// The lower triangular matrix of this decomposition.
-    fn l_unpack_with_p(
-        self,
-    ) -> (
-        OMatrix<T, R, DimMinimum<R, C>>,
-        PermutationSequence<DimMinimum<R, C>>,
-    )
-    where
-        DefaultAllocator: Reallocator<T, R, C, R, DimMinimum<R, C>>,
-    { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
     /// The lower triangular matrix of this decomposition.
     #[inline]

@@ -18,15 +18,15 @@
 
 mod mock;
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashSet;
 
 use codec::Decode;
 use cumulus_primitives_core::{
 	relay_chain::{
-		self, ApprovedPeerId, Block as RelayBlock, Hash as PHash, Header as RelayHeader,
-		HrmpChannelId,
+		Hash as PHash, Header as RelayHeader
+,
 	},
-	ParaId, PersistedValidationData, RelayProofRequest, RelayStorageKey,
+	ParaId, PersistedValidationData, RelayProofRequest,
 };
 pub use cumulus_primitives_parachain_inherent::{ParachainInherentData, INHERENT_IDENTIFIER};
 use cumulus_relay_chain_interface::RelayChainInterface;
@@ -35,17 +35,7 @@ use sc_network_types::PeerId;
 use sp_state_machine::StorageProof;
 use sp_storage::ChildInfo;
 
-const LOG_TARGET: &str = "parachain-inherent";
 
-/// Builds the list of static relay chain storage keys that are always needed for parachain
-/// validation.
-async fn get_static_relay_storage_keys(
-	relay_chain_interface: &impl RelayChainInterface,
-	para_id: ParaId,
-	relay_parent: PHash,
-	include_authorities: bool,
-	include_next_authorities: bool,
-) -> Option<HashSet<Vec<u8>>> { unreachable!() 
 
 
 
@@ -140,18 +130,7 @@ async fn get_static_relay_storage_keys(
 
 
 
-}
 
-/// Collect the relevant relay chain state in form of a proof for putting it into the validation
-/// data inherent.
-async fn collect_relay_storage_proof(
-	relay_chain_interface: &impl RelayChainInterface,
-	para_id: ParaId,
-	relay_parent: PHash,
-	include_authorities: bool,
-	include_next_authorities: bool,
-	relay_proof_request: RelayProofRequest,
-) -> Option<StorageProof> { unreachable!() 
 
 
 
@@ -222,7 +201,28 @@ async fn collect_relay_storage_proof(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub struct ParachainInherentDataProvider;
 

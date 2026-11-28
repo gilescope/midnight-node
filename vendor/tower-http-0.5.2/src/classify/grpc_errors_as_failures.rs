@@ -47,7 +47,7 @@ pub enum GrpcCode {
 }
 
 impl GrpcCode {
-    pub(crate) fn into_bitmask(self) -> GrpcCodeBitmask { unreachable!() 
+    
 
 
 
@@ -67,7 +67,7 @@ impl GrpcCode {
 
 
 
-}
+
 }
 
 bitflags! {
@@ -94,7 +94,7 @@ bitflags! {
 }
 
 impl GrpcCodeBitmask {
-    fn try_from_u32(code: u32) -> Option<Self> { unreachable!() 
+    
 
 
 
@@ -115,7 +115,7 @@ impl GrpcCodeBitmask {
 
 
 
-}
+
 }
 
 /// Response classifier for gRPC responses.
@@ -262,10 +262,6 @@ impl fmt::Display for GrpcFailureClass {
 }
 }
 
-pub(crate) fn classify_grpc_metadata(
-    headers: &HeaderMap,
-    success_codes: GrpcCodeBitmask,
-) -> ParsedGrpcStatus { unreachable!() 
 
 
 
@@ -288,7 +284,11 @@ pub(crate) fn classify_grpc_metadata(
 
 
 
-}
+
+
+
+
+
 
 #[derive(Debug, PartialEq, Eq)]
 pub(crate) enum ParsedGrpcStatus {

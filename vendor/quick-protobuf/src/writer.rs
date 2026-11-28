@@ -1,6 +1,6 @@
 //! A module to manage protobuf serialization
 
-use crate::errors::{Error, Result};
+use crate::errors::Result;
 use crate::message::MessageWrite;
 
 use byteorder::{ByteOrder, LittleEndian as LE};

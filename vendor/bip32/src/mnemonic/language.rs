@@ -5,7 +5,7 @@
 //!
 //! Adapted from the `bip39` crate
 
-use super::bits::{Bits, Bits11};
+use super::bits::Bits11;
 use alloc::{collections::BTreeMap, vec::Vec};
 
 /// Supported languages.
@@ -56,8 +56,8 @@ impl WordList {
 
 // TODO(tarcieri): use `const fn` instead of `Lazy`
 mod lazy {
-    use super::{Bits11, WordList, WordMap};
-    use alloc::vec::Vec;
+    use super::{WordList, WordMap};
+    
     use once_cell::sync::Lazy;
 
     /// lazy generation of the word list

@@ -57,32 +57,7 @@ impl GenericClient {
 
 }
 
-    #[allow(clippy::match_like_matches_macro)]
-    fn has_agency(&self) -> bool { unreachable!() 
-
-
-
-
-
-}
-
-    fn assert_agency_is_ours(&self) -> Result<(), ClientError> { unreachable!() 
-
-
-
-
-
-}
-
-    fn assert_agency_is_theirs(&self) -> Result<(), ClientError> { unreachable!() 
-
-
-
-
-
-}
-
-    fn assert_outbound_state(&self, msg: &Message) -> Result<(), ClientError> { unreachable!() 
+    
 
 
 
@@ -91,16 +66,41 @@ impl GenericClient {
 
 
 
-}
-
-    fn assert_inbound_state(&self, msg: &Message) -> Result<(), ClientError> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+    
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
 
     pub async fn send_message(&mut self, msg: &Message) -> Result<(), ClientError> { unreachable!() 
 

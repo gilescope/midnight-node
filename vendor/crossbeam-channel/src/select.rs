@@ -8,7 +8,7 @@ use std::vec::Vec;
 
 use crossbeam_utils::Backoff;
 
-use crate::channel::{self, Receiver, Sender};
+use crate::channel::{Receiver, Sender};
 use crate::context::Context;
 use crate::err::{ReadyTimeoutError, TryReadyError};
 use crate::err::{RecvError, SendError};

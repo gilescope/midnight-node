@@ -33,9 +33,7 @@ where
     RIP: InboundUpgradeSend,
     LIP: InboundUpgradeSend,
 {
-    pub(crate) fn transpose(
-        self,
-    ) -> Either<FullyNegotiatedInbound<LIP, LIOI>, FullyNegotiatedInbound<RIP, RIOI>> { unreachable!() 
+    
 
 
 
@@ -47,7 +45,9 @@ where
 
 
 
-}
+
+
+
 }
 
 impl<LIP, RIP, LIOI, RIOI>
@@ -56,7 +56,7 @@ where
     RIP: InboundUpgradeSend,
     LIP: InboundUpgradeSend,
 {
-    fn transpose(self) -> Either<ListenUpgradeError<LIOI, LIP>, ListenUpgradeError<RIOI, RIP>> { unreachable!() 
+    
 
 
 
@@ -68,7 +68,7 @@ where
 
 
 
-}
+
 }
 
 /// Implementation of a [`ConnectionHandler`] that represents either of two [`ConnectionHandler`]

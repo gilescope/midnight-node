@@ -1,9 +1,9 @@
 use futures_util::stream::BoxStream;
 use futures_util::Stream;
-use std::task::{ready, Context, Poll};
+use std::task::{Context, Poll};
 use std::time::Duration;
 
-use crate::{PushError, StreamMap, Timeout};
+use crate::{StreamMap, Timeout};
 
 /// Represents a set of [Stream]s.
 ///

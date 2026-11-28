@@ -429,7 +429,7 @@ mod iter_sum_product {
     use crate::Ratio;
     use core::iter::{Product, Sum};
     use num_integer::Integer;
-    use num_traits::{One, Zero};
+    
 
     impl<T: Integer + Clone> Sum for Ratio<T> {
         fn sum<I>(iter: I) -> Self

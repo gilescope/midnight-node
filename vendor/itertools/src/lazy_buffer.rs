@@ -2,7 +2,7 @@ use alloc::vec::Vec;
 use std::iter::Fuse;
 use std::ops::Index;
 
-use crate::size_hint::{self, SizeHint};
+use crate::size_hint::SizeHint;
 
 #[derive(Debug, Clone)]
 pub struct LazyBuffer<I: Iterator> {

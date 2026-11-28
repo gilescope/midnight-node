@@ -5,7 +5,7 @@ use crate::{DerivesRegistry, TypeSubstitutes};
 
 use super::{
     error::SettingsValidationError,
-    settings::substitutes::{path_segments, PathSegments, TryIntoSynPath},
+    settings::substitutes::{PathSegments, TryIntoSynPath},
 };
 
 /// Validates that the settings given are valid for the type registry.
@@ -71,12 +71,6 @@ pub fn validate_substitutes_and_derives_against_registry(
 
 }
 
-/// Converts a `Vec<String>` into a [`syn::Path`]. Returns None if the Vec was empty.
-///
-/// # Panics
-///
-/// Panics if the segments are empty or contain strings that are not valid [`syn::path::PathSegment`]s.
-fn path_segments_to_syn_path(segments: &PathSegments) -> syn::Path { unreachable!() 
 
 
 
@@ -85,7 +79,13 @@ fn path_segments_to_syn_path(segments: &PathSegments) -> syn::Path { unreachable
 
 
 
-}
+
+
+
+
+
+
+
 
 /// Checks if a given type path is the type path of a type in the registry.
 pub fn registry_contains_type_path(types: &PortableRegistry, path: &[String]) -> bool {

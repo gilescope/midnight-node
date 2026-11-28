@@ -15,10 +15,10 @@
 // along with Polkadot.  If not, see <http://www.gnu.org/licenses/>.
 
 use crate::{
-	prometheus::Registry, HeadSupportsParachains, InitializedOverseerBuilder, MetricsTrait,
-	Overseer, OverseerMetrics, OverseerSignal, OverseerSubsystemContext, SpawnGlue,
+	prometheus::Registry, HeadSupportsParachains, InitializedOverseerBuilder
+, OverseerSignal, OverseerSubsystemContext, SpawnGlue,
 };
-use orchestra::{FromOrchestra, SpawnedSubsystem, Subsystem, SubsystemContext};
+use orchestra::{SpawnedSubsystem, Subsystem, SubsystemContext};
 use polkadot_node_subsystem_types::{errors::SubsystemError, messages::*};
 // Generated dummy messages
 use crate::messages::*;

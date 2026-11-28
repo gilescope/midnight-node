@@ -1582,12 +1582,12 @@ impl<K: Serializable + Deserializable, V: Storable<D>, D: DB, A: Storable<D> + A
         self.mpt.deref().clone().size()
     }
 
-    fn build_from_mpt(&self, mpt: MerklePatriciaTrie<V, D, A>) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 
     /// Retrieve the annotation on the root of the trie
     pub fn ann(&self) -> A {

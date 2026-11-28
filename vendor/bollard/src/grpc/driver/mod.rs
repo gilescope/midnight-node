@@ -1,23 +1,23 @@
 use std::{collections::HashMap, path::PathBuf};
 
-use bollard_buildkit_proto::moby::{
-    buildkit::{
-        secrets::v1::secrets_server::SecretsServer,
-        v1::{control_client::ControlClient, CacheOptions, SolveRequest},
-    },
-    filesync::v1::{auth_server::AuthServer, file_send_server::FileSendServer},
-    sshforward::v1::ssh_server::SshServer,
-    upload::v1::upload_server::UploadServer,
-};
+use bollard_buildkit_proto::moby::
+buildkit::
+
+v1::control_client::ControlClient
+
+
+
+
+;
 use log::debug;
 // use tonic::service::Interceptor;
 use tonic::{
-    codegen::InterceptedService, metadata::MetadataValue, service::Interceptor, transport::Channel,
+    codegen::InterceptedService, service::Interceptor, transport::Channel,
 };
 
 use crate::{
     auth::DockerCredentials,
-    grpc::{build::ImageBuildFrontendOptionsIngest, BuildRef},
+    grpc::BuildRef,
 };
 
 use super::{

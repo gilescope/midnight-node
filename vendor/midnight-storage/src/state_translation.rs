@@ -16,7 +16,7 @@ use crate::Storable;
 use crate::arena::{ArenaHash, ArenaKey, BackendLoader, Sp};
 use crate::db::DB;
 use crate::storable::Loader;
-use crate::storage::{HashMap, Map, default_storage};
+use crate::storage::{HashMap, Map};
 use base_crypto::cost_model::CostDuration;
 use derive_where::derive_where;
 use serialize::{Deserializable, Serializable, Tagged};

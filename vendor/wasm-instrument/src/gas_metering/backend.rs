@@ -69,8 +69,8 @@ pub mod host_function {
 /// bloat. This is a known issue to be fixed in upcoming versions.
 pub mod mutable_global {
 	use super::{Backend, GasMeter, Rules};
-	use alloc::vec;
-	use parity_wasm::elements::{self, Instruction, Module};
+	
+	use parity_wasm::elements::Module;
 	/// Injects a mutable global variable and a local function to the module to track
 	/// current gas left.
 	///

@@ -28,7 +28,6 @@ impl CaseTreeExt for reflection::Case<'_> {
 
 type CaseTreeInner = termtree::Tree<Displayable>;
 
-fn convert(case: &reflection::Case<'_>) -> CaseTreeInner { unreachable!() 
 
 
 
@@ -50,7 +49,8 @@ fn convert(case: &reflection::Case<'_>) -> CaseTreeInner { unreachable!()
 
 
 
-}
+
+
 
 /// A `Case` rendered as a tree for display.
 #[allow(missing_debug_implementations)]
@@ -69,11 +69,11 @@ struct Displayable {
 }
 
 impl Displayable {
-    fn new(display: &dyn std::fmt::Display) -> Self { unreachable!() 
+    
 
 
 
-}
+
 }
 
 impl fmt::Display for Displayable {

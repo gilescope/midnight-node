@@ -667,13 +667,11 @@ impl LookupNameInner {
         Ordering::Equal
     }
 
-    fn eq(a_idx: usize, a_registry: &Registry, b_idx: usize, b_registry: &Registry) -> bool { unreachable!() 
-
-}
-
-    fn hash<H: core::hash::Hasher>(idx: usize, registry: &Registry, state: &mut H) { unreachable!() 
+    
 
 
+
+    
 
 
 
@@ -693,7 +691,9 @@ impl LookupNameInner {
 
 
 
-}
+
+
+
 }
 
 // Logic for parsing strings into type names.

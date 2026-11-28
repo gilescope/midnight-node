@@ -6,11 +6,11 @@ use simba::simd::{PrimitiveSimdValue, SimdValue};
 
 use crate::base::allocator::Allocator;
 use crate::base::dimension::{DimMin, DimNameAdd, DimNameSum, U1};
-use crate::base::{Const, DefaultAllocator, Matrix2, Matrix3, Matrix4, OMatrix, SMatrix, Scalar};
+use crate::base::{Const, DefaultAllocator, Matrix2, Matrix3, Matrix4, OMatrix, Scalar};
 
 use crate::geometry::{
     AbstractRotation, Isometry, Rotation, Rotation2, Rotation3, Similarity, SuperTCategoryOf,
-    TAffine, Transform, Translation, UnitComplex, UnitDualQuaternion, UnitQuaternion,
+    TAffine, Transform, UnitComplex, UnitDualQuaternion, UnitQuaternion,
 };
 
 /*

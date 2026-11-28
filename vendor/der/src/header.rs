@@ -2,7 +2,7 @@
 
 #[cfg(feature = "ber")]
 use crate::EncodingRules;
-use crate::{Decode, DerOrd, Encode, Error, ErrorKind, Length, Reader, Result, Tag, Writer};
+use crate::{Decode, DerOrd, Encode, Error, Length, Reader, Result, Tag, Writer};
 
 use core::cmp::Ordering;
 

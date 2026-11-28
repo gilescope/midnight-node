@@ -35,7 +35,7 @@ pub use niche::{NicheBytes, NichedOption, NichedOptionULE};
 pub use option::{OptionULE, OptionVarULE};
 pub use plain::RawBytesULE;
 
-use core::{any, fmt, slice};
+use core::fmt;
 
 #[cfg(feature = "alloc")]
 use alloc::boxed::Box;

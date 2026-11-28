@@ -586,7 +586,7 @@ pub use error::{
 #[allow(unused_imports)]
 pub use features::*;
 use indexmap::IndexMap;
-use std::{borrow::Cow, collections::HashMap};
+use std::collections::HashMap;
 pub use validation::{
     ValidateEnumerate, ValidateExclusiveMaximum, ValidateExclusiveMinimum, ValidateMaxItems,
     ValidateMaxLength, ValidateMaxProperties, ValidateMaximum, ValidateMinItems, ValidateMinLength,

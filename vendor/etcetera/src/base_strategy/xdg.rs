@@ -181,9 +181,9 @@ impl Xdg {
         })
     }
 
-    fn env_var_or_default(&self, env_var: &str, default: impl AsRef<Path>) -> PathBuf { unreachable!() 
+    
 
-}
+
 }
 
 impl super::BaseStrategy for Xdg {

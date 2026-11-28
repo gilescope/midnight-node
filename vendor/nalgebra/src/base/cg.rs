@@ -15,8 +15,8 @@ use crate::base::{
     Vector, Vector2, Vector3,
 };
 use crate::geometry::{
-    Isometry, IsometryMatrix3, Orthographic3, Perspective3, Point, Point2, Point3, Rotation2,
-    Rotation3,
+    Point, Point2, Point3
+,
 };
 
 use simba::scalar::{ClosedAddAssign, ClosedMulAssign, RealField};

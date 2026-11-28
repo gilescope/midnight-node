@@ -2,9 +2,9 @@
 
 use crate::{
     error::{
-        ErrorInfo, ParseError,
-        ParseResult::{self, *},
-        StreamError, Tracked,
+        ErrorInfo,
+        ParseResult::{self}
+, Tracked,
     },
     lib::marker::PhantomData,
     parser::ParseMode,

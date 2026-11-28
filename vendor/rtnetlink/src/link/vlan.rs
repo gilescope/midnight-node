@@ -2,7 +2,7 @@
 
 use crate::{
     packet_route::link::{
-        InfoData, InfoKind, InfoVlan, VlanFlags, VlanProtocol, VlanQosMapping,
+        InfoVlan, VlanFlags, VlanProtocol, VlanQosMapping,
     },
     LinkMessageBuilder,
 };

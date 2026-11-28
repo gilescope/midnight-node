@@ -7,13 +7,13 @@ use derivation_indices::DerivationIndices;
 pub use mnemonic::MnemonicWallet;
 pub use root_key::RootKeyWallet;
 use whisky_common::{Fetcher, Submitter, UTxO, WError};
-use whisky_csl::{
-    csl::{
-        BaseAddress, Bip32PrivateKey, Credential, EnterpriseAddress, FixedTransaction, PrivateKey,
+use whisky_csl::
+csl::{
+        BaseAddress, Credential, EnterpriseAddress, PrivateKey,
         PublicKey,
-    },
-    sign_transaction,
-};
+    }
+
+;
 
 #[derive(Copy, Clone)]
 pub enum NetworkId {

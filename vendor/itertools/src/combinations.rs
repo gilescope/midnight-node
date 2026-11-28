@@ -13,21 +13,21 @@ pub type Combinations<I> = CombinationsGeneric<I, Vec<usize>>;
 /// Iterator for const generic combinations returned by [`.array_combinations()`](crate::Itertools::array_combinations)
 pub type ArrayCombinations<I, const K: usize> = CombinationsGeneric<I, [usize; K]>;
 
-/// Create a new `Combinations` from a clonable iterator.
-pub fn combinations<I: Iterator>(iter: I, k: usize) -> Combinations<I>
-where
-    I::Item: Clone,
-{ unreachable!() 
 
-}
 
-/// Create a new `ArrayCombinations` from a clonable iterator.
-pub fn array_combinations<I: Iterator, const K: usize>(iter: I) -> ArrayCombinations<I, K>
-where
-    I::Item: Clone,
-{ unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// An iterator to iterate through all the `k`-length combinations in an iterator.
 ///
@@ -94,14 +94,14 @@ where
 }
 
 impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
-    /// Constructor with arguments the inner iterator and the initial state for the indices.
-    fn new(iter: I, indices: Idx) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
+
 
     /// Returns the length of a combination produced by this iterator.
     #[inline]
@@ -116,26 +116,13 @@ impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
 
 }
 
-    /// Returns a reference to the source pool.
-    #[inline]
-    pub(crate) fn src(&self) -> &LazyBuffer<I> { unreachable!() 
-
-}
-
-    /// Return the length of the inner iterator and the count of remaining combinations.
-    pub(crate) fn n_and_count(self) -> (usize, usize) { unreachable!() 
+    
 
 
 
 
 
-
-
-}
-
-    /// Initialises the iterator by filling a buffer with elements from the
-    /// iterator. Returns true if there are no combinations, false otherwise.
-    fn init(&mut self) -> bool { unreachable!() 
+    
 
 
 
@@ -143,14 +130,22 @@ impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
 
 
 
-}
 
-    /// Increments indices representing the combination to advance to the next
-    /// (in lexicographic order by increasing sequence) combination. For example
-    /// if we have n=4 & k=2 then `[0, 1] -> [0, 2] -> [0, 3] -> [1, 2] -> ...`
-    ///
-    /// Returns true if we've run out of combinations, false otherwise.
-    fn increment_indices(&mut self) -> bool { unreachable!() 
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+    
 
 
 
@@ -181,16 +176,14 @@ impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
 
 
 
-}
-
-    /// Returns the n-th item or the number of successful steps.
-    pub(crate) fn try_nth(&mut self, n: usize) -> Result<<Self as Iterator>::Item, usize>
-    where
-        I: Iterator,
-        I::Item: Clone,
-    { unreachable!() 
 
 
+
+
+
+
+
+    
 
 
 
@@ -203,7 +196,14 @@ impl<I: Iterator, Idx: PoolIndex<I::Item>> CombinationsGeneric<I, Idx> {
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 impl<I, Idx> Iterator for CombinationsGeneric<I, Idx>
@@ -253,39 +253,7 @@ where
 }
 
 impl<I: Iterator> Combinations<I> {
-    /// Resets this `Combinations` back to an initial state for combinations of length
-    /// `k` over the same pool data source. If `k` is larger than the current length
-    /// of the data pool an attempt is made to prefill the pool so that it holds `k`
-    /// elements.
-    pub(crate) fn reset(&mut self, k: usize) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-}
-
-/// For a given size `n`, return the count of remaining combinations or None if it would overflow.
-fn remaining_for(n: usize, first: bool, indices: &[usize]) -> Option<usize> { unreachable!() 
-
-
-
-
-
-
-
-
-
+    
 
 
 
@@ -306,3 +274,35 @@ fn remaining_for(n: usize, first: bool, indices: &[usize]) -> Option<usize> { un
 
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

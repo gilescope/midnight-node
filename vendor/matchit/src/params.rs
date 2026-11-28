@@ -1,4 +1,4 @@
-use std::{fmt, iter, mem, slice};
+use std::{fmt, iter, slice};
 
 /// A single URL parameter, consisting of a key and a value.
 #[derive(PartialEq, Eq, Ord, PartialOrd, Default, Copy, Clone)]

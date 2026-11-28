@@ -111,7 +111,7 @@ pub(crate) mod stdlib;
 use crate::stdlib::{pin::Pin, task::Context};
 
 #[cfg(feature = "std")]
-use tracing::{dispatcher, Dispatch};
+use tracing::Dispatch;
 
 use tracing::Span;
 

@@ -1,15 +1,15 @@
-use std::{sync::Arc, time::Duration};
+use std::time::Duration;
 
 #[cfg(feature = "device-requests")]
 use bollard::models::DeviceRequest;
-use bollard::models::{HostConfig, ResourcesUlimits};
+use bollard::models::HostConfig;
 
 use crate::{
     core::{
         copy::{CopyDataSource, CopyTargetOptions, CopyToContainer},
         healthcheck::Healthcheck,
         logs::consumer::LogConsumer,
-        CgroupnsMode, ContainerPort, Host, Mount, PortMapping, WaitFor,
+        CgroupnsMode, ContainerPort, Host, Mount, WaitFor,
     },
     ContainerRequest, Image,
 };

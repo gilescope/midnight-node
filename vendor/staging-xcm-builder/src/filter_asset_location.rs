@@ -20,7 +20,7 @@
 use alloc::vec::Vec;
 use core::marker::PhantomData;
 use frame_support::traits::{Contains, ContainsPair, Get};
-use xcm::latest::{Asset, AssetFilter, AssetId, Location, WildAsset};
+use xcm::latest::{Asset, AssetFilter, Location};
 
 /// Accepts an asset iff it is a native asset.
 pub struct NativeAsset;

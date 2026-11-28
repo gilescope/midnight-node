@@ -1,7 +1,7 @@
 use super::{IntoResponse, Response};
 use http::{
     header::{HeaderMap, HeaderName, HeaderValue},
-    Extensions, StatusCode,
+    Extensions,
 };
 use std::{convert::Infallible, fmt};
 

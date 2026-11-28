@@ -18,7 +18,7 @@ use crate::connection::{self, Mode};
 use crate::extension::Extension;
 use bytes::BytesMut;
 use futures::prelude::*;
-use std::{mem, str};
+use std::str;
 
 // Most HTTP servers default to 8KB limit on headers
 const MAX_HEADERS_SIZE: usize = 8 * 1024;

@@ -12,7 +12,7 @@ use std::task::{Context, Poll};
 
 use futures_util::stream::{Stream, StreamExt};
 
-use crate::error::{ProtoError, ProtoErrorKind};
+use crate::error::ProtoError;
 use crate::xfer::{DnsRequest, DnsResponse};
 use crate::DnsHandle;
 

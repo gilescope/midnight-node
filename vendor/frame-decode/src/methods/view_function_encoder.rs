@@ -16,7 +16,7 @@
 use super::view_function_type_info::{
     ViewFunctionInfo, ViewFunctionInfoError, ViewFunctionTypeInfo,
 };
-use crate::utils::{EncodableValues, IntoEncodableValues};
+use crate::utils::IntoEncodableValues;
 use alloc::vec::Vec;
 use scale_type_resolver::TypeResolver;
 

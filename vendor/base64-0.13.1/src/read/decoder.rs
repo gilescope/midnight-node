@@ -1,12 +1,12 @@
-use crate::{decode_config_slice, Config, DecodeError};
+use crate::Config;
 use std::io::Read;
-use std::{cmp, fmt, io};
+use std::{fmt, io};
 
 // This should be large, but it has to fit on the stack.
 pub(crate) const BUF_SIZE: usize = 1024;
 
 // 4 bytes of base64 data encode 3 bytes of raw data (modulo padding).
-const BASE64_CHUNK_SIZE: usize = 4;
+
 const DECODED_CHUNK_SIZE: usize = 3;
 
 /// A `Read` implementation that decodes base64 data read from an underlying reader.

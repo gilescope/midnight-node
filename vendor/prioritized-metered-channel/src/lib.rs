@@ -24,7 +24,7 @@ compile_error!("`async_channel` and `futures_channel` are mutually exclusive fea
 compile_error!("Must build with either `async_channel` or `futures_channel` features");
 
 use std::sync::{
-	atomic::{AtomicUsize, Ordering},
+	atomic::AtomicUsize,
 	Arc,
 };
 
@@ -42,8 +42,8 @@ use coarsetime::Instant as CoarseInstant;
 #[cfg(test)]
 mod tests;
 
-/// Defines the maximum number of time of flight values to be stored.
-const TOF_QUEUE_SIZE: usize = 100;
+
+
 
 /// A peek into the inner state of a meter.
 #[derive(Debug, Clone)]
@@ -119,56 +119,56 @@ impl Meter {
 
 }
 
-	fn note_sent(&self) -> usize { unreachable!() 
+	
 
-}
+
 
 	#[cfg(feature = "async_channel")]
 	fn note_channel_len(&self, len: usize) { unreachable!() 
 
 }
 
-	fn retract_sent(&self) { unreachable!() 
+	
+
+
+
+	
+
+
+
+	
+
+
+
+	
+
+
+
+	
+
+
+
+
 
 }
 
-	fn note_received(&self) { unreachable!() 
-
-}
-
-	fn note_blocked(&self) { unreachable!() 
-
-}
-
-	fn note_time_of_flight(&self, tof: CoarseDuration) { unreachable!() 
-
-}
-
-	#[cfg(feature = "futures_channel")]
-	fn calculate_channel_len(&self) -> usize { unreachable!() 
 
 
 
-}
-}
 
-/// Determine if this instance shall be measured
-#[inline(always)]
-fn measure_tof_check(nth: usize) -> bool {
-	if cfg!(test) {
-		// for tests, be deterministic and pick every second
-		nth & 0x01 == 0
-	} else {
-		use nanorand::Rng;
-		let mut rng = nanorand::WyRand::new_seed(nth as u64);
 
-		// measure 5.3% (we ignore the fact that 2^64 cannot be represented as f64)
-		const PROB: u64 = (u64::MAX as f64 * 0.053_f64) as u64;
-		let coin = rng.generate::<u64>();
 
-		coin >= PROB
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
 
 /// Measure the time of flight between insertion and removal
 /// of a single type `T`

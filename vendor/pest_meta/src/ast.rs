@@ -351,7 +351,7 @@ impl ExprTopDownIterator {
 
 }
 
-    fn iterate_expr(&mut self, expr: Expr) { unreachable!() 
+    
 
 
 
@@ -382,7 +382,7 @@ impl ExprTopDownIterator {
 
 
 
-}
+
 }
 
 impl Iterator for ExprTopDownIterator {

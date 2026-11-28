@@ -2,10 +2,10 @@
 
 use crate::{
     Encoding,
-    Error::{self, InvalidLength},
-    LineEnding, MIN_LINE_WIDTH,
+    Error::{self},
+    LineEnding,
 };
-use core::{cmp, marker::PhantomData, str};
+use core::{marker::PhantomData, str};
 
 #[cfg(feature = "std")]
 use std::io;

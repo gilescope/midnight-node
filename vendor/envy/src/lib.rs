@@ -59,13 +59,13 @@
 
 use serde::de::{
     self,
-    value::{MapDeserializer, SeqDeserializer},
+    value::MapDeserializer,
     IntoDeserializer,
 };
 use std::{
-    borrow::Cow,
-    env,
-    iter::{empty, IntoIterator},
+    borrow::Cow
+,
+    iter::IntoIterator,
 };
 
 // Ours
@@ -249,11 +249,11 @@ struct Deserializer<'de, Iter: Iterator<Item = (String, String)>> {
 }
 
 impl<'de, Iter: Iterator<Item = (String, String)>> Deserializer<'de, Iter> {
-    fn new(vars: Iter) -> Self { unreachable!() 
+    
 
 
 
-}
+
 }
 
 impl<'de, Iter: Iterator<Item = (String, String)>> de::Deserializer<'de>

@@ -2,10 +2,10 @@
 // called LICENSE at the top level of the ICU4X source tree
 // (online at: https://github.com/unicode-org/icu4x/blob/main/LICENSE ).
 
-use core::{
-    char,
-    ops::{Bound::*, RangeBounds},
-};
+use core::
+
+ops::RangeBounds
+;
 use potential_utf::PotentialCodePoint;
 use zerovec::ule::AsULE;
 use zerovec::ZeroVec;

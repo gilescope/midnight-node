@@ -82,7 +82,7 @@ use midnight_curves::{
 use midnight_proofs::{
     circuit::{Layouter, SimpleFloorPlanner, Value},
     dev::cost_model::{circuit_model, CircuitModel},
-    plonk::{k_from_circuit, prepare, Circuit, ConstraintSystem, Error, ProvingKey, VerifyingKey},
+    plonk::{Circuit, ConstraintSystem, Error, ProvingKey, VerifyingKey},
     poly::{
         commitment::{Guard, Params},
         kzg::{
@@ -90,7 +90,7 @@ use midnight_proofs::{
             KZGCommitmentScheme,
         },
     },
-    transcript::{CircuitTranscript, Hashable, Sampleable, Transcript, TranscriptHash},
+    transcript::{Hashable, Sampleable, Transcript, TranscriptHash},
     utils::SerdeFormat,
 };
 use num_bigint::BigUint;
@@ -109,7 +109,7 @@ type Secp256k1Chip = ForeignEccChip<F, Secp256k1, MEP, Secp256k1ScalarChip, NG>;
 type Bls12381BaseChip = FieldChip<F, midnight_curves::Fp, MEP, NG>;
 type Bls12381Chip = ForeignEccChip<F, midnight_curves::G1Projective, MEP, NG, NG>;
 
-const ZKSTD_VERSION: u32 = 1;
+
 
 /// Architecture of the standard library. Specifies what chips need to be
 /// configured.

@@ -8,7 +8,7 @@ use pallas_codec::{
     minicbor::{self, Decode, Encode},
     utils::{Bytes, CborWrap, KeepRaw, KeyValuePairs, MaybeIndefArray, Nullable},
 };
-use pallas_crypto::hash::{Hash, Hasher};
+use pallas_crypto::hash::Hash;
 
 pub use crate::{
     plutus_data::*, AddrKeyhash, AssetName, DatumHash, DnsName, Epoch, ExUnitPrices, ExUnits,

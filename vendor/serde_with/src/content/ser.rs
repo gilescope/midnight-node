@@ -59,13 +59,13 @@ pub(crate) enum Content {
 }
 
 impl Content {
-    pub(crate) fn as_str(&self) -> Option<&str> { unreachable!() 
+    
 
 
 
 
 
-}
+
 }
 
 impl Serialize for Content {
@@ -152,12 +152,12 @@ pub(crate) struct ContentSerializer<E> {
 }
 
 impl<E> ContentSerializer<E> {
-    pub(crate) fn new(is_human_readable: bool) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl<E> Default for ContentSerializer<E> {

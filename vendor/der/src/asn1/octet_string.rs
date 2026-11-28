@@ -1,7 +1,7 @@
 //! ASN.1 `OCTET STRING` support.
 
 use crate::{
-    BytesRef, Decode, DecodeValue, EncodeValue, Error, ErrorKind, FixedTag, Header, Length, Reader,
+    BytesRef, Decode, DecodeValue, EncodeValue, Error, FixedTag, Header, Length, Reader,
     Tag, Writer, asn1::AnyRef, ord::OrdIsValueOrd,
 };
 
@@ -28,16 +28,16 @@ impl OctetStringRef {
 
 }
 
-    /// Create an [`OctetStringRef`] from a [`BytesRef`].
-    ///
-    /// Implemented as an inherent method to keep [`BytesRef`] out of the public API.
-    fn from_bytes_ref(bytes_ref: &BytesRef) -> &Self { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
 
     /// Borrow the inner byte slice.
     #[must_use]

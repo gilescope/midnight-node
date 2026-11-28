@@ -97,7 +97,7 @@ impl Generics {
         })
     }
 
-    pub(crate) fn impl_generics(&self) -> StreamBuilder { unreachable!() 
+    
 
 
 
@@ -112,7 +112,7 @@ impl Generics {
 
 
 
-}
+
 
     pub(crate) fn impl_generics_with_additional(
         &self,

@@ -9,11 +9,11 @@ use netlink_packet_core::{
 };
 use netlink_packet_route::{
     neighbour::{
-        NeighbourAddress, NeighbourAttribute, NeighbourFlags, NeighbourMessage,
+        NeighbourAttribute, NeighbourFlags, NeighbourMessage,
         NeighbourState,
     },
     route::RouteType,
-    AddressFamily, RouteNetlinkMessage,
+    AddressFamily,
 };
 
 use crate::{Error, Handle};
@@ -25,7 +25,7 @@ pub struct NeighbourAddRequest {
 }
 
 impl NeighbourAddRequest {
-    pub(crate) fn new(handle: Handle, index: u32, destination: IpAddr) -> Self { unreachable!() 
+    
 
 
 
@@ -49,7 +49,7 @@ impl NeighbourAddRequest {
 
 
 
-}
+
 
     #[cfg(not(target_os = "freebsd"))]
     pub(crate) fn new_bridge(handle: Handle, index: u32, lla: &[u8]) -> Self {

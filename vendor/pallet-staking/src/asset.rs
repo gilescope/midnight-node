@@ -18,14 +18,14 @@
 //! Contains all the interactions with [`Config::Currency`] to manipulate the underlying staking
 //! asset.
 
-use crate::{BalanceOf, Config, HoldReason, NegativeImbalanceOf, PositiveImbalanceOf};
-use frame_support::traits::{
-	fungible::{
+use crate::{BalanceOf, Config, NegativeImbalanceOf, PositiveImbalanceOf};
+use frame_support::traits::
+fungible::{
 		hold::{Balanced as FunHoldBalanced, Inspect as FunHoldInspect, Mutate as FunHoldMutate},
 		Balanced, Inspect as FunInspect,
-	},
-	tokens::{Fortitude, Precision, Preservation},
-};
+	}
+
+;
 use sp_runtime::{DispatchResult, Saturating};
 
 /// Existential deposit for the chain.

@@ -1,9 +1,9 @@
 use bech32::{FromBase32, ToBase32};
 use bip39::rand_core::{CryptoRng, RngCore};
-use bip39::{Language, Mnemonic};
+use bip39::Mnemonic;
 use cryptoxide::{hmac::Hmac, pbkdf2::pbkdf2, sha2::Sha512};
-use ed25519_bip32::{self, XPrv, XPub, XPRV_SIZE};
-use pallas_crypto::key::ed25519::{self, SecretKeyExtended};
+use ed25519_bip32::{self};
+use pallas_crypto::key::ed25519::{self};
 
 use crate::{Error, PrivateKey};
 
@@ -12,7 +12,7 @@ use crate::{Error, PrivateKey};
 pub struct Bip32PrivateKey(ed25519_bip32::XPrv);
 
 impl Bip32PrivateKey {
-    const BECH32_HRP: &'static str = "xprv";
+    
 
     pub fn generate<T: RngCore + CryptoRng>(mut rng: T) -> Self { unreachable!() 
 
@@ -112,7 +112,7 @@ impl Bip32PrivateKey {
 pub struct Bip32PublicKey(ed25519_bip32::XPub);
 
 impl Bip32PublicKey {
-    const BECH32_HRP: &'static str = "xpub";
+    
 
     pub fn from_bytes(bytes: [u8; 64]) -> Self { unreachable!() 
 

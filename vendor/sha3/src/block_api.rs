@@ -237,10 +237,10 @@ impl<Rate> Sha3ReaderCore<Rate>
 where
     Rate: BlockSizes + IsLessOrEqual<U200, Output = True>,
 {
-    pub(crate) fn new(&state: &State1600, keccak: Keccak) -> Self { unreachable!() 
+    
 
 
-}
+
 }
 
 impl<Rate> BlockSizeUser for Sha3ReaderCore<Rate>

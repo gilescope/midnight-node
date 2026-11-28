@@ -1,17 +1,17 @@
 //! BIP39 mnemonic phrases
 
-use super::{
-    bits::{BitWriter, IterExt},
-    language::Language,
-};
+use super::
+
+language::Language
+;
 use crate::{Error, KEY_SIZE};
-use alloc::{format, string::String};
+use alloc::string::String;
 use rand_core::{CryptoRng, RngCore};
 use sha2::{Digest, Sha256};
 use zeroize::{Zeroize, Zeroizing};
 
 #[cfg(feature = "bip39")]
-use {super::seed::Seed, sha2::Sha512};
+use super::seed::Seed;
 
 /// Number of PBKDF2 rounds to perform when deriving the seed
 #[cfg(feature = "bip39")]

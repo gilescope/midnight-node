@@ -2,7 +2,7 @@
 use alloc::vec::Vec;
 use simba::scalar::{SubsetOf, SupersetOf};
 use std::borrow::{Borrow, BorrowMut};
-use std::convert::{AsMut, AsRef, From, Into};
+use std::convert::{AsMut, AsRef, From};
 
 use simba::simd::{PrimitiveSimdValue, SimdValue};
 

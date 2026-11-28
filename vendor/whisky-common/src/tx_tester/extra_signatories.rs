@@ -60,10 +60,10 @@ impl TxTester {
 
 }
 
-    fn key_signed_logic(&mut self, key_hash: &str) -> bool { unreachable!() 
+    
 
 
 
 
-}
+
 }

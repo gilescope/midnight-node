@@ -173,15 +173,15 @@ where
         self.0.bucket.update(self.0.key, status);
     }
 
-    /// Removes the entry from the bucket.
-    pub(crate) fn remove(self) -> EntryView<TKey, TVal> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
 }
 
 /// An entry waiting for a slot to be available in a bucket.
@@ -211,8 +211,7 @@ where
         PendingEntry::new(self.0.bucket, self.0.key)
     }
 
-    /// Removes the pending entry from the bucket.
-    pub(crate) fn remove(self) -> EntryView<TKey, TVal> { unreachable!() 
+    
 
 
 
@@ -220,7 +219,8 @@ where
 
 
 
-}
+
+
 }
 
 /// An entry that is not present in any bucket.

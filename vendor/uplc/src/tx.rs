@@ -1,19 +1,19 @@
 use std::collections::HashMap;
 
 use crate::{
-    PlutusData,
-    ast::{DeBruijn, Program},
+    PlutusData
+,
     machine::{cost_model::ExBudget, eval_result::EvalResult},
 };
 use error::Error;
 use pallas_addresses::ScriptHash;
-use pallas_primitives::{
-    Fragment,
-    conway::{
-        CostModels, ExUnits, MintedTx, Redeemer, Redeemers, RedeemersKey, TransactionInput,
-        TransactionOutput,
-    },
-};
+use pallas_primitives::
+
+conway::{
+        CostModels, ExUnits, MintedTx, Redeemer, Redeemers, RedeemersKey
+,
+    }
+;
 use pallas_traverse::{Era, MultiEraTx};
 pub use phase_one::{eval_phase_one, redeemer_tag_to_string};
 use script_context::PlutusScript;

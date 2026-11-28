@@ -1,6 +1,6 @@
 use std::{borrow::Cow, ops::Deref};
 
-use pallas_addresses::{Address, ByronAddress, Error as AddressError};
+use pallas_addresses::{Address, Error as AddressError};
 use pallas_codec::minicbor;
 use pallas_primitives::{alonzo, babbage, byron, conway};
 

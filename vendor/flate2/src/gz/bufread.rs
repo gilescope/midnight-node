@@ -3,17 +3,17 @@ use std::io;
 use std::io::prelude::*;
 use std::mem;
 
-use super::{corrupt, read_into, GzBuilder, GzHeader, GzHeaderParser};
+use super::{corrupt, read_into, GzHeader, GzHeaderParser};
 use crate::crc::CrcReader;
 use crate::deflate;
 use crate::Compression;
 
-fn copy(into: &mut [u8], from: &[u8], pos: &mut usize) -> usize { unreachable!() 
 
 
 
 
-}
+
+
 
 /// A gzip streaming encoder
 ///
@@ -53,7 +53,6 @@ pub struct GzEncoder<R> {
     eof: bool,
 }
 
-pub fn gz_encoder<R: BufRead>(header: Vec<u8>, r: R, lvl: Compression) -> GzEncoder<R> { unreachable!() 
 
 
 
@@ -61,7 +60,8 @@ pub fn gz_encoder<R: BufRead>(header: Vec<u8>, r: R, lvl: Compression) -> GzEnco
 
 
 
-}
+
+
 
 impl<R: BufRead> GzEncoder<R> {
     /// Creates a new encoder which will use the given compression level.
@@ -75,7 +75,7 @@ impl<R: BufRead> GzEncoder<R> {
 
 }
 
-    fn read_footer(&mut self, into: &mut [u8]) -> io::Result<usize> { unreachable!() 
+    
 
 
 
@@ -92,7 +92,7 @@ impl<R: BufRead> GzEncoder<R> {
 
 
 
-}
+
 }
 
 impl<R> GzEncoder<R> {

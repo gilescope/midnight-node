@@ -33,7 +33,7 @@ pub mod v1 {
 	use polkadot_primitives::{
 		BlockNumber, CandidateHash, CoreIndex, GroupIndex, Hash, Header, SessionIndex,
 	};
-	use sp_application_crypto::ByteArray;
+	
 
 	/// Validators assigning to check a particular candidate are split up into tranches.
 	/// Earlier tranches of validators check first, with later tranches serving as backup.
@@ -166,7 +166,7 @@ pub mod v2 {
 	};
 	use std::ops::BitOr;
 
-	use bitvec::{prelude::Lsb0, vec::BitVec};
+	use bitvec::vec::BitVec;
 	use polkadot_primitives::{
 		CandidateIndex, CoreIndex, Hash, ValidatorIndex, ValidatorSignature,
 	};

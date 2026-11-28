@@ -1,5 +1,5 @@
 use debugid::DebugId;
-use serde::{ser::SerializeMap, Serialize, Serializer};
+use serde::{Serialize, Serializer};
 use std::sync::Arc;
 
 /// A library ("binary" / "module" / "DSO") which is loaded into a process.

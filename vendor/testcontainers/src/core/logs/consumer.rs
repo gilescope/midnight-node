@@ -1,4 +1,4 @@
-use futures::{future::BoxFuture, FutureExt};
+use futures::future::BoxFuture;
 
 use crate::core::logs::LogFrame;
 

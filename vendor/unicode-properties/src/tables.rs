@@ -19,7 +19,7 @@ pub const UNICODE_VERSION: (u64, u64, u64) = (17, 0, 0);
 
 #[allow(dead_code)]
 pub mod util {
-    use core::result::Result::{Ok, Err};
+    
 
     pub fn bsearch_range_value_table<T: Copy>(c: char, r: &'static [(char, char, T)]) -> Option<T> { unreachable!() 
 

@@ -2,7 +2,7 @@ use crate::Stream;
 
 use core::fmt;
 use core::pin::Pin;
-use core::task::{ready, Context, Poll};
+use core::task::{Context, Poll};
 use pin_project_lite::pin_project;
 
 pin_project! {
@@ -27,9 +27,9 @@ where
 }
 
 impl<St, F> Filter<St, F> {
-    pub(super) fn new(stream: St, f: F) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<St, F> Stream for Filter<St, F>

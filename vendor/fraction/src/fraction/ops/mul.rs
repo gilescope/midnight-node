@@ -1,5 +1,5 @@
-use crate::fraction::{GenericFraction, Sign};
-use crate::{Integer, Zero};
+use crate::fraction::GenericFraction;
+use crate::Integer;
 use std::ops::Mul;
 
 impl<T, O> Mul<O> for GenericFraction<T>

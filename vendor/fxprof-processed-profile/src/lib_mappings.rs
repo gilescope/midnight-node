@@ -100,8 +100,7 @@ impl<T> LibMappings<T> {
 
 }
 
-    /// Look up the mapping which covers the given address.
-    fn lookup(&self, avma: u64) -> Option<&Mapping<T>> { unreachable!() 
+    
 
 
 
@@ -116,7 +115,8 @@ impl<T> LibMappings<T> {
 
 
 
-}
+
+
 
     /// Converts an absolute address (AVMA, actual virtual memory address) into
     /// a relative address and the mapping's associated value.

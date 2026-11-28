@@ -4,15 +4,15 @@ pub mod environment;
 pub mod validation;
 
 pub use environment::*;
-use pallas_addresses::{Address, ShelleyAddress, ShelleyPaymentPart};
-use pallas_codec::{
-    minicbor::encode,
-    utils::{Bytes, KeepRaw, KeyValuePairs, Nullable},
-};
+use pallas_addresses::{ShelleyAddress, ShelleyPaymentPart};
+use pallas_codec::
+
+utils::{Bytes, KeyValuePairs, Nullable}
+;
 use pallas_crypto::key::ed25519::{PublicKey, Signature};
 use pallas_primitives::{
     alonzo::{
-        AuxiliaryData, MintedTx as AlonzoMintedTx, Multiasset, NativeScript, VKeyWitness, Value,
+        MintedTx as AlonzoMintedTx, Multiasset, NativeScript, VKeyWitness, Value,
     },
     babbage::MintedTx as BabbageMintedTx,
     AddrKeyhash, AssetName, Coin, Epoch, GenesisDelegateHash, Genesishash, NetworkId, PlutusScript,

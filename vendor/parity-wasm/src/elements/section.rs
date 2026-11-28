@@ -1,6 +1,6 @@
 use super::{
 	serialize, CountedList, CountedListWriter, CountedWriter, DataSegment, Deserialize,
-	ElementSegment, Error, ExportEntry, External, Func, FuncBody, GlobalEntry, ImportEntry,
+	ElementSegment, Error, ExportEntry, Func, FuncBody, GlobalEntry, ImportEntry,
 	MemoryType, Serialize, TableType, VarUint32, VarUint7,
 };
 use crate::{elements, io};

@@ -17,7 +17,7 @@
 //! into [`Value`]s.
 
 use crate::prelude::*;
-use crate::{Composite, Primitive, Value, ValueDef};
+use crate::Value;
 use serde::{
     ser::{
         SerializeMap, SerializeSeq, SerializeStruct, SerializeStructVariant, SerializeTuple,
@@ -218,29 +218,29 @@ pub struct UnnamedCompositeSerializer {
 }
 
 impl UnnamedCompositeSerializer {
-    fn new_composite() -> UnnamedCompositeSerializer { unreachable!() 
-
-}
-
-    fn new_variant(variant_name: String) -> UnnamedCompositeSerializer { unreachable!() 
-
-}
-
-    fn serialize_element<T>(&mut self, value: &T) -> Result<(), SerializerError>
-    where
-        T: serde::Serialize + ?Sized,
-    { unreachable!() 
+    
 
 
 
-}
+    
 
-    fn end(self) -> Result<Value<()>, SerializerError> { unreachable!() 
+
+
+    
 
 
 
 
-}
+
+
+
+
+    
+
+
+
+
+
 }
 
 impl SerializeSeq for UnnamedCompositeSerializer {
@@ -316,30 +316,30 @@ pub struct NamedCompositeSerializer {
 }
 
 impl NamedCompositeSerializer {
-    fn new_composite() -> Self { unreachable!() 
+    
 
-}
 
-    fn new_variant(variant_name: String) -> Self { unreachable!() 
 
-}
+    
 
-    fn serialize_field<T>(&mut self, key: &str, value: &T) -> Result<(), SerializerError>
-    where
-        T: serde::Serialize + ?Sized,
-    { unreachable!() 
+
+
+    
 
 
 
 
-}
-
-    fn end(self) -> Result<Value<()>, SerializerError> { unreachable!() 
 
 
 
 
-}
+
+    
+
+
+
+
+
 }
 
 impl SerializeMap for NamedCompositeSerializer {

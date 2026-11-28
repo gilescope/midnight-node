@@ -6,13 +6,13 @@ use cryptoxide::hmac::Hmac;
 use cryptoxide::mac::Mac;
 use cryptoxide::sha2::Sha512;
 use std::{
-    convert::{TryFrom, TryInto},
-    error::Error,
+    
+error::Error,
     fmt,
 };
 
-use super::key::{mk_public_key, mk_xprv, mk_xpub, XPrv, XPub, XPRV_SIZE, XPUB_SIZE};
-pub use common::{DerivationIndex, DerivationScheme, DerivationType};
+use super::key::{XPrv, XPub};
+pub use common::{DerivationIndex, DerivationScheme};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum DerivationError {

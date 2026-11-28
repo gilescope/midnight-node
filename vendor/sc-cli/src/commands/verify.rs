@@ -18,7 +18,7 @@
 
 //! implementation of the `verify` subcommand
 
-use crate::{error, params::MessageParams, utils, with_crypto_scheme, CryptoSchemeFlag};
+use crate::{error, params::MessageParams, CryptoSchemeFlag};
 use clap::Parser;
 use sp_core::crypto::{ByteArray, Ss58Codec};
 use std::io::BufRead;
@@ -53,31 +53,7 @@ impl VerifyCmd {
 
 }
 
-	/// Verify a signature for a message.
-	///
-	/// The message can either be provided as immediate argument via CLI or otherwise read from the
-	/// reader created by `create_reader`. The reader will only be created in case that the message
-	/// is not passed as immediate.
-	pub(crate) fn verify<F, R>(&self, create_reader: F) -> error::Result<()>
-	where
-		R: BufRead,
-		F: FnOnce() -> R,
-	{ unreachable!() 
-
-
-
-
-
-
-}
-}
-
-fn verify<Pair>(sig_data: Vec<u8>, message: Vec<u8>, uri: &str) -> error::Result<()>
-where
-	Pair: sp_core::Pair,
-	Pair::Signature: for<'a> TryFrom<&'a [u8]>,
-{ unreachable!() 
-
+	
 
 
 
@@ -95,6 +71,30 @@ where
 
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod test {

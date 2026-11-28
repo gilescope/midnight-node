@@ -1499,17 +1499,6 @@ impl<T> SelectHandle for Receiver<T> {
 }
 }
 
-/// Writes a message into the channel.
-pub(crate) unsafe fn write<T>(s: &Sender<T>, token: &mut Token, msg: T) -> Result<(), T> { unreachable!() 
-
-
-
-
-
-}
-
-/// Reads a message from the channel.
-pub(crate) unsafe fn read<T>(r: &Receiver<T>, token: &mut Token) -> Result<T, ()> { unreachable!() 
 
 
 
@@ -1522,4 +1511,15 @@ pub(crate) unsafe fn read<T>(r: &Receiver<T>, token: &mut Token) -> Result<T, ()
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+

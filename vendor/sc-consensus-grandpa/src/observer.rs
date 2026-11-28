@@ -25,7 +25,7 @@ use std::{
 
 use finality_grandpa::{voter, voter_set::VoterSet, BlockNumberOps, Error as GrandpaError};
 use futures::prelude::*;
-use log::{debug, info, warn};
+use log::{debug, warn};
 
 use sc_client_api::backend::Backend;
 use sc_network::NotificationService;
@@ -41,10 +41,10 @@ use crate::{
 	authorities::SharedAuthoritySet,
 	aux_schema::PersistentData,
 	communication::{Network as NetworkT, NetworkBridge, Syncing as SyncingT},
-	environment, global_communication,
+	environment,
 	notification::GrandpaJustificationSender,
-	ClientForGrandpa, CommandOrError, CommunicationIn, Config, Error, LinkHalf, VoterCommand,
-	VoterSetState, LOG_TARGET,
+	ClientForGrandpa, CommandOrError, CommunicationIn, Config, Error, LinkHalf, VoterCommand
+, LOG_TARGET,
 };
 
 struct ObserverChain<'a, Block: BlockT, Client> {
@@ -68,95 +68,95 @@ where
 }
 }
 
-fn grandpa_observer<BE, Block: BlockT, Client, S, F>(
-	client: &Arc<Client>,
-	authority_set: &SharedAuthoritySet<Block::Hash, NumberFor<Block>>,
-	voters: &Arc<VoterSet<AuthorityId>>,
-	justification_sender: &Option<GrandpaJustificationSender<Block>>,
-	last_finalized_number: NumberFor<Block>,
-	commits: S,
-	note_round: F,
-	telemetry: Option<TelemetryHandle>,
-) -> impl Future<Output = Result<(), CommandOrError<Block::Hash, NumberFor<Block>>>>
-where
-	NumberFor<Block>: BlockNumberOps,
-	S: Stream<Item = Result<CommunicationIn<Block>, CommandOrError<Block::Hash, NumberFor<Block>>>>,
-	F: Fn(u64),
-	BE: Backend<Block>,
-	Client: ClientForGrandpa<Block, BE>,
-{
-	let authority_set = authority_set.clone();
-	let client = client.clone();
-	let voters = voters.clone();
-	let justification_sender = justification_sender.clone();
 
-	let observer = commits.try_fold(last_finalized_number, move |last_finalized_number, global| {
-		let (round, commit, callback) = match global {
-			voter::CommunicationIn::Commit(round, commit, callback) => {
-				let commit = finality_grandpa::Commit::from(commit);
-				(round, commit, callback)
-			},
-			voter::CommunicationIn::CatchUp(..) => {
-				// ignore catch up messages
-				return future::ok(last_finalized_number);
-			},
-		};
 
-		// if the commit we've received targets a block lower or equal to the last
-		// finalized, ignore it and continue with the current state
-		if commit.target_number <= last_finalized_number {
-			return future::ok(last_finalized_number);
-		}
 
-		let validation_result = match finality_grandpa::validate_commit(
-			&commit,
-			&voters,
-			&ObserverChain { client: &client, _phantom: PhantomData },
-		) {
-			Ok(r) => r,
-			Err(e) => return future::err(e.into()),
-		};
 
-		if validation_result.is_valid() {
-			let finalized_hash = commit.target_hash;
-			let finalized_number = commit.target_number;
 
-			// commit is valid, finalize the block it targets
-			match environment::finalize_block(
-				client.clone(),
-				authority_set.inner(),
-				None,
-				finalized_hash,
-				finalized_number,
-				(round, commit).into(),
-				false,
-				justification_sender.as_ref(),
-				telemetry.clone(),
-			) {
-				Ok(_) => {},
-				Err(e) => return future::err(e),
-			};
 
-			// note that we've observed completion of this round through the commit,
-			// and that implies that the next round has started.
-			note_round(round + 1);
 
-			finality_grandpa::process_commit_validation_result(validation_result, callback);
 
-			// proceed processing with new finalized block number
-			future::ok(finalized_number)
-		} else {
-			debug!(target: LOG_TARGET, "Received invalid commit: ({:?}, {:?})", round, commit);
 
-			finality_grandpa::process_commit_validation_result(validation_result, callback);
 
-			// commit is invalid, continue processing commits with the current state
-			future::ok(last_finalized_number)
-		}
-	});
 
-	observer.map_ok(|_| ())
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Run a GRANDPA observer as a task, the observer will finalize blocks only by
 /// listening for and validating GRANDPA commits instead of following the full
@@ -265,10 +265,7 @@ where
 
 }
 
-	/// Rebuilds the `self.observer` field using the current authority set
-	/// state. This method should be called when we know that the authority set
-	/// has changed (e.g. as signalled by a voter command).
-	fn rebuild_observer(&mut self) { unreachable!() 
+	
 
 
 
@@ -314,16 +311,12 @@ where
 
 
 
-}
 
-	fn handle_voter_command(
-		&mut self,
-		command: VoterCommand<B::Hash, NumberFor<B>>,
-	) -> Result<(), Error> { unreachable!() 
 
 
 
 
+	
 
 
 
@@ -351,7 +344,14 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 impl<B, BE, C, N, S> Future for ObserverWork<B, BE, C, N, S>

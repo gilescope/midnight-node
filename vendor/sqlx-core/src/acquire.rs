@@ -1,6 +1,6 @@
 use crate::database::Database;
 use crate::error::Error;
-use crate::pool::{MaybePoolConnection, Pool, PoolConnection};
+use crate::pool::{Pool, PoolConnection};
 
 use crate::transaction::Transaction;
 use futures_core::future::BoxFuture;

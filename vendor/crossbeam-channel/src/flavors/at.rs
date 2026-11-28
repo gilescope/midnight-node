@@ -24,14 +24,14 @@ pub(crate) struct Channel {
 }
 
 impl Channel {
-    /// Creates a channel that delivers a message at a certain instant in time.
-    #[inline]
-    pub(crate) fn new_deadline(when: Instant) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
+
+
 
     /// Attempts to receive a message without blocking.
     #[inline]
@@ -57,9 +57,7 @@ impl Channel {
         }
     }
 
-    /// Receives a message from the channel.
-    #[inline]
-    pub(crate) fn recv(&self, deadline: Option<Instant>) -> Result<Instant, RecvTimeoutError> { unreachable!() 
+    
 
 
 
@@ -94,13 +92,15 @@ impl Channel {
 
 
 
-}
 
-    /// Reads a message from the channel.
-    #[inline]
-    pub(crate) unsafe fn read(&self, token: &mut Token) -> Result<Instant, ()> { unreachable!() 
 
-}
+
+
+    
+
+
+
+
 
     /// Returns `true` if the channel is empty.
     #[inline]
@@ -120,11 +120,11 @@ impl Channel {
         self.received.load(Ordering::SeqCst)
     }
 
-    /// Returns `true` if the channel is full.
-    #[inline]
-    pub(crate) fn is_full(&self) -> bool { unreachable!() 
+    
 
-}
+
+
+
 
     /// Returns the number of messages in the channel.
     #[inline]
@@ -136,11 +136,11 @@ impl Channel {
         }
     }
 
-    /// Returns the capacity of the channel.
-    #[inline]
-    pub(crate) fn capacity(&self) -> Option<usize> { unreachable!() 
+    
 
-}
+
+
+
 }
 
 impl SelectHandle for Channel {

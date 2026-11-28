@@ -13,7 +13,7 @@
 
 //! A trait defining a `Storable` object, which can be assembled into a tree.
 
-use crate::arena::{ArenaKey, DirectChildNode, Opaque, Sp, hash};
+use crate::arena::{ArenaKey, DirectChildNode, Sp, hash};
 use crate::dag_memo::InvariantMemos;
 use crate::db::DB;
 use base_crypto::schnorr::{Signature, VerifyingKey};

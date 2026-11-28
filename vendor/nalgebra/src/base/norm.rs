@@ -10,7 +10,7 @@ use crate::constraint::{SameNumberOfColumns, SameNumberOfRows, ShapeConstraint};
 use crate::storage::{Storage, StorageMut};
 use crate::{ComplexField, Scalar, SimdComplexField, Unit};
 use simba::scalar::ClosedNeg;
-use simba::simd::{SimdOption, SimdPartialOrd, SimdValue};
+use simba::simd::SimdOption;
 
 // TODO: this should be be a trait on alga?
 /// A trait for abstract matrix norms.
@@ -505,13 +505,13 @@ impl<T: ComplexField, D: DimName> OVector<T, D>
 where
     DefaultAllocator: Allocator<D>,
 {
-    /// The i-the canonical basis element.
-    #[inline]
-    fn canonical_basis_element(i: usize) -> Self { unreachable!() 
+    
 
 
 
-}
+
+
+
 
     /// Orthonormalizes the given family of vectors. The largest free family of vectors is moved at
     /// the beginning of the array and its size is returned. Vectors at an indices larger or equal to

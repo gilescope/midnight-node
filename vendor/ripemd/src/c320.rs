@@ -1,8 +1,8 @@
 use digest::typenum::U40;
 
-pub(super) const HALF_DIGEST_BUF_LEN: usize = 5;
+
 pub(super) const DIGEST_BUF_LEN: usize = 10;
-pub(super) const WORK_BUF_LEN: usize = 16;
+
 pub(super) type DigestBufByteLen = U40;
 
 pub(super) const H0: [u32; DIGEST_BUF_LEN] = [
@@ -27,10 +27,10 @@ macro_rules! round(
     });
 );
 
-#[inline(always)]
-fn swap_idx(bb: &mut [u32; HALF_DIGEST_BUF_LEN], bbb: &mut [u32; HALF_DIGEST_BUF_LEN], idx: usize) {
-    core::mem::swap(&mut bb[idx], &mut bbb[idx]);
-}
+
+
+
+
 
 macro_rules! process_block(
     ($h:ident, $data:expr,

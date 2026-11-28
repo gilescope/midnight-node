@@ -3,10 +3,10 @@ use crate::value::Value;
 use crate::Error;
 use serde::de::value::{BorrowedStrDeserializer, StrDeserializer};
 use serde::de::{
-    Deserialize, DeserializeSeed, Deserializer, EnumAccess, Error as _, VariantAccess, Visitor,
+    Deserialize, DeserializeSeed, Deserializer, EnumAccess, VariantAccess, Visitor,
 };
 use serde::forward_to_deserialize_any;
-use serde::ser::{Serialize, SerializeMap, Serializer};
+use serde::ser::{Serialize, Serializer};
 use std::cmp::Ordering;
 use std::fmt::{self, Debug, Display};
 use std::hash::{Hash, Hasher};
@@ -92,37 +92,37 @@ impl Tag {
 }
 
 impl Value {
-    pub(crate) fn untag(self) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
-
-    pub(crate) fn untag_ref(&self) -> &Self { unreachable!() 
 
 
-
-
-
-}
-
-    pub(crate) fn untag_mut(&mut self) -> &mut Self { unreachable!() 
+    
 
 
 
 
 
-}
-}
 
-pub(crate) fn nobang(maybe_banged: &str) -> &str { unreachable!() 
+
+    
+
+
 
 
 
 
 }
+
+
+
+
+
+
+
 
 impl Eq for Tag {}
 
@@ -423,10 +423,6 @@ pub(crate) enum MaybeTag<T> {
     NotTag(T),
 }
 
-pub(crate) fn check_for_tag<T>(value: &T) -> MaybeTag<String>
-where
-    T: ?Sized + Display,
-{ unreachable!() 
 
 
 
@@ -471,4 +467,8 @@ where
 
 
 
-}
+
+
+
+
+

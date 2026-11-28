@@ -16,7 +16,7 @@
 #![allow(clippy::module_inception)]
 
 use alloc::vec::Vec;
-use codec::{Compact, Decode, Encode};
+use codec::{Decode, Encode};
 
 /// This macro makes it trivial to construct [`Bits`] from either 0 and 1 bit
 /// literals, or booleans.

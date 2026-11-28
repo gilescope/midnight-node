@@ -10,7 +10,7 @@ pub(crate) mod indefinite;
 /// > 1 set to zero.
 pub(super) const INDEFINITE_LENGTH_OCTET: u8 = 0b10000000; // 0x80
 
-use crate::{Decode, DerOrd, Encode, EncodingRules, Error, ErrorKind, Reader, Result, Tag, Writer};
+use crate::{Decode, DerOrd, Encode, Error, ErrorKind, Reader, Result, Tag, Writer};
 use core::{
     cmp::Ordering,
     fmt,

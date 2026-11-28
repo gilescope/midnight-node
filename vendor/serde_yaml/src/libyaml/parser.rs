@@ -1,4 +1,4 @@
-use crate::libyaml::cstr::{self, CStr};
+use crate::libyaml::cstr::CStr;
 use crate::libyaml::error::{Error, Mark, Result};
 use crate::libyaml::tag::Tag;
 use crate::libyaml::util::Owned;

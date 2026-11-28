@@ -47,9 +47,9 @@ pub struct PlainWriter<W: GeneralWrite> {
 }
 
 impl<W: GeneralWrite> PlainWriter<W> {
-    pub fn new(writer: W) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 #[cfg(feature = "std")]

@@ -6,18 +6,6 @@ pub type Slot = u64;
 
 pub type SubSlot = u64;
 
-#[inline]
-fn compute_linear_timestamp(
-    known_slot: u64,
-    known_time: u64,
-    slot_length: u64,
-    query_slot: u64,
-) -> u64 { unreachable!() 
-
-}
-
-#[inline]
-fn compute_era_epoch(era_slot: Slot, era_slot_length: u64, era_epoch_length: u64) -> (Epoch, Slot) { unreachable!() 
 
 
 
@@ -27,7 +15,19 @@ fn compute_era_epoch(era_slot: Slot, era_slot_length: u64, era_epoch_length: u64
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub fn compute_absolute_slot_within_era(
     sub_era_epoch: Epoch,

@@ -193,9 +193,9 @@ impl AtomicCondition {
         AtomicCondition(AtomicPtr::new(value.0 as *mut ()))
     }
 
-    pub fn store(&self, cond: Condition) { unreachable!() 
+    
 
-}
+
 
     pub fn read(&self) -> bool {
         let condition = unsafe {

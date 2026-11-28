@@ -1,9 +1,9 @@
 use crate::{
-    error::Error,
-    partial_tree::PartialTree,
+    error::Error
+,
     prelude::*,
-    proof_serializers::{DirectHashesOrder, MerkleProofSerializer},
-    utils, Hasher,
+    proof_serializers::MerkleProofSerializer
+, Hasher,
 };
 use core::convert::TryFrom;
 

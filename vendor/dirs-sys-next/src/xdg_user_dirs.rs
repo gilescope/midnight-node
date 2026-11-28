@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::ffi::OsString;
 use std::fs;
-use std::io::{self, Read};
+use std::io::{self};
 use std::os::unix::ffi::OsStringExt;
 use std::path::{Path, PathBuf};
 use std::str;
@@ -18,7 +18,6 @@ pub fn single(home_dir_path: &Path, user_dir_file_path: &Path, user_dir_name: &s
 
 }
 
-fn parse_user_dirs(home_dir: &Path, user_dir: Option<&str>, bytes: &[u8]) -> HashMap<String, PathBuf> { unreachable!() 
 
 
 
@@ -84,23 +83,14 @@ fn parse_user_dirs(home_dir: &Path, user_dir: Option<&str>, bytes: &[u8]) -> Has
 
 
 
-}
 
-/// Reads the entire contents of a file into a byte vector.
-fn read_all(path: &Path) -> io::Result<Vec<u8>> { unreachable!() 
 
 
 
 
-}
 
-/// Returns bytes before and after first occurrence of separator.
-fn split_once(bytes: &[u8], separator: u8) -> Option<(&[u8], &[u8])> { unreachable!() 
 
-}
 
-/// Returns a slice with leading and trailing <blank> characters removed.
-fn trim_blank(bytes: &[u8]) -> &[u8] { unreachable!() 
 
 
 
@@ -108,10 +98,7 @@ fn trim_blank(bytes: &[u8]) -> &[u8] { unreachable!()
 
 
 
-}
 
-/// Unescape bytes escaped with POSIX shell double-quotes rules (as used by xdg-user-dirs-update).
-fn shell_unescape(escaped: &[u8]) -> Vec<u8> { unreachable!() 
 
 
 
@@ -131,14 +118,27 @@ fn shell_unescape(escaped: &[u8]) -> Vec<u8> { unreachable!()
 
 
 
-}
 
-fn option_contains<T: PartialEq>(option: Option<T>, value: T) -> bool { unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

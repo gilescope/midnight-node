@@ -53,7 +53,6 @@ pub enum FileFormat {
     Json5,
 }
 
-pub(crate) fn all_extensions() -> &'static HashMap<FileFormat, Vec<&'static str>> { unreachable!() 
 
 
 
@@ -80,15 +79,16 @@ pub(crate) fn all_extensions() -> &'static HashMap<FileFormat, Vec<&'static str>
 
 
 
-}
+
+
 
 impl FileFormat {
-    pub(crate) fn extensions(&self) -> &'static [&'static str] { unreachable!() 
+    
 
 
 
 
-}
+
 
     pub(crate) fn parse(
         &self,

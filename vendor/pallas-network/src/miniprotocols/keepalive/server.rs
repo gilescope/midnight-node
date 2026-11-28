@@ -38,44 +38,44 @@ impl Server {
 
 }
 
-    fn has_agency(&self) -> bool { unreachable!() 
+    
 
 
 
 
 
-}
-
-    fn assert_agency_is_ours(&self) -> Result<(), ServerError> { unreachable!() 
 
 
-
-
-
-}
-
-    fn assert_agency_is_theirs(&self) -> Result<(), ServerError> { unreachable!() 
+    
 
 
 
 
 
-}
-
-    fn assert_outbound_state(&self, msg: &Message) -> Result<(), ServerError> { unreachable!() 
 
 
-
-
-}
-
-    fn assert_inbound_state(&self, msg: &Message) -> Result<(), ServerError> { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+    
+
+
+
+
+
+
+    
+
+
+
+
+
+
 
     pub async fn send_message(&mut self, msg: &Message) -> Result<(), ServerError> { unreachable!() 
 

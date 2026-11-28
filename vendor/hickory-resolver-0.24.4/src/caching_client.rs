@@ -22,7 +22,7 @@ use futures_util::future::Future;
 use once_cell::sync::Lazy;
 
 use crate::{
-    dns_lru::{self, DnsLru, TtlConfig},
+    dns_lru::{self, DnsLru},
     error::{ResolveError, ResolveErrorKind},
     lookup::Lookup,
     proto::{

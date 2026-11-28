@@ -30,8 +30,8 @@ use tracing::{debug, warn};
 
 use crate::{
 	error::{Error, Result},
-	header_metadata::HeaderMetadata,
-	tree_route, CachedHeaderMetadata,
+	header_metadata::HeaderMetadata
+, CachedHeaderMetadata,
 };
 
 /// Blockchain database header backend. Does not perform any validation.

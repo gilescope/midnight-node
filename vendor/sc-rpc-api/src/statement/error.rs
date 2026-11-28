@@ -18,7 +18,7 @@
 
 //! Statement RPC errors.
 
-use jsonrpsee::types::error::{ErrorObject, ErrorObjectOwned};
+use jsonrpsee::types::error::ErrorObjectOwned;
 
 /// Statement RPC Result type.
 pub type Result<T> = std::result::Result<T, Error>;
@@ -34,8 +34,8 @@ pub enum Error {
 	UnsafeRpcCalled(#[from] crate::policy::UnsafeRpcError),
 }
 
-/// Base error code for all statement errors.
-const BASE_ERROR: i32 = crate::error::base::STATEMENT;
+
+
 
 impl From<Error> for ErrorObjectOwned {
 	fn from(e: Error) -> Self { unreachable!() 

@@ -326,14 +326,7 @@ where
     S: AsyncSocket,
     C: NetlinkMessageCodec,
 {
-    pub(crate) fn from_socket(
-        requests_rx: UnboundedReceiver<Request<T>>,
-        unsolicited_messages_tx: UnboundedSender<(
-            NetlinkMessage<T>,
-            SocketAddr,
-        )>,
-        socket: S,
-    ) -> Self { unreachable!() 
+    
 
 
 
@@ -344,7 +337,14 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 impl<T, S, C> Future for Connection<T, S, C>

@@ -214,11 +214,11 @@ pub trait IndexedBody<B: BlockT> {
 #[cfg(feature = "std")]
 pub mod registration {
 	use super::*;
-	use sp_runtime::traits::{Block as BlockT, One, Saturating, Zero};
-	use sp_trie::TrieMut;
+	use sp_runtime::traits::Block as BlockT;
+	
 
-	type Hasher = sp_core::Blake2Hasher;
-	type TrieLayout = sp_trie::LayoutV1<Hasher>;
+	
+	
 
 	/// Create a new inherent data provider instance for a given parent block hash.
 	pub fn new_data_provider<B, C>(

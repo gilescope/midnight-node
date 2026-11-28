@@ -9,7 +9,7 @@ use netlink_packet_core::{
     NetlinkMessage, NetlinkPayload, NLM_F_DUMP, NLM_F_REQUEST,
 };
 use netlink_packet_route::{
-    neighbour::{NeighbourFlags, NeighbourMessage},
+    neighbour::NeighbourMessage,
     RouteNetlinkMessage,
 };
 
@@ -21,10 +21,10 @@ pub struct NeighbourGetRequest {
 }
 
 impl NeighbourGetRequest {
-    pub(crate) fn new(handle: Handle) -> Self { unreachable!() 
+    
 
 
-}
+
 
     /// List neighbor proxies in the system (equivalent to: `ip neighbor show
     /// proxy`).

@@ -155,7 +155,7 @@ impl CopyToContainerCollection {
 
 }
 
-    pub(crate) async fn tar(&self) -> Result<bytes::Bytes, CopyToContainerError> { unreachable!() 
+    
 
 
 
@@ -168,7 +168,7 @@ impl CopyToContainerCollection {
 
 
 
-}
+
 }
 
 impl CopyToContainer {

@@ -7,7 +7,7 @@
 // except according to those terms.
 
 use num_traits::Float;
-use crate::{uniform::SampleUniform, Distribution, Uniform};
+use crate::{uniform::SampleUniform, Distribution};
 use rand::Rng;
 
 /// Samples uniformly from the surface of the unit sphere in three dimensions.

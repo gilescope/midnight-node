@@ -2,7 +2,7 @@
 
 use crate::{
     link::LinkMessageBuilder,
-    packet_route::link::{InfoData, InfoKind, InfoMacVlan, MacVlanMode},
+    packet_route::link::{InfoMacVlan, MacVlanMode},
 };
 
 /// Represent MAC VLAN interface.

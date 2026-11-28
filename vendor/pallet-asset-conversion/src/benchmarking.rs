@@ -67,15 +67,15 @@ impl<AssetId: From<u32> + Ord> BenchmarkHelper<NativeOrWithId<AssetId>>
 }
 }
 
-/// Provides a pair of amounts expected to serve as sufficient initial liquidity for a pool.
-fn valid_liquidity_amount<T: Config>(ed1: T::Balance, ed2: T::Balance) -> (T::Balance, T::Balance)
-where
-	T::Assets: Inspect<T::AccountId>,
-{ unreachable!() 
 
 
 
-}
+
+
+
+
+
+
 
 /// Create the `asset` and mint the `amount` for the `caller`.
 fn create_asset<T: Config>(

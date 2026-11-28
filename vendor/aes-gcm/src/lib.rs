@@ -166,11 +166,11 @@ pub type Aes128Gcm = AesGcm<Aes128, U12>;
 #[cfg_attr(docsrs, doc(cfg(feature = "aes")))]
 pub type Aes256Gcm = AesGcm<Aes256, U12>;
 
-/// AES block.
-type Block = GenericArray<u8, U16>;
 
-/// Counter mode with a 32-bit big endian counter.
-type Ctr32BE<Aes> = ctr::CtrCore<Aes, ctr::flavors::Ctr32BE>;
+
+
+
+
 
 /// AES-GCM: generic over an underlying AES implementation and nonce size.
 ///
@@ -317,16 +317,7 @@ where
     NonceSize: ArrayLength<u8>,
     TagSize: self::TagSize,
 {
-    /// Initialize counter mode.
-    ///
-    /// See algorithm described in Section 7.2 of NIST SP800-38D:
-    /// <https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf>
-    ///
-    /// > Define a block, J0, as follows:
-    /// > If len(IV)=96, then J0 = IV || 0{31} || 1.
-    /// > If len(IV) ≠ 96, then let s = 128 ⎡len(IV)/128⎤-len(IV), and
-    /// >     J0=GHASH(IV||0s+64||[len(IV)]64).
-    fn init_ctr(&self, nonce: &Nonce<NonceSize>) -> (Ctr32BE<&Aes>, Block) { unreachable!() 
+    
 
 
 
@@ -347,10 +338,6 @@ where
 
 
 
-}
-
-    /// Authenticate the given plaintext and associated data using GHASH.
-    fn compute_tag(&self, mask: Block, associated_data: &[u8], buffer: &[u8]) -> Tag { unreachable!() 
 
 
 
@@ -362,6 +349,7 @@ where
 
 
 
+    
 
 
 
@@ -369,5 +357,17 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

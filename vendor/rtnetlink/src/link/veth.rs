@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 
-use crate::{
-    packet_route::link::{InfoData, InfoKind, InfoVeth},
-    LinkMessageBuilder, LinkUnspec,
-};
+use crate::
+
+LinkMessageBuilder
+;
 
 #[derive(Debug)]
 /// Represent virtual ethernet interface.

@@ -1,7 +1,7 @@
-use serde::ser::{Serialize, SerializeMap, SerializeSeq, Serializer};
+use serde::ser::{Serialize, Serializer};
 
 use crate::category::{
-    Category, CategoryHandle, CategoryPairHandle, SerializableSubcategoryColumn, Subcategory,
+    Category, CategoryHandle, CategoryPairHandle, Subcategory,
 };
 use crate::fast_hash_map::FastHashMap;
 use crate::frame::FrameFlags;
@@ -23,19 +23,11 @@ pub struct FrameTable {
 }
 
 impl FrameTable {
-    pub fn new() -> Self { unreachable!() 
+    
 
-}
 
-    pub fn index_for_frame(
-        &mut self,
-        string_table: &mut ThreadStringTable,
-        resource_table: &mut ResourceTable,
-        func_table: &mut FuncTable,
-        native_symbol_table: &mut NativeSymbols,
-        global_libs: &GlobalLibTable,
-        frame: InternalFrame,
-    ) -> usize { unreachable!() 
+
+    
 
 
 
@@ -95,14 +87,22 @@ impl FrameTable {
 
 
 
-}
 
-    pub fn as_serializable<'a>(&'a self, categories: &'a [Category]) -> impl Serialize + 'a {
-        SerializableFrameTable {
-            table: self,
-            categories,
-        }
-    }
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
 }
 
 struct SerializableFrameTable<'a> {

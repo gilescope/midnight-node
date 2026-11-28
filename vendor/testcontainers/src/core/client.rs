@@ -11,17 +11,17 @@ use bollard::{
         NetworkInspect,
     },
     query_parameters::{
-        BuildImageOptionsBuilder, BuilderVersion, CreateContainerOptions,
-        CreateImageOptionsBuilder, DownloadFromContainerOptionsBuilder, InspectContainerOptions,
-        InspectContainerOptionsBuilder, InspectNetworkOptions, InspectNetworkOptionsBuilder,
-        ListContainersOptionsBuilder, ListNetworksOptions, LogsOptionsBuilder,
+        CreateContainerOptions,
+        CreateImageOptionsBuilder, InspectContainerOptions
+, InspectNetworkOptions
+, ListNetworksOptions, LogsOptionsBuilder,
         RemoveContainerOptionsBuilder, StartContainerOptions, StopContainerOptionsBuilder,
         UploadToContainerOptionsBuilder,
     },
     Docker,
 };
 use ferroid::{base32::Base32UlidExt, id::ULID};
-use futures::{pin_mut, StreamExt, TryStreamExt};
+use futures::{StreamExt, TryStreamExt};
 use tokio::{
     io::AsyncRead,
     sync::{Mutex, OnceCell},
@@ -52,10 +52,6 @@ pub use factory::docker_client_instance;
 
 static IN_A_CONTAINER: OnceCell<bool> = OnceCell::const_new();
 
-type BuildLockMap = Mutex<HashMap<String, Arc<Mutex<()>>>>;
-static BUILD_LOCKS: OnceCell<BuildLockMap> = OnceCell::const_new();
-
-async fn get_build_lock(descriptor: &str) -> Arc<Mutex<()>> { unreachable!() 
 
 
 
@@ -64,7 +60,11 @@ async fn get_build_lock(descriptor: &str) -> Arc<Mutex<()>> { unreachable!()
 
 
 
-}
+
+
+
+
+
 
 // See https://github.com/docker/docker/blob/a9fa38b1edf30b23cae3eade0be48b3d4b1de14b/daemon/initlayer/setup_unix.go#L25
 // and Java impl: https://github.com/testcontainers/testcontainers-java/blob/994b385761dde7d832ab7b6c10bc62747fe4b340/core/src/main/java/org/testcontainers/dockerclient/DockerClientConfigUtils.java#L16C5-L17

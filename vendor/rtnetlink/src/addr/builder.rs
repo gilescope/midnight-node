@@ -5,10 +5,10 @@ use std::{
     net::{Ipv4Addr, Ipv6Addr},
 };
 
-use netlink_packet_route::{
-    address::{AddressAttribute, AddressMessage},
-    AddressFamily,
-};
+use netlink_packet_route::
+address::AddressMessage
+
+;
 
 #[derive(Debug)]
 /// Helper struct for building [AddressMessage].
@@ -18,14 +18,14 @@ pub struct AddressMessageBuilder<T> {
 }
 
 impl<T> AddressMessageBuilder<T> {
-    /// Create a new [AddressMessageBuilder] without specifying the address
-    /// family.
-    fn new_no_address_family() -> Self { unreachable!() 
+    
 
 
 
 
-}
+
+
+
 
     /// Sets the interface index.
     pub fn index(mut self, index: u32) -> Self { unreachable!() 

@@ -1,7 +1,7 @@
 //! Raw `unsafe` access to the `malloctl` API.
 
 use crate::error::{cvt, Result};
-use crate::{mem, ptr, slice};
+use crate::{mem, ptr};
 use libc::c_char;
 
 /// Translates `name` to a `mib` (Management Information Base)
@@ -347,25 +347,25 @@ pub unsafe fn update_str(
 
 }
 
-/// Converts a non-empty null-terminated character string at `ptr` into a valid
-/// null-terminated UTF-8 string.
-///
-/// # Panics
-///
-/// If `ptr.is_null()`.
-///
-/// # Safety
-///
-/// If `ptr` does not point to a null-terminated character string the behavior
-/// is undefined.
-unsafe fn ptr2str(ptr: *const c_char) -> &'static [u8] { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 fn validate_name(name: &[u8]) {
     assert!(!name.is_empty(), "empty byte string");

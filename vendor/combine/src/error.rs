@@ -570,13 +570,13 @@ impl StdError for UnexpectedParse {
 }
 
 impl UnexpectedParse {
-    fn as_str(&self) -> &str { unreachable!() 
+    
 
 
 
 
 
-}
+
 }
 
 impl<Item, Range> StreamError<Item, Range> for UnexpectedParse {
@@ -737,7 +737,7 @@ pub enum StringStreamError {
     CharacterBoundary,
 }
 
-pub(crate) const CHAR_BOUNDARY_ERROR_MESSAGE: &str = "unexpected slice on character boundary";
+
 
 impl fmt::Display for StringStreamError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { unreachable!() 
@@ -753,14 +753,14 @@ impl StdError for StringStreamError {
 }
 
 impl StringStreamError {
-    fn as_str(&self) -> &str { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 }
 
 impl<Item, Range> StreamError<Item, Range> for StringStreamError {

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 use crate::{
-    packet_route::link::{InfoData, InfoKind, InfoVxlan},
+    packet_route::link::InfoVxlan,
     LinkMessageBuilder,
 };
 

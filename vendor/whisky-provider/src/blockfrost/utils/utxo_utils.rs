@@ -1,14 +1,14 @@
 use whisky_common::{
-    models::{Asset, UTxO, UtxoInput, UtxoOutput},
+    models::UTxO,
     WError,
 };
-use whisky_csl::{
-    apply_double_cbor_encoding,
-    csl::{self, NativeScript, PlutusScript, ScriptRef},
-};
+use whisky_csl::
+
+csl::{NativeScript, PlutusScript, ScriptRef}
+;
 
 use crate::blockfrost::{
-    models::{utxo::BlockfrostUtxo, Script, Type},
+    models::utxo::BlockfrostUtxo,
     BlockfrostProvider,
 };
 

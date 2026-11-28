@@ -42,7 +42,7 @@ use sp_runtime::{
 	OpaqueExtrinsic,
 };
 use std::{
-	collections::{HashMap, HashSet},
+	collections::HashMap,
 	pin::Pin,
 	sync::Arc,
 };

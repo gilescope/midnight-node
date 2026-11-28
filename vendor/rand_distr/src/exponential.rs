@@ -11,7 +11,7 @@
 
 use crate::utils::ziggurat;
 use num_traits::Float;
-use crate::{ziggurat_tables, Distribution};
+use crate::Distribution;
 use rand::Rng;
 use core::fmt;
 

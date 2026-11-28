@@ -1,5 +1,5 @@
-use crate::{Naming, Printer, State, name_map};
-use anyhow::{Result, bail};
+use crate::{Printer, State};
+use anyhow::Result;
 use wasmparser::*;
 
 impl Printer<'_, '_> {

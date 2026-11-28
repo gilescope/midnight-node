@@ -33,7 +33,7 @@ use crate::record::{
     ProviderRecord, Record,
 };
 use crate::{bootstrap, K_VALUE};
-use crate::{jobs::*, protocol};
+use crate::jobs::*;
 use fnv::FnvHashSet;
 use libp2p_core::{transport::PortUse, ConnectedPoint, Endpoint, Multiaddr};
 use libp2p_identity::PeerId;

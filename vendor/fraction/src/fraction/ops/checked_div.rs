@@ -1,5 +1,5 @@
-use crate::fraction::{GenericFraction, Sign};
-use crate::{CheckedDiv, CheckedMul, Integer, Ratio, Zero};
+use crate::fraction::GenericFraction;
+use crate::{CheckedDiv, CheckedMul, Integer};
 
 impl<T> CheckedDiv for GenericFraction<T>
 where

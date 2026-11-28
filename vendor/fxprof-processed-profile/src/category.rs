@@ -50,12 +50,12 @@ pub struct Category {
 }
 
 impl Category {
-    /// Add a subcategory to this category.
-    pub fn add_subcategory(&mut self, subcategory_name: String) -> SubcategoryIndex { unreachable!() 
+    
 
 
 
-}
+
+
 }
 
 impl Serialize for Category {

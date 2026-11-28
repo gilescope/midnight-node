@@ -5,8 +5,8 @@ use super::{
     LinkNewPropRequest, LinkSetRequest,
 };
 use crate::{
-    packet_core::{NLM_F_ACK, NLM_F_REQUEST},
-    packet_route::link::LinkMessage,
+    
+packet_route::link::LinkMessage,
     Handle,
 };
 

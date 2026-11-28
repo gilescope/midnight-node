@@ -18,48 +18,6 @@ pub fn add(a: SizeHint, b: SizeHint) -> SizeHint { unreachable!()
 
 }
 
-/// Add `x` correctly to a `SizeHint`.
-#[inline]
-pub fn add_scalar(sh: SizeHint, x: usize) -> SizeHint { unreachable!() 
-
-
-
-
-}
-
-/// Subtract `x` correctly from a `SizeHint`.
-#[inline]
-pub fn sub_scalar(sh: SizeHint, x: usize) -> SizeHint { unreachable!() 
-
-
-
-
-}
-
-/// Multiply `SizeHint` correctly
-#[inline]
-pub fn mul(a: SizeHint, b: SizeHint) -> SizeHint { unreachable!() 
-
-
-
-
-
-
-
-}
-
-/// Multiply `x` correctly with a `SizeHint`.
-#[inline]
-pub fn mul_scalar(sh: SizeHint, x: usize) -> SizeHint { unreachable!() 
-
-
-
-
-}
-
-/// Return the maximum
-#[inline]
-pub fn max(a: SizeHint, b: SizeHint) -> SizeHint { unreachable!() 
 
 
 
@@ -71,7 +29,49 @@ pub fn max(a: SizeHint, b: SizeHint) -> SizeHint { unreachable!()
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Return the minimum
 #[inline]

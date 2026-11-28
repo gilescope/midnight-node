@@ -1,7 +1,7 @@
 use crate::types::{Hash, Type};
 use alloc::{
-	collections::{BTreeMap, VecDeque},
-	format,
+	collections::{BTreeMap, VecDeque}
+,
 	string::String,
 	vec::Vec,
 };
@@ -285,19 +285,7 @@ impl MerkleTree {
 
 }
 
-	/// Collect all the node hashes required to access the leaves.
-	///
-	/// All node hashes that can be caculated by using the leaves, are not added to the list of node
-	/// hashes. The node hashes are ordered from left to right per level. The function starts at
-	/// `leaf_node_index` and goes up to `stop_at_parent`. For `stop_at_parent`
-	/// both childs are processed and then the function.
-	fn collect_node_hashes<'a, I: Iterator<Item = &'a NodeIndex>>(
-		&self,
-		stop_at_parent: NodeIndex,
-		leaf_node_index: NodeIndex,
-		leaves: &mut Peekable<I>,
-		node_hashes: &mut Vec<Hash>,
-	) -> Result<(), String> { unreachable!() 
+	
 
 
 
@@ -347,7 +335,19 @@ impl MerkleTree {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

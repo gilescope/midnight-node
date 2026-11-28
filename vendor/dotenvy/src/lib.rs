@@ -8,7 +8,7 @@ mod find;
 mod iter;
 mod parse;
 
-use std::env::{self, Vars};
+use std::env::Vars;
 use std::ffi::OsStr;
 use std::fs::File;
 use std::io;
@@ -19,7 +19,7 @@ pub use crate::errors::*;
 use crate::find::Finder;
 pub use crate::iter::Iter;
 
-static START: Once = Once::new();
+
 
 /// Gets the value for an environment variable.
 ///

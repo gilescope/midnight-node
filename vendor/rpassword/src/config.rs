@@ -1,6 +1,6 @@
 use crate::DEFAULT_INPUT_PATH;
 use crate::DEFAULT_OUTPUT_PATH;
-use std::io::{Cursor, Read, Write};
+use std::io::{Read, Write};
 
 /// Controls visual feedback when the user types a password.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

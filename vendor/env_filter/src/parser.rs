@@ -25,7 +25,7 @@ impl ParseResult {
         self.errors.push(message);
     }
 
-    pub(crate) fn ok(self) -> Result<(Vec<Directive>, Option<FilterOp>), ParseError> { unreachable!() 
+    
 
 
 
@@ -36,7 +36,7 @@ impl ParseResult {
 
 
 
-}
+
 }
 
 /// Error during logger directive parsing process.

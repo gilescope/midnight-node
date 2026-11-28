@@ -3,7 +3,7 @@
 // Author imotai <codego.me@gmail.com>
 //
 use crate::{prelude::*, Hasher};
-use sha2::{digest::FixedOutput, Digest, Sha384};
+use sha2::{digest::FixedOutput, Digest};
 
 /// Sha384 implementation of the [`Hasher`] trait.
 ///

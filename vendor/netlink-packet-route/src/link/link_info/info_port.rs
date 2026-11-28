@@ -15,7 +15,7 @@ const BRIDGE: &str = "bridge";
 const VRF: &str = "vrf";
 
 const IFLA_INFO_PORT_KIND: u16 = 4;
-const IFLA_INFO_PORT_DATA: u16 = 5;
+
 
 #[derive(Debug, PartialEq, Eq, Clone)]
 #[non_exhaustive]

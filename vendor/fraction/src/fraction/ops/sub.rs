@@ -1,6 +1,6 @@
-use crate::fraction::{GenericFraction, Sign};
+use crate::fraction::GenericFraction;
 use crate::Integer;
-use std::ops::{Add, Sub};
+use std::ops::Sub;
 
 impl<T, O> Sub<O> for GenericFraction<T>
 where

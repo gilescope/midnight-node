@@ -12,17 +12,17 @@ pub(crate) struct DiagnosticChain<'a> {
 }
 
 impl<'a> DiagnosticChain<'a> {
-    pub(crate) fn from_diagnostic(head: &'a dyn Diagnostic) -> Self { unreachable!() 
+    
 
 
 
-}
-
-    pub(crate) fn from_stderror(head: &'a (dyn std::error::Error + 'static)) -> Self { unreachable!() 
 
 
+    
 
-}
+
+
+
 }
 
 impl<'a> Iterator for DiagnosticChain<'a> {
@@ -63,7 +63,7 @@ pub(crate) enum ErrorKind<'a> {
 }
 
 impl<'a> ErrorKind<'a> {
-    fn get_nested(&self) -> Option<ErrorKind<'a>> { unreachable!() 
+    
 
 
 
@@ -71,7 +71,7 @@ impl<'a> ErrorKind<'a> {
 
 
 
-}
+
 }
 
 impl<'a> std::fmt::Debug for ErrorKind<'a> {

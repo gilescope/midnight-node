@@ -1440,7 +1440,7 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
 
 }
 
-    fn remove_last(&mut self) -> Option<Box<LruEntry<K, V>>> { unreachable!() 
+    
 
 
 
@@ -1454,7 +1454,7 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
 
 
 
-}
+
 
     fn detach(&mut self, node: *mut LruEntry<K, V>) {
         unsafe {
@@ -1474,14 +1474,14 @@ impl<K: Hash + Eq, V, S: BuildHasher> LruCache<K, V, S> {
     }
 
     // Attaches `node` before the sigil `self.tail` node.
-    fn attach_last(&mut self, node: *mut LruEntry<K, V>) { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 }
 
 impl<K, V, S> Drop for LruCache<K, V, S> {

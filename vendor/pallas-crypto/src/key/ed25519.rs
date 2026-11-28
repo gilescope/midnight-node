@@ -10,7 +10,7 @@
 
 use crate::memsec::Scrubbed as _;
 use cryptoxide::ed25519::{
-    self, EXTENDED_KEY_LENGTH, PRIVATE_KEY_LENGTH, PUBLIC_KEY_LENGTH, SIGNATURE_LENGTH,
+    EXTENDED_KEY_LENGTH, PRIVATE_KEY_LENGTH, PUBLIC_KEY_LENGTH, SIGNATURE_LENGTH,
 };
 use rand_core::{CryptoRng, RngCore};
 use std::{any::type_name, convert::TryFrom, fmt, str::FromStr};

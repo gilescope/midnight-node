@@ -1,8 +1,8 @@
 use crate::encode::encode_to_slice;
-use crate::{encode_config_slice, Config};
+use crate::Config;
 use std::{
-    cmp, fmt,
-    io::{ErrorKind, Result, Write},
+    fmt,
+    io::{Result, Write},
 };
 
 pub(crate) const BUF_SIZE: usize = 1024;

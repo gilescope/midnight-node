@@ -62,7 +62,7 @@ pub(crate) struct Mapping {
 }
 
 impl<'a> Emitter<'a> {
-    pub fn new(write: Box<dyn io::Write + 'a>) -> Emitter<'a> { unreachable!() 
+    
 
 
 
@@ -70,6 +70,122 @@ impl<'a> Emitter<'a> {
 
 
 
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+    
 
 
 
@@ -79,7 +195,6 @@ impl<'a> Emitter<'a> {
 
 }
 
-    pub fn emit(&mut self, event: Event) -> Result<(), Error> { unreachable!() 
 
 
 
@@ -94,121 +209,6 @@ impl<'a> Emitter<'a> {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    pub fn flush(&mut self) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-    pub fn into_inner(self) -> Box<dyn io::Write + 'a> { unreachable!() 
-
-
-}
-
-    fn error(&mut self) -> Error { unreachable!() 
-
-
-
-
-
-
-}
-}
-
-unsafe fn write_handler(data: *mut c_void, buffer: *mut u8, size: u64) -> i32 { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
 
 impl<'a> Drop for EmitterPinned<'a> {
     fn drop(&mut self) { unreachable!() 

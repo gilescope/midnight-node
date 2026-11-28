@@ -279,7 +279,7 @@ pub struct ByronAddress {
     pub crc: u32,
 }
 
-const CRC: crc::Crc<u32> = crc::Crc::<u32>::new(&crc::CRC_32_ISO_HDLC);
+
 
 impl ByronAddress {
     pub fn new(payload: &[u8], crc: u32) -> Self { unreachable!() 

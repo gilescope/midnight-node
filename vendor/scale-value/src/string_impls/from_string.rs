@@ -31,9 +31,9 @@ pub struct FromStrBuilder {
 type CustomParser = Box<dyn Fn(&mut &str) -> Option<Result<Value<()>, ParseError>> + 'static>;
 
 impl FromStrBuilder {
-    pub(crate) fn new() -> Self { unreachable!() 
+    
 
-}
+
 
     /// Add a custom parser. A custom parser is a function which is given a mutable string
     /// reference and will:
@@ -219,10 +219,6 @@ pub enum ParseBitSequenceError {
 at_between!(ParseBitSequenceError);
 
 // Parse a value.
-fn parse_value(
-    t: &mut StrTokens,
-    custom_parsers: &[CustomParser],
-) -> Result<Value<()>, ParseError> { unreachable!() 
 
 
 
@@ -274,7 +270,11 @@ fn parse_value(
 
 
 
-}
+
+
+
+
+
 
 // Parse a named composite value like `{ foo: 123 }`.
 //
@@ -282,10 +282,6 @@ fn parse_value(
 // we're midway through parsing something and have run into an error. a `None` error indicates
 // that we can see up front that the characters we're parsing aren't going to be the right shape,
 // and can attempt to parse the characters into a different thing if we wish.
-fn parse_named_composite(
-    t: &mut StrTokens,
-    custom_parsers: &[CustomParser],
-) -> Result<Composite<()>, Option<ParseError>> { unreachable!() 
 
 
 
@@ -309,13 +305,13 @@ fn parse_named_composite(
 
 
 
-}
+
+
+
+
+
 
 // Parse an unnamed composite value like `(true, 123)`
-fn parse_unnamed_composite(
-    t: &mut StrTokens,
-    custom_parsers: &[CustomParser],
-) -> Result<Composite<()>, Option<ParseError>> { unreachable!() 
 
 
 
@@ -336,13 +332,13 @@ fn parse_unnamed_composite(
 
 
 
-}
+
+
+
+
+
 
 // Parse a variant like `Variant { hello: "there" }` or `Foo (123, true)`
-fn parse_variant(
-    t: &mut StrTokens,
-    custom_parsers: &[CustomParser],
-) -> Result<Variant<()>, Option<ParseError>> { unreachable!() 
 
 
 
@@ -360,10 +356,13 @@ fn parse_variant(
 
 
 
-}
+
+
+
+
+
 
 // Parse a sequence of bits like `<01101>` or `<>` into a bit sequence.
-fn parse_bit_sequence(t: &mut StrTokens) -> Result<BitSequence, Option<ParseError>> { unreachable!() 
 
 
 
@@ -380,10 +379,10 @@ fn parse_bit_sequence(t: &mut StrTokens) -> Result<BitSequence, Option<ParseErro
 
 
 
-}
+
+
 
 // Parse a bool (`true` or `false`)
-fn parse_bool(t: &mut StrTokens) -> Option<bool> { unreachable!() 
 
 
 
@@ -391,7 +390,8 @@ fn parse_bool(t: &mut StrTokens) -> Option<bool> { unreachable!()
 
 
 
-}
+
+
 
 // Parse a char like `'a'`
 fn parse_char(t: &mut StrTokens) -> Result<char, Option<ParseError>> { unreachable!() 

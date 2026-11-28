@@ -1,7 +1,7 @@
 use super::{generate_item::FnParent, FnBuilder, GenConst, Generator, Parent, StreamBuilder};
 use crate::{
     parse::{GenericConstraints, Generics},
-    prelude::{Delimiter, Result},
+    prelude::Result,
 };
 
 #[must_use]
@@ -18,7 +18,7 @@ pub struct Impl<'a, P: Parent> {
 }
 
 impl<'a, P: Parent> Impl<'a, P> {
-    pub(super) fn with_parent_name(parent: &'a mut P) -> Self { unreachable!() 
+    
 
 
 
@@ -28,11 +28,9 @@ impl<'a, P: Parent> Impl<'a, P> {
 
 
 
-}
-
-    pub(super) fn new(parent: &'a mut P, name: impl Into<String>) -> Self { unreachable!() 
 
 
+    
 
 
 
@@ -40,7 +38,9 @@ impl<'a, P: Parent> Impl<'a, P> {
 
 
 
-}
+
+
+
 
     /// Add a outer attribute to the trait implementation
     pub fn impl_outer_attr(&mut self, attr: impl AsRef<str>) -> Result { unreachable!() 

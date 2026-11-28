@@ -2,7 +2,7 @@ use std::io;
 use std::io::prelude::*;
 
 use super::bufread;
-use super::{GzBuilder, GzHeader};
+use super::GzHeader;
 use crate::bufreader::BufReader;
 use crate::Compression;
 

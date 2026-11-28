@@ -104,5 +104,5 @@ pub use crate::{
 #[allow(deprecated)]
 pub use crate::alphabet::crypt::Base64Crypt;
 
-/// Minimum supported line width.
-const MIN_LINE_WIDTH: usize = 4;
+
+

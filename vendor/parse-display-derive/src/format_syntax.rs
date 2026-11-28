@@ -71,7 +71,7 @@ impl FormatType {
 pub struct FormatParseError;
 
 impl FormatParseError {
-    const ERROR_MESSAGE: &'static str = "FormatSpec parse failed.";
+    
 }
 
 impl std::error::Error for FormatParseError {

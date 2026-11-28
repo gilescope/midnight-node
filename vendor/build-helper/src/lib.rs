@@ -399,7 +399,7 @@ impl FromStr for Triple {
 Functions for locating toolchain binaries.
 */
 pub mod bin {
-    use std::env;
+    
     use std::path::PathBuf;
 
     /// Path to Cargo binary.
@@ -428,7 +428,7 @@ pub mod cargo {
     Package features.
     */
     pub mod features {
-        use std::ascii::AsciiExt;
+        
         use std::env;
 
         /**
@@ -495,7 +495,7 @@ pub mod cargo {
     Information related to the package manifest.
     */
     pub mod manifest {
-        use std::env;
+        
         use std::path::PathBuf;
 
         /// Path to the directory in which the manifest is stored.
@@ -559,7 +559,7 @@ pub mod cargo {
 Inter-dependency metadata.
 */
 pub mod metadata {
-    use std::env;
+    
 
     /// Emit a metadata field for dependents of this package.
     pub fn emit_raw(key: &str, value: &str) { unreachable!() 

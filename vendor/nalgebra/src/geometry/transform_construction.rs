@@ -4,7 +4,7 @@ use simba::scalar::RealField;
 
 use crate::base::allocator::Allocator;
 use crate::base::dimension::{DimNameAdd, DimNameSum, U1};
-use crate::base::{Const, DefaultAllocator, OMatrix};
+use crate::base::{Const, DefaultAllocator};
 
 use crate::geometry::{TCategory, Transform};
 

@@ -334,7 +334,7 @@ struct Inner {
 }
 
 impl Inner {
-    fn park(&self, timeout: Option<Duration>) -> bool { unreachable!() 
+    
 
 
 
@@ -408,7 +408,7 @@ impl Inner {
 
 
 
-}
+
 
     pub fn unpark(&self) -> bool {
         // To ensure the unparked thread will observe any writes we made before this call, we must

@@ -6,7 +6,7 @@ use super::{exec, Client};
 use crate::{
     core::{
         copy::CopyFileFromContainer,
-        error::{ContainerMissingInfo, ExecError, Result},
+        error::{ExecError, Result},
         ports::Ports,
         wait::WaitStrategy,
         CmdWaitFor, ContainerPort, ExecCommand, WaitFor,
@@ -39,20 +39,20 @@ impl RawContainer {
         self.docker_client.ports(&self.id).await.map_err(Into::into)
     }
 
-    pub(crate) async fn copy_file_from<T>(
-        &self,
-        container_path: impl Into<String>,
-        target: T,
-    ) -> Result<T::Output>
-    where
-        T: CopyFileFromContainer,
-    { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
 
     /// Returns the mapped host port for an internal port of this docker container, on the host's
     /// IPv4 interfaces.

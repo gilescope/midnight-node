@@ -21,7 +21,7 @@ use futures_util::{ready, stream::Stream};
 
 use crate::{
     error::{ProtoError, ProtoErrorKind, ProtoResult},
-    op::{Message, ResponseCode},
+    op::Message,
     rr::{rdata::SOA, resource::RecordRef, RData, RecordType},
 };
 

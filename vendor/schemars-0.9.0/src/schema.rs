@@ -376,7 +376,7 @@ impl crate::JsonSchema for Schema {
 }
 
 mod ser {
-    use serde::ser::{Serialize, SerializeMap, SerializeSeq};
+    use serde::ser::Serialize;
     use serde_json::Value;
 
     // The order of properties in a JSON Schema object is insignificant, but we explicitly order

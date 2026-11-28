@@ -3,7 +3,7 @@ use super::{
     StringOrIdent,
 };
 use crate::parse::{Generic, Generics, Visibility};
-use crate::prelude::{Delimiter, Ident, Span, TokenStream};
+use crate::prelude::{Ident, TokenStream};
 use crate::Result;
 
 /// Builder to generate a struct.
@@ -21,7 +21,7 @@ pub struct GenStruct<'a, P: Parent> {
 }
 
 impl<'a, P: Parent> GenStruct<'a, P> {
-    pub(crate) fn new(parent: &'a mut P, name: impl Into<String>) -> Self { unreachable!() 
+    
 
 
 
@@ -33,7 +33,7 @@ impl<'a, P: Parent> GenStruct<'a, P> {
 
 
 
-}
+
 
     /// Make the struct a zero-sized type (no fields)
     ///

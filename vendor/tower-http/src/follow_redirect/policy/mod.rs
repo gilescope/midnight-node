@@ -18,7 +18,7 @@ pub use self::{
     same_origin::SameOrigin,
 };
 
-use http::{uri::Scheme, Request, StatusCode, Uri};
+use http::{Request, StatusCode, Uri};
 
 /// Trait for the policy on handling redirection responses.
 ///
@@ -264,8 +264,6 @@ where
 }
 }
 
-/// Compares the origins of two URIs as per RFC 6454 sections 4. through 5.
-fn eq_origin(lhs: &Uri, rhs: &Uri) -> bool { unreachable!() 
 
 
 
@@ -283,7 +281,9 @@ fn eq_origin(lhs: &Uri, rhs: &Uri) -> bool { unreachable!()
 
 
 
-}
+
+
+
 
 #[cfg(test)]
 mod tests {

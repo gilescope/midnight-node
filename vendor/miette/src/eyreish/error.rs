@@ -1,7 +1,7 @@
 use core::any::TypeId;
 use core::fmt::{self, Debug, Display};
 use core::mem::ManuallyDrop;
-use core::ptr::{self, NonNull};
+use core::ptr::NonNull;
 use std::error::Error as StdError;
 
 use super::ptr::{Mut, Own, Ref};
@@ -85,11 +85,7 @@ impl Report {
 
 }
 
-    #[cfg_attr(track_caller, track_caller)]
-    pub(crate) fn from_std<E>(error: E) -> Self
-    where
-        E: Diagnostic + Send + Sync + 'static,
-    { unreachable!() 
+    
 
 
 
@@ -104,18 +100,13 @@ impl Report {
 
 
 
-}
 
-    #[cfg_attr(track_caller, track_caller)]
-    pub(crate) fn from_adhoc<M>(message: M) -> Self
-    where
-        M: Display + Debug + Send + Sync + 'static,
-    { unreachable!() 
 
 
 
 
 
+    
 
 
 
@@ -128,14 +119,7 @@ impl Report {
 
 
 
-}
 
-    #[cfg_attr(track_caller, track_caller)]
-    pub(crate) fn from_msg<D, E>(msg: D, error: E) -> Self
-    where
-        D: Display + Send + Sync + 'static,
-        E: Diagnostic + Send + Sync + 'static,
-    { unreachable!() 
 
 
 
@@ -146,16 +130,14 @@ impl Report {
 
 
 
+    
 
 
 
 
 
 
-}
 
-    #[cfg_attr(track_caller, track_caller)]
-    pub(crate) fn from_boxed(error: Box<dyn Diagnostic + Send + Sync>) -> Self { unreachable!() 
 
 
 
@@ -172,22 +154,33 @@ impl Report {
 
 
 
+    
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // Takes backtrace as argument rather than capturing it here so that the
     // user sees one fewer layer of wrapping noise in the backtrace.
     //
     // Unsafe because the given vtable must have sensible behavior on the error
     // value of type E.
-    unsafe fn construct<E>(
-        error: E,
-        vtable: &'static ErrorVTable,
-        handler: Option<Box<dyn ReportHandler>>,
-    ) -> Self
-    where
-        E: Diagnostic + Send + Sync + 'static,
-    { unreachable!() 
+    
 
 
 
@@ -201,7 +194,14 @@ impl Report {
 
 
 
-}
+
+
+
+
+
+
+
+
 
     /// Create a new error from an error message to wrap the existing error.
     ///
@@ -480,78 +480,74 @@ struct ErrorVTable {
 }
 
 // Safety: requires layout of *e to match ErrorImpl<E>.
-unsafe fn object_drop<E>(e: Own<ErasedErrorImpl>) { unreachable!() 
 
 
 
 
-}
+
+
 
 // Safety: requires layout of *e to match ErrorImpl<E>.
-unsafe fn object_drop_front<E>(e: Own<ErasedErrorImpl>, target: TypeId) { unreachable!() 
 
 
 
 
 
 
-}
+
+
 
 // Safety: requires layout of *e to match ErrorImpl<E>.
-unsafe fn object_ref<E>(
-    e: Ref<'_, ErasedErrorImpl>,
-) -> Ref<'_, dyn Diagnostic + Send + Sync + 'static>
-where
-    E: Diagnostic + Send + Sync + 'static,
-{ unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
 // Safety: requires layout of *e to match ErrorImpl<E>.
-unsafe fn object_ref_stderr<E>(
-    e: Ref<'_, ErasedErrorImpl>,
-) -> Ref<'_, dyn StdError + Send + Sync + 'static>
-where
-    E: StdError + Send + Sync + 'static,
-{ unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
 // Safety: requires layout of *e to match ErrorImpl<E>.
-unsafe fn object_boxed<E>(e: Own<ErasedErrorImpl>) -> Box<dyn Diagnostic + Send + Sync + 'static>
-where
-    E: Diagnostic + Send + Sync + 'static,
-{ unreachable!() 
 
 
-}
+
+
+
+
+
 
 // Safety: requires layout of *e to match ErrorImpl<E>.
-unsafe fn object_boxed_stderr<E>(
-    e: Own<ErasedErrorImpl>,
-) -> Box<dyn StdError + Send + Sync + 'static>
-where
-    E: StdError + Send + Sync + 'static,
-{ unreachable!() 
 
 
-}
+
+
+
+
+
+
+
 
 // Safety: requires layout of *e to match ErrorImpl<E>.
-unsafe fn object_downcast<E>(e: Ref<'_, ErasedErrorImpl>, target: TypeId) -> Option<Ref<'_, ()>>
-where
-    E: 'static,
-{ unreachable!() 
 
 
 
@@ -566,14 +562,13 @@ where
 
 
 
-}
+
+
+
+
+
 
 // Safety: requires layout of *e to match ErrorImpl<ContextError<D, E>>.
-unsafe fn context_downcast<D, E>(e: Ref<'_, ErasedErrorImpl>, target: TypeId) -> Option<Ref<'_, ()>>
-where
-    D: 'static,
-    E: 'static,
-{ unreachable!() 
 
 
 
@@ -583,14 +578,14 @@ where
 
 
 
-}
+
+
+
+
+
+
 
 // Safety: requires layout of *e to match ErrorImpl<ContextError<D, E>>.
-unsafe fn context_drop_rest<D, E>(e: Own<ErasedErrorImpl>, target: TypeId)
-where
-    D: 'static,
-    E: 'static,
-{ unreachable!() 
 
 
 
@@ -604,31 +599,32 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+// Safety: requires layout of *e to match ErrorImpl<ContextError<D, Report>>.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Safety: requires layout of *e to match ErrorImpl<ContextError<D, Report>>.
-unsafe fn context_chain_downcast<D>(
-    e: Ref<'_, ErasedErrorImpl>,
-    target: TypeId,
-) -> Option<Ref<'_, ()>>
-where
-    D: 'static,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-// Safety: requires layout of *e to match ErrorImpl<ContextError<D, Report>>.
-unsafe fn context_chain_drop_rest<D>(e: Own<ErasedErrorImpl>, target: TypeId)
-where
-    D: 'static,
-{ unreachable!() 
 
 
 
@@ -648,7 +644,11 @@ where
 
 
 
-}
+
+
+
+
+
 
 // repr C to ensure that E remains in the final position.
 #[repr(C)]

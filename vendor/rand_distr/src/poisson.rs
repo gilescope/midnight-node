@@ -10,7 +10,7 @@
 //! The Poisson distribution.
 
 use num_traits::{Float, FloatConst};
-use crate::{Cauchy, Distribution, Standard};
+use crate::{Distribution, Standard};
 use rand::Rng;
 use core::fmt;
 

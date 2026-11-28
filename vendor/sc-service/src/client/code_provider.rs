@@ -17,11 +17,11 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 use super::{client::ClientConfig, wasm_override::WasmOverride, wasm_substitutes::WasmSubstitutes};
-use sc_client_api::{backend, TrieCacheContext};
+use sc_client_api::backend;
 use sc_executor::{RuntimeVersion, RuntimeVersionOf};
-use sp_core::traits::{FetchRuntimeCode, RuntimeCode};
+use sp_core::traits::RuntimeCode;
 use sp_runtime::traits::Block as BlockT;
-use sp_state_machine::{backend::TryPendingCode, Ext, OverlayedChanges};
+use sp_state_machine::{Ext, OverlayedChanges};
 use std::sync::Arc;
 
 /// Provider for fetching `:code` of a block.
@@ -75,10 +75,7 @@ where
 		Ok(Self { backend, executor, wasm_override: Arc::new(wasm_override), wasm_substitutes })
 	}
 
-	/// Returns the `:code` (or `:pending_code`) for the given `block`.
-	///
-	/// This takes into account potential substitutes, but ignores overrides.
-	pub fn code_at_ignoring_overrides(&self, block: Block::Hash) -> sp_blockchain::Result<Vec<u8>> { unreachable!() 
+	
 
 
 
@@ -92,7 +89,10 @@ where
 
 
 
-}
+
+
+
+
 
 	/// Maybe override the given `onchain_code`.
 	///

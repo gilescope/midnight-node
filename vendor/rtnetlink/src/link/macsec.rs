@@ -5,10 +5,10 @@ use netlink_packet_route::link::{
     InfoMacSec, MacSecCipherId, MacSecOffload, MacSecValidate,
 };
 
-use crate::{
-    link::LinkMessageBuilder,
-    packet_route::link::{InfoData, InfoKind},
-};
+use crate::
+link::LinkMessageBuilder
+
+;
 
 /// Represent MACsec interface.
 /// Example code on creating a MACsec interface

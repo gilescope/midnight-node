@@ -27,7 +27,7 @@ use crate::DefaultHasher;
 use crate::backend::OnDiskObject;
 use crate::{
     WellBehavedHasher,
-    arena::{ArenaHash, ArenaKey},
+    arena::ArenaHash,
 };
 #[cfg(feature = "proptest")]
 use proptest::{
@@ -35,7 +35,7 @@ use proptest::{
     strategy::{NewTree, ValueTree},
     test_runner::TestRunner,
 };
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap};
 use std::fmt::Debug;
 #[cfg(feature = "proptest")]
 use std::marker::PhantomData;

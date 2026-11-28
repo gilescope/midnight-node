@@ -21,7 +21,7 @@ pub struct CustomFormatBuilder {
 }
 
 impl CustomFormatBuilder {
-    pub(crate) fn new() -> Self { unreachable!() 
+    
 
 
 
@@ -31,7 +31,7 @@ impl CustomFormatBuilder {
 
 
 
-}
+
 
     /// Construct a [`CustomFormat`].
     ///

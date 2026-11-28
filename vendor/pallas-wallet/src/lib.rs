@@ -70,7 +70,7 @@ impl PrivateKey {
 
 }
 
-    pub(crate) fn as_bytes(&self) -> Vec<u8> { unreachable!() 
+    
 
 
 
@@ -82,7 +82,7 @@ impl PrivateKey {
 
 
 
-}
+
 }
 
 impl From<SecretKey> for PrivateKey {

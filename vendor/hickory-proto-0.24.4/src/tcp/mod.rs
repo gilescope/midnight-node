@@ -26,7 +26,7 @@ pub use self::tcp_stream::{Connect, DnsTcpStream, TcpStream};
 pub mod tokio {
     use std::io;
     use std::net::SocketAddr;
-    use tokio::net::TcpSocket as TokioTcpSocket;
+    
     use tokio::net::TcpStream as TokioTcpStream;
 
     pub async fn connect(addr: &SocketAddr) -> Result<TokioTcpStream, io::Error> { unreachable!() 

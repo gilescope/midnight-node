@@ -1,6 +1,6 @@
 use crate::mapping::Mapping;
 use crate::value::{Number, Value};
-use std::fmt::{self, Debug, Display};
+use std::fmt::{self, Debug};
 
 impl Debug for Value {
     fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result { unreachable!() 

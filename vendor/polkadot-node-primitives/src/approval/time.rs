@@ -20,16 +20,16 @@ use futures::{
 	future::BoxFuture,
 	prelude::*,
 	stream::{FusedStream, FuturesUnordered},
-	Stream, StreamExt,
+	Stream,
 };
 
 use crate::approval::v1::DelayTranche;
 use sp_consensus_slots::Slot;
 use std::{
 	collections::HashSet,
-	pin::Pin,
-	task::Poll,
-	time::{Duration, SystemTime},
+	pin::Pin
+,
+	time::SystemTime,
 };
 
 use polkadot_primitives::{Hash, ValidatorIndex};
@@ -94,9 +94,9 @@ impl Clock for SystemClock {
 }
 }
 
-fn tick_to_time(tick: Tick) -> SystemTime { unreachable!() 
 
-}
+
+
 
 /// assumes `slot_duration_millis` evenly divided by tick duration.
 pub fn slot_number_to_tick(slot_duration_millis: u64, slot: Slot) -> Tick { unreachable!() 

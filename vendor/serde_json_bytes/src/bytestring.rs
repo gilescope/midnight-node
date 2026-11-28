@@ -11,10 +11,10 @@ pub struct ByteString(Bytes);
 
 /// read only string backed by a `Bytes` buffer
 impl ByteString {
-    /// will panic if `string` is not contained in `origin`
-    pub(crate) fn new(origin: &Bytes, string: &str) -> Self { unreachable!() 
+    
 
-}
+
+
 
     pub fn as_str(&self) -> &str { unreachable!() 
 

@@ -287,148 +287,148 @@ impl CanonicalDecompositionBorrowed<'_> {
 
 }
 
-    /// Performs non-recursive canonical decomposition except Hangul syllables
-    /// are reported as `Decomposed::Default`.
-    #[inline(always)]
-    fn decompose_non_hangul(&self, c: char) -> Decomposed {
-        let decomposition = self.decompositions.trie.get(c);
-        // The REPLACEMENT CHARACTER has `NON_ROUND_TRIP_MARKER` set,
-        // and that flag needs to be ignored here.
-        if (decomposition & !(BACKWARD_COMBINING_MARKER | NON_ROUND_TRIP_MARKER)) == 0 {
-            return Decomposed::Default;
-        }
-        // The loop is only broken out of as goto forward
-        #[expect(clippy::never_loop)]
-        loop {
-            let high_zeros = (decomposition & HIGH_ZEROS_MASK) == 0;
-            let low_zeros = (decomposition & LOW_ZEROS_MASK) == 0;
-            if !high_zeros && !low_zeros {
-                // Decomposition into two BMP characters: starter and non-starter
-                if in_inclusive_range(c, '\u{1F71}', '\u{1FFB}') {
-                    // Look in the other trie due to oxia singleton
-                    // mappings to corresponding character with tonos.
-                    break;
-                }
-                let starter = char_from_u32(decomposition & 0x7FFF);
-                let combining = char_from_u32((decomposition >> 15) & 0x7FFF);
-                return Decomposed::Expansion(starter, combining);
-            }
-            if high_zeros {
-                // Decomposition into one BMP character or non-starter
-                if trie_value_has_ccc(decomposition) {
-                    // Non-starter
-                    if !in_inclusive_range(c, '\u{0340}', '\u{0F81}') {
-                        return Decomposed::Default;
-                    }
-                    return match c {
-                        '\u{0340}' => {
-                            // COMBINING GRAVE TONE MARK
-                            Decomposed::Singleton('\u{0300}')
-                        }
-                        '\u{0341}' => {
-                            // COMBINING ACUTE TONE MARK
-                            Decomposed::Singleton('\u{0301}')
-                        }
-                        '\u{0343}' => {
-                            // COMBINING GREEK KORONIS
-                            Decomposed::Singleton('\u{0313}')
-                        }
-                        '\u{0344}' => {
-                            // COMBINING GREEK DIALYTIKA TONOS
-                            Decomposed::Expansion('\u{0308}', '\u{0301}')
-                        }
-                        '\u{0F73}' => {
-                            // TIBETAN VOWEL SIGN II
-                            Decomposed::Expansion('\u{0F71}', '\u{0F72}')
-                        }
-                        '\u{0F75}' => {
-                            // TIBETAN VOWEL SIGN UU
-                            Decomposed::Expansion('\u{0F71}', '\u{0F74}')
-                        }
-                        '\u{0F81}' => {
-                            // TIBETAN VOWEL SIGN REVERSED II
-                            Decomposed::Expansion('\u{0F71}', '\u{0F80}')
-                        }
-                        _ => Decomposed::Default,
-                    };
-                }
-                let singleton = decomposition as u16;
-                debug_assert_ne!(
-                    singleton, FDFA_MARKER,
-                    "How come we got the U+FDFA NFKD marker here?"
-                );
-                return Decomposed::Singleton(char_from_u16(singleton));
-            }
-            if c == '\u{212B}' {
-                // ANGSTROM SIGN
-                return Decomposed::Singleton('\u{00C5}');
-            }
-            // Only 12 of 14 bits used as of Unicode 16.
-            let offset = (((decomposition & !(0b11 << 30)) >> 16) as usize) - 1;
-            // Only 3 of 4 bits used as of Unicode 16.
-            let len_bits = decomposition & 0b1111;
-            let tables = self.tables;
-            if offset < tables.scalars16.len() {
-                if len_bits != 0 {
-                    // i.e. logical len isn't 2
-                    break;
-                }
-                if let Some(first) = tables.scalars16.get(offset) {
-                    if let Some(second) = tables.scalars16.get(offset + 1) {
-                        // Two BMP starters
-                        return Decomposed::Expansion(char_from_u16(first), char_from_u16(second));
-                    }
-                }
-                // GIGO case
-                debug_assert!(false);
-                return Decomposed::Default;
-            }
-            let len = len_bits + 1;
-            if len > 2 {
-                break;
-            }
-            let offset24 = offset - tables.scalars16.len();
-            if let Some(first_c) = tables.scalars24.get(offset24) {
-                if len == 1 {
-                    return Decomposed::Singleton(first_c);
-                }
-                if let Some(second_c) = tables.scalars24.get(offset24 + 1) {
-                    return Decomposed::Expansion(first_c, second_c);
-                }
-            }
-            // GIGO case
-            debug_assert!(false);
-            return Decomposed::Default;
-        }
-        let non_recursive = self.non_recursive;
-        let non_recursive_decomposition = non_recursive.trie.get(c);
-        if non_recursive_decomposition == 0 {
-            // GIGO case
-            debug_assert!(false);
-            return Decomposed::Default;
-        }
-        let trail_or_complex = (non_recursive_decomposition >> 16) as u16;
-        let lead = non_recursive_decomposition as u16;
-        if lead != 0 && trail_or_complex != 0 {
-            // Decomposition into two BMP characters
-            return Decomposed::Expansion(char_from_u16(lead), char_from_u16(trail_or_complex));
-        }
-        if lead != 0 {
-            // Decomposition into one BMP character
-            return Decomposed::Singleton(char_from_u16(lead));
-        }
-        // Decomposition into two non-BMP characters
-        // Low is offset into a table plus one to keep it non-zero.
-        let offset = usize::from(trail_or_complex - 1);
-        if let Some(first) = non_recursive.scalars24.get(offset) {
-            if let Some(second) = non_recursive.scalars24.get(offset + 1) {
-                return Decomposed::Expansion(first, second);
-            }
-        }
-        // GIGO case
-        debug_assert!(false);
-        Decomposed::Default
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// The raw (non-recursive) canonical decomposition operation.

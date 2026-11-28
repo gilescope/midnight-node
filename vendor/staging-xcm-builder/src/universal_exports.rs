@@ -19,12 +19,12 @@
 #![allow(deprecated)]
 
 use crate::InspectMessageQueues;
-use alloc::{vec, vec::Vec};
+use alloc::vec::Vec;
 use codec::{Decode, Encode};
-use core::{convert::TryInto, marker::PhantomData};
-use frame_support::{ensure, traits::Get};
+use core::marker::PhantomData;
+use frame_support::traits::Get;
 use xcm::prelude::*;
-use xcm_executor::traits::{validate_export, ExportXcm};
+use xcm_executor::traits::ExportXcm;
 use SendError::*;
 
 /// Returns the network ID and consensus location within that network of the remote

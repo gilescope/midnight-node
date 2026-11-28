@@ -55,7 +55,7 @@ impl<R: Read> Iter<R> {
 
 }
 
-    fn remove_bom(&mut self) -> Result<()> { unreachable!() 
+    
 
 
 
@@ -63,7 +63,7 @@ impl<R: Read> Iter<R> {
 
 
 
-}
+
 }
 
 struct QuotedLines<B> {

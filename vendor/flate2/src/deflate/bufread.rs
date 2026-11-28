@@ -54,9 +54,9 @@ impl<R: BufRead> DeflateEncoder<R> {
 }
 }
 
-pub fn reset_encoder_data<R>(zlib: &mut DeflateEncoder<R>) { unreachable!() 
 
-}
+
+
 
 impl<R> DeflateEncoder<R> {
     /// Resets the state of this encoder entirely, swapping out the input

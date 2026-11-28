@@ -17,11 +17,11 @@
 //! Various implementations for `ShouldExecute`.
 
 use crate::{CreateMatcher, MatchXcm};
-use core::{cell::Cell, marker::PhantomData, ops::ControlFlow, result::Result};
-use frame_support::{
-	ensure,
-	traits::{Contains, ContainsPair, Get, Nothing, ProcessMessageError},
-};
+use core::{marker::PhantomData, ops::ControlFlow, result::Result};
+use frame_support::
+
+traits::{Contains, ContainsPair, Get, Nothing, ProcessMessageError}
+;
 use polkadot_parachain_primitives::primitives::IsSystem;
 use xcm::prelude::*;
 use xcm_executor::traits::{CheckSuspension, DenyExecution, OnResponse, Properties, ShouldExecute};
@@ -55,7 +55,7 @@ impl ShouldExecute for TakeWeightCredit {
 }
 }
 
-const MAX_ASSETS_FOR_BUY_EXECUTION: usize = 2;
+
 
 /// Allows execution from `origin` if it is contained in `T` (i.e. `T::Contains(origin)`) taking
 /// payments into account.
@@ -611,16 +611,7 @@ environmental::environmental!(recursion_count: u8);
 pub struct DenyRecursively<Inner>(PhantomData<Inner>);
 
 impl<Inner: DenyExecution> DenyRecursively<Inner> {
-	/// Recursively applies the deny filter to a nested XCM.
-	///
-	/// Ensures that restricted instructions are blocked at any depth within the XCM.
-	/// Uses a **recursion counter** to prevent stack overflows from deep nesting.
-	fn deny_recursively<RuntimeCall>(
-		origin: &Location,
-		xcm: &mut Xcm<RuntimeCall>,
-		max_weight: Weight,
-		properties: &mut Properties,
-	) -> Result<ControlFlow<()>, ProcessMessageError> { unreachable!() 
+	
 
 
 
@@ -649,7 +640,16 @@ impl<Inner: DenyExecution> DenyRecursively<Inner> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<Inner: DenyExecution> DenyExecution for DenyRecursively<Inner> {

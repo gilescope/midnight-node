@@ -53,12 +53,12 @@ impl<'a> Drop for Task<'a> {
 }
 }
 
-/// Using the `__itt_null` symbol results in errors so we redefine it here.
-const ITT_NULL: ittapi_sys::__itt_id = ittapi_sys::__itt_id {
-    d1: 0,
-    d2: 0,
-    d3: 0,
-};
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

@@ -16,7 +16,7 @@
 use crate::methods::custom_value_type_info::{
     CustomValueInfo, CustomValueInfoError, CustomValueTypeInfo,
 };
-use crate::utils::{DecodeErrorTrace, decode_with_error_tracing};
+use crate::utils::DecodeErrorTrace;
 use alloc::vec::Vec;
 use scale_type_resolver::TypeResolver;
 

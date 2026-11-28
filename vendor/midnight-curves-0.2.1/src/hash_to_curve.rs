@@ -3,7 +3,7 @@
 use std::convert::TryInto;
 
 use digest::{core_api::BlockSizeUser, Digest};
-use ff::{Field, FromUniformBytes, PrimeField};
+use ff::FromUniformBytes;
 use subtle::{Choice, ConditionallySelectable, ConstantTimeEq, CtOption};
 
 use crate::{curve::CurveExt, ff_ext::Legendre};
@@ -28,12 +28,6 @@ pub struct Suite<C: CurveExt, D: Digest + BlockSizeUser, const L: usize> {
     _marker: std::marker::PhantomData<D>,
 }
 
-pub(crate) fn expand_message<D: Digest + BlockSizeUser>(
-    domain_prefix: &[u8],
-    domain: &[u8],
-    message: &[u8],
-    out_len: usize,
-) -> Vec<u8> { unreachable!() 
 
 
 
@@ -82,7 +76,13 @@ pub(crate) fn expand_message<D: Digest + BlockSizeUser>(
 
 
 
-}
+
+
+
+
+
+
+
 
 #[allow(clippy::type_complexity)]
 pub fn hash_to_curve<'a, C, D: Digest + BlockSizeUser + 'a, const L: usize>(
@@ -101,7 +101,7 @@ impl<C: CurveExt, D: Digest + BlockSizeUser, const L: usize> Suite<C, D, L>
 where
     C::Base: Legendre + FromUniformBytes<L>,
 {
-    pub(crate) fn new(domain: &[u8], z: C::Base, method: Method<C>) -> Self { unreachable!() 
+    
 
 
 
@@ -126,11 +126,9 @@ where
 
 
 
-}
-
-    pub(crate) fn hash_to_field(&self, domain_prefix: &[u8], message: &[u8]) -> (C::Base, C::Base) { unreachable!() 
 
 
+    
 
 
 
@@ -146,7 +144,9 @@ where
 
 
 
-}
+
+
+
 
     pub fn hash_to_curve(&self, domain_prefix: &str, message: &[u8]) -> C { unreachable!() 
 
@@ -154,7 +154,6 @@ where
 }
 }
 
-pub(crate) fn svdw_precomputed_constants<C: CurveExt>(z: C::Base) -> [C::Base; 4] { unreachable!() 
 
 
 
@@ -175,19 +174,10 @@ pub(crate) fn svdw_precomputed_constants<C: CurveExt>(z: C::Base) -> [C::Base; 4
 
 
 
-}
+
+
 
 // Implementation of <https://datatracker.ietf.org/doc/html/rfc9380#name-simplified-swu-method>
-#[allow(clippy::too_many_arguments)]
-pub(crate) fn sswu_map_to_curve<C>(
-    u: C::Base,
-    z: C::Base,
-    a: C::Base,
-    b: C::Base,
-) -> (C::Base, C::Base, C::Base)
-where
-    C: CurveExt,
-{ unreachable!() 
 
 
 
@@ -283,21 +273,7 @@ where
 
 
 
-}
 
-#[allow(clippy::too_many_arguments)]
-pub(crate) fn svdw_map_to_curve<C>(
-    u: C::Base,
-    c1: C::Base,
-    c2: C::Base,
-    c3: C::Base,
-    c4: C::Base,
-    z: C::Base,
-) -> C
-where
-    C: CurveExt,
-    C::Base: Legendre,
-{ unreachable!() 
 
 
 
@@ -374,7 +350,31 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod test {

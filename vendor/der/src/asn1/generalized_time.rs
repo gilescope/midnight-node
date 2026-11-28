@@ -2,9 +2,9 @@
 #![cfg_attr(feature = "arbitrary", allow(clippy::arithmetic_side_effects))]
 
 use crate::{
-    DecodeValue, EncodeValue, Error, ErrorKind, FixedTag, Header, Length, Reader, Result, Tag,
+    DecodeValue, EncodeValue, Error, FixedTag, Header, Length, Reader, Result, Tag,
     Writer,
-    datetime::{self, DateTime},
+    datetime::DateTime,
     ord::OrdIsValueOrd,
 };
 use core::time::Duration;
@@ -31,8 +31,8 @@ use time::PrimitiveDateTime;
 pub struct GeneralizedTime(DateTime);
 
 impl GeneralizedTime {
-    /// Length of an RFC 5280-flavored ASN.1 DER-encoded [`GeneralizedTime`].
-    const LENGTH: usize = 15;
+    
+
 
     /// Create a [`GeneralizedTime`] from a [`DateTime`].
     #[must_use]
@@ -84,16 +84,6 @@ impl GeneralizedTime {
 
 impl_any_conversions!(GeneralizedTime);
 
-/// Creates a [`GeneralizedTime`] from its individual, ascii
-/// encoded components.
-fn decode_from_values(
-    year: (u8, u8, u8, u8),
-    month: (u8, u8),
-    day: (u8, u8),
-    hour: (u8, u8),
-    min: (u8, u8),
-    sec: (u8, u8),
-) -> Result<GeneralizedTime> { unreachable!() 
 
 
 
@@ -118,7 +108,17 @@ fn decode_from_values(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 impl<'a> DecodeValue<'a> for GeneralizedTime {
     type Error = Error;

@@ -183,12 +183,12 @@ where
     StandardNormal: Distribution<F>,
     Open01: Distribution<F>,
 {
-    fn new_raw(shape: F, scale: F) -> GammaSmallShape<F> { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl<F> GammaLargeShape<F>
@@ -197,14 +197,14 @@ where
     StandardNormal: Distribution<F>,
     Open01: Distribution<F>,
 {
-    fn new_raw(shape: F, scale: F) -> GammaLargeShape<F> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 }
 
 impl<F> Distribution<F> for Gamma<F>

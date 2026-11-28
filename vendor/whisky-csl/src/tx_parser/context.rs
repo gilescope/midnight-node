@@ -3,9 +3,9 @@ use pallas_codec::minicbor::data::Tag;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use whisky_common::{
-    Budget, DatumSource, InlineDatumSource, InlineScriptSource, InlineSimpleScriptSource,
-    LanguageVersion, ProvidedDatumSource, ProvidedScriptSource, ProvidedSimpleScriptSource,
-    Redeemer, RefTxIn, UTxO, UtxoInput, WError,
+    DatumSource, InlineDatumSource, InlineScriptSource, InlineSimpleScriptSource,
+    LanguageVersion, ProvidedScriptSource, ProvidedSimpleScriptSource,
+    Redeemer, UTxO, UtxoInput, WError,
 };
 
 use pallas_codec::minicbor::Encoder;
@@ -221,7 +221,6 @@ pub enum Script {
     ReferencedPlutus(InlineScriptSource),
 }
 
-fn csl_redeemer_to_redeemer(redeemer: csl::Redeemer) -> Redeemer { unreachable!() 
 
 
 
@@ -229,33 +228,18 @@ fn csl_redeemer_to_redeemer(redeemer: csl::Redeemer) -> Redeemer { unreachable!(
 
 
 
-}
 
-fn csl_plutus_script_to_script(script: csl::PlutusScript) -> ProvidedScriptSource { unreachable!() 
 
 
 
 
 
 
-}
 
-fn csl_native_script_to_native_script(script: csl::NativeScript) -> ProvidedSimpleScriptSource { unreachable!() 
 
 
 
-}
 
-fn utxo_to_inline_sources(
-    utxo: &UTxO,
-) -> Result<
-    (
-        Option<(InlineSimpleScriptSource, csl::ScriptHash)>,
-        Option<(InlineScriptSource, csl::ScriptHash)>,
-        Option<(InlineDatumSource, String)>,
-    ),
-    String,
-> { unreachable!() 
 
 
 
@@ -329,20 +313,13 @@ fn utxo_to_inline_sources(
 
 
 
-}
 
-fn get_script_hash_from_script_ref(script_ref: &csl::ScriptRef) -> csl::ScriptHash { unreachable!() 
 
 
 
 
 
-}
 
-fn get_datum_hash_from_datum(
-    datum: &String,
-    datum_hash: &Option<String>,
-) -> Result<csl::DataHash, String> { unreachable!() 
 
 
 
@@ -351,7 +328,30 @@ fn get_datum_hash_from_datum(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 fn csl_language_version_to_language_version(
     language_version: csl::LanguageKind,

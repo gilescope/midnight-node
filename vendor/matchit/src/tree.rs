@@ -4,7 +4,7 @@ use crate::{InsertError, MatchError, Params};
 use std::cell::UnsafeCell;
 use std::cmp::min;
 use std::ops::Range;
-use std::{fmt, mem};
+use std::fmt;
 
 /// A radix tree used for URL path matching.
 ///

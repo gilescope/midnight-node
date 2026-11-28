@@ -1,7 +1,7 @@
 //! `GenericArray` iterator implementation.
 
 use super::{ArrayLength, GenericArray};
-use core::{cmp, ptr, fmt, mem};
+use core::fmt;
 use core::mem::ManuallyDrop;
 
 /// An iterator that moves out of a `GenericArray`

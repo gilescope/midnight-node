@@ -1,6 +1,6 @@
 use simba::simd::SimdValue;
 
-use crate::base::{OVector, Scalar};
+use crate::base::Scalar;
 
 use crate::geometry::Point;
 

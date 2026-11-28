@@ -761,11 +761,7 @@ where
     V: Clone,
     P: SharedPointerKind,
 {
-    fn get_mut<Q: ?Sized>(&mut self, key: &Q) -> Option<&mut Entry<K, V>>
-    where
-        K: Borrow<Q>,
-        Q: Ord,
-    { unreachable!() 
+    
 
 
 
@@ -775,7 +771,11 @@ where
 
 
 
-}
+
+
+
+
+
 }
 
 impl<K, V> RedBlackTreeMapSync<K, V>
@@ -928,10 +928,10 @@ where
 
 }
 
-    #[must_use]
-    fn iter_ptr(&self) -> IterPtr<'_, K, V, P> { unreachable!() 
+    
 
-}
+
+
 
     pub fn keys(&self) -> IterKeys<'_, K, V, P> { unreachable!() 
 

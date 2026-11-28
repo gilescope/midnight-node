@@ -1,10 +1,10 @@
 use simba::scalar::{RealField, SubsetOf, SupersetOf};
 use simba::simd::SimdRealField;
 
-use crate::base::{Matrix4, Vector4};
+use crate::base::Matrix4;
 use crate::geometry::{
-    DualQuaternion, Isometry3, Similarity3, SuperTCategoryOf, TAffine, Transform, Translation3,
-    UnitDualQuaternion, UnitQuaternion,
+    DualQuaternion, Isometry3, Similarity3, SuperTCategoryOf, TAffine, Transform,
+    UnitDualQuaternion,
 };
 
 /*

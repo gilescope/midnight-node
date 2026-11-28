@@ -18,7 +18,7 @@ use simba::simd::SimdBool;
 
 use crate::base::dimension::U3;
 use crate::base::storage::Storage;
-use crate::base::{Matrix3, Matrix4, Unit, Vector, Vector3, Vector4};
+use crate::base::{Matrix3, Unit, Vector, Vector3, Vector4};
 use crate::{Scalar, SimdRealField};
 
 use crate::geometry::{Quaternion, Rotation3, UnitQuaternion};

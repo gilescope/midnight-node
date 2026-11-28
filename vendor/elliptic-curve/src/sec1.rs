@@ -4,7 +4,7 @@
 
 pub use sec1::point::{Coordinates, ModulusSize, Tag};
 
-use crate::{Curve, Error, FieldBytesSize, Result, SecretKey, array::Array, ctutils::CtOption};
+use crate::{Curve, FieldBytesSize, Result, SecretKey, array::Array, ctutils::CtOption};
 
 #[cfg(feature = "arithmetic")]
 use crate::{AffinePoint, CurveArithmetic};

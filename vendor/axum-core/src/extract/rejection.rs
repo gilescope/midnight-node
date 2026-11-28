@@ -3,7 +3,7 @@
 use crate::__composite_rejection as composite_rejection;
 use crate::__define_rejection as define_rejection;
 
-use crate::{BoxError, Error};
+use crate::BoxError;
 
 composite_rejection! {
     /// Rejection type for extractors that buffer the request body. Used if the

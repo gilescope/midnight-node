@@ -5,7 +5,7 @@ use crate::docker::BodyType;
 pub use crate::models::*;
 
 use super::Docker;
-use crate::auth::{DockerCredentials, DockerCredentialsHeader};
+use crate::auth::DockerCredentials;
 use crate::errors::Error;
 use bytes::Bytes;
 use futures_core::Stream;

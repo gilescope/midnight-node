@@ -1,6 +1,6 @@
 //! Monotonic clocks
 
-use core::sync::atomic::{AtomicUsize, Ordering};
+use core::sync::atomic::AtomicUsize;
 
 /// A monotonic source of time.
 ///

@@ -49,28 +49,11 @@ where
 
 }
 
-    fn has_agency(&self) -> bool { unreachable!() 
-
-}
-
-    fn assert_agency_is_ours(&self) -> Result<(), Error> { unreachable!() 
+    
 
 
 
-
-
-}
-
-    fn assert_agency_is_theirs(&self) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-}
-
-    /// As a client in a specific state, am I allowed to send this message?
-    fn assert_outbound_state(&self, msg: &Message<TxId, TxBody>) -> Result<(), Error> { unreachable!() 
+    
 
 
 
@@ -78,17 +61,34 @@ where
 
 
 
-
-}
-
-    /// As a client in a specific state, am I allowed to receive this message?
-    fn assert_inbound_state(&self, msg: &Message<TxId, TxBody>) -> Result<(), Error> { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
 
     pub async fn send_message(&mut self, msg: &Message<TxId, TxBody>) -> Result<(), Error> { unreachable!() 
 

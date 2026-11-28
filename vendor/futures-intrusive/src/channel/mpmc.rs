@@ -2,25 +2,24 @@
 
 use crate::intrusive_double_linked_list::{LinkedList, ListNode};
 use crate::{
-    buffer::{ArrayBuf, RingBuf},
-    utils::update_waker_ref,
+    buffer::{ArrayBuf, RingBuf}
+,
     NoopLock,
 };
-use core::{marker::PhantomData, pin::Pin};
+use core::pin::Pin;
 use futures_core::{
-    future::Future,
-    stream::{FusedStream, Stream},
+    
+stream::{FusedStream, Stream},
     task::{Context, Poll, Waker},
 };
 use lock_api::{Mutex, RawMutex};
 
 use super::{
     ChannelReceiveAccess, ChannelReceiveFuture, ChannelSendAccess,
-    ChannelSendFuture, CloseStatus, RecvPollState, RecvWaitQueueEntry,
-    SendPollState, SendWaitQueueEntry, TryReceiveError, TrySendError,
+    ChannelSendFuture, CloseStatus, RecvWaitQueueEntry
+, SendWaitQueueEntry, TryReceiveError, TrySendError,
 };
 
-fn wake_recv_waiters(waiters: &mut LinkedList<RecvWaitQueueEntry>) { unreachable!() 
 
 
 
@@ -34,9 +33,6 @@ fn wake_recv_waiters(waiters: &mut LinkedList<RecvWaitQueueEntry>) { unreachable
 
 
 
-}
-
-fn wake_send_waiters<T>(waiters: &mut LinkedList<SendWaitQueueEntry<T>>) { unreachable!() 
 
 
 
@@ -47,13 +43,6 @@ fn wake_send_waiters<T>(waiters: &mut LinkedList<SendWaitQueueEntry<T>>) { unrea
 
 
 
-}
-
-/// Wakes up the last waiter and removes it from the wait queue
-#[must_use]
-fn return_oldest_receive_waiter(
-    waiters: &mut LinkedList<RecvWaitQueueEntry>,
-) -> Option<Waker> { unreachable!() 
 
 
 
@@ -62,7 +51,18 @@ fn return_oldest_receive_waiter(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Internal state of the channel
 struct ChannelState<T, A>
@@ -685,7 +685,7 @@ mod if_alloc {
     pub mod shared {
         use super::*;
         use crate::channel::shared::{ChannelReceiveFuture, ChannelSendFuture};
-        use core::sync::atomic::{AtomicUsize, Ordering};
+        use core::sync::atomic::AtomicUsize;
 
         /// Shared Channel State, which is referenced by Senders and Receivers
         struct GenericChannelSharedState<MutexType, T, A>

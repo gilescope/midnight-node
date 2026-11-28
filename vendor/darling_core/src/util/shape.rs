@@ -158,14 +158,14 @@ impl ShapeSet {
 
 }
 
-    fn contains_shape(&self, shape: Shape) -> bool { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 
     /// Check if a fields container's shape is in this set.
     pub fn contains(&self, fields: &impl AsShape) -> bool { unreachable!() 
@@ -187,7 +187,7 @@ impl ShapeSet {
 
 }
 
-    fn to_vec(&self) -> Vec<Shape> { unreachable!() 
+    
 
 
 
@@ -207,7 +207,7 @@ impl ShapeSet {
 
 
 
-}
+
 }
 
 impl fmt::Display for ShapeSet {

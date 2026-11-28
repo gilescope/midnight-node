@@ -159,9 +159,9 @@ pub struct FromCasing {
 }
 
 impl FromCasing {
-    const fn new(name: String, case: Case) -> Self {
-        Self { name, case }
-    }
+    
+
+
 }
 
 impl Casing for FromCasing {

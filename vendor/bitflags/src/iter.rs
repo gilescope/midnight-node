@@ -16,12 +16,12 @@ pub struct Iter<B: 'static> {
 }
 
 impl<B: Flags> Iter<B> {
-    pub(crate) fn new(flags: &B) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl<B: 'static> Iter<B> {
@@ -156,12 +156,12 @@ pub struct IterDefinedNames<B: 'static> {
 }
 
 impl<B: Flags> IterDefinedNames<B> {
-    pub(crate) fn new() -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl<B: Flags> Iterator for IterDefinedNames<B> {

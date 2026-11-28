@@ -2,11 +2,11 @@
 
 use std::{
     io::{Read, Write},
-    net::{SocketAddr, TcpStream, ToSocketAddrs},
+    net::{SocketAddr, TcpStream},
     result::Result as StdResult,
 };
 
-use http::{request::Parts, HeaderName, Uri};
+use http::Uri;
 use log::*;
 
 use crate::{
@@ -19,7 +19,7 @@ use crate::{
     error::{Error, Result, UrlError},
     handshake::{client::ClientHandshake, HandshakeError},
     protocol::WebSocket,
-    stream::{Mode, NoDelay},
+    stream::Mode,
 };
 
 /// Connect to the given WebSocket in blocking mode.

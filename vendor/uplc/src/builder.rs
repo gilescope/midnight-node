@@ -1,7 +1,7 @@
-use crate::{
-    ast::{Constant, Name, Term, Type},
-    builtins::DefaultFunction,
-};
+use crate::
+ast::{Constant, Name, Term}
+
+;
 use pallas_primitives::alonzo::PlutusData;
 use std::rc::Rc;
 

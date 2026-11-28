@@ -2,7 +2,7 @@ use crate::io;
 use alloc::{string::String, vec::Vec};
 
 use super::{
-	CountedList, CountedListWriter, CountedWriter, Deserialize, Error, Serialize, VarInt32,
+	CountedListWriter, CountedWriter, Deserialize, Error, Serialize, VarInt32,
 	VarUint32, VarUint7,
 };
 

@@ -4,7 +4,7 @@ use futures_util::stream::StreamExt;
 use netlink_packet_core::{
     NetlinkMessage, NetlinkPayload, NLM_F_ACK, NLM_F_REQUEST,
 };
-use netlink_packet_route::{route::RouteMessage, RouteNetlinkMessage};
+use netlink_packet_route::route::RouteMessage;
 
 use crate::{Error, Handle};
 
@@ -15,9 +15,9 @@ pub struct RouteDelRequest {
 }
 
 impl RouteDelRequest {
-    pub(crate) fn new(handle: Handle, message: RouteMessage) -> Self { unreachable!() 
+    
 
-}
+
 
     /// Execute the request
     pub async fn execute(self) -> Result<(), Error> { unreachable!() 

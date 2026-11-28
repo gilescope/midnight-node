@@ -1,5 +1,5 @@
 use crate::{
-    content::ser::{Content, ContentSerializer},
+    content::ser::Content,
     prelude::*,
 };
 
@@ -205,7 +205,7 @@ where
 }
 }
 
-static END_OF_MAP_IDENTIFIER: &str = "__PRIVATE_END_OF_MAP_MARKER__";
+
 
 // Serialization code below here
 

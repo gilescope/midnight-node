@@ -11,12 +11,12 @@ use crate::context::Context;
 use crate::decorators::{self, DecoratorDef};
 #[cfg(feature = "script_helper")]
 use crate::error::ScriptError;
-use crate::error::{RenderError, RenderErrorReason, TemplateError};
+use crate::error::{RenderError, TemplateError};
 use crate::helpers::{self, HelperDef};
-use crate::output::{Output, StringOutput, WriteOutput};
+use crate::output::{Output, WriteOutput};
 use crate::render::{RenderContext, Renderable};
-use crate::sources::{FileSource, Source};
-use crate::support::str::{self, StringWriter};
+use crate::sources::Source;
+use crate::support::str::{self};
 use crate::template::{Template, TemplateOptions};
 
 #[cfg(feature = "dir_source")]

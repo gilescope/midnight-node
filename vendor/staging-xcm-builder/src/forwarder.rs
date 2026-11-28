@@ -20,16 +20,16 @@
 
 use alloc::vec;
 use core::marker::PhantomData;
-use frame_support::{
-	storage::{with_transaction, TransactionOutcome},
-	traits::Get,
-	BoundedVec,
-};
+use frame_support::
+
+traits::Get
+
+;
 use sp_runtime::DispatchError;
-use xcm::latest::{prelude::*, AssetTransferFilter};
+use xcm::latest::prelude::*;
 use xcm_executor::XcmExecutor;
 
-const LOG_TARGET: &str = "xcm::accumulate-forward";
+
 
 /// XCM adapter that implements [`pallet_accumulate_and_forward::Forwarder`] for AccountId32-type
 /// source accounts by teleporting native tokens to a target account on a destination chain.

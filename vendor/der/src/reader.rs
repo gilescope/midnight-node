@@ -8,7 +8,7 @@ mod position;
 
 use crate::{
     Decode, DecodeValue, Encode, EncodingRules, Error, ErrorKind, FixedTag, Header, Length, Tag,
-    TagMode, TagNumber, asn1::ContextSpecific,
+    TagMode, TagNumber,
 };
 
 #[cfg(feature = "alloc")]

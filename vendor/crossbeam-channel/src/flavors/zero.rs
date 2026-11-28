@@ -14,7 +14,7 @@ use crossbeam_utils::Backoff;
 
 use crate::context::Context;
 use crate::err::{RecvTimeoutError, SendTimeoutError, TryRecvError, TrySendError};
-use crate::select::{Operation, SelectHandle, Selected, Token};
+use crate::select::{Operation, SelectHandle, Token};
 use crate::waker::Waker;
 
 /// A pointer to a packet.
@@ -45,32 +45,32 @@ struct Packet<T> {
 }
 
 impl<T> Packet<T> {
-    /// Creates an empty packet on the stack.
-    fn empty_on_stack() -> Packet<T> { unreachable!() 
+    
 
 
 
 
 
-}
-
-    /// Creates an empty packet on the heap.
-    fn empty_on_heap() -> Box<Packet<T>> { unreachable!() 
 
 
 
-
-
-}
-
-    /// Creates a packet on the stack, containing a message.
-    fn message_on_stack(msg: T) -> Packet<T> { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+    
+
+
+
+
+
+
+
 
     /// Waits until the packet becomes ready for reading or writing.
     fn wait_ready(&self) {

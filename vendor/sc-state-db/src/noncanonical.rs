@@ -488,9 +488,7 @@ impl<BlockHash: Hash, Key: Hash> NonCanonicalOverlay<BlockHash, Key> {
 		})
 	}
 
-	/// Revert a single block. Returns commit set that deletes the journal or `None` if not
-	/// possible.
-	pub fn remove(&mut self, hash: &BlockHash) -> Option<CommitSet<Key>> { unreachable!() 
+	
 
 
 
@@ -517,7 +515,9 @@ impl<BlockHash: Hash, Key: Hash> NonCanonicalOverlay<BlockHash, Key> {
 
 
 
-}
+
+
+
 
 	/// Pin state values in memory
 	pub fn pin(&mut self, hash: &BlockHash) {

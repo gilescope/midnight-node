@@ -14,7 +14,7 @@
 // limitations under the License.
 
 use crate::prelude::*;
-use crate::{Composite, Primitive, Value, ValueDef};
+use crate::Value;
 use core::fmt::Write;
 
 /// This can be used alongside [`crate::stringify::ToWriterBuilder::add_custom_formatter()`] (which
@@ -59,7 +59,6 @@ pub fn format_hex<T, W: Write>(value: &Value<T>, writer: W) -> Option<core::fmt:
 }
 
 // Just to avoid needing to import the `hex` dependency just for this.
-fn value_to_hex<T, W: core::fmt::Write>(vals: &Vec<Value<T>>, mut writer: W) -> core::fmt::Result { unreachable!() 
 
 
 
@@ -69,13 +68,14 @@ fn value_to_hex<T, W: core::fmt::Write>(vals: &Vec<Value<T>>, mut writer: W) -> 
 
 
 
-}
-
-fn u4_to_hex(n: u8) -> char { unreachable!() 
 
 
 
-}
+
+
+
+
+
 
 #[cfg(test)]
 mod test {

@@ -15,7 +15,7 @@
 //! <https://github.com/serde-rs/serde/pull/2348>
 
 use self::utils::{get_unexpected_i128, get_unexpected_u128};
-use crate::{prelude::*, utils::size_hint_from_bounds};
+use crate::prelude::*;
 
 /// Used from generated code to buffer the contents of the Deserializer when
 /// deserializing untagged enums and internally tagged enums.
@@ -53,8 +53,7 @@ pub(crate) enum Content<'de> {
 }
 
 impl Content<'_> {
-    #[cold]
-    fn unexpected<'a>(&'a self, buf: &'a mut [u8; 58]) -> Unexpected<'a> { unreachable!() 
+    
 
 
 
@@ -80,7 +79,8 @@ impl Content<'_> {
 
 
 
-}
+
+
 }
 
 impl<'de> Deserialize<'de> for Content<'de> {
@@ -316,35 +316,13 @@ impl<'de, E> ContentDeserializer<'de, E>
 where
     E: DeError,
 {
-    #[cold]
-    fn invalid_type(self, exp: &dyn Expected) -> E { unreachable!() 
-
-
-}
-
-    fn deserialize_integer<V>(self, visitor: V) -> Result<V::Value, E>
-    where
-        V: Visitor<'de>,
-    { unreachable!() 
+    
 
 
 
 
 
-
-
-
-
-
-
-
-
-}
-
-    fn deserialize_float<V>(self, visitor: V) -> Result<V::Value, E>
-    where
-        V: Visitor<'de>,
-    { unreachable!() 
+    
 
 
 
@@ -360,18 +338,10 @@ where
 
 
 
-}
-}
 
-fn visit_content_seq<'de, V, E>(
-    content: Vec<Content<'de>>,
-    visitor: V,
-    is_human_readable: bool,
-) -> Result<V::Value, E>
-where
-    V: Visitor<'de>,
-    E: DeError,
-{ unreachable!() 
+
+
+    
 
 
 
@@ -379,17 +349,8 @@ where
 
 
 
-}
 
-fn visit_content_map<'de, V, E>(
-    content: Vec<(Content<'de>, Content<'de>)>,
-    visitor: V,
-    is_human_readable: bool,
-) -> Result<V::Value, E>
-where
-    V: Visitor<'de>,
-    E: DeError,
-{ unreachable!() 
+
 
 
 
@@ -401,6 +362,45 @@ where
 
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Used when deserializing an internally tagged enum because the content
 /// will be used exactly once.
@@ -825,18 +825,18 @@ impl<'de, E> EnumDeserializer<'de, E>
 where
     E: DeError,
 {
-    pub fn new(
-        variant: Content<'de>,
-        value: Option<Content<'de>>,
-        is_human_readable: bool,
-    ) -> EnumDeserializer<'de, E> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
 }
 
 impl<'de, E> EnumAccess<'de> for EnumDeserializer<'de, E>
@@ -970,13 +970,13 @@ impl<'de, E> SeqDeserializer<'de, E>
 where
     E: DeError,
 {
-    fn new(vec: Vec<Content<'de>>, is_human_readable: bool) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
 }
 
 impl<'de, E> Deserializer<'de> for SeqDeserializer<'de, E>
@@ -1053,14 +1053,14 @@ impl<'de, E> MapDeserializer<'de, E>
 where
     E: DeError,
 {
-    fn new(map: Vec<(Content<'de>, Content<'de>)>, is_human_readable: bool) -> Self { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 }
 
 impl<'de, E> MapAccess<'de> for MapDeserializer<'de, E>
@@ -1137,35 +1137,13 @@ impl<'de, E> ContentRefDeserializer<'_, 'de, E>
 where
     E: DeError,
 {
-    #[cold]
-    fn invalid_type(self, exp: &dyn Expected) -> E { unreachable!() 
-
-
-}
-
-    fn deserialize_integer<V>(self, visitor: V) -> Result<V::Value, E>
-    where
-        V: Visitor<'de>,
-    { unreachable!() 
+    
 
 
 
 
 
-
-
-
-
-
-
-
-
-}
-
-    fn deserialize_float<V>(self, visitor: V) -> Result<V::Value, E>
-    where
-        V: Visitor<'de>,
-    { unreachable!() 
+    
 
 
 
@@ -1181,18 +1159,10 @@ where
 
 
 
-}
-}
 
-fn visit_content_seq_ref<'a, 'de, V, E>(
-    content: &'a [Content<'de>],
-    visitor: V,
-    is_human_readable: bool,
-) -> Result<V::Value, E>
-where
-    V: Visitor<'de>,
-    E: DeError,
-{ unreachable!() 
+
+
+    
 
 
 
@@ -1200,17 +1170,8 @@ where
 
 
 
-}
 
-fn visit_content_map_ref<'a, 'de, V, E>(
-    content: &'a [(Content<'de>, Content<'de>)],
-    visitor: V,
-    is_human_readable: bool,
-) -> Result<V::Value, E>
-where
-    V: Visitor<'de>,
-    E: DeError,
-{ unreachable!() 
+
 
 
 
@@ -1222,6 +1183,45 @@ where
 
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Used when deserializing an untagged enum because the content may need
 /// to be used more than once.
@@ -1744,13 +1744,13 @@ impl<'a, 'de, E> SeqRefDeserializer<'a, 'de, E>
 where
     E: DeError,
 {
-    fn new(slice: &'a [Content<'de>], is_human_readable: bool) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
 }
 
 impl<'de, E> Deserializer<'de> for SeqRefDeserializer<'_, 'de, E>
@@ -1827,14 +1827,14 @@ impl<'a, 'de, E> MapRefDeserializer<'a, 'de, E>
 where
     E: DeError,
 {
-    fn new(map: &'a [(Content<'de>, Content<'de>)], is_human_readable: bool) -> Self { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 }
 
 impl<'de, E> MapAccess<'de> for MapRefDeserializer<'_, 'de, E>

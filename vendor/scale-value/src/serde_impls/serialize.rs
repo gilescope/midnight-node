@@ -23,8 +23,8 @@ use super::bitvec_helpers;
 use crate::prelude::*;
 use crate::{Composite, Primitive, Value, ValueDef, Variant};
 use serde::{
-    ser::{SerializeMap, SerializeSeq},
-    Serialize, Serializer,
+    
+Serialize, Serializer,
 };
 
 impl<T> Serialize for Value<T> {

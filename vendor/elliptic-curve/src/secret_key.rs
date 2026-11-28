@@ -36,8 +36,8 @@ use {
 #[cfg(feature = "sec1")]
 use {
     crate::{
-        DecodeError, DecodeResult, FieldBytesSize,
-        sec1::{ModulusSize, Sec1Point, ValidatePublicKey},
+        DecodeResult, FieldBytesSize,
+        sec1::{ModulusSize, ValidatePublicKey},
     },
     sec1::der::{self, Decode, oid::AssociatedOid},
 };

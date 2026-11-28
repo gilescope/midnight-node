@@ -2,7 +2,7 @@
 
 use crate::{
     link::LinkMessageBuilder,
-    packet_route::link::{InfoData, InfoKind, InfoMacVtap, MacVtapMode},
+    packet_route::link::{InfoMacVtap, MacVtapMode},
 };
 
 /// Represent MAC VTAP interface.

@@ -1,9 +1,9 @@
 use super::liblz4::*;
 use super::size_t;
-use std::io::{Error, ErrorKind, Read, Result};
+use std::io::{Read, Result};
 use std::ptr;
 
-const BUFFER_SIZE: usize = 32 * 1024;
+
 
 // NOTE: unsafe to device Clone or Copy, otherwise
 // there can be multiple copies of the same inner LZ4 pointer
@@ -117,11 +117,11 @@ impl<R: Read> Read for Decoder<R> {
 }
 
 impl DecoderContext {
-    fn new() -> Result<DecoderContext> { unreachable!() 
+    
 
 
 
-}
+
 }
 
 impl Drop for DecoderContext {

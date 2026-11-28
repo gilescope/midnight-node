@@ -33,9 +33,9 @@ impl<T> TupleBuffer<T>
 where
     T: HomogeneousTuple,
 {
-    fn new(buf: T::Buffer) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<T> Iterator for TupleBuffer<T>
@@ -84,17 +84,17 @@ where
     buf: T::Buffer,
 }
 
-/// Create a new tuples iterator.
-pub fn tuples<I, T>(iter: I) -> Tuples<I, T>
-where
-    I: Iterator<Item = T::Item>,
-    T: HomogeneousTuple,
-{ unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+
 
 impl<I, T> Iterator for Tuples<I, T>
 where
@@ -124,11 +124,11 @@ where
 }
 }
 
-/// `(n + a) / d` avoiding overflow when possible, returns `None` if it overflows.
-fn add_then_div(n: usize, a: usize, d: usize) -> Option<usize> { unreachable!() 
 
 
-}
+
+
+
 
 impl<I, T> ExactSizeIterator for Tuples<I, T>
 where
@@ -172,15 +172,15 @@ where
     last: Option<T>,
 }
 
-/// Create a new tuple windows iterator.
-pub fn tuple_windows<I, T>(iter: I) -> TupleWindows<I, T>
-where
-    I: Iterator<Item = T::Item>,
-    T: HomogeneousTuple,
-    T::Item: Clone,
-{ unreachable!() 
 
-}
+
+
+
+
+
+
+
+
 
 impl<I, T> Iterator for TupleWindows<I, T>
 where
@@ -253,17 +253,17 @@ where
     len: usize,
 }
 
-pub fn circular_tuple_windows<I, T>(iter: I) -> CircularTupleWindows<I, T>
-where
-    I: Iterator<Item = T::Item> + Clone + ExactSizeIterator,
-    T: TupleCollect + Clone,
-    T::Item: Clone,
-{ unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+
 
 impl<I, T> Iterator for CircularTupleWindows<I, T>
 where

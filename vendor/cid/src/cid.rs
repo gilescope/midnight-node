@@ -8,7 +8,7 @@
 use core::convert::TryFrom;
 
 #[cfg(feature = "alloc")]
-use multibase::{encode as base_encode, Base};
+use multibase::Base;
 
 use multihash::Multihash;
 use unsigned_varint::encode as varint_encode;
@@ -19,7 +19,7 @@ extern crate alloc;
 #[cfg(feature = "alloc")]
 use alloc::{
     borrow,
-    string::{String, ToString},
+    string::String,
     vec::Vec,
 };
 
@@ -162,7 +162,7 @@ impl<const S: usize> Cid<S> {
         }
     }
 
-    fn write_bytes_v1<W: io::Write>(&self, mut w: W) -> Result<usize> { unreachable!() 
+    
 
 
 
@@ -176,7 +176,7 @@ impl<const S: usize> Cid<S> {
 
 
 
-}
+
 
     /// Writes the bytes to a byte stream, returns the number of bytes written.
     pub fn write_bytes<W: io::Write>(&self, w: W) -> Result<usize> { unreachable!() 
@@ -212,17 +212,17 @@ impl<const S: usize> Cid<S> {
 
 }
 
-    #[cfg(feature = "alloc")]
-    #[allow(clippy::wrong_self_convention)]
-    fn to_string_v0(&self) -> String { unreachable!() 
+    
 
-}
 
-    #[cfg(feature = "alloc")]
-    #[allow(clippy::wrong_self_convention)]
-    fn to_string_v1(&self) -> String { unreachable!() 
 
-}
+
+
+    
+
+
+
+
 
     /// Convert CID into a multibase encoded string
     ///

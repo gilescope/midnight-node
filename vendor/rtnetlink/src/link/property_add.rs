@@ -5,10 +5,10 @@ use netlink_packet_core::{
     NetlinkMessage, NetlinkPayload, NLM_F_ACK, NLM_F_APPEND, NLM_F_CREATE,
     NLM_F_EXCL, NLM_F_REQUEST,
 };
-use netlink_packet_route::{
-    link::{LinkAttribute, LinkMessage, Prop},
-    RouteNetlinkMessage,
-};
+use netlink_packet_route::
+link::LinkMessage
+
+;
 
 use crate::{Error, Handle};
 
@@ -18,11 +18,11 @@ pub struct LinkNewPropRequest {
 }
 
 impl LinkNewPropRequest {
-    pub(crate) fn new(handle: Handle, index: u32) -> Self { unreachable!() 
+    
 
 
 
-}
+
 
     /// Execute the request
     pub async fn execute(self) -> Result<(), Error> { unreachable!() 

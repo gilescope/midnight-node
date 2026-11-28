@@ -1,6 +1,6 @@
 use simba::simd::SimdValue;
 
-use crate::base::{OMatrix, Scalar};
+use crate::base::Scalar;
 
 use crate::geometry::Rotation;
 

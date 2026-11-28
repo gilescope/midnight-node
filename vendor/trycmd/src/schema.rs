@@ -670,12 +670,12 @@ impl Args {
         Self::Split(Default::default())
     }
 
-    fn as_slice(&self) -> &[String] { unreachable!() 
+    
 
 
 
 
-}
+
 
     fn into_vec(self) -> Vec<String> {
         match self {
@@ -711,10 +711,10 @@ impl JoinedArgs {
         JoinedArgs { inner }
     }
 
-    #[allow(clippy::inherent_to_string_shadow_display)]
-    fn to_string(&self) -> String { unreachable!() 
+    
 
-}
+
+
 }
 
 impl std::str::FromStr for JoinedArgs {

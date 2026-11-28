@@ -21,7 +21,7 @@ mod private {
     }
 
     impl<I: Iterator, Key: Eq + Hash, F> DuplicatesBy<I, Key, F> {
-        pub(crate) fn new(iter: I, key_method: F) -> Self { unreachable!() 
+        
 
 
 
@@ -30,7 +30,7 @@ mod private {
 
 
 
-}
+
     }
 
     #[derive(Clone)]
@@ -44,28 +44,28 @@ mod private {
     where
         Key: Eq + Hash,
     {
-        /// Takes an item and returns it back to the caller if it's the second time we see it.
-        /// Otherwise the item is consumed and None is returned
-        #[inline(always)]
-        fn filter<I>(&mut self, item: I) -> Option<I>
-        where
-            F: KeyMethod<Key, I>,
-        {
-            let kv = self.key_method.make(item);
-            match self.used.get_mut(kv.key_ref()) {
-                None => {
-                    self.used.insert(kv.key(), false);
-                    self.pending += 1;
-                    None
-                }
-                Some(true) => None,
-                Some(produced) => {
-                    *produced = true;
-                    self.pending -= 1;
-                    Some(kv.value())
-                }
-            }
-        }
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 
     impl<I, Key, F> Iterator for DuplicatesBy<I, Key, F>
@@ -191,26 +191,26 @@ mod private {
 /// See [`.duplicates_by()`](crate::Itertools::duplicates_by) for more information.
 pub type DuplicatesBy<I, V, F> = private::DuplicatesBy<I, V, private::ByFn<F>>;
 
-/// Create a new `DuplicatesBy` iterator.
-pub fn duplicates_by<I, Key, F>(iter: I, f: F) -> DuplicatesBy<I, Key, F>
-where
-    Key: Eq + Hash,
-    F: FnMut(&I::Item) -> Key,
-    I: Iterator,
-{ unreachable!() 
 
-}
+
+
+
+
+
+
+
+
 
 /// An iterator adapter to filter out duplicate elements.
 ///
 /// See [`.duplicates()`](crate::Itertools::duplicates) for more information.
 pub type Duplicates<I> = private::DuplicatesBy<I, <I as Iterator>::Item, private::ById>;
 
-/// Create a new `Duplicates` iterator.
-pub fn duplicates<I>(iter: I) -> Duplicates<I>
-where
-    I: Iterator,
-    I::Item: Eq + Hash,
-{ unreachable!() 
 
-}
+
+
+
+
+
+
+

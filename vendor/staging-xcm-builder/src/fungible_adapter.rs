@@ -19,23 +19,23 @@
 use super::MintLocation;
 use alloc::boxed::Box;
 use core::{fmt::Debug, marker::PhantomData, result};
-use frame_support::{
-	defensive_assert,
-	traits::{
+use frame_support::
+
+traits::{
 		tokens::{
 			fungible,
-			imbalance::{ImbalanceAccounting, UnsafeManualAccounting},
-			Fortitude::Polite,
-			Precision::Exact,
-			Preservation::Expendable,
-			Provenance::Minted,
+			imbalance::ImbalanceAccounting
+
+
+
+,
 		},
-		Get, Imbalance as ImbalanceT,
-	},
-};
+		Get,
+	}
+;
 use xcm::latest::prelude::*;
 use xcm_executor::{
-	traits::{ConvertLocation, Error as MatchError, MatchesFungible, TransactAsset},
+	traits::{ConvertLocation, MatchesFungible, TransactAsset},
 	AssetsInHolding,
 };
 
@@ -95,19 +95,7 @@ impl<
 		CheckingAccount: Get<Option<(AccountId, MintLocation)>>,
 	> FungibleMutateAdapter<Fungible, Matcher, AccountIdConverter, AccountId, CheckingAccount>
 {
-	fn can_accrue_checked(checking_account: AccountId, amount: Fungible::Balance) -> XcmResult { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-	fn can_reduce_checked(checking_account: AccountId, amount: Fungible::Balance) -> XcmResult { unreachable!() 
+	
 
 
 
@@ -118,17 +106,29 @@ impl<
 
 
 
-}
 
-	fn accrue_checked(checking_account: AccountId, amount: Fungible::Balance) { unreachable!() 
-
-
-}
-
-	fn reduce_checked(checking_account: AccountId, amount: Fungible::Balance) { unreachable!() 
+	
 
 
-}
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+	
+
+
+
 }
 
 impl<

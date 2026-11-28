@@ -1,7 +1,7 @@
 use pallas_codec::utils::KeepRaw;
 use pallas_primitives::{
-    alonzo::{self, BootstrapWitness, NativeScript, VKeyWitness},
-    conway, PlutusData, PlutusScript,
+    alonzo::{self, BootstrapWitness, NativeScript, VKeyWitness}
+, PlutusData, PlutusScript,
 };
 
 use crate::{MultiEraRedeemer, MultiEraTx};

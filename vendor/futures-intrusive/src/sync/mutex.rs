@@ -2,8 +2,8 @@
 //! executing futures.
 
 use crate::{
-    intrusive_double_linked_list::{LinkedList, ListNode},
-    utils::update_waker_ref,
+    intrusive_double_linked_list::{LinkedList, ListNode}
+,
     NoopLock,
 };
 use core::{
@@ -41,13 +41,13 @@ struct WaitQueueEntry {
 }
 
 impl WaitQueueEntry {
-    /// Creates a new WaitQueueEntry
-    fn new() -> WaitQueueEntry { unreachable!() 
+    
 
 
 
 
-}
+
+
 }
 
 /// Internal state of the `Mutex`

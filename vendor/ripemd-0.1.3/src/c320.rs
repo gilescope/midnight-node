@@ -1,8 +1,8 @@
-use core::{convert::TryInto, mem::swap};
+use core::mem::swap;
 
-pub const HALF_DIGEST_BUF_LEN: usize = 5;
+
 pub const DIGEST_BUF_LEN: usize = 10;
-pub const WORK_BUF_LEN: usize = 16;
+
 
 pub const H0: [u32; DIGEST_BUF_LEN] = [
     0x6745_2301,
@@ -26,10 +26,10 @@ macro_rules! round(
     });
 );
 
-#[inline(always)]
-fn swap_idx(bb: &mut [u32; HALF_DIGEST_BUF_LEN], bbb: &mut [u32; HALF_DIGEST_BUF_LEN], idx: usize) {
-    swap(&mut bb[idx], &mut bbb[idx]);
-}
+
+
+
+
 
 macro_rules! process_block(
     ($h:ident, $data:expr,

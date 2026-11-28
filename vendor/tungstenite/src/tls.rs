@@ -2,12 +2,12 @@
 use std::io::{Read, Write};
 
 use crate::{
-    client::{client_with_config, uri_mode, IntoClientRequest},
-    error::UrlError,
+    client::IntoClientRequest
+,
     handshake::client::Response,
     protocol::WebSocketConfig,
     stream::MaybeTlsStream,
-    ClientHandshake, Error, HandshakeError, Result, WebSocket,
+    ClientHandshake, HandshakeError, Result, WebSocket,
 };
 
 /// A connector that can be used when establishing connections, allowing to control whether
@@ -70,8 +70,8 @@ mod encryption {
 
     #[cfg(feature = "__rustls-tls")]
     pub mod rustls {
-        use rustls::{ClientConfig, ClientConnection, RootCertStore, StreamOwned};
-        use rustls_pki_types::ServerName;
+        use rustls::ClientConfig;
+        
 
         use std::{
             io::{Read, Write},
@@ -79,8 +79,8 @@ mod encryption {
         };
 
         use crate::{
-            error::TlsError,
-            stream::{MaybeTlsStream, Mode},
+            
+stream::{MaybeTlsStream, Mode},
             Result,
         };
 
@@ -154,9 +154,9 @@ mod encryption {
         use std::io::{Read, Write};
 
         use crate::{
-            error::UrlError,
-            stream::{MaybeTlsStream, Mode},
-            Error, Result,
+            
+stream::{MaybeTlsStream, Mode}
+, Result,
         };
 
         pub fn wrap_stream<S>(socket: S, mode: Mode) -> Result<MaybeTlsStream<S>>

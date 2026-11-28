@@ -55,7 +55,7 @@ extern crate core as std;
 extern crate alloc;
 
 #[cfg(feature = "use_alloc")]
-use alloc::{collections::VecDeque, string::String, vec::Vec};
+use alloc::{string::String, vec::Vec};
 
 pub use either::Either;
 
@@ -70,7 +70,7 @@ use std::fmt;
 use std::fmt::Write;
 #[cfg(feature = "use_std")]
 use std::hash::Hash;
-use std::iter::{once, IntoIterator};
+use std::iter::IntoIterator;
 #[cfg(feature = "use_alloc")]
 type VecDequeIntoIter<T> = alloc::collections::vec_deque::IntoIter<T>;
 #[cfg(feature = "use_alloc")]

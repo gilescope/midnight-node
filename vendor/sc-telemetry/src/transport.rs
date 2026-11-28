@@ -17,8 +17,8 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 use futures::{
-	prelude::*,
-	ready,
+	prelude::*
+,
 	task::{Context, Poll},
 };
 use libp2p::{core::transport::timeout::TransportTimeout, Transport};
@@ -103,7 +103,7 @@ impl<T: AsyncRead> Stream for StreamSink<T> {
 }
 
 impl<T: AsyncWrite> StreamSink<T> {
-	fn poll_flush_buffer(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Result<(), io::Error>> { unreachable!() 
+	
 
 
 
@@ -117,7 +117,7 @@ impl<T: AsyncWrite> StreamSink<T> {
 
 
 
-}
+
 }
 
 impl<T: AsyncWrite> Sink<Vec<u8>> for StreamSink<T> {

@@ -1,5 +1,5 @@
-use crate::data::{constr0, constr1, PlutusDataJson};
-use serde_json::{json, Value};
+use crate::data::PlutusDataJson;
+use serde_json::Value;
 
 #[derive(Clone, Debug)]
 pub enum Bool {

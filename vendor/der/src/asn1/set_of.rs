@@ -11,8 +11,8 @@
 #![cfg(any(feature = "alloc", feature = "heapless"))]
 
 use crate::{
-    Decode, DecodeValue, DerOrd, Encode, EncodeValue, Error, ErrorKind, FixedTag, Header, Length,
-    Reader, SliceReader, Tag, ValueOrd, Writer, ord::iter_cmp, ord::iter_cmp_owned,
+    Decode, DecodeValue, DerOrd, Encode, EncodeValue, Error, FixedTag, Header, Length,
+    Reader, SliceReader, Tag, ValueOrd, Writer,
 };
 use core::cmp::Ordering;
 
@@ -151,9 +151,7 @@ where
     T: Decode<'a> + 'a,
     T: Clone + DerOrd,
 {
-    /// Creates a [`SetOfRef`] by parsing the *contents* of a DER-encoded `SET OF` —
-    /// that is, the raw bytes after the tag and length bytes have been stripped.
-    fn from_bytes(v: &'a [u8]) -> Result<Self, T::Error> { unreachable!() 
+    
 
 
 
@@ -177,7 +175,9 @@ where
 
 
 
-}
+
+
+
 
     /// Get the nth element from this [`SetOfRef`].
     #[must_use]
@@ -731,14 +731,14 @@ where
 }
 }
 
-/// Ensure set elements are lexicographically ordered using [`DerOrd`].
-fn check_der_ordering<T: DerOrd>(a: &T, b: &T) -> Result<(), Error> { unreachable!() 
 
 
 
 
 
-}
+
+
+
 
 /// Sort a mut slice according to its [`DerOrd`], returning any errors which
 /// might occur during the comparison.

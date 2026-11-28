@@ -1,4 +1,4 @@
-use std::{ffi::CString, marker::PhantomData};
+use std::marker::PhantomData;
 
 /// See the [Event API] documentation.
 ///

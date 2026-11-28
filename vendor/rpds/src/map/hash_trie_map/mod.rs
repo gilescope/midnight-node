@@ -354,9 +354,7 @@ where
         }
     }
 
-    /// Compresses a node.  This makes the shallowest tree that is well-formed, i.e. branches with
-    /// a single entry become a leaf with it.
-    fn compress(&mut self) { unreachable!() 
+    
 
 
 
@@ -382,17 +380,11 @@ where
 
 
 
-}
 
-    /// Returns `true` if the key was present.
-    fn remove<Q: ?Sized>(&mut self, key: &Q, key_hash: HashValue, depth: usize, degree: u8) -> bool
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq,
-    { unreachable!() 
 
 
 
+    
 
 
 
@@ -439,9 +431,7 @@ where
 
 
 
-}
 
-    fn is_empty(&self) -> bool { unreachable!() 
 
 
 
@@ -450,7 +440,17 @@ where
 
 
 
-}
+
+    
+
+
+
+
+
+
+
+
+
 }
 
 impl<K, V, P> Clone for Node<K, V, P>
@@ -587,18 +587,7 @@ where
         }
     }
 
-    /// Returns `true` if the key was present.
-    ///
-    /// If the bucket becomes empty `bucket` it be set to `None`.
-    fn remove<Q: ?Sized>(
-        bucket: &mut Option<&mut Bucket<K, V, P>>,
-        key: &Q,
-        key_hash: HashValue,
-    ) -> bool
-    where
-        K: Borrow<Q>,
-        Q: Hash + Eq,
-    { unreachable!() 
+    
 
 
 
@@ -637,7 +626,18 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<K, V, P> Clone for Bucket<K, V, P>
@@ -876,10 +876,10 @@ where
 
 }
 
-    #[must_use]
-    fn iter_ptr(&self) -> IterPtr<'_, K, V, P> { unreachable!() 
+    
 
-}
+
+
 
     pub fn keys(&self) -> IterKeys<'_, K, V, P> { unreachable!() 
 
@@ -1062,23 +1062,7 @@ where
     K: Eq + Hash,
     P: SharedPointerKind,
 {
-    #[inline]
-    fn new(node: &Node<K, V, P>) -> IterStackElement<'_, K, V, P> { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-    /// Returns the next `Entry` _or_ the next `IterStackElement` to be pushed into the stack.
-    /// If the result is None the `IterStackElement` should be popped from the stack.
-    #[inline]
-    fn next(&mut self) -> Option<Result<&'a SharedPointer<Entry<K, V>, P>, Self>> { unreachable!() 
+    
 
 
 
@@ -1089,7 +1073,23 @@ where
 
 
 
-}
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<K, V, P> IterPtr<'_, K, V, P>
@@ -1097,7 +1097,7 @@ where
     K: Eq + Hash,
     P: SharedPointerKind,
 {
-    fn new<H: BuildHasher + Clone>(map: &HashTrieMap<K, V, P, H>) -> IterPtr<'_, K, V, P> { unreachable!() 
+    
 
 
 
@@ -1105,7 +1105,7 @@ where
 
 
 
-}
+
 }
 
 impl<'a, K, V, P> Iterator for IterPtr<'a, K, V, P>

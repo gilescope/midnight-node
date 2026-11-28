@@ -1,12 +1,12 @@
 use crate::engine::Engine;
 use std::{
-    cmp, fmt, io,
-    io::{ErrorKind, Result},
+    fmt, io,
+    io::Result,
 };
 
 pub(crate) const BUF_SIZE: usize = 1024;
-/// The most bytes whose encoding will fit in `BUF_SIZE`
-const MAX_INPUT_LEN: usize = BUF_SIZE / 4 * 3;
+
+
 // 3 bytes of input = 4 bytes of base64, always (because we don't allow line wrapping)
 const MIN_ENCODE_CHUNK_SIZE: usize = 3;
 
@@ -137,8 +137,7 @@ impl<'e, E: Engine, W: io::Write> EncoderWriter<'e, E, W> {
 
 }
 
-    /// Write any remaining buffered data to the delegate writer.
-    fn write_final_leftovers(&mut self) -> Result<()> { unreachable!() 
+    
 
 
 
@@ -165,17 +164,10 @@ impl<'e, E: Engine, W: io::Write> EncoderWriter<'e, E, W> {
 
 
 
-}
 
-    /// Write as much of the encoded output to the delegate writer as it will accept, and store the
-    /// leftovers to be attempted at the next write() call. Updates `self.output_occupied_len`.
-    ///
-    /// # Errors
-    ///
-    /// Errors from the delegate writer are returned. In the case of an error,
-    /// `self.output_occupied_len` will not be updated, as errors from `write` are specified to mean
-    /// that no write took place.
-    fn write_to_delegate(&mut self, current_output_len: usize) -> Result<()> { unreachable!() 
+
+
+    
 
 
 
@@ -197,19 +189,17 @@ impl<'e, E: Engine, W: io::Write> EncoderWriter<'e, E, W> {
 
 
 
-}
 
-    /// Write all buffered encoded output. If this returns `Ok`, `self.output_occupied_len` is `0`.
-    ///
-    /// This is basically write_all for the remaining buffered data but without the undesirable
-    /// abort-on-`Ok(0)` behavior.
-    ///
-    /// # Errors
-    ///
-    /// Any error emitted by the delegate writer abort the write loop and is returned, unless it's
-    /// `Interrupted`, in which case the error is ignored and writes will continue.
-    fn write_all_encoded_output(&mut self) -> Result<()> { unreachable!() 
 
+
+
+
+
+
+
+
+
+    
 
 
 
@@ -223,7 +213,17 @@ impl<'e, E: Engine, W: io::Write> EncoderWriter<'e, E, W> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
     /// Unwraps this `EncoderWriter`, returning the base writer it writes base64 encoded output
     /// to.

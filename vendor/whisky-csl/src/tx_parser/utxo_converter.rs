@@ -1,12 +1,12 @@
 use whisky_common::{
-    DatumSource, InlineDatumSource, PubKeyTxIn, RefTxIn, ScriptSource, ScriptTxIn,
-    ScriptTxInParameter, SimpleScriptTxIn, SimpleScriptTxInParameter, TxIn, TxInParameter, UTxO,
+    DatumSource, PubKeyTxIn, RefTxIn
+, TxIn, UTxO,
     WError,
 };
 
 use cardano_serialization_lib as csl;
 
-use super::context::{ParserContext, RedeemerIndex, Script};
+use super::context::ParserContext;
 
 pub fn utxo_to_ref_tx_in(
     tx_input: &csl::TransactionInput,

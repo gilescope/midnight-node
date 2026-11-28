@@ -1,4 +1,4 @@
-use std::{array, fmt, sync::Arc};
+use std::{fmt, sync::Arc};
 
 use http::{
     header::{self, HeaderName, HeaderValue},

@@ -27,11 +27,7 @@ impl Maestro {
 
 }
 
-    async fn send_request(
-        &self,
-        req: RequestBuilder,
-        response_body: &mut String,
-    ) -> Result<(), Box<dyn std::error::Error>> { unreachable!() 
+    
 
 
 
@@ -45,7 +41,11 @@ impl Maestro {
 
 
 
-}
+
+
+
+
+
 
     pub async fn get(&self, url: &str) -> Result<String, Box<dyn std::error::Error>> { unreachable!() 
 

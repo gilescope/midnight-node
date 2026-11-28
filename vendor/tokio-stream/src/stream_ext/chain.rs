@@ -2,7 +2,7 @@ use crate::stream_ext::Fuse;
 use crate::Stream;
 
 use core::pin::Pin;
-use core::task::{ready, Context, Poll};
+use core::task::{Context, Poll};
 use pin_project_lite::pin_project;
 
 pin_project! {
@@ -16,13 +16,13 @@ pin_project! {
 }
 
 impl<T, U> Chain<T, U> {
-    pub(super) fn new(a: T, b: U) -> Chain<T, U>
-    where
-        T: Stream,
-        U: Stream,
-    { unreachable!() 
+    
 
-}
+
+
+
+
+
 }
 
 impl<T, U> Stream for Chain<T, U>

@@ -123,9 +123,9 @@ impl<DB: Database> PoolConnection<DB> {
 
 }
 
-    fn take_live(&mut self) -> Live<DB> { unreachable!() 
+    
 
-}
+
 
     /// Test the connection to make sure it is still live before returning it to the pool.
     ///
@@ -338,9 +338,9 @@ impl<DB: Database> Floating<DB, Live<DB>> {
         let _ = self.inner.raw.close_hard().await;
     }
 
-    pub fn detach(self) -> DB::Connection { unreachable!() 
+    
 
-}
+
 
     pub fn into_idle(self) -> Floating<DB, Idle<DB>> {
         Floating {

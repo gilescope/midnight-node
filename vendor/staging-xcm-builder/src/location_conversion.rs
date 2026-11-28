@@ -16,11 +16,11 @@
 
 use crate::universal_exports::ensure_is_remote;
 use alloc::vec::Vec;
-use codec::{Compact, Decode, Encode};
+use codec::Decode;
 use core::marker::PhantomData;
 use frame_support::traits::Get;
 use sp_io::hashing::blake2_256;
-use sp_runtime::traits::{AccountIdConversion, TrailingZeroInput, TryConvert};
+use sp_runtime::traits::{AccountIdConversion, TryConvert};
 use xcm::latest::prelude::*;
 use xcm_executor::traits::ConvertLocation;
 
@@ -365,9 +365,9 @@ impl<UniversalLocation: Get<InteriorLocation>, AccountId: From<[u8; 32]> + Clone
 }
 }
 impl<UniversalLocation, AccountId> GlobalConsensusConvertsFor<UniversalLocation, AccountId> {
-	fn from_params(network: &NetworkId) -> [u8; 32] { unreachable!() 
+	
 
-}
+
 }
 
 /// Converts a location which is a top-level parachain (i.e. a parachain held on a
@@ -414,9 +414,9 @@ impl<UniversalLocation: Get<InteriorLocation>, AccountId: From<[u8; 32]> + Clone
 impl<UniversalLocation, AccountId>
 	GlobalConsensusParachainConvertsFor<UniversalLocation, AccountId>
 {
-	fn from_params(network: &NetworkId, para_id: &u32) -> [u8; 32] { unreachable!() 
+	
 
-}
+
 }
 
 /// Converts locations from external global consensus systems (e.g., Ethereum, other parachains)

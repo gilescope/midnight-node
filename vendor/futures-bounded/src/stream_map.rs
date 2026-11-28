@@ -5,7 +5,7 @@ use std::time::Duration;
 
 use futures_timer::Delay;
 use futures_util::stream::{BoxStream, SelectAll};
-use futures_util::{stream, FutureExt, Stream, StreamExt};
+use futures_util::Stream;
 
 use crate::{PushError, Timeout};
 
@@ -144,13 +144,13 @@ struct TaggedStream<K, S> {
 }
 
 impl<K, S> TaggedStream<K, S> {
-    fn new(key: K, inner: S) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
 }
 
 impl<K, S> Stream for TaggedStream<K, S>

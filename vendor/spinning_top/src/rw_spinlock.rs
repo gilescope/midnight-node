@@ -1,5 +1,5 @@
 use core::marker::PhantomData;
-use core::sync::atomic::{AtomicUsize, Ordering};
+use core::sync::atomic::AtomicUsize;
 
 use lock_api::{
     GuardSend, RawRwLock, RawRwLockDowngrade, RawRwLockRecursive, RawRwLockUpgrade,
@@ -20,27 +20,25 @@ pub struct RawRwSpinlock<R: Relax = Spin> {
     relax: PhantomData<R>,
 }
 
-/// Normal shared lock counter
-const SHARED: usize = 1 << 2;
-/// Special upgradable shared lock flag
-const UPGRADABLE: usize = 1 << 1;
-/// Exclusive lock flag
-const EXCLUSIVE: usize = 1;
+
+
+
+
+
+
 
 impl<R: Relax> RawRwSpinlock<R> {
-    #[inline]
-    fn is_locked_shared(&self) -> bool { unreachable!() 
+    
 
-}
 
-    #[inline]
-    fn is_locked_upgradable(&self) -> bool { unreachable!() 
 
-}
 
-    /// Acquire a shared lock, returning the new lock value.
-    #[inline]
-    fn acquire_shared(&self) -> usize { unreachable!() 
+    
+
+
+
+
+    
 
 
 
@@ -50,7 +48,9 @@ impl<R: Relax> RawRwSpinlock<R> {
 
 
 
-}
+
+
+
 }
 
 unsafe impl<R: Relax> RawRwLock for RawRwSpinlock<R> {

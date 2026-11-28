@@ -36,9 +36,9 @@
 mod proto {
     #![allow(unreachable_pub)]
     include!("generated/mod.rs");
-    pub use self::{
-        envelope_proto::*, peer_record_proto::mod_PeerRecord::*, peer_record_proto::PeerRecord,
-    };
+    
+
+
 }
 
 /// Multi-address re-export.

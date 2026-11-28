@@ -220,14 +220,7 @@ where
 }
 
     // TODO: duplicate code from the `solve` module.
-    fn solve_upper_triangular_mut<R2: Dim, C2: Dim, S2>(
-        &self,
-        b: &mut Matrix<T, R2, C2, S2>,
-    ) -> bool
-    where
-        S2: StorageMut<T, R2, C2>,
-        ShapeConstraint: SameNumberOfRows<R2, D>,
-    { unreachable!() 
+    
 
 
 
@@ -252,7 +245,14 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
 
     /// Computes the inverse of the decomposed matrix.
     ///

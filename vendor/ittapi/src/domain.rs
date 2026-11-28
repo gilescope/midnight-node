@@ -27,10 +27,10 @@ impl Domain {
 
 }
 
-    /// Use the `__itt_domain` pointer internally.
-    pub(crate) fn as_ptr(&self) -> *const ittapi_sys::__itt_domain { unreachable!() 
+    
 
-}
+
+
 }
 
 /// As discussed in the [ITT documentation], the `__itt_domain` structure is accessible by any

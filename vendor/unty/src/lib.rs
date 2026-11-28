@@ -35,7 +35,7 @@
 //! # }
 //! ```
 
-use core::{any::TypeId, marker::PhantomData, mem};
+use core::any::TypeId;
 
 /// Untypes your types. For documentation see the root of this crate.
 ///
@@ -81,7 +81,6 @@ pub fn type_equal<Src: ?Sized, Target: ?Sized>() -> bool { unreachable!()
 
 // Code by dtolnay in a bincode issue:
 // https://github.com/bincode-org/bincode/issues/665#issue-1903241159
-fn non_static_type_id<T: ?Sized>() -> TypeId { unreachable!() 
 
 
 
@@ -101,7 +100,8 @@ fn non_static_type_id<T: ?Sized>() -> TypeId { unreachable!()
 
 
 
-}
+
+
 
 #[test]
 fn test_double_drop() {

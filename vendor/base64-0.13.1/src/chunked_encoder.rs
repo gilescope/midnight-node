@@ -1,7 +1,7 @@
-use crate::{
-    encode::{add_padding, encode_to_slice},
-    Config,
-};
+use crate::
+
+Config
+;
 #[cfg(any(feature = "alloc", feature = "std", test))]
 use alloc::string::String;
 use core::cmp;
@@ -16,7 +16,7 @@ pub trait Sink {
     fn write_encoded_bytes(&mut self, encoded: &[u8]) -> Result<(), Self::Error>;
 }
 
-const BUF_SIZE: usize = 1024;
+
 
 /// A base64 encoder that emits encoded bytes in chunks without heap allocation.
 pub struct ChunkedEncoder {
@@ -62,14 +62,6 @@ impl ChunkedEncoder {
 }
 }
 
-/// Calculate the longest input that can be encoded for the given output buffer size.
-///
-/// If the config requires padding, two bytes of buffer space will be set aside so that the last
-/// chunk of input can be encoded safely.
-///
-/// The input length will always be a multiple of 3 so that no encoding state has to be carried over
-/// between chunks.
-fn max_input_length(encoded_buf_len: usize, config: Config) -> usize { unreachable!() 
 
 
 
@@ -81,7 +73,15 @@ fn max_input_length(encoded_buf_len: usize, config: Config) -> usize { unreachab
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
 // A really simple sink that just appends to a string
 #[cfg(any(feature = "alloc", feature = "std", test))]

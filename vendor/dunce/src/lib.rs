@@ -142,11 +142,11 @@ fn is_reserved<P: AsRef<OsStr>>(file_name: P) -> bool {
     false
 }
 
-#[cfg(not(windows))]
-#[inline]
-const fn is_safe_to_strip_unc(_path: &Path) -> bool {
-    false
-}
+
+
+
+
+
 
 #[cfg(windows)]
 fn is_safe_to_strip_unc(path: &Path) -> bool {

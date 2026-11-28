@@ -2,7 +2,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::allocator::Allocator;
-use crate::base::{Const, DefaultAllocator, OMatrix, OVector};
+use crate::base::{DefaultAllocator, OMatrix, OVector};
 use crate::dimension::Dim;
 use simba::scalar::RealField;
 

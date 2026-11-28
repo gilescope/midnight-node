@@ -1,5 +1,5 @@
 use crate::body::Body;
-use crate::extract::{DefaultBodyLimitKind, FromRequest, FromRequestParts, Request};
+use crate::extract::{FromRequest, FromRequestParts, Request};
 use std::future::Future;
 
 mod sealed {

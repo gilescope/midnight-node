@@ -78,21 +78,7 @@ impl Blockfrost {
 
 }
 
-    async fn fetch_specific_script(&self, script_hash: &str) -> Result<models::Script, WError> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-}
-    async fn fetch_plutus_script_cbor(&self, script_hash: &str) -> Result<String, WError> { unreachable!() 
+    
 
 
 
@@ -106,12 +92,7 @@ impl Blockfrost {
 
 
 
-}
-
-    async fn fetch_native_script_json(
-        &self,
-        script_hash: &str,
-    ) -> Result<serde_json::Value, WError> { unreachable!() 
+    
 
 
 
@@ -125,7 +106,26 @@ impl Blockfrost {
 
 
 
-}
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 #[derive(Clone, Debug)]

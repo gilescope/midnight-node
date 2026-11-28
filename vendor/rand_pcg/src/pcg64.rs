@@ -11,11 +11,11 @@
 //! PCG random number generators
 
 use core::fmt;
-use rand_core::{impls, le, Error, RngCore, SeedableRng};
+use rand_core::{Error, RngCore, SeedableRng};
 #[cfg(feature = "serde1")] use serde::{Deserialize, Serialize};
 
 // This is the default multiplier used by PCG for 64-bit state.
-const MULTIPLIER: u64 = 6364136223846793005;
+
 
 /// A PCG random number generator (XSH RR 64/32 (LCG) variant).
 ///
@@ -91,23 +91,23 @@ impl Lcg64Xsh32 {
 
 }
 
-    #[inline]
-    fn from_state_incr(state: u64, increment: u64) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
-
-    #[inline]
-    fn step(&mut self) { unreachable!() 
 
 
 
+    
 
 
-}
+
+
+
+
+
 }
 
 // Custom Debug implementation that does not expose the internal state

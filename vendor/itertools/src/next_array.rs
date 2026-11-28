@@ -1,4 +1,4 @@
-use core::mem::{self, MaybeUninit};
+use core::mem::MaybeUninit;
 
 /// An array of at most `N` elements.
 struct ArrayBuilder<T, const N: usize> {
@@ -14,60 +14,16 @@ struct ArrayBuilder<T, const N: usize> {
 }
 
 impl<T, const N: usize> ArrayBuilder<T, N> {
-    /// Initializes a new, empty `ArrayBuilder`.
-    pub fn new() -> Self { unreachable!() 
+    
 
 
 
 
 
-}
 
-    /// Pushes `value` onto the end of the array.
-    ///
-    /// # Panics
-    ///
-    /// This panics if `self.len >= N`.
-    #[inline(always)]
-    pub fn push(&mut self, value: T) {
-        // PANICS: This will panic if `self.len >= N`.
-        let place = &mut self.arr[self.len];
-        // SAFETY: The safety invariant of `self.arr` applies to elements at
-        // indices `0..self.len` — not to the element at `self.len`. Writing to
-        // the element at index `self.len` therefore does not violate the safety
-        // invariant of `self.arr`. Even if this line panics, we have not
-        // created any intermediate invalid state.
-        *place = MaybeUninit::new(value);
-        // Lemma: `self.len < N`. By invariant, `self.len <= N`. Above, we index
-        // into `self.arr`, which has size `N`, at index `self.len`. If `self.len == N`
-        // at that point, that index would be out-of-bounds, and the index
-        // operation would panic. Thus, `self.len != N`, and since `self.len <= N`,
-        // that means that `self.len < N`.
-        //
-        // PANICS: Since `self.len < N`, and since `N <= usize::MAX`,
-        // `self.len + 1 <= usize::MAX`, and so `self.len += 1` will not
-        // overflow. Overflow is the only panic condition of `+=`.
-        //
-        // SAFETY:
-        // - We are required to uphold the invariant that `self.len <= N`.
-        //   Since, by the preceding lemma, `self.len < N` at this point in the
-        //   code, `self.len += 1` results in `self.len <= N`.
-        // - We are required to uphold the invariant that `self.arr[..self.len]`
-        //   are valid instances of `T`. Since this invariant already held when
-        //   this method was called, and since we only increment `self.len`
-        //   by 1 here, we only need to prove that the element at
-        //   `self.arr[self.len]` (using the value of `self.len` before incrementing)
-        //   is valid. Above, we construct `place` to point to `self.arr[self.len]`,
-        //   and then initialize `*place` to `MaybeUninit::new(value)`, which is
-        //   a valid `T` by construction.
-        self.len += 1;
-    }
 
-    /// Consumes the elements in the `ArrayBuilder` and returns them as an array
-    /// `[T; N]`.
-    ///
-    /// If `self.len() < N`, this returns `None`.
-    pub fn take(&mut self) -> Option<[T; N]> { unreachable!() 
+
+    
 
 
 
@@ -85,7 +41,51 @@ impl<T, const N: usize> ArrayBuilder<T, N> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<T, const N: usize> AsMut<[T]> for ArrayBuilder<T, N> {
@@ -119,31 +119,31 @@ impl<T, const N: usize> Drop for ArrayBuilder<T, N> {
 }
 }
 
-/// Assuming all the elements are initialized, get a mutable slice to them.
-///
-/// # Safety
-///
-/// The caller guarantees that the elements `T` referenced by `slice` are in a
-/// valid state.
-unsafe fn slice_assume_init_mut<T>(slice: &mut [MaybeUninit<T>]) -> &mut [T] { unreachable!() 
 
 
 
 
 
-}
-
-/// Equivalent to `it.next_array()`.
-pub(crate) fn next_array<I, const N: usize>(it: &mut I) -> Option<[I::Item; N]>
-where
-    I: Iterator,
-{ unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod test {

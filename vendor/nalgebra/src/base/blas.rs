@@ -3,7 +3,7 @@ use num::{One, Zero};
 use simba::scalar::{ClosedAddAssign, ClosedMulAssign};
 
 use crate::base::allocator::Allocator;
-use crate::base::blas_uninit::{axcpy_uninit, gemm_uninit, gemv_uninit};
+use crate::base::blas_uninit::{axcpy_uninit, gemm_uninit};
 use crate::base::constraint::{
     AreMultipliable, DimEq, SameNumberOfColumns, SameNumberOfRows, ShapeConstraint,
 };
@@ -499,45 +499,45 @@ where
         self.xxgemv(alpha, a, x, beta, |a, b| a.dotc(b))
     }
 
-    #[inline(always)]
-    fn gemv_xx<R2: Dim, C2: Dim, D3: Dim, SB, SC>(
-        &mut self,
-        alpha: T,
-        a: &Matrix<T, R2, C2, SB>,
-        x: &Vector<T, D3, SC>,
-        beta: T,
-        dot: impl Fn(&VectorView<'_, T, R2, SB::RStride, SB::CStride>, &Vector<T, D3, SC>) -> T,
-    ) where
-        T: One,
-        SB: Storage<T, R2, C2>,
-        SC: Storage<T, D3>,
-        ShapeConstraint: DimEq<D, C2> + AreMultipliable<C2, R2, D3, U1>,
-    {
-        let dim1 = self.nrows();
-        let (nrows2, ncols2) = a.shape();
-        let dim3 = x.nrows();
+    
 
-        assert!(
-            nrows2 == dim3 && dim1 == ncols2,
-            "Gemv: dimensions mismatch."
-        );
 
-        if ncols2 == 0 {
-            return;
-        }
 
-        if beta.is_zero() {
-            for j in 0..ncols2 {
-                let val = unsafe { self.vget_unchecked_mut(j) };
-                *val = alpha.clone() * dot(&a.column(j), x)
-            }
-        } else {
-            for j in 0..ncols2 {
-                let val = unsafe { self.vget_unchecked_mut(j) };
-                *val = alpha.clone() * dot(&a.column(j), x) + beta.clone() * val.clone();
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Computes `self = alpha * a.transpose() * x + beta * self`, where `a` is a matrix, `x` a vector, and
     /// `alpha, beta` two scalars.

@@ -1,5 +1,5 @@
 use serde::ser::{Serialize, Serializer};
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, SystemTime};
 
 /// A timestamp which anchors the profile in absolute time.
 ///

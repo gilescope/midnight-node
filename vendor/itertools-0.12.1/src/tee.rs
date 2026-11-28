@@ -26,10 +26,6 @@ where
     id: bool,
 }
 
-pub fn new<I>(iter: I) -> (Tee<I>, Tee<I>)
-where
-    I: Iterator,
-{ unreachable!() 
 
 
 
@@ -44,7 +40,11 @@ where
 
 
 
-}
+
+
+
+
+
 
 impl<I> Iterator for Tee<I>
 where

@@ -171,10 +171,6 @@ impl Mount {
     }
 }
 
-/// Parses a human-readable size string into bytes.
-///
-/// Supports: k/K (kilobytes), m/M (megabytes), g/G (gigabytes)
-fn parse_size(size: &str) -> Result<i64, String> { unreachable!() 
 
 
 
@@ -203,7 +199,11 @@ fn parse_size(size: &str) -> Result<i64, String> { unreachable!()
 
 
 
-}
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

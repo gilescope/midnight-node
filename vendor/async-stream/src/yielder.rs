@@ -74,7 +74,7 @@ impl<T> Future for Send<T> {
 // ===== impl Receiver =====
 
 impl<T> Receiver<T> {
-    pub(crate) fn enter<'a>(&'a mut self, dst: &'a mut Option<T>) -> Enter<'a, T> { unreachable!() 
+    
 
 
 
@@ -82,7 +82,7 @@ impl<T> Receiver<T> {
 
 
 
-}
+
 }
 
 // ===== impl Enter =====

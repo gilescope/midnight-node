@@ -1,6 +1,6 @@
 //! Extended key prefixes.
 
-use crate::{Error, ExtendedKey, Result, Version};
+use crate::{Error, Result, Version};
 use core::{
     fmt::{self, Debug, Display},
     str,
@@ -77,11 +77,7 @@ impl Prefix {
 
 }
 
-    /// Parse a [`Prefix`] from a 32-bit integer "version", e.g.:
-    ///
-    /// - 0x0488B21E => `xpub`
-    /// - 0x0488ADE4 => `xprv`
-    fn from_version(version: Version) -> Result<Self> { unreachable!() 
+    
 
 
 
@@ -91,7 +87,11 @@ impl Prefix {
 
 
 
-}
+
+
+
+
+
 
     /// Get the prefix as a string.
     pub fn as_str(&self) -> &str { unreachable!() 

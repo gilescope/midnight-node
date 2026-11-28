@@ -1,7 +1,7 @@
-use crate::fraction::{GenericFraction, Sign};
-use crate::{Integer, Ratio, Zero};
+use crate::fraction::GenericFraction;
+use crate::Integer;
 use std::mem;
-use std::ops::{Mul, MulAssign};
+use std::ops::MulAssign;
 
 impl<T, O> MulAssign<O> for GenericFraction<T>
 where

@@ -20,8 +20,8 @@
 // DEALINGS IN THE SOFTWARE.
 
 use crate::handler::{
-    ConnectionEvent, ConnectionHandler, ConnectionHandlerEvent, FullyNegotiatedInbound,
-    FullyNegotiatedOutbound, SubstreamProtocol,
+    ConnectionEvent, ConnectionHandler, ConnectionHandlerEvent
+, SubstreamProtocol,
 };
 use libp2p_core::upgrade::PendingUpgrade;
 use std::task::{Context, Poll};

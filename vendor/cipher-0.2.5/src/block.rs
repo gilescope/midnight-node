@@ -21,7 +21,7 @@ pub use errors::InvalidKeyLength;
 pub use generic_array::{self, typenum::consts};
 
 use core::convert::TryInto;
-use generic_array::{typenum::Unsigned, ArrayLength, GenericArray};
+use generic_array::{ArrayLength, GenericArray};
 
 /// Key for an algorithm that implements [`NewBlockCipher`].
 pub type Key<B> = GenericArray<u8, <B as NewBlockCipher>::KeySize>;

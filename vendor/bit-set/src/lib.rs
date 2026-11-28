@@ -64,7 +64,7 @@ use core::cmp;
 use core::cmp::Ordering;
 use core::fmt;
 use core::hash;
-use core::iter::{self, Chain, Enumerate, FromIterator, Repeat, Skip, Take};
+use core::iter::{Chain, Enumerate, FromIterator, Repeat, Skip, Take};
 
 type MatchWords<'a, B> = Chain<Enumerate<Blocks<'a, B>>, Skip<Take<Enumerate<Repeat<B>>>>>;
 

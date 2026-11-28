@@ -1,10 +1,10 @@
-use super::{Config, Print, PrintTermcolor, Printer, State};
-use anyhow::{Result, anyhow, bail};
+use super::{Print, Printer, State};
+use anyhow::{Result, anyhow};
 use termcolor::{Ansi, NoColor};
 use wasmparser::VisitSimdOperator;
 use wasmparser::{
-    BlockType, BrTable, Catch, CompositeInnerType, ContType, FrameKind, FuncType, Handle, MemArg,
-    ModuleArity, Operator, OperatorsReader, Ordering, RefType, ResumeTable, SubType, TryTable,
+    BlockType, BrTable, ContType, FrameKind, FuncType, MemArg,
+    ModuleArity, OperatorsReader, Ordering, RefType, ResumeTable, SubType, TryTable,
     VisitOperator,
 };
 
@@ -17,7 +17,7 @@ pub struct OperatorState {
 }
 
 impl OperatorState {
-    pub fn new(printer: &Printer, sep: OperatorSeparator) -> Self { unreachable!() 
+    
 
 
 
@@ -25,7 +25,7 @@ impl OperatorState {
 
 
 
-}
+
 }
 
 pub struct PrintOperator<'printer, 'state, 'a, 'b> {

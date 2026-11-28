@@ -50,26 +50,26 @@
 //! Based on research at <https://research.web3.foundation/en/latest/polkadot/slashing/npos.html>
 
 use crate::{
-	asset, BalanceOf, Config, Error, Exposure, NegativeImbalanceOf, NominatorSlashInEra, Pallet,
-	Perbill, SpanSlash, UnappliedSlash, ValidatorSlashInEra,
+	BalanceOf, Config, Exposure, NegativeImbalanceOf,
+	Perbill, UnappliedSlash,
 };
 use alloc::vec::Vec;
 use codec::{Decode, Encode, MaxEncodedLen};
 use frame_support::{
-	ensure,
-	pallet_prelude::DecodeWithMemTracking,
-	traits::{Defensive, DefensiveSaturating, Imbalance, OnUnbalanced},
+	
+pallet_prelude::DecodeWithMemTracking,
+	traits::DefensiveSaturating,
 };
 use scale_info::TypeInfo;
 use sp_runtime::{
-	traits::{Saturating, Zero},
+	traits::Saturating,
 	Debug, DispatchResult,
 };
-use sp_staking::{EraIndex, StakingInterface};
+use sp_staking::EraIndex;
 
-/// The proportion of the slashing reward to be paid out on the first slashing detection.
-/// This is f_1 in the paper.
-const REWARD_F1: Perbill = Perbill::from_percent(50);
+
+
+
 
 /// The index of a slashing span - unique to each stash.
 pub type SpanIndex = u32;
@@ -83,9 +83,9 @@ pub struct SlashingSpan {
 }
 
 impl SlashingSpan {
-	fn contains_era(&self, era: EraIndex) -> bool { unreachable!() 
+	
 
-}
+
 }
 
 /// An encoding of all of a nominator's slashing spans.
@@ -106,7 +106,7 @@ pub struct SlashingSpans {
 impl SlashingSpans {
 	// creates a new record of slashing spans for a stash, starting at the beginning
 	// of the bonding period, relative to now.
-	pub(crate) fn new(window_start: EraIndex) -> Self { unreachable!() 
+	
 
 
 
@@ -116,12 +116,12 @@ impl SlashingSpans {
 
 
 
-}
+
 
 	// update the slashing spans to reflect the start of a new span at the era after `now`
 	// returns `true` if a new span was started, `false` otherwise. `false` indicates
 	// that internal state is unchanged.
-	pub(crate) fn end_span(&mut self, now: EraIndex) -> bool { unreachable!() 
+	
 
 
 
@@ -132,23 +132,23 @@ impl SlashingSpans {
 
 
 
-}
+
 
 	// an iterator over all slashing spans in _reverse_ order - most recent first.
-	pub(crate) fn iter(&'_ self) -> impl Iterator<Item = SlashingSpan> + '_ {
-		let mut last_start = self.last_start;
-		let mut index = self.span_index;
-		let last = SlashingSpan { index, start: last_start, length: None };
-		let prior = self.prior.iter().cloned().map(move |length| {
-			let start = last_start.defensive_saturating_sub(length);
-			last_start = start;
-			index.defensive_saturating_reduce(1);
+	
 
-			SlashingSpan { index, start, length: Some(length) }
-		});
 
-		core::iter::once(last).chain(prior)
-	}
+
+
+
+
+
+
+
+
+
+
+
 
 	/// Yields the era index where the most recent non-zero slash occurred.
 	pub fn last_nonzero_slash(&self) -> EraIndex { unreachable!() 
@@ -159,7 +159,7 @@ impl SlashingSpans {
 	//
 	// If this returns `Some`, then it includes a range start..end of all the span
 	// indices which were pruned.
-	fn prune(&mut self, window_start: EraIndex) -> Option<(SpanIndex, SpanIndex)> { unreachable!() 
+	
 
 
 
@@ -183,7 +183,7 @@ impl SlashingSpans {
 
 
 
-}
+
 }
 
 /// A slashing-span record for a particular stash.
@@ -232,15 +232,6 @@ pub(crate) struct SlashParams<'a, T: 'a + Config> {
 	pub(crate) reward_proportion: Perbill,
 }
 
-/// Computes a slash of a validator and nominators. It returns an unapplied
-/// record to be applied at some later point. Slashing metadata is updated in storage,
-/// since unapplied records are only rarely intended to be dropped.
-///
-/// The pending slash record returned does not have initialized reporters. Those have
-/// to be set at a higher level, if any.
-pub(crate) fn compute_slash<T: Config>(
-	params: SlashParams<T>,
-) -> Option<UnappliedSlash<T::AccountId, BalanceOf<T>>> { unreachable!() 
 
 
 
@@ -304,36 +295,19 @@ pub(crate) fn compute_slash<T: Config>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 // doesn't apply any slash, but kicks out the validator if the misbehavior is from
 // the most recent slashing span.
-fn kick_out_if_recent<T: Config>(params: SlashParams<T>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Slash nominators. Accepts general parameters and the prior slash percentage of the validator.
-///
-/// Returns the amount of reward to pay out.
-fn slash_nominators<T: Config>(
-	params: SlashParams<T>,
-	prior_slash_p: Perbill,
-	nominators_slashed: &mut Vec<(T::AccountId, BalanceOf<T>)>,
-) -> BalanceOf<T> { unreachable!() 
 
 
 
@@ -377,7 +351,33 @@ fn slash_nominators<T: Config>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // helper struct for managing a set of spans we are currently inspecting.
 // writes alterations to disk on drop, but only if a slash has been carried out.
@@ -398,13 +398,6 @@ struct InspectingSpans<'a, T: Config + 'a> {
 }
 
 // fetches the slashing spans record for a stash account, initializing it if necessary.
-fn fetch_spans<'a, T: Config + 'a>(
-	stash: &'a T::AccountId,
-	window_start: EraIndex,
-	paid_out: &'a mut BalanceOf<T>,
-	slash_of: &'a mut BalanceOf<T>,
-	reward_proportion: Perbill,
-) -> InspectingSpans<'a, T> { unreachable!() 
 
 
 
@@ -421,39 +414,42 @@ fn fetch_spans<'a, T: Config + 'a>(
 
 
 
-}
+
+
+
+
+
+
+
+
 
 impl<'a, T: 'a + Config> InspectingSpans<'a, T> {
-	fn span_index(&self) -> SpanIndex { unreachable!() 
+	
 
-}
 
-	fn end_span(&mut self, now: EraIndex) { unreachable!() 
 
-}
+	
+
+
 
 	// add some value to the slash of the staker.
 	// invariant: the staker is being slashed for non-zero value here
 	// although `amount` may be zero, as it is only a difference.
-	fn add_slash(&mut self, amount: BalanceOf<T>, slash_era: EraIndex) { unreachable!() 
+	
 
 
-}
+
 
 	// find the span index of the given era, if covered.
-	fn era_span(&self, era: EraIndex) -> Option<SlashingSpan> { unreachable!() 
+	
 
-}
+
 
 	// compares the slash in an era to the overall current span slash.
 	// if it's higher, applies the difference of the slashes and then updates the span on disk.
 	//
 	// returns the span index of the era where the slash occurred, if any.
-	fn compare_and_update_span_slash(
-		&mut self,
-		slash_era: EraIndex,
-		slash: BalanceOf<T>,
-	) -> Option<SpanIndex> { unreachable!() 
+	
 
 
 
@@ -491,7 +487,11 @@ impl<'a, T: 'a + Config> InspectingSpans<'a, T> {
 
 
 
-}
+
+
+
+
+
 }
 
 impl<'a, T: 'a + Config> Drop for InspectingSpans<'a, T> {
@@ -511,19 +511,6 @@ impl<'a, T: 'a + Config> Drop for InspectingSpans<'a, T> {
 }
 }
 
-/// Clear slashing metadata for an obsolete era.
-pub(crate) fn clear_era_metadata<T: Config>(obsolete_era: EraIndex) { unreachable!() 
-
-
-
-
-}
-
-/// Clear slashing metadata for a dead account.
-pub(crate) fn clear_stash_metadata<T: Config>(
-	stash: &T::AccountId,
-	num_slashing_spans: u32,
-) -> DispatchResult { unreachable!() 
 
 
 
@@ -546,7 +533,20 @@ pub(crate) fn clear_stash_metadata<T: Config>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // apply the slash to a stash account, deducting any missing funds from the reward
 // payout, saturating at 0. this is mildly unfair but also an edge-case that
@@ -589,41 +589,6 @@ pub fn do_slash<T: Config>(
 
 }
 
-/// Apply a previously-unapplied slash.
-pub(crate) fn apply_slash<T: Config>(
-	unapplied_slash: UnappliedSlash<T::AccountId, BalanceOf<T>>,
-	slash_era: EraIndex,
-) { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-/// Apply a reward payout to some reporters, paying the rewards out of the slashed imbalance.
-fn pay_reporters<T: Config>(
-	reward_payout: BalanceOf<T>,
-	slashed_imbalance: NegativeImbalanceOf<T>,
-	reporters: &[T::AccountId],
-) { unreachable!() 
 
 
 
@@ -648,7 +613,42 @@ fn pay_reporters<T: Config>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod tests {

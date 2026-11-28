@@ -1,4 +1,4 @@
-use serde::ser::{Serialize, SerializeSeq, Serializer};
+use serde::ser::{Serialize, Serializer};
 
 use crate::Timestamp;
 

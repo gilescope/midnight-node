@@ -1,15 +1,15 @@
 use crate::io;
-use alloc::{borrow::ToOwned, string::String, vec::Vec};
+use alloc::{string::String, vec::Vec};
 
 use super::{
-	deserialize_buffer,
-	name_section::NameSection,
-	reloc_section::RelocSection,
+	
+name_section::NameSection
+,
 	section::{
 		CodeSection, CustomSection, DataSection, ElementSection, ExportSection, FunctionSection,
 		GlobalSection, ImportSection, MemorySection, Section, TableSection, TypeSection,
-	},
-	serialize, Deserialize, Error, External, Serialize, Uint32,
+	}
+, Deserialize, Error, External, Serialize, Uint32,
 };
 
 use core::cmp;

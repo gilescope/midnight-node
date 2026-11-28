@@ -2,26 +2,26 @@ use std::ops::Deref;
 
 use pallas_codec::utils::CborWrap;
 use pallas_crypto::hash::Hash;
-use pallas_primitives::{
-    conway::{
-        DatumOption, ExUnits as PallasExUnits, NativeScript, NetworkId, NonZeroInt, PlutusData,
-        PlutusScript, PostAlonzoTransactionOutput, PseudoScript as PallasScript,
-        PseudoTransactionOutput, Redeemer, RedeemerTag, TransactionBody, TransactionInput, Tx,
-        Value, WitnessSet,
-    },
-    Fragment, NonEmptyKeyValuePairs, NonEmptySet, PositiveCoin,
-};
+use pallas_primitives::
+conway::{
+        
+PostAlonzoTransactionOutput,
+        PseudoTransactionOutput
+,
+    }
+
+;
 use pallas_traverse::ComputeHash;
 
 use crate::{
-    scriptdata,
-    transaction::{
-        model::{
-            BuilderEra, BuiltTransaction, DatumKind, ExUnits, Output, RedeemerPurpose, ScriptKind,
+    
+transaction::
+model::{
+            BuiltTransaction, Output,
             StagingTransaction,
-        },
-        Bytes, Bytes32, TransactionStatus,
-    },
+        }
+
+,
     TxBuilderError,
 };
 

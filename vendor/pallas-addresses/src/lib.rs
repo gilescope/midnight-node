@@ -298,16 +298,16 @@ pub enum Address {
     Stake(StakeAddress),
 }
 
-fn encode_bech32(addr: &[u8], hrp: &str) -> Result<String, Error> { unreachable!() 
-
-
-}
-
-fn decode_bech32(bech32: &str) -> Result<(String, Vec<u8>), Error> { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
 
 fn parse_network(header: u8) -> Network {
     let masked = header & 0b0000_1111;
@@ -424,10 +424,10 @@ fn bytes_to_address(bytes: &[u8]) -> Result<Address, Error> {
     }
 }
 
-fn bech32_to_address(bech32: &str) -> Result<Address, Error> { unreachable!() 
 
 
-}
+
+
 
 impl Network {
     pub fn is_mainnet(&self) -> bool { unreachable!() 

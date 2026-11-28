@@ -2,7 +2,7 @@ use crate::error::Error;
 use crate::net::Socket;
 use bytes::BytesMut;
 use std::ops::ControlFlow;
-use std::{cmp, io};
+use std::io;
 
 use crate::io::{AsyncRead, AsyncReadExt, ProtocolDecode, ProtocolEncode};
 
@@ -310,7 +310,7 @@ impl ReadBuffer {
         self.read.unsplit(self.available.split_to(amt));
     }
 
-    fn shrink(&mut self) { unreachable!() 
+    
 
 
 
@@ -325,5 +325,5 @@ impl ReadBuffer {
 
 
 
-}
+
 }

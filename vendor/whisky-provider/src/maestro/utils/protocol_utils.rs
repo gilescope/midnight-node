@@ -75,7 +75,6 @@ pub fn protocol_paras_data_to_protocol(
 
 }
 
-fn parse_fraction(input: &str) -> Result<f64, WError> { unreachable!() 
 
 
 
@@ -92,4 +91,5 @@ fn parse_fraction(input: &str) -> Result<f64, WError> { unreachable!()
 
 
 
-}
+
+

@@ -1,7 +1,7 @@
 use crate::SchemaGenerator;
 use crate::_alloc_prelude::*;
 use crate::_private::allow_null;
-use crate::{json_schema, JsonSchema, Schema};
+use crate::{JsonSchema, Schema};
 use alloc::borrow::Cow;
 use core::ops::{Bound, Range, RangeInclusive};
 

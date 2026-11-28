@@ -14,7 +14,7 @@
 // limitations under the License.
 
 use crate::methods::constant_type_info::{ConstantInfo, ConstantInfoError, ConstantTypeInfo};
-use crate::utils::{DecodeErrorTrace, decode_with_error_tracing};
+use crate::utils::DecodeErrorTrace;
 use alloc::vec::Vec;
 use scale_type_resolver::TypeResolver;
 

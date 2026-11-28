@@ -8,22 +8,22 @@ use core::{
     ops::{Add, AddAssign, Mul, MulAssign, Neg, Sub, SubAssign},
 };
 use std::{
-    convert::TryInto,
-    io::Read,
+    
+io::Read,
     ops::{Deref, DerefMut},
 };
 
 use blst::*;
-use ff::{Field, PrimeField, WithSmallOrderMulGroup};
+use ff::{Field, PrimeField};
 use group::{
     prime::{PrimeCurve, PrimeCurveAffine, PrimeGroup},
     Curve, Group, GroupEncoding, UncompressedEncoding, WnafGroup,
 };
-use pairing::{Engine, PairingCurveAffine};
+use pairing::PairingCurveAffine;
 use rand_core::RngCore;
 use subtle::{Choice, ConditionallySelectable, ConstantTimeEq, CtOption};
 
-use super::{fp::Fp, fp2::Fp2, Bls12, Fq, G1Affine, Gt};
+use super::{fp::Fp, fp2::Fp2, Fq, G1Affine, Gt};
 use crate::{
     curve::{Coordinates, CurveAffine, CurveExt},
     serde_traits::SerdeObject,

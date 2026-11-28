@@ -22,9 +22,9 @@ use codec::{Decode, Encode};
 use sp_runtime::traits::Block as BlockT;
 use sp_trie::CompactProof;
 
-/// Special prefix used by [`ParachainBlockData`] from version 1 and upwards to distinguish from the
-/// unversioned legacy/v0 version.
-const VERSIONED_PARACHAIN_BLOCK_DATA_PREFIX: &[u8] = b"VERSIONEDPBD";
+
+
+
 
 // Struct which allows prepending bytes after reading from an input.
 pub(crate) struct PrependBytesInput<'a, I> {

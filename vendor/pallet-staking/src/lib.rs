@@ -315,8 +315,8 @@ use alloc::{collections::btree_map::BTreeMap, vec, vec::Vec};
 use codec::{Decode, DecodeWithMemTracking, Encode, HasCompact, MaxEncodedLen};
 use frame_election_provider_support::ElectionProvider;
 use frame_support::{
-	defensive, defensive_assert,
-	traits::{
+	
+traits::{
 		tokens::fungible::{Credit, Debt},
 		ConstU32, Contains, Defensive, DefensiveMax, DefensiveSaturating, Get, LockIdentifier,
 	},
@@ -327,7 +327,7 @@ use scale_info::TypeInfo;
 use sp_runtime::{
 	curve::PiecewiseLinear,
 	traits::{AtLeast32BitUnsigned, Convert, StaticLookup, Zero},
-	Debug, Perbill, Perquintill, Rounding, Saturating,
+	Debug, Perbill, Saturating,
 };
 use sp_staking::{
 	offence::{Offence, OffenceError, OffenceSeverity, ReportOffence},
@@ -338,7 +338,7 @@ pub use weights::WeightInfo;
 
 pub use pallet::{pallet::*, UseNominatorsAndValidatorsMap, UseValidatorsMap};
 
-pub(crate) const STAKING_ID: LockIdentifier = *b"staking ";
+
 pub(crate) const LOG_TARGET: &str = "runtime::staking";
 
 // syntactic sugar for logging.
@@ -541,9 +541,7 @@ enum LedgerIntegrityState {
 }
 
 impl<T: Config> StakingLedger<T> {
-	/// Remove entries from `unlocking` that are sufficiently old and reduce the
-	/// total by the sum of their balances.
-	fn consolidate_unlocked(self, current_era: EraIndex) -> Self { unreachable!() 
+	
 
 
 
@@ -570,15 +568,11 @@ impl<T: Config> StakingLedger<T> {
 
 
 
-}
 
-	/// Sets ledger total to the `new_total`.
-	///
-	/// Removes entries from `unlocking` upto `amount` starting from the oldest first.
-	fn update_total_stake(mut self, new_total: BalanceOf<T>) -> Self { unreachable!() 
 
 
 
+	
 
 
 
@@ -616,7 +610,13 @@ impl<T: Config> StakingLedger<T> {
 
 
 
-}
+
+
+
+
+
+
+
 
 	/// Re-bond funds that were scheduled for unlocking.
 	///

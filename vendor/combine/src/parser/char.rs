@@ -4,7 +4,7 @@ use crate::{
     parser::{
         combinator::no_partial,
         repeat::skip_many,
-        token::{satisfy, token, tokens_cmp, Token},
+        token::{satisfy, tokens_cmp, Token},
     },
     stream::Stream,
     Parser,

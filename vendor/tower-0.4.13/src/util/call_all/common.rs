@@ -1,4 +1,4 @@
-use futures_core::{ready, Stream};
+use futures_core::Stream;
 use pin_project_lite::pin_project;
 use std::{
     future::Future,
@@ -34,33 +34,33 @@ where
     S: Stream,
     Q: Drive<Svc::Future>,
 {
-    pub(crate) fn new(service: Svc, stream: S, queue: Q) -> CallAll<Svc, S, Q> { unreachable!() 
+    
 
 
 
 
 
 
-}
 
-    /// Extract the wrapped [`Service`].
-    pub(crate) fn into_inner(mut self) -> Svc { unreachable!() 
 
-}
-
-    /// Extract the wrapped [`Service`].
-    pub(crate) fn take_service(self: Pin<&mut Self>) -> Svc { unreachable!() 
+    
 
 
 
 
-}
-
-    pub(crate) fn unordered(mut self) -> super::CallAllUnordered<Svc, S> { unreachable!() 
+    
 
 
 
-}
+
+
+
+
+    
+
+
+
+
 }
 
 impl<Svc, S, Q> Stream for CallAll<Svc, S, Q>

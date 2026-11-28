@@ -3,14 +3,14 @@ use num::Zero;
 use serde::{Deserialize, Serialize};
 
 use crate::allocator::{Allocator, Reallocator};
-use crate::base::{Const, DefaultAllocator, Matrix, OMatrix, OVector, Unit};
+use crate::base::{DefaultAllocator, Matrix, OMatrix, OVector};
 use crate::constraint::{SameNumberOfRows, ShapeConstraint};
 use crate::dimension::{Dim, DimMin, DimMinimum};
 use crate::storage::StorageMut;
 use crate::ComplexField;
 
 use crate::geometry::Reflection;
-use crate::linalg::{householder, PermutationSequence};
+use crate::linalg::PermutationSequence;
 use std::mem::MaybeUninit;
 
 /// The QR decomposition (with column pivoting) of a general matrix.
@@ -246,14 +246,7 @@ where
 }
 
     // TODO: duplicate code from the `solve` module.
-    fn solve_upper_triangular_mut<R2: Dim, C2: Dim, S2>(
-        &self,
-        b: &mut Matrix<T, R2, C2, S2>,
-    ) -> bool
-    where
-        S2: StorageMut<T, R2, C2>,
-        ShapeConstraint: SameNumberOfRows<R2, D>,
-    { unreachable!() 
+    
 
 
 
@@ -278,7 +271,14 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
 
     /// Computes the inverse of the decomposed matrix.
     ///

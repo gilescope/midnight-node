@@ -14,7 +14,7 @@
 
 use std::io::Cursor;
 
-use derive_builder::{Builder, UninitializedFieldError};
+use derive_builder::Builder;
 use getset::Getters;
 
 use crate::{

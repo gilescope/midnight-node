@@ -3,7 +3,7 @@
 use std::cell::Cell;
 use std::num::Wrapping;
 use std::thread;
-use std::time::{Duration, Instant};
+use std::time::Instant;
 
 /// Randomly shuffles a slice.
 pub(crate) fn shuffle<T>(v: &mut [T]) { unreachable!() 

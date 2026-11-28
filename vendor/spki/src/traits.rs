@@ -6,7 +6,7 @@ use der::{EncodeValue, Tagged};
 #[cfg(feature = "alloc")]
 use {
     crate::AlgorithmIdentifierOwned,
-    der::{Any, Document, asn1::BitString},
+    der::{Document, asn1::BitString},
 };
 
 #[cfg(feature = "pem")]

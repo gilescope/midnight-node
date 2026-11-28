@@ -11,12 +11,12 @@ use crate::{
     },
     parser::{
         combinator::{
-            and_then, flat_map, map, map_input, spanned, AndThen, Either, FlatMap, Map, MapInput,
+            and_then, flat_map, map, AndThen, Either, FlatMap, Map, MapInput,
             Spanned,
         },
-        error::{expected, message, silent, Expected, Message, Silent},
+        error::{Expected, Message, Silent},
         repeat::Iter,
-        sequence::{then, then_partial, then_ref, Then, ThenPartial, ThenRef},
+        sequence::{Then, ThenPartial, ThenRef},
     },
     stream::{Stream, StreamErrorFor, StreamOnce},
     ErrorOffset,

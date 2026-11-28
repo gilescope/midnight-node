@@ -17,19 +17,19 @@
 use alloc::{
 	boxed::Box,
 	collections::{
-		btree_map::{self, BTreeMap},
+		btree_map::BTreeMap,
 		btree_set::BTreeSet,
-	},
-	vec::Vec,
+	}
+,
 };
-use core::{fmt::Formatter, mem};
+use core::fmt::Formatter;
 use frame_support::traits::tokens::imbalance::ImbalanceAccounting;
 use xcm::latest::{
 	Asset, AssetFilter, AssetId, AssetInstance, Assets,
 	Fungibility::{Fungible, NonFungible},
-	InteriorLocation, Location, Reanchorable,
-	WildAsset::{All, AllCounted, AllOf, AllOfCounted},
-	WildFungibility::{Fungible as WildFungible, NonFungible as WildNonFungible},
+	InteriorLocation, Location, Reanchorable
+
+,
 };
 
 /// An error emitted by `take` operations.
@@ -49,9 +49,7 @@ pub struct BackupAssetsInHolding {
 }
 
 impl BackupAssetsInHolding {
-	/// Clones `other` and keeps it in this safe wrapper that will safely drop duplicated
-	/// imbalances.
-	pub fn safe_backup(other: &AssetsInHolding) -> Self { unreachable!() 
+	
 
 
 
@@ -62,22 +60,24 @@ impl BackupAssetsInHolding {
 
 
 
-}
-
-	/// Replace `target` with the backup held within `self`. It is basically a mem swap so that the
-	/// original holdings of `target` will be dropped without resolving inner imbalances.
-	pub fn restore_into(&mut self, target: &mut AssetsInHolding) { unreachable!() 
-
-}
-
-	/// This object holds an unsafe clone of `inner` and needs to drop it without resolving its held
-	/// imbalances.
-	pub fn safe_drop(&mut self) { unreachable!() 
 
 
 
 
-}
+	
+
+
+
+
+
+	
+
+
+
+
+
+
+
 }
 
 impl Drop for BackupAssetsInHolding {
@@ -339,24 +339,7 @@ impl AssetsInHolding {
 
 }
 
-	/// Mutates `self` to its original value less `mask` and returns assets that were removed.
-	///
-	/// If `saturate` is `true`, then `self` is considered to be masked by `mask`, thereby avoiding
-	/// any attempt at reducing it by assets it does not contain. In this case, the function is
-	/// infallible. If `saturate` is `false` and `mask` references a definite asset which `self`
-	/// does not contain then an error is returned.
-	///
-	/// The number of unique assets which are removed will respect the `count` parameter in the
-	/// counted wildcard variants.
-	///
-	/// Returns `Ok` with the definite assets token from `self` and mutates `self` to its value
-	/// minus `mask`. Returns `Err` in the non-saturating case where `self` did not contain (enough
-	/// of) a definite asset to be removed.
-	fn general_take(
-		&mut self,
-		mask: AssetFilter,
-		saturate: bool,
-	) -> Result<AssetsInHolding, TakeError> { unreachable!() 
+	
 
 
 
@@ -439,7 +422,24 @@ impl AssetsInHolding {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	/// Mutates `self` to its original value less `mask` and returns `true` iff it contains at least
 	/// `mask`.

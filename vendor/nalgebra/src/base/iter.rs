@@ -334,17 +334,17 @@ pub struct RowIterMut<'a, T, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> {
 }
 
 impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorageMut<T, R, C>> RowIterMut<'a, T, R, C, S> {
-    pub(crate) fn new(mat: &'a mut Matrix<T, R, C, S>) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
 
-    fn nrows(&self) -> usize { unreachable!() 
 
-}
+    
+
+
 }
 
 impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorageMut<T, R, C>> Iterator
@@ -395,13 +395,13 @@ pub struct ColumnIter<'a, T, R: Dim, C: Dim, S: RawStorage<T, R, C>> {
 }
 
 impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorage<T, R, C>> ColumnIter<'a, T, R, C, S> {
-    /// a new column iterator covering all columns of the matrix
-    pub(crate) fn new(mat: &'a Matrix<T, R, C, S>) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
+
 
     #[cfg(feature = "rayon")]
     pub(crate) fn split_at(self, index: usize) -> (Self, Self) { unreachable!() 
@@ -483,14 +483,14 @@ pub struct ColumnIterMut<'a, T, R: Dim, C: Dim, S: RawStorageMut<T, R, C>> {
 }
 
 impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorageMut<T, R, C>> ColumnIterMut<'a, T, R, C, S> {
-    pub(crate) fn new(mat: &'a mut Matrix<T, R, C, S>) -> Self { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 
     #[cfg(feature = "rayon")]
     pub(crate) fn split_at(self, index: usize) -> (Self, Self) { unreachable!() 
@@ -512,9 +512,9 @@ impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorageMut<T, R, C>> ColumnIterMut<'a, T,
 
 }
 
-    fn ncols(&self) -> usize { unreachable!() 
+    
 
-}
+
 }
 
 impl<'a, T, R: Dim, C: Dim, S: 'a + RawStorageMut<T, R, C>> Iterator

@@ -1,30 +1,30 @@
 use core::sync::atomic::AtomicUsize;
 
 use alloc::{
-	collections::{BTreeMap, BTreeSet},
-	format,
+	collections::{BTreeMap, BTreeSet}
+,
 	string::String,
 	vec::Vec,
 };
 use codec::{Compact, Decode, Input};
 use scale_decode::{
-	ext::scale_type_resolver::{
-		BitsOrderFormat, BitsStoreFormat, Primitive as RPrimitive, ResolvedTypeVisitor, Variant,
-	},
-	visitor::{decode_with_visitor, DecodeError},
-	Field, Visitor,
+	ext::scale_type_resolver::
+ResolvedTypeVisitor
+,
+	visitor::DecodeError
+, Visitor,
 };
 
 use crate::{
 	from_frame_metadata::TypeInformation,
 	merkle_tree::TypeId,
-	types::{Type, TypeDef, TypeRef},
+	types::{Type, TypeRef},
 	SignedExtrinsicData,
 };
 
-/// Decoding happens recursively and we need some upper bound to stop somewhere
-/// to prevent a stack overflow.
-const MAX_STACK_DEPTH: usize = 1000;
+
+
+
 
 struct TypeResolver {
 	raw_type_id_to_types: BTreeMap<u32, Vec<Type>>,
@@ -32,7 +32,7 @@ struct TypeResolver {
 }
 
 impl TypeResolver {
-	fn new<'a>(types: impl Iterator<Item = &'a Type>) -> Self { unreachable!() 
+	
 
 
 
@@ -40,7 +40,7 @@ impl TypeResolver {
 
 
 
-}
+
 }
 
 impl scale_decode::TypeResolver for TypeResolver {
@@ -156,8 +156,7 @@ struct CollectAccessedTypes {
 }
 
 impl CollectAccessedTypes {
-	/// Collect all the types that are reachable from `type_ref`.
-	fn collect_all_types(&mut self, type_ref: &TypeRef, type_information: &TypeInformation) { unreachable!() 
+	
 
 
 
@@ -183,7 +182,8 @@ impl CollectAccessedTypes {
 
 
 
-}
+
+
 }
 
 impl Visitor for CollectAccessedTypes {

@@ -240,9 +240,9 @@ pub fn nodeprep(s: &str) -> Result<Cow<'_, str>, Error> { unreachable!()
 }
 
 // Additional characters not allowed in JID nodes, by RFC3920.
-fn prohibited_node_character(c: char) -> bool { unreachable!() 
 
-}
+
+
 
 /// Prepares a string with the Resourceprep profile of the stringprep algorithm.
 ///

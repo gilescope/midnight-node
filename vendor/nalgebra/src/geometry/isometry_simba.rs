@@ -2,7 +2,7 @@ use simba::simd::SimdValue;
 
 use crate::SimdRealField;
 
-use crate::geometry::{AbstractRotation, Isometry, Translation};
+use crate::geometry::{AbstractRotation, Isometry};
 
 impl<T: SimdRealField, R, const D: usize> SimdValue for Isometry<T, R, D>
 where

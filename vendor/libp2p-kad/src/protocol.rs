@@ -37,7 +37,7 @@ use libp2p_identity::PeerId;
 use libp2p_swarm::StreamProtocol;
 use std::marker::PhantomData;
 use std::time::Duration;
-use std::{io, iter};
+use std::io;
 use tracing::debug;
 use web_time::Instant;
 

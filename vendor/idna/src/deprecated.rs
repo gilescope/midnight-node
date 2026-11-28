@@ -17,12 +17,6 @@ use alloc::string::String;
 use crate::uts46::*;
 use crate::Errors;
 
-/// Performs preprocessing equivalent to UTS 46 transitional processing
-/// if `transitional` is `true`. If `transitional` is `false`, merely
-/// lets the input pass through as-is (for call site convenience).
-///
-/// The output of this function is to be passed to [`Uts46::process`].
-fn map_transitional(domain: &str, transitional: bool) -> Cow<'_, str> { unreachable!() 
 
 
 
@@ -59,7 +53,13 @@ fn map_transitional(domain: &str, transitional: bool) -> Cow<'_, str> { unreacha
 
 
 
-}
+
+
+
+
+
+
+
 
 /// Deprecated. Use the crate-top-level functions or [`Uts46`].
 #[derive(Default)]
@@ -213,23 +213,23 @@ impl Config {
 
 }
 
-    /// Compute the deny list
-    fn deny_list(&self) -> AsciiDenyList { unreachable!() 
+    
 
 
 
 
 
-}
-
-    /// Compute the hyphen mode
-    fn hyphens(&self) -> Hyphens { unreachable!() 
 
 
 
+    
 
 
-}
+
+
+
+
+
 
     /// [UTS 46 ToASCII](http://www.unicode.org/reports/tr46/#ToASCII)
     pub fn to_ascii(self, domain: &str) -> Result<String, Errors> { unreachable!() 

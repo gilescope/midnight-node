@@ -2,7 +2,7 @@ use crate::io;
 use alloc::string::String;
 
 use super::{
-	index_map::IndexMap, Deserialize, Error, Module, Serialize, Type, VarUint32, VarUint7,
+	index_map::IndexMap, Deserialize, Error, Module, Serialize, VarUint32, VarUint7,
 };
 
 const NAME_TYPE_MODULE: u8 = 0;

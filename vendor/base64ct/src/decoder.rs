@@ -2,14 +2,14 @@
 
 use crate::{
     Encoding,
-    Error::{self, InvalidLength},
-    MIN_LINE_WIDTH, encoding,
-    line_ending::{CHAR_CR, CHAR_LF},
+    Error::{self}
+
+,
 };
-use core::{cmp, marker::PhantomData};
+use core::marker::PhantomData;
 
 #[cfg(feature = "alloc")]
-use {alloc::vec::Vec, core::iter};
+use alloc::vec::Vec;
 
 #[cfg(feature = "std")]
 use std::io;
@@ -192,8 +192,7 @@ impl<'i, E: Encoding> Decoder<'i, E> {
 
 }
 
-    /// Fill the block buffer with data.
-    fn fill_block_buffer(&mut self) -> Result<(), Error> { unreachable!() 
+    
 
 
 
@@ -222,28 +221,29 @@ impl<'i, E: Encoding> Decoder<'i, E> {
 
 
 
-}
-
-    /// Advance the internal buffer to the next line.
-    fn advance_line(&mut self) -> Result<(), Error> { unreachable!() 
 
 
+
+    
 
 
 
 
 
 
-}
-
-    /// Perform Base64 decoding operation.
-    fn perform_decode<'o>(&self, src: &[u8], dst: &'o mut [u8]) -> Result<&'o [u8], Error> { unreachable!() 
 
 
 
 
 
-}
+    
+
+
+
+
+
+
+
 }
 
 #[cfg(feature = "std")]
@@ -294,8 +294,7 @@ impl BlockBuffer {
     /// Size of the buffer in bytes.
     const SIZE: usize = 3;
 
-    /// Fill the buffer by decoding up to 3 bytes of decoded Base64 input.
-    fn fill(&mut self, decoded_input: &[u8]) -> Result<(), Error> { unreachable!() 
+    
 
 
 
@@ -306,13 +305,10 @@ impl BlockBuffer {
 
 
 
-}
 
-    /// Take a specified number of bytes from the buffer.
-    ///
-    /// Returns as many bytes as possible, or an empty slice if the buffer has
-    /// already been read to completion.
-    fn take(&mut self, mut nbytes: usize) -> Result<&[u8], Error> { unreachable!() 
+
+
+    
 
 
 
@@ -323,12 +319,16 @@ impl BlockBuffer {
 
 
 
-}
 
-    /// Have all of the bytes in this buffer been consumed?
-    fn is_empty(&self) -> bool { unreachable!() 
 
-}
+
+
+
+
+    
+
+
+
 }
 
 /// A single line of linewrapped data, providing a read buffer.
@@ -345,14 +345,12 @@ impl Default for Line<'_> {
 }
 
 impl<'i> Line<'i> {
-    /// Create a new line which wraps the given input data.
-    fn new(bytes: &'i [u8]) -> Self { unreachable!() 
+    
 
-}
 
-    /// Take up to `nbytes` from this line buffer.
-    fn take(&mut self, nbytes: usize) -> &'i [u8] { unreachable!() 
 
+
+    
 
 
 
@@ -360,33 +358,35 @@ impl<'i> Line<'i> {
 
 
 
-}
-
-    /// Slice off a tail of a given length.
-    fn slice_tail(&self, nbytes: usize) -> Result<&'i [u8], Error> { unreachable!() 
 
 
-}
 
-    /// Get the number of bytes remaining in this line.
-    fn len(&self) -> usize { unreachable!() 
 
-}
-
-    /// Is the buffer for this line empty?
-    fn is_empty(&self) -> bool { unreachable!() 
-
-}
-
-    /// Trim the newline off the end of this line.
-    fn trim_end(&self) -> Self { unreachable!() 
+    
 
 
 
 
 
+    
 
-}
+
+
+
+    
+
+
+
+
+    
+
+
+
+
+
+
+
+
 }
 
 /// Iterator over multi-line Base64 input.
@@ -400,8 +400,7 @@ struct LineReader<'i> {
 }
 
 impl<'i> LineReader<'i> {
-    /// Create a new reader which operates over continugous unwrapped data.
-    fn new_unwrapped(bytes: &'i [u8]) -> Result<Self, Error> { unreachable!() 
+    
 
 
 
@@ -410,32 +409,26 @@ impl<'i> LineReader<'i> {
 
 
 
-}
 
-    /// Create a new reader which operates over linewrapped data.
-    fn new_wrapped(bytes: &'i [u8], line_width: usize) -> Result<Self, Error> { unreachable!() 
 
 
+    
 
 
 
 
 
-}
 
-    /// Is this line reader empty?
-    fn is_empty(&self) -> bool { unreachable!() 
 
-}
 
-    /// Get the total length of the data decoded from this line reader.
-    fn decoded_len<E: Encoding>(&self) -> Result<usize, Error> { unreachable!() 
 
 
+    
 
 
 
 
+    
 
 
 
@@ -496,7 +489,14 @@ impl<'i> LineReader<'i> {
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 impl<'i> Iterator for LineReader<'i> {

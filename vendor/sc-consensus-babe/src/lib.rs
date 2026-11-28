@@ -79,7 +79,7 @@ use std::{
 use codec::{Decode, Encode};
 use futures::{
 	channel::{
-		mpsc::{channel, Receiver, Sender},
+		mpsc::{Receiver, Sender},
 		oneshot,
 	},
 	prelude::*,
@@ -97,7 +97,7 @@ use sc_consensus::{
 		BlockCheckParams, BlockImport, BlockImportParams, ForkChoiceStrategy, ImportResult,
 		StateAction,
 	},
-	import_queue::{BasicQueue, BoxJustificationImport, DefaultImportQueue, Verifier},
+	import_queue::{BoxJustificationImport, DefaultImportQueue, Verifier},
 };
 use sc_consensus_epochs::{
 	descendent_query, Epoch as EpochT, EpochChangesFor, SharedEpochChanges, ViableEpoch,
@@ -124,7 +124,7 @@ use sp_inherents::{CreateInherentDataProviders, InherentDataProvider};
 use sp_keystore::KeystorePtr;
 use sp_runtime::{
 	generic::OpaqueDigestItemId,
-	traits::{Block as BlockT, Header, NumberFor, SaturatedConversion, Zero},
+	traits::{Block as BlockT, Header, NumberFor, Zero},
 	DigestItem,
 };
 
@@ -570,14 +570,6 @@ fn aux_storage_cleanup<C: HeaderMetadata<Block> + HeaderBackend<Block>, Block: B
 		.collect()
 }
 
-async fn answer_requests<B: BlockT, C>(
-	mut request_rx: Receiver<BabeRequest<B>>,
-	config: BabeConfiguration,
-	client: Arc<C>,
-	epoch_changes: SharedEpochChanges<B, Epoch>,
-) where
-	C: HeaderBackend<B> + HeaderMetadata<B, Error = ClientError>,
-{ unreachable!() 
 
 
 
@@ -602,7 +594,15 @@ async fn answer_requests<B: BlockT, C>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
 /// Requests to the BABE service.
 enum BabeRequest<B: BlockT> {
@@ -619,7 +619,7 @@ enum BabeRequest<B: BlockT> {
 pub struct BabeWorkerHandle<B: BlockT>(Sender<BabeRequest<B>>);
 
 impl<B: BlockT> BabeWorkerHandle<B> {
-	async fn send_request(&self, request: BabeRequest<B>) -> Result<(), Error<B>> { unreachable!() 
+	
 
 
 
@@ -630,7 +630,7 @@ impl<B: BlockT> BabeWorkerHandle<B> {
 
 
 
-}
+
 
 	/// Fetch all available epoch data.
 	pub async fn epoch_data(&self) -> Result<EpochChangesFor<B, Epoch>, Error<B>> { unreachable!() 

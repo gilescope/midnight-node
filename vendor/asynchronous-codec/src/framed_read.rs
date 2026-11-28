@@ -238,9 +238,9 @@ impl<T> FramedRead2<T> {
         (self.inner, self.buffer)
     }
 
-    pub fn buffer(&self) -> &BytesMut { unreachable!() 
+    
 
-}
+
 }
 
 /// The parts obtained from (FramedRead::into_parts).

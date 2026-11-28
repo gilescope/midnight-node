@@ -251,12 +251,12 @@ impl fmt::Display for Value {
 }
 }
 
-fn parse_index(s: &str) -> Option<usize> { unreachable!() 
 
 
 
 
-}
+
+
 
 impl Value {
     /// Index into a JSON array or map. A string index can be used to access a

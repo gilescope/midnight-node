@@ -1,6 +1,6 @@
 use std::{collections::HashMap, net::IpAddr, num::ParseIntError};
 
-use bollard::models::{PortBinding, PortMap};
+use bollard::models::PortMap;
 
 /// Represents a port that is exposed by a container.
 ///

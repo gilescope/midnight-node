@@ -24,10 +24,10 @@
 
 use super::deserializer::DeserializerError;
 use crate::prelude::*;
-use crate::{BitSequence, Composite, ValueDef};
+use crate::{BitSequence, ValueDef};
 use serde::{
-    de::{value::MapDeserializer, MapAccess, Visitor},
-    ser::SerializeMap,
+    de::{value::MapDeserializer, MapAccess, Visitor}
+,
     Serializer,
 };
 
@@ -35,15 +35,15 @@ use serde::{
 /// be differentiated from a standard [`ValueDef::Composite`] payload (which could also be a map).
 pub static BITVEC_SERDE_IDENT: &str = "__bitvec__values__";
 
-/// Serialize a bitvec so that the special deserializing is compatible with it.
-pub fn serialize_bitvec<S>(seq: &BitSequence, serializer: S) -> Result<S::Ok, S::Error>
-where
-    S: Serializer,
-{ unreachable!() 
 
 
 
-}
+
+
+
+
+
+
 
 /// Turn a [`BitSequence`] into a [`MapAccess`] impl that can be handed to a visitor to be consumed.
 pub fn map_access<'de>(seq: BitSequence) -> impl MapAccess<'de, Error = DeserializerError> {

@@ -20,7 +20,7 @@ use alloc::vec::Vec;
 use core::fmt::Debug;
 use frame_support::{
 	parameter_types,
-	traits::{Contains, CrateVersion, PalletInfoData, PalletsInfoAccess},
+	traits::{Contains, PalletInfoData, PalletsInfoAccess},
 };
 pub use xcm::latest::{prelude::*, Weight};
 use xcm_executor::traits::{ClaimAssets, DropAssets, VersionChangeNotifier};

@@ -162,13 +162,7 @@ impl ErrorUnknownValue {
         }
     }
 
-    /// Add more alternate values to the error, updating the `did_you_mean` suggestion
-    /// if a closer match to the unknown value is found.
-    pub fn add_alts<'a, T, I>(&mut self, alternates: I)
-    where
-        T: AsRef<str> + 'a,
-        I: IntoIterator<Item = &'a T>,
-    { unreachable!() 
+    
 
 
 
@@ -181,7 +175,13 @@ impl ErrorUnknownValue {
 
 
 
-}
+
+
+
+
+
+
+
 
     #[cfg(feature = "diagnostics")]
     pub fn into_diagnostic(self, span: Option<::proc_macro2::Span>) -> ::proc_macro::Diagnostic { unreachable!() 

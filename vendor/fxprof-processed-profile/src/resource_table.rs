@@ -1,4 +1,4 @@
-use serde::ser::{Serialize, SerializeMap, Serializer};
+use serde::ser::{Serialize, Serializer};
 
 use crate::fast_hash_map::FastHashMap;
 use crate::global_lib_table::{GlobalLibIndex, GlobalLibTable};
@@ -14,16 +14,11 @@ pub struct ResourceTable {
 }
 
 impl ResourceTable {
-    pub fn new() -> Self { unreachable!() 
+    
 
-}
 
-    pub fn resource_for_lib(
-        &mut self,
-        lib_index: GlobalLibIndex,
-        global_libs: &GlobalLibTable,
-        thread_string_table: &mut ThreadStringTable,
-    ) -> ResourceIndex { unreachable!() 
+
+    
 
 
 
@@ -33,7 +28,12 @@ impl ResourceTable {
 
 
 
-}
+
+
+
+
+
+
 }
 
 impl Serialize for ResourceTable {

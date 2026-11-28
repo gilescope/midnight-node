@@ -133,8 +133,8 @@ impl ModuleWriter {
 
 pub mod pass_registry {
     use wasm_opt_cxx_sys as wocxx;
-    use wocxx::cxx::let_cxx_string;
-    use wocxx::wasm;
+    
+    
 
     pub fn get_registered_names() -> Vec<String> { unreachable!() 
 

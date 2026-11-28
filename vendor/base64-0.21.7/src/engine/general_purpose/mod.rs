@@ -224,10 +224,10 @@ pub(crate) const fn decode_table(alphabet: &Alphabet) -> [u8; 256] {
     decode_table
 }
 
-#[inline]
-fn read_u64(s: &[u8]) -> u64 { unreachable!() 
 
-}
+
+
+
 
 /// Contains configuration parameters for base64 encoding and decoding.
 ///

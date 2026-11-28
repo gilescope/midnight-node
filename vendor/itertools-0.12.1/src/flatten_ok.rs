@@ -4,17 +4,17 @@ use std::{
     iter::{DoubleEndedIterator, FusedIterator},
 };
 
-pub fn flatten_ok<I, T, E>(iter: I) -> FlattenOk<I, T, E>
-where
-    I: Iterator<Item = Result<T, E>>,
-    T: IntoIterator,
-{ unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
 
 /// An iterator adaptor that flattens `Result::Ok` values and
 /// allows `Result::Err` values through unchanged.

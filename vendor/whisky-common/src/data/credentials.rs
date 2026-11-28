@@ -1,4 +1,4 @@
-use serde_json::{json, Value};
+use serde_json::Value;
 
 use crate::data::{ByteString, Constr0, Constr1, PlutusDataJson};
 use whisky_macros::ImplConstr;

@@ -33,7 +33,7 @@ use std::fmt::Write;
 use std::fmt::{Binary, Display, Error, Formatter};
 
 pub use range::IndexRange;
-use std::cmp::{Ord, Ordering};
+use std::cmp::Ord;
 use std::iter::{Chain, FromIterator};
 use std::ops::{BitAnd, BitAndAssign, BitOr, BitOrAssign, BitXor, BitXorAssign, Index};
 

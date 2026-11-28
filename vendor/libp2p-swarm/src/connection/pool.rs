@@ -1019,11 +1019,11 @@ impl PoolConfig {
         self
     }
 
-    /// Number of addresses concurrently dialed for a single outbound connection attempt.
-    pub(crate) fn with_dial_concurrency_factor(mut self, factor: NonZeroU8) -> Self { unreachable!() 
+    
 
 
-}
+
+
 
     /// Configures an override for the substream upgrade protocol to use.
     pub(crate) fn with_substream_upgrade_protocol_override(

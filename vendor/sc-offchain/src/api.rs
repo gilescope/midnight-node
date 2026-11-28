@@ -16,10 +16,10 @@
 // You should have received a copy of the GNU General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-use std::{collections::HashSet, str::FromStr, sync::Arc, thread::sleep};
+use std::{collections::HashSet, sync::Arc, thread::sleep};
 
 use crate::NetworkProvider;
-use codec::{Decode, Encode};
+use codec::Encode;
 use futures::Future;
 pub use http::SharedClient;
 use sc_network::Multiaddr;

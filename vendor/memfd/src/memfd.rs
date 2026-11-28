@@ -201,13 +201,13 @@ impl Memfd {
         Ok(())
     }
 
-    /// Return the current sealing bitflags.
-    fn file_get_seals(fp: &fs::File) -> Result<SealFlags, crate::Error> { unreachable!() 
+    
 
 
 
 
-}
+
+
 }
 
 impl FromRawFd for Memfd {
@@ -239,14 +239,14 @@ impl IntoRawFd for Memfd {
 }
 }
 
-/// Check if a file descriptor is a memfd.
-///
-/// Implemented by trying to retrieve the seals.
-/// If that fails, the fd is not a memfd.
-fn is_memfd<F: AsRawFd>(fd: &F) -> bool { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+

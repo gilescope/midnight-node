@@ -63,7 +63,7 @@
 */
 
 use std::borrow::Cow;
-use std::collections::{BTreeSet, HashMap, HashSet};
+use std::collections::HashMap;
 use std::iter;
 use std::ops::Neg;
 
@@ -287,7 +287,7 @@ impl<'a> FormulaRegressionBuilder<'a> {
 
 }
 
-    fn get_matrices_and_regressor_names(self) -> Result<FittingData, Error> { unreachable!() 
+    
 
 
 
@@ -311,21 +311,9 @@ impl<'a> FormulaRegressionBuilder<'a> {
 
 
 
-}
-
-    fn get_data_columns(&self) -> Result<(Cow<'_, str>, Vec<Cow<'_, str>>), Error> { unreachable!() 
 
 
-
-
-
-
-
-
-
-}
-
-    fn parse_formula(formula: &str) -> Result<(Cow<'_, str>, Vec<Cow<'_, str>>), Error> { unreachable!() 
+    
 
 
 
@@ -336,7 +324,19 @@ impl<'a> FormulaRegressionBuilder<'a> {
 
 
 
-}
+
+    
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A simple tuple struct to reduce the type complxity of the
@@ -354,21 +354,7 @@ pub struct RegressionData<'a> {
 }
 
 impl<'a> RegressionData<'a> {
-    /// Constructs a new `RegressionData` struct from any collection that
-    /// implements the `IntoIterator` trait.
-    ///
-    /// The iterator must consist of tupels of the form `(S, Vec<f64>)` where
-    /// `S` is a type that can be converted to a `Cow<'a, str>`.
-    ///
-    /// `invalid_value_handling` specifies what to do if invalid data is encountered.
-    fn new<I, S>(
-        data: I,
-        invalid_value_handling: InvalidValueHandling,
-    ) -> Result<RegressionData<'a>, Error>
-    where
-        I: IntoIterator<Item = (S, Vec<f64>)>,
-        S: Into<Cow<'a, str>>,
-    { unreachable!() 
+    
 
 
 
@@ -430,9 +416,7 @@ impl<'a> RegressionData<'a> {
 
 
 
-}
 
-    fn check_if_all_columns_are_equal(data: &HashMap<Cow<'a, str>, Vec<f64>>) -> bool { unreachable!() 
 
 
 
@@ -443,20 +427,15 @@ impl<'a> RegressionData<'a> {
 
 
 
-}
 
-    fn check_if_data_is_valid(data: &HashMap<Cow<'a, str>, Vec<f64>>) -> bool { unreachable!() 
 
 
 
 
+    
 
 
-}
 
-    fn drop_invalid_values(
-        data: HashMap<Cow<'a, str>, Vec<f64>>,
-    ) -> HashMap<Cow<'a, str>, Vec<f64>> { unreachable!() 
 
 
 
@@ -466,6 +445,7 @@ impl<'a> RegressionData<'a> {
 
 
 
+    
 
 
 
@@ -473,7 +453,27 @@ impl<'a> RegressionData<'a> {
 
 
 
-}
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A builder to create a RegressionData struct for use with a [`FormulaRegressionBuilder`].

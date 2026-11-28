@@ -2,8 +2,8 @@
 
 use super::{ChannelSendError, CloseStatus};
 use crate::{
-    intrusive_double_linked_list::{LinkedList, ListNode},
-    utils::update_waker_ref,
+    intrusive_double_linked_list::{LinkedList, ListNode}
+,
     NoopLock,
 };
 use core::marker::PhantomData;
@@ -50,14 +50,14 @@ pub struct RecvWaitQueueEntry {
 }
 
 impl RecvWaitQueueEntry {
-    /// Creates a new RecvWaitQueueEntry
-    pub fn new(state_id: StateId) -> RecvWaitQueueEntry { unreachable!() 
+    
 
 
 
 
 
-}
+
+
 }
 
 /// Adapter trait that allows Futures to generically interact with Channel
@@ -166,7 +166,6 @@ impl<'a, MutexType, T: Clone> Drop for StateReceiveFuture<'a, MutexType, T> {
 }
 }
 
-fn wake_waiters(waiters: &mut LinkedList<RecvWaitQueueEntry>) { unreachable!() 
 
 
 
@@ -177,7 +176,8 @@ fn wake_waiters(waiters: &mut LinkedList<RecvWaitQueueEntry>) { unreachable!()
 
 
 
-}
+
+
 
 /// Internal state of the state broadcast channel
 struct ChannelState<T> {
@@ -195,19 +195,16 @@ impl<T> ChannelState<T>
 where
     T: Clone,
 {
-    fn new() -> ChannelState<T> { unreachable!() 
+    
 
 
 
 
 
 
-}
 
-    /// Writes a single value to the channel.
-    /// If the maximum amount of values had been written, the new value will be rejected.
-    fn send(&mut self, value: T) -> Result<(), ChannelSendError<T>> { unreachable!() 
 
+    
 
 
 
@@ -218,45 +215,33 @@ where
 
 
 
-}
 
-    fn close(&mut self) -> CloseStatus { unreachable!() 
 
 
 
 
+    
 
 
 
 
 
-}
 
-    fn try_receive(&mut self, state_id: StateId) -> Option<(StateId, T)> { unreachable!() 
 
 
 
 
 
+    
 
-}
 
-    /// Tries to read the value from the channel.
-    /// If the value isn't available yet, the StateReceiveFuture gets added to the
-    /// wait queue at the channel, and will be signalled once ready.
-    /// This function is only safe as long as the `wait_node`s address is guaranteed
-    /// to be stable until it gets removed from the queue.
-    unsafe fn receive_or_register(
-        &mut self,
-        wait_node: &mut ListNode<RecvWaitQueueEntry>,
-        cx: &mut Context<'_>,
-    ) -> Poll<Option<(StateId, T)>> { unreachable!() 
 
 
 
 
 
 
+    
 
 
 
@@ -292,9 +277,7 @@ where
 
 
 
-}
 
-    fn remove_waiter(&mut self, wait_node: &mut ListNode<RecvWaitQueueEntry>) { unreachable!() 
 
 
 
@@ -307,7 +290,24 @@ where
 
 
 
-}
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A channel which can be used to synchronize the state between a sender an
@@ -448,7 +448,7 @@ mod if_alloc {
 
     pub mod shared {
         use super::*;
-        use core::sync::atomic::{AtomicUsize, Ordering};
+        use core::sync::atomic::AtomicUsize;
 
         struct GenericStateBroadcastChannelSharedState<MutexType, T>
         where

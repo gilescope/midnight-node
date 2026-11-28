@@ -44,7 +44,7 @@ use serde::de;
 use serde::de::IntoDeserializer;
 
 use std::borrow::Cow;
-use std::collections::btree_map::{BTreeMap, Entry, IntoIter};
+use std::collections::btree_map::{BTreeMap, IntoIter};
 
 /// To override the default serialization parameters, first construct a new
 /// Config.
@@ -100,10 +100,10 @@ impl Config {
 
 }
 
-    /// Get maximum depth parameter.
-    fn max_depth(&self) -> usize { unreachable!() 
+    
 
-}
+
+
 }
 
 impl Config {

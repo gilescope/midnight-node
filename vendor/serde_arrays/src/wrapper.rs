@@ -12,9 +12,9 @@ pub struct ArrayWrap<'a, T: Serialize, const N: usize> {
 }
 
 impl<'a, T: Serialize, const N: usize> ArrayWrap<'a, T, N> {
-    pub fn new(array: &'a [T; N]) -> ArrayWrap<'a, T, N> { unreachable!() 
+    
 
-}
+
 }
 
 impl<T: Serialize, const N: usize> Serialize for ArrayWrap<'_, T, N> {

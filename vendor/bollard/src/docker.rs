@@ -23,7 +23,7 @@ use http::header::CONTENT_TYPE;
 use http::request::Builder;
 use http_body_util::{BodyExt, Full, StreamBody};
 use hyper::body::{Frame, Incoming};
-use hyper::{self, body::Bytes, Method, Request, Response, StatusCode};
+use hyper::{self, body::Bytes, Request, Response, StatusCode};
 #[cfg(feature = "ssl_providerless")]
 use hyper_rustls::HttpsConnector;
 #[cfg(any(feature = "http", test))]
@@ -66,9 +66,9 @@ pub const DEFAULT_SOCKET: &str = "unix:///var/run/docker.sock";
 #[cfg(windows)]
 pub const DEFAULT_NAMED_PIPE: &str = "npipe:////./pipe/docker_engine";
 
-/// The default `DOCKER_TCP_ADDRESS` address that we will try to connect to.
-#[cfg(feature = "http")]
-pub const DEFAULT_TCP_ADDRESS: &str = "tcp://localhost:2375";
+
+
+
 
 /// The default `DOCKER_SSH_ADDRESS` address that we will try to connect to.
 #[cfg(feature = "ssh")]
@@ -86,9 +86,9 @@ pub(crate) const DEFAULT_PODMAN_SOCKET_TEMPLATE: &str = "/run/user/{UID}/podman/
 #[cfg(unix)]
 pub(crate) const DEFAULT_PODMAN_SYSTEM_SOCKET: &str = "unix:///run/podman/podman.sock";
 
-/// The default `DOCKER_HOST` address that we will try to connect to.
-#[cfg(unix)]
-pub const DEFAULT_DOCKER_HOST: &str = DEFAULT_SOCKET;
+
+
+
 
 /// The default `DOCKER_HOST` address that we will try to connect to.
 #[cfg(windows)]
@@ -327,9 +327,7 @@ struct DockerClientCertResolver {
 
 #[cfg(feature = "ssl_providerless")]
 impl DockerClientCertResolver {
-    /// The default directory in which to look for our Docker certificate
-    /// files.
-    pub fn default_cert_path() -> Result<PathBuf, Error> { unreachable!() 
+    
 
 
 
@@ -337,7 +335,9 @@ impl DockerClientCertResolver {
 
 
 
-}
+
+
+
 
     fn open_buffered(path: &Path) -> Result<io::BufReader<fs::File>, Error> {
         Ok(io::BufReader::new(fs::File::open(path)?))
@@ -446,8 +446,7 @@ impl Docker {
 
 }
 
-    /// Connect to a custom host using secure HTTPS, but with the default certificates.
-    fn connect_with_ssl_default_certs(host: &str) -> Result<Docker, Error> { unreachable!() 
+    
 
 
 
@@ -457,7 +456,8 @@ impl Docker {
 
 
 
-}
+
+
 
     /// Connect using secure HTTPS.
     ///
@@ -1407,16 +1407,16 @@ impl Docker {
         )
     }
 
-    pub(crate) fn process_into_string(
-        &self,
-        req: Result<Request<BodyType>, Error>,
-    ) -> impl Future<Output = Result<String, Error>> {
-        let fut = self.process_request(req);
-        async move {
-            let response = fut.await?;
-            Docker::decode_into_string(response).await
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
 
     pub(crate) async fn process_upgraded(
         &self,

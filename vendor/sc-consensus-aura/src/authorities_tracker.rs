@@ -25,16 +25,16 @@ use fork_tree::ForkTree;
 use parking_lot::RwLock;
 use sp_api::ProvideRuntimeApi;
 use sp_blockchain::{HeaderBackend, HeaderMetadata};
-use sp_consensus_aura::{AuraApi, ConsensusLog, AURA_ENGINE_ID};
+use sp_consensus_aura::AuraApi;
 use sp_core::Pair;
-use sp_runtime::{
-	generic::OpaqueDigestItemId,
-	traits::{Block, Header, NumberFor},
-};
+use sp_runtime::
 
-use crate::{fetch_authorities_from_runtime, AuthorityId, CompatibilityMode};
+traits::{Block, Header, NumberFor}
+;
 
-const LOG_TARGET: &str = "aura::authorities_tracker";
+use crate::{AuthorityId, CompatibilityMode};
+
+
 
 /// AURA authorities tracker. Updates authorities based on the AURA authorities change
 /// digest in the block header.
@@ -152,25 +152,7 @@ where
 
 }
 
-	fn prune_finalized(&self) -> Result<(), String> { unreachable!() 
-
-
-
-
-
-
-
-}
-}
-
-/// Extract the AURA authorities change digest from the given header, if it exists.
-fn find_authorities_change_digest<B, P>(header: &B::Header) -> Option<Vec<AuthorityId<P>>>
-where
-	B: Block,
-	P: Pair,
-	P::Public: Codec,
-{ unreachable!() 
-
+	
 
 
 
@@ -180,3 +162,21 @@ where
 
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

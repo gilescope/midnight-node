@@ -5,30 +5,30 @@
 
 use std::borrow::Cow;
 use std::collections::HashMap;
-use std::io::{Error, ErrorKind, Result, Seek, Write};
+use std::io::{Error, Result, Seek, Write};
 use std::mem::{offset_of, size_of};
 use std::path::PathBuf;
 use std::str::from_utf8;
 
 use object::pe::{
-    IMAGE_FILE_32BIT_MACHINE, IMAGE_REL_AMD64_ADDR32NB, IMAGE_REL_ARM_ADDR32NB,
-    IMAGE_REL_ARM64_ADDR32NB, IMAGE_REL_I386_DIR32NB, IMAGE_SCN_ALIGN_2BYTES,
-    IMAGE_SCN_ALIGN_4BYTES, IMAGE_SCN_ALIGN_8BYTES, IMAGE_SCN_CNT_INITIALIZED_DATA,
-    IMAGE_SCN_LNK_INFO, IMAGE_SCN_LNK_REMOVE, IMAGE_SCN_MEM_READ, IMAGE_SCN_MEM_WRITE,
-    IMAGE_SYM_CLASS_EXTERNAL, IMAGE_SYM_CLASS_NULL, IMAGE_SYM_CLASS_SECTION,
-    IMAGE_SYM_CLASS_STATIC, IMAGE_SYM_CLASS_WEAK_EXTERNAL, IMAGE_WEAK_EXTERN_SEARCH_ALIAS,
-    ImageFileHeader, ImageImportDescriptor, ImageRelocation, ImageSectionHeader, ImageSymbol,
+    
+
+
+
+
+
+ImageSymbol,
     ImportObjectHeader,
 };
 use object::pod::bytes_of;
 
-use crate::coff::{ImportNameType, ImportType, MachineTypes, is_arm64ec};
-use crate::mangler::{get_arm64ec_demangled_function_name, get_arm64ec_mangled_function_name};
-use crate::{ArchiveKind, DEFAULT_OBJECT_READER, NewArchiveMember, write_archive_to_stream};
+use crate::coff::{ImportNameType, ImportType, MachineTypes};
+use crate::mangler::get_arm64ec_demangled_function_name;
+use crate::NewArchiveMember;
 
 pub(crate) const IMPORT_DESCRIPTOR_PREFIX: &[u8] = b"__IMPORT_DESCRIPTOR_";
 pub(crate) const NULL_IMPORT_DESCRIPTOR_SYMBOL_NAME: &[u8] = b"__NULL_IMPORT_DESCRIPTOR";
-pub(crate) const NULL_IMPORT_DESCRIPTOR_SYMBOL_NAME_PREFIX: &[u8] = b"__NULL_IMPORT_DESCRIPTOR_";
+
 pub(crate) const NULL_THUNK_DATA_PREFIX: &[u8] = b"\x7f";
 pub(crate) const NULL_THUNK_DATA_SUFFIX: &[u8] = b"_NULL_THUNK_DATA";
 
@@ -94,10 +94,10 @@ pub(crate) fn get_short_import_symbol(
     Ok(true)
 }
 
-const READER_FOR_SHORT_IMPORT: crate::ObjectReader = crate::ObjectReader {
-    get_symbols: get_short_import_symbol,
-    ..crate::DEFAULT_OBJECT_READER
-};
+
+
+
+
 
 pub struct COFFShortExport {
     /// The name of the export as specified in the .def file or on the command
@@ -130,13 +130,10 @@ pub struct COFFShortExport {
     pub constant: bool,
 }
 
-fn set_name_to_string_table_entry(symbol: &mut ImageSymbol, offset: usize) { unreachable!() 
 
 
 
-}
 
-fn apply_name_type(import_type: ImportNameType, name: &str) -> &str { unreachable!() 
 
 
 
@@ -154,9 +151,7 @@ fn apply_name_type(import_type: ImportNameType, name: &str) -> &str { unreachabl
 
 
 
-}
 
-fn get_img_rel_relocation(machine: MachineTypes) -> object::U16<object::LittleEndian> { unreachable!() 
 
 
 
@@ -164,9 +159,7 @@ fn get_img_rel_relocation(machine: MachineTypes) -> object::U16<object::LittleEn
 
 
 
-}
 
-fn write_string_table(b: &mut Vec<u8>, strings: &[&[u8]]) -> Result<()> { unreachable!() 
 
 
 
@@ -189,9 +182,7 @@ fn write_string_table(b: &mut Vec<u8>, strings: &[&[u8]]) -> Result<()> { unreac
 
 
 
-}
 
-fn get_name_type(sym: &str, ext_name: &str, machine: MachineTypes, mingw: bool) -> ImportNameType { unreachable!() 
 
 
 
@@ -207,9 +198,7 @@ fn get_name_type(sym: &str, ext_name: &str, machine: MachineTypes, mingw: bool) 
 
 
 
-}
 
-fn replace(s: &str, mut from: &str, mut to: &str) -> Result<String> { unreachable!() 
 
 
 
@@ -226,7 +215,18 @@ fn replace(s: &str, mut from: &str, mut to: &str) -> Result<String> { unreachabl
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// This class constructs various small object files necessary to support linking
 /// symbols imported from a DLL.  The contents are pretty strictly defined and

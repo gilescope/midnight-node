@@ -34,7 +34,7 @@ pub(in crate::error) enum ErrorKind {
 }
 
 impl ErrorKind {
-    pub fn description(&self) -> &str { unreachable!() 
+    
 
 
 
@@ -51,7 +51,7 @@ impl ErrorKind {
 
 
 
-}
+
 
     /// Deeply counts the number of errors this item represents.
     pub fn len(&self) -> usize {

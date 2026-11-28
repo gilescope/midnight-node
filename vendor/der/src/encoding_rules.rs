@@ -1,4 +1,4 @@
-use crate::{Error, ErrorKind};
+use crate::Error;
 use core::{fmt, str::FromStr};
 
 /// ASN.1 encoding rules.

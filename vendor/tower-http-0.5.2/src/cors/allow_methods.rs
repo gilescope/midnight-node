@@ -1,4 +1,4 @@
-use std::{array, fmt};
+use std::fmt;
 
 use http::{
     header::{self, HeaderName, HeaderValue},
@@ -6,7 +6,7 @@ use http::{
     Method,
 };
 
-use super::{separated_by_commas, Any, WILDCARD};
+use super::{Any, WILDCARD};
 
 /// Holds configuration for how to set the [`Access-Control-Allow-Methods`][mdn] header.
 ///

@@ -44,27 +44,27 @@ clone_tx_fn!(conway_clone_tx_at, conway);
 clone_tx_fn!(babbage_clone_tx_at, babbage);
 clone_tx_fn!(alonzo_clone_tx_at, alonzo);
 
-pub fn clone_alonzo_txs<'b>(block: &'b alonzo::MintedBlock) -> Vec<alonzo::MintedTx<'b>> { unreachable!() 
 
 
 
 
-}
-
-pub fn clone_babbage_txs<'b>(block: &'b babbage::MintedBlock) -> Vec<babbage::MintedTx<'b>> { unreachable!() 
 
 
 
 
-}
-
-pub fn clone_conway_txs<'b>(block: &'b conway::MintedBlock) -> Vec<conway::MintedTx<'b>> { unreachable!() 
 
 
 
 
-}
 
-pub fn clone_byron_txs<'b>(block: &'b byron::MintedBlock) -> Vec<byron::MintedTxPayload<'b>> { unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+

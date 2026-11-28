@@ -45,9 +45,9 @@ pub fn is_any_arm64(machine: MachineTypes) -> bool {
     machine == MachineTypes::ARM64 || is_arm64ec(machine)
 }
 
-pub fn is_64_bit(machine: MachineTypes) -> bool { unreachable!() 
 
-}
+
+
 
 #[derive(PartialEq, Eq, Copy, Clone)]
 #[repr(u16)]

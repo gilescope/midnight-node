@@ -32,17 +32,17 @@ where
     debug_fmt_fields!(Combinations, indices, pool, first);
 }
 
-/// Create a new `Combinations` from a clonable iterator.
-pub fn combinations<I>(iter: I, k: usize) -> Combinations<I>
-where
-    I: Iterator,
-{ unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
 
 impl<I: Iterator> Combinations<I> {
     /// Returns the length of a combination produced by this iterator.
@@ -58,20 +58,13 @@ impl<I: Iterator> Combinations<I> {
 
 }
 
-    /// Returns a reference to the source pool.
-    #[inline]
-    pub(crate) fn src(&self) -> &LazyBuffer<I> { unreachable!() 
+    
 
-}
 
-    /// Resets this `Combinations` back to an initial state for combinations of length
-    /// `k` over the same pool data source. If `k` is larger than the current length
-    /// of the data pool an attempt is made to prefill the pool so that it holds `k`
-    /// elements.
-    pub(crate) fn reset(&mut self, k: usize) { unreachable!() 
 
 
 
+    
 
 
 
@@ -83,9 +76,7 @@ impl<I: Iterator> Combinations<I> {
 
 
 
-}
 
-    pub(crate) fn n_and_count(self) -> (usize, usize) { unreachable!() 
 
 
 
@@ -93,11 +84,8 @@ impl<I: Iterator> Combinations<I> {
 
 
 
-}
 
-    /// Initialises the iterator by filling a buffer with elements from the
-    /// iterator. Returns true if there are no combinations, false otherwise.
-    fn init(&mut self) -> bool { unreachable!() 
+    
 
 
 
@@ -105,15 +93,9 @@ impl<I: Iterator> Combinations<I> {
 
 
 
-}
 
-    /// Increments indices representing the combination to advance to the next
-    /// (in lexicographic order by increasing sequence) combination. For example
-    /// if we have n=4 & k=2 then `[0, 1] -> [0, 2] -> [0, 3] -> [1, 2] -> ...`
-    ///
-    /// Returns true if we've run out of combinations, false otherwise.
-    fn increment_indices(&mut self) -> bool { unreachable!() 
 
+    
 
 
 
@@ -125,6 +107,7 @@ impl<I: Iterator> Combinations<I> {
 
 
 
+    
 
 
 
@@ -142,13 +125,7 @@ impl<I: Iterator> Combinations<I> {
 
 
 
-}
 
-    /// Returns the n-th item or the number of successful steps.
-    pub(crate) fn try_nth(&mut self, n: usize) -> Result<<Self as Iterator>::Item, usize>
-    where
-        I::Item: Clone,
-    { unreachable!() 
 
 
 
@@ -163,7 +140,30 @@ impl<I: Iterator> Combinations<I> {
 
 
 
-}
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<I> Iterator for Combinations<I>
@@ -210,8 +210,6 @@ where
 {
 }
 
-/// For a given size `n`, return the count of remaining combinations or None if it would overflow.
-fn remaining_for(n: usize, first: bool, indices: &[usize]) -> Option<usize> { unreachable!() 
 
 
 
@@ -240,4 +238,6 @@ fn remaining_for(n: usize, first: bool, indices: &[usize]) -> Option<usize> { un
 
 
 
-}
+
+
+

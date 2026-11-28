@@ -16,14 +16,14 @@
 // limitations under the License.
 
 use super::*;
-use frame_support::{
-	pallet_prelude::*,
-	traits::{
-		fungible::Balanced,
-		tokens::{Fortitude::Polite, Precision::Exact, Preservation::Expendable},
-		OnUnbalanced,
-	},
-};
+use frame_support::
+pallet_prelude::*
+
+
+
+
+
+;
 use sp_arithmetic::{
 	traits::{SaturatedConversion, Saturating},
 	FixedPointNumber, FixedU64,
@@ -65,21 +65,13 @@ impl<T: Config> Pallet<T> {
 
 }
 
-	pub(crate) fn charge(who: &T::AccountId, amount: BalanceOf<T>) -> DispatchResult { unreachable!() 
+	
 
 
 
-}
 
-	/// Buy a core at the specified price (price is to be determined by the caller).
-	///
-	/// Note: It is the responsibility of the caller to write back the changed `SaleInfoRecordOf` to
-	/// storage.
-	pub(crate) fn purchase_core(
-		who: &T::AccountId,
-		price: BalanceOf<T>,
-		sale: &mut SaleInfoRecordOf<T>,
-	) -> Result<CoreIndex, DispatchError> { unreachable!() 
+
+	
 
 
 
@@ -88,7 +80,15 @@ impl<T: Config> Pallet<T> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
 	pub fn issue(
 		core: CoreIndex,
@@ -104,11 +104,7 @@ impl<T: Config> Pallet<T> {
 
 }
 
-	pub(crate) fn utilize(
-		mut region_id: RegionId,
-		maybe_check_owner: Option<T::AccountId>,
-		finality: Finality,
-	) -> Result<Option<(RegionId, RegionRecordOf<T>)>, Error<T>> { unreachable!() 
+	
 
 
 
@@ -136,18 +132,18 @@ impl<T: Config> Pallet<T> {
 
 
 
-}
+
+
+
+
+
 
 	// Remove a region from on-demand pool contributions. Useful in cases where it was pooled
 	// provisionally and it is being redispatched (partition/interlace/assign).
 	//
 	// Takes both the region_id and (a reference to) the region as arguments to avoid another DB
 	// read. No-op for regions which have not been pooled.
-	pub(crate) fn force_unpool_region(
-		region_id: RegionId,
-		region: &RegionRecordOf<T>,
-		status: &StatusRecord,
-	) { unreachable!() 
+	
 
 
 
@@ -170,5 +166,9 @@ impl<T: Config> Pallet<T> {
 
 
 
-}
+
+
+
+
+
 }

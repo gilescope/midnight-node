@@ -10,10 +10,10 @@
 //! The dirichlet distribution.
 #![cfg(feature = "alloc")]
 use num_traits::Float;
-use crate::{Distribution, Exp1, Gamma, Open01, StandardNormal};
+use crate::{Distribution, Exp1, Open01, StandardNormal};
 use rand::Rng;
 use core::fmt;
-use alloc::{boxed::Box, vec, vec::Vec};
+use alloc::{boxed::Box, vec::Vec};
 
 /// The Dirichlet distribution `Dirichlet(alpha)`.
 ///

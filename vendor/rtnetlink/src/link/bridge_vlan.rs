@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: MIT
 
 use crate::{
-    packet_route::{
-        link::{
-            AfSpecBridge, BridgeFlag, BridgeVlanInfo, BridgeVlanInfoFlags,
-            LinkAttribute,
-        },
-        AddressFamily,
-    },
+    packet_route::
+link::{
+            AfSpecBridge, BridgeVlanInfoFlags
+,
+        }
+
+,
     LinkMessageBuilder,
 };
 

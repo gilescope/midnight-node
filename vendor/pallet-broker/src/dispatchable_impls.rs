@@ -18,10 +18,10 @@
 use core::cmp;
 
 use super::*;
-use frame_support::{
-	pallet_prelude::*,
-	traits::{fungible::Mutate, tokens::Preservation::Expendable, DefensiveResult},
-};
+use frame_support::
+pallet_prelude::*
+
+;
 use sp_arithmetic::traits::{CheckedDiv, Saturating, Zero};
 use sp_runtime::traits::{BlockNumberProvider, Convert};
 use CompletionStatus::{Complete, Partial};
@@ -636,15 +636,15 @@ impl<T: Config> Pallet<T> {
 
 }
 
-	pub(crate) fn ensure_cores_for_sale(
-		status: &StatusRecord,
-		sale: &SaleInfoRecordOf<T>,
-	) -> Result<(), DispatchError> { unreachable!() 
+	
 
 
 
 
-}
+
+
+
+
 
 	/// If there is an ongoing sale returns the current price of a core.
 	pub fn current_price() -> Result<BalanceOf<T>, DispatchError> { unreachable!() 

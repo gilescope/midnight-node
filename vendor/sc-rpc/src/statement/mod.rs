@@ -31,13 +31,13 @@ use sp_statement_store::{
 	OptimizedTopicFilter, StatementEvent, StatementSource, SubmitResult, TopicFilter,
 };
 use std::sync::Arc;
-const LOG_TARGET: &str = "statement-store-rpc";
+
 // The maximum size of a chunk of statements to send in a single JSON response. This is needed to
 // avoid hitting the maximum JSON size limit in the RPC response. Each statement is SCALE-encoded
 // and then hex-encoded in the JSON response, so the size of the JSON response is approximately 2x.
 // This value is chosen to be large enough to send a reasonable number of statements in a single
 // chunk, but small enough to avoid hitting the JSON size limit.
-const MAX_CHUNK_BYTES_LIMIT: usize = 4 * 1024 * 1024;
+
 
 use crate::{
 	utils::{spawn_subscription_task, BoundedVecDeque, PendingSubscription},

@@ -11,9 +11,9 @@ use netlink_packet_route::route::{
 };
 use netlink_packet_route::{
     route::{
-        RouteAddress, RouteAttribute, RouteFlags, RouteHeader, RouteMessage,
-        RouteNextHop, RouteNextHopFlags, RouteProtocol, RouteScope, RouteType,
-        RouteVia,
+        RouteAddress, RouteAttribute, RouteMessage,
+        RouteNextHop, RouteNextHopFlags, RouteProtocol, RouteScope, RouteType
+,
     },
     AddressFamily,
 };
@@ -432,10 +432,7 @@ impl RouteMessageBuilder<IpAddr> {
 
 }
 
-    /// If it is not set already, set the address family based on the
-    /// given IP address. This is a noop is the address family is
-    /// already set.
-    fn set_address_family_from_ip_addr(&mut self, addr: IpAddr) { unreachable!() 
+    
 
 
 
@@ -444,7 +441,10 @@ impl RouteMessageBuilder<IpAddr> {
 
 
 
-}
+
+
+
+
 }
 
 impl Default for RouteMessageBuilder<IpAddr> {

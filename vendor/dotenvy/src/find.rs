@@ -16,10 +16,10 @@ impl<'a> Finder<'a> {
         }
     }
 
-    pub fn filename(mut self, filename: &'a Path) -> Self { unreachable!() 
+    
 
 
-}
+
 
     pub fn find(self) -> Result<(PathBuf, Iter<File>)> {
         let path = find(&env::current_dir().map_err(Error::Io)?, self.filename)?;

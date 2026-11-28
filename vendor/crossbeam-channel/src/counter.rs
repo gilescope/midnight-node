@@ -45,8 +45,7 @@ impl<C> Sender<C> {
         unsafe { &*self.counter }
     }
 
-    /// Acquires another sender reference.
-    pub(crate) fn acquire(&self) -> Sender<C> { unreachable!() 
+    
 
 
 
@@ -59,7 +58,8 @@ impl<C> Sender<C> {
 
 
 
-}
+
+
 
     /// Releases the sender reference.
     ///
@@ -100,8 +100,7 @@ impl<C> Receiver<C> {
         unsafe { &*self.counter }
     }
 
-    /// Acquires another receiver reference.
-    pub(crate) fn acquire(&self) -> Receiver<C> { unreachable!() 
+    
 
 
 
@@ -114,7 +113,8 @@ impl<C> Receiver<C> {
 
 
 
-}
+
+
 
     /// Releases the receiver reference.
     ///

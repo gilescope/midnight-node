@@ -25,7 +25,7 @@ use crate::merkle_tree::{MerklePath, MerkleTreeDigest};
 use crate::repr::{FieldRepr, bytes_from_field_repr};
 use base_crypto::fab::{
     Aligned, AlignedValue, Alignment, AlignmentAtom, AlignmentSegment, DynAligned,
-    FIELD_BYTE_LIMIT, InvalidBuiltinDecode, Value, ValueAtom, ValueSlice, int_size,
+    FIELD_BYTE_LIMIT, InvalidBuiltinDecode, Value, ValueAtom, ValueSlice,
 };
 use base_crypto::repr::{BinaryHashRepr, MemWrite};
 use rand::Rng;

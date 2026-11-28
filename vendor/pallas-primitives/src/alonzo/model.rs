@@ -4,7 +4,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use pallas_codec::minicbor::{self, data::Tag, Decode, Encode};
+use pallas_codec::minicbor::{self, Decode, Encode};
 
 pub use crate::{
     plutus_data::*, AddrKeyhash, AssetName, Bytes, Coin, CostModel, DatumHash, DnsName, Epoch,

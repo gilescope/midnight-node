@@ -2,10 +2,10 @@ use std::cmp;
 use std::io;
 use std::io::prelude::*;
 
-use super::{corrupt, GzBuilder, GzHeader, GzHeaderParser};
+use super::{GzBuilder, GzHeader, GzHeaderParser};
 use crate::crc::{Crc, CrcWriter};
 use crate::zio;
-use crate::{Compress, Compression, Decompress, Status};
+use crate::{Compress, Compression, Decompress};
 
 /// A gzip streaming encoder
 ///

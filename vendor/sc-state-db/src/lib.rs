@@ -450,14 +450,14 @@ impl<BlockHash: Hash, Key: Hash, D: MetaDb> StateDbSync<BlockHash, Key, D> {
 		}
 	}
 
-	fn remove(&mut self, hash: &BlockHash) -> Option<CommitSet<Key>> { unreachable!() 
+	
 
 
 
 
 
 
-}
+
 
 	fn pin<F>(&mut self, hash: &BlockHash, number: u64, hint: F) -> Result<(), PinError>
 	where

@@ -23,10 +23,10 @@ use frame_support::{
 	traits::{ProcessMessage, ProcessMessageError},
 };
 use scale_info::TypeInfo;
-use sp_weights::{Weight, WeightMeter};
+use sp_weights::WeightMeter;
 use xcm::prelude::*;
 
-const LOG_TARGET: &str = "xcm::process-message";
+
 
 /// A message processor that delegates execution to an `XcmExecutor`.
 pub struct ProcessXcmMessage<MessageOrigin, XcmExecutor, Call>(

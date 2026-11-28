@@ -3,7 +3,7 @@ use alloc::{alloc::Layout, boxed::Box};
 use core::convert::TryFrom;
 use core::iter::FromIterator;
 use core::marker::PhantomData;
-use core::mem::{ManuallyDrop, MaybeUninit};
+use core::mem::MaybeUninit;
 use core::ops::{Deref, DerefMut};
 use core::ptr::{self, addr_of_mut, NonNull};
 use core::sync::atomic::AtomicUsize;
@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 use crate::iterator_as_exact_size_iterator::IteratorAsExactSizeIterator;
 use crate::HeaderSlice;
 
-use super::{Arc, ArcInner};
+use super::Arc;
 
 /// An `Arc` that is known to be uniquely owned
 ///

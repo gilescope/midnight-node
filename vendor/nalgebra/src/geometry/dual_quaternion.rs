@@ -319,10 +319,10 @@ where
 }
 
 impl<T: RealField> DualQuaternion<T> {
-    #[allow(clippy::wrong_self_convention)]
-    fn to_vector(&self) -> OVector<T, U8> { unreachable!() 
+    
 
-}
+
+
 }
 
 impl<T: RealField + AbsDiffEq<Epsilon = T>> AbsDiffEq for DualQuaternion<T> {

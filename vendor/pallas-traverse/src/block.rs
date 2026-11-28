@@ -5,10 +5,10 @@ use pallas_crypto::hash::Hash;
 use pallas_primitives::{alonzo, babbage, byron, conway};
 
 use crate::{
-    probe, support, Era, Error, MultiEraBlock, MultiEraHeader, MultiEraTx, MultiEraUpdate,
+    Era, Error, MultiEraBlock, MultiEraHeader, MultiEraTx, MultiEraUpdate,
 };
 
-type BlockWrapper<T> = (u16, T);
+
 
 impl<'b> MultiEraBlock<'b> {
     pub fn decode_epoch_boundary(cbor: &'b [u8]) -> Result<Self, Error> { unreachable!() 

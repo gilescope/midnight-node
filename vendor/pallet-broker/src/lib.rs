@@ -52,8 +52,8 @@ pub use types::*;
 
 extern crate alloc;
 
-/// The log target for this pallet.
-const LOG_TARGET: &str = "runtime::broker";
+
+
 
 #[frame_support::pallet]
 pub mod pallet {

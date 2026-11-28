@@ -1063,11 +1063,7 @@ pub struct Send<'a, T> {
 }
 
 impl<'a, T> Send<'a, T> {
-    /// Run this future with the given `Strategy`.
-    fn run_with_strategy<S: Strategy>(
-        &mut self,
-        cx: &mut S::Context,
-    ) -> Poll<Result<(), SendError<T>>> { unreachable!() 
+    
 
 
 
@@ -1092,15 +1088,19 @@ impl<'a, T> Send<'a, T> {
 
 
 
-}
-
-    /// Run using the blocking strategy.
-    fn wait(mut self) -> Result<(), SendError<T>> { unreachable!() 
 
 
 
 
-}
+
+
+    
+
+
+
+
+
+
 }
 
 impl<'a, T> Unpin for Send<'a, T> {}
@@ -1124,11 +1124,7 @@ pub struct Recv<'a, T> {
 impl<'a, T> Unpin for Recv<'a, T> {}
 
 impl<'a, T> Recv<'a, T> {
-    /// Run this future with the given `Strategy`.
-    fn run_with_strategy<S: Strategy>(
-        &mut self,
-        cx: &mut S::Context,
-    ) -> Poll<Result<T, RecvError>> { unreachable!() 
+    
 
 
 
@@ -1152,15 +1148,19 @@ impl<'a, T> Recv<'a, T> {
 
 
 
-}
-
-    /// Run with the blocking strategy.
-    fn wait(mut self) -> Result<T, RecvError> { unreachable!() 
 
 
 
 
-}
+
+
+    
+
+
+
+
+
+
 }
 
 impl<'a, T> Future for Recv<'a, T> {

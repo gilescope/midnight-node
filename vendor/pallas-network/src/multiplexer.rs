@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 
 use byteorder::{ByteOrder, NetworkEndian};
-use pallas_codec::{minicbor, Fragment};
+use pallas_codec::Fragment;
 use thiserror::Error;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::task::JoinHandle;

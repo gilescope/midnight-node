@@ -10,7 +10,7 @@ use alonzo::validate_alonzo_tx;
 use babbage::validate_babbage_tx;
 use byron::validate_byron_tx;
 use pallas_primitives::alonzo::TransactionIndex;
-use pallas_traverse::{Era, MultiEraTx};
+use pallas_traverse::MultiEraTx;
 use shelley_ma::validate_shelley_ma_tx;
 
 pub use utils::{

@@ -15,25 +15,25 @@
 // along with Polkadot.  If not, see <http://www.gnu.org/licenses/>.
 
 use core::marker::PhantomData;
-use frame_support::{
-	defensive_assert,
-	traits::tokens::asset_ops::{
+use frame_support::
+
+traits::tokens::asset_ops::{
 		common_strategies::{
 			CanCreate, ChangeOwnerFrom, ConfigValue, DeriveAndReportId, IfOwnedBy, Owner,
-			WithConfig, WithConfigValue,
+			WithConfig,
 		},
 		AssetDefinition, Create, Inspect, Restore, Stash, Update,
-	},
-};
+	}
+;
 use xcm::latest::prelude::*;
 use xcm_executor::{
-	traits::{ConvertLocation, Error as MatchError, MatchesInstance, TransactAsset},
+	traits::{ConvertLocation, MatchesInstance, TransactAsset},
 	AssetsInHolding,
 };
 
 use super::NonFungibleAsset;
 
-const LOG_TARGET: &str = "xcm::unique_instances";
+
 
 /// The `UniqueInstancesAdapter` implements the [`TransactAsset`] for existing unique instances
 /// (NFT-like entities), for which the `Matcher` can deduce the instance ID from the XCM

@@ -88,11 +88,7 @@ impl<DB: Database> FixtureSnapshot<DB> {
 
 }
 
-    /// Determine an order for outputting `INSERTS` for each table by calculating the max
-    /// length of all its foreign key chains.
-    ///
-    /// This should hopefully ensure that there are no foreign-key errors.
-    fn calculate_visit_order(&self) -> Result<Vec<TableName>> { unreachable!() 
+    
 
 
 
@@ -104,7 +100,11 @@ impl<DB: Database> FixtureSnapshot<DB> {
 
 
 
-}
+
+
+
+
+
 }
 
 /// Implements `ToString` but not `Display` because it uses [`QueryBuilder`] internally,
@@ -154,12 +154,6 @@ where
 }
 }
 
-fn foreign_key_depth(
-    tables: &BTreeMap<TableName, Table>,
-    table: &Table,
-    depths: &mut HashMap<TableName, usize>,
-    visited_set: &mut IndexSet<TableName>,
-) -> Result<usize> { unreachable!() 
 
 
 
@@ -193,7 +187,13 @@ fn foreign_key_depth(
 
 
 
-}
+
+
+
+
+
+
+
 
 #[test]
 #[cfg(feature = "any")]

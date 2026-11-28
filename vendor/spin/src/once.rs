@@ -78,9 +78,9 @@ mod status {
         // # Safety
         //
         // For this to be safe, the inner number must have a valid corresponding enum variant.
-        unsafe fn new_unchecked(inner: u8) -> Self { unreachable!() 
+        
 
-}
+
     }
 
     impl AtomicStatus {
@@ -89,43 +89,43 @@ mod status {
             // SAFETY: We got the value directly from status, so transmuting back is fine.
             Self(AtomicU8::new(status as u8))
         }
-        #[inline(always)]
-        pub fn load(&self, ordering: Ordering) -> Status {
-            // SAFETY: We know that the inner integer must have been constructed from a Status in
-            // the first place.
-            unsafe { Status::new_unchecked(self.0.load(ordering)) }
-        }
-        #[inline(always)]
-        pub fn store(&self, status: Status, ordering: Ordering) {
-            // SAFETY: While not directly unsafe, this is safe because the value was retrieved from
-            // a status, thus making transmutation safe.
-            self.0.store(status as u8, ordering);
-        }
-        #[inline(always)]
-        pub fn compare_exchange(
-            &self,
-            old: Status,
-            new: Status,
-            success: Ordering,
-            failure: Ordering,
-        ) -> Result<Status, Status> {
-            match self
-                .0
-                .compare_exchange(old as u8, new as u8, success, failure)
-            {
-                // SAFETY: A compare exchange will always return a value that was later stored into
-                // the atomic u8, but due to the invariant that it must be a valid Status, we know
-                // that both Ok(_) and Err(_) will be safely transmutable.
-                Ok(ok) => Ok(unsafe { Status::new_unchecked(ok) }),
-                Err(err) => Err(unsafe { Status::new_unchecked(err) }),
-            }
-        }
-        #[inline(always)]
-        pub fn get_mut(&mut self) -> &mut Status {
-            // SAFETY: Since we know that the u8 inside must be a valid Status, we can safely cast
-            // it to a &mut Status.
-            unsafe { &mut *((self.0.get_mut() as *mut u8).cast::<Status>()) }
-        }
+        
+
+
+
+
+
+        
+
+
+
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+
+
+
+
     }
 }
 use self::status::{AtomicStatus, Status};
@@ -213,8 +213,7 @@ impl<T, R: RelaxStrategy> Once<T, R> {
 
 }
 
-    #[cold]
-    fn try_call_once_slow<F: FnOnce() -> Result<T, E>, E>(&self, f: F) -> Result<&T, E> { unreachable!() 
+    
 
 
 
@@ -292,7 +291,8 @@ impl<T, R: RelaxStrategy> Once<T, R> {
 
 
 
-}
+
+
 
     /// Spins until the [`Once`] contains a value.
     ///
@@ -371,29 +371,29 @@ impl<T, R> Once<T, R> {
 
 }
 
-    /// Get a reference to the initialized instance. Must only be called once COMPLETE.
-    unsafe fn force_get(&self) -> &T { unreachable!() 
+    
 
 
 
 
-}
-
-    /// Get a reference to the initialized instance. Must only be called once COMPLETE.
-    unsafe fn force_get_mut(&mut self) -> &mut T { unreachable!() 
 
 
 
-
-}
-
-    /// Get a reference to the initialized instance. Must only be called once COMPLETE.
-    unsafe fn force_into_inner(self) -> T { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+    
+
+
+
+
+
+
 
     /// Returns a reference to the inner value if the [`Once`] has been initialized.
     pub fn get(&self) -> Option<&T> { unreachable!() 

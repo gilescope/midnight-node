@@ -1,5 +1,5 @@
 use std::fs::File;
-use std::io::{BufReader, Error as IOError, ErrorKind, Read};
+use std::io::Error as IOError;
 use std::path::PathBuf;
 
 pub(crate) trait Source {

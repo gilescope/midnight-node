@@ -8,8 +8,8 @@ use core::{
     cell::UnsafeCell,
     fmt,
     marker::PhantomData,
-    mem,
-    mem::ManuallyDrop,
+    mem
+,
     ops::{Deref, DerefMut},
 };
 
@@ -72,9 +72,9 @@ pub struct RwLock<T: ?Sized, R = Spin> {
     data: UnsafeCell<T>,
 }
 
-const READER: usize = 1 << 2;
-const UPGRADED: usize = 1 << 1;
-const WRITER: usize = 1;
+
+
+
 
 /// A guard that provides immutable data access.
 ///
@@ -258,7 +258,7 @@ impl<T: ?Sized, R: RelaxStrategy> RwLock<T, R> {
 
 impl<T: ?Sized, R> RwLock<T, R> {
     // Acquire a read lock, returning the new lock value.
-    fn acquire_reader(&self) -> usize { unreachable!() 
+    
 
 
 
@@ -270,7 +270,7 @@ impl<T: ?Sized, R> RwLock<T, R> {
 
 
 
-}
+
 
     /// Attempt to acquire this lock with shared read access.
     ///
@@ -363,27 +363,27 @@ impl<T: ?Sized, R> RwLock<T, R> {
 
 }
 
-    #[inline(always)]
-    fn try_write_internal(&self, strong: bool) -> Option<RwLockWriteGuard<T, R>> {
-        if compare_exchange(
-            &self.lock,
-            0,
-            WRITER,
-            Ordering::Acquire,
-            Ordering::Relaxed,
-            strong,
-        )
-        .is_ok()
-        {
-            Some(RwLockWriteGuard {
-                phantom: PhantomData,
-                inner: self,
-                data: unsafe { &mut *self.data.get() },
-            })
-        } else {
-            None
-        }
-    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Attempt to lock this rwlock with exclusive write access.
     ///
@@ -522,33 +522,33 @@ impl<'rwlock, T: ?Sized, R: RelaxStrategy> RwLockUpgradableGuard<'rwlock, T, R> 
 }
 
 impl<'rwlock, T: ?Sized, R> RwLockUpgradableGuard<'rwlock, T, R> {
-    #[inline(always)]
-    fn try_upgrade_internal(self, strong: bool) -> Result<RwLockWriteGuard<'rwlock, T, R>, Self> {
-        if compare_exchange(
-            &self.inner.lock,
-            UPGRADED,
-            WRITER,
-            Ordering::Acquire,
-            Ordering::Relaxed,
-            strong,
-        )
-        .is_ok()
-        {
-            let inner = self.inner;
+    
 
-            // Forget the old guard so its destructor doesn't run (before mutably aliasing data below)
-            mem::forget(self);
 
-            // Upgrade successful
-            Ok(RwLockWriteGuard {
-                phantom: PhantomData,
-                inner,
-                data: unsafe { &mut *inner.data.get() },
-            })
-        } else {
-            Err(self)
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /// Tries to upgrade an upgradeable lock guard to a writable lock guard.
     ///
@@ -783,21 +783,21 @@ impl<'rwlock, T: ?Sized, R> Drop for RwLockWriteGuard<'rwlock, T, R> {
 }
 }
 
-#[inline(always)]
-fn compare_exchange(
-    atomic: &AtomicUsize,
-    current: usize,
-    new: usize,
-    success: Ordering,
-    failure: Ordering,
-    strong: bool,
-) -> Result<usize, usize> {
-    if strong {
-        atomic.compare_exchange(current, new, success, failure)
-    } else {
-        atomic.compare_exchange_weak(current, new, success, failure)
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[cfg(feature = "lock_api")]
 unsafe impl<R: RelaxStrategy> lock_api_crate::RawRwLock for RwLock<(), R> {

@@ -16,7 +16,7 @@
 //! primarily through the [`FieldRepr`], [`BinaryHashRepr`], and
 //! [`FromFieldRepr`] traits.
 
-use crate::curve::{FR_BYTES, FR_BYTES_STORED, Fr};
+use crate::curve::{FR_BYTES_STORED, Fr};
 use crate::hash::hash_to_field;
 use base_crypto::repr::{BinaryHashRepr, MemWrite};
 use base_crypto::time::Timestamp;

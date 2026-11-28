@@ -1,4 +1,4 @@
-use super::error::{ContextError, ErrorImpl};
+use super::error::ContextError;
 use super::{Report, WrapErr};
 use core::fmt::{self, Debug, Display, Write};
 

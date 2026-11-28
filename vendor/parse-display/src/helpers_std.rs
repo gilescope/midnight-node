@@ -1,11 +1,11 @@
 use core::mem;
 use std::collections::HashMap;
-use std::{borrow::Cow, fmt};
+use std::fmt;
 
 use regex::Regex;
 use regex_syntax::ast::{Ast, Flags, GroupKind};
 
-use crate::{ANY_REGEX, DisplayFormat, FromStrFormat, FromStrRegex};
+use crate::{DisplayFormat, FromStrFormat, FromStrRegex};
 
 pub use regex;
 
@@ -26,8 +26,6 @@ pub fn to_ast<T, E>(format: &dyn FromStrFormat<T, Err = E>) -> Option<(String, A
 
 }
 
-#[track_caller]
-fn ast_from_str(s: &str) -> Ast { unreachable!() 
 
 
 
@@ -55,7 +53,9 @@ fn ast_from_str(s: &str) -> Ast { unreachable!()
 
 
 
-}
+
+
+
 
 pub struct Parser {
     pub re: Regex,

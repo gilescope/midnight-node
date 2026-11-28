@@ -114,7 +114,7 @@ macro_rules! declare_const_param_type {
         #[cfg(feature = "rust_1_83")]
         $crate::const_marker::__const_marker_impls!{ $($params)* }
     }
-} pub(crate) use declare_const_param_type;
+} 
 
 
 macro_rules! __declare_const_param_type {

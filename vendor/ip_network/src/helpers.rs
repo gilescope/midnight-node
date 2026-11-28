@@ -1,6 +1,6 @@
-pub fn bit_length(number: u32) -> u8 { unreachable!() 
 
-}
+
+
 
 pub fn bite_mask(mask: u8) -> u32 {
     debug_assert!(mask <= 32);

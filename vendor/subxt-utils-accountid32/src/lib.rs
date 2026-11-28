@@ -78,7 +78,7 @@ impl AccountId32 {
     // This isn't strictly needed, but to give our AccountId32 a little more usefulness, we also
     // implement the logic needed to decode an AccountId32 from an SS58 encoded string. This is exposed
     // via a `FromStr` impl.
-    fn from_ss58(s: &str) -> Result<Self, FromSs58Error> { unreachable!() 
+    
 
 
 
@@ -106,7 +106,7 @@ impl AccountId32 {
 
 
 
-}
+
 }
 
 /// An error obtained from trying to interpret an SS58 encoded string into an AccountId32

@@ -18,10 +18,10 @@ use std::ops::Neg;
 use crate::base::dimension::{U1, U2, U3};
 use crate::base::storage::Storage;
 use crate::base::{
-    Matrix2, Matrix3, SMatrix, SVector, Unit, UnitVector3, Vector, Vector1, Vector2, Vector3,
+    Matrix2, Matrix3, SVector, Unit, Vector, Vector2, Vector3,
 };
 
-use crate::geometry::{Rotation2, Rotation3, UnitComplex, UnitQuaternion};
+use crate::geometry::{Rotation2, Rotation3};
 
 /*
  *

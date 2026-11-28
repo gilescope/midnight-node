@@ -6,7 +6,7 @@
 // copied, modified, or distributed except according to those terms.
 
 use crate::wrapper::ArrayWrap;
-use serde::ser::{Serialize, SerializeTuple, Serializer};
+use serde::ser::{Serialize, Serializer};
 #[cfg(feature = "alloc")]
 extern crate alloc;
 #[cfg(feature = "alloc")]
@@ -68,18 +68,18 @@ impl<T: Serialize, const N: usize> Serializable<T, N> for [T; N] {
 }
 }
 
-/// Serialize an array
-///
-/// In Serde arrays (and other fixed-length structures) are supported as tuples
-fn serialize_as_tuple<S, T, const N: usize>(data: &[T; N], ser: S) -> Result<S::Ok, S::Error>
-where
-    S: Serializer,
-    T: Serialize,
-{ unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+

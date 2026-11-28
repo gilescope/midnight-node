@@ -1,7 +1,7 @@
 //! ECDSA signing: producing signatures using a [`SigningKey`].
 
 use crate::{
-    DigestAlgorithm, EcdsaCurve, Error, Result, Signature, SignatureWithOid, ecdsa_oid_for_digest,
+    DigestAlgorithm, EcdsaCurve, Error, Result, Signature, SignatureWithOid,
     hazmat::sign_prehashed_rfc6979,
 };
 use core::fmt::{self, Debug};

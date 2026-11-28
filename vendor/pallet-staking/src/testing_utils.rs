@@ -18,7 +18,7 @@
 //! Testing utils for staking. Provides some common functions to setup staking state, such as
 //! bonding validators, nominators, and generating different types of solutions.
 
-use crate::{Pallet as Staking, *};
+use crate::*;
 use frame_benchmarking::account;
 use frame_system::RawOrigin;
 use rand_chacha::{
@@ -31,7 +31,7 @@ use frame_election_provider_support::SortedListProvider;
 use frame_support::pallet_prelude::*;
 use sp_runtime::{traits::StaticLookup, Perbill};
 
-const SEED: u32 = 0;
+
 
 /// This function removes all validators and nominators from storage.
 pub fn clear_validators_and_nominators<T: Config>() { unreachable!() 

@@ -5,7 +5,7 @@
 //! some common traits.
 
 use super::{CheckedAdd, CheckedDiv, CheckedMul, CheckedSub, Integer, ToPrimitive};
-use std::{any::TypeId, cmp::PartialOrd};
+use std::cmp::PartialOrd;
 use Sign;
 
 #[cfg(feature = "with-bigint")]

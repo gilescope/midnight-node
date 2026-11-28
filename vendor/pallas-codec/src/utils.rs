@@ -1,5 +1,5 @@
 use minicbor::{
-    data::{IanaTag, Tag, Type},
+    data::{Tag, Type},
     decode::Error,
     Decode, Encode,
 };

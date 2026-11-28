@@ -523,11 +523,6 @@ where
 }
 }
 
-/// Converts an ascii character to digit
-fn ascii_to_hexdigit<I>(character: u8) -> Option<I>
-where
-    I: Zero + One,
-{ unreachable!() 
 
 
 
@@ -547,7 +542,12 @@ where
 
 
 
-}
+
+
+
+
+
+
 
 impl<I> FromRadix16 for I
 where

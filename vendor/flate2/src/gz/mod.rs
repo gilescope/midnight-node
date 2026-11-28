@@ -219,12 +219,12 @@ impl GzHeaderParser {
         }
     }
 
-    fn header(&self) -> Option<&GzHeader> { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl From<GzHeaderParser> for GzHeader {

@@ -54,7 +54,7 @@ use core::fmt::{self, Debug};
 #[cfg(feature = "alloc")]
 use alloc::{
     str::FromStr,
-    string::{String, ToString},
+    string::String,
 };
 
 /// Separator character used in password hashes (e.g. `$6$...`).

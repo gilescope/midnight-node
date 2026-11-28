@@ -12,8 +12,8 @@ use core::{
     ops::{Add, AddAssign, Mul, MulAssign, Neg, Shr, ShrAssign, Sub, SubAssign},
 };
 use elliptic_curve::{
-    bigint::{prelude::*, Limb, U256},
-    group::ff::{self, Field, PrimeField},
+    bigint::{prelude::*, U256},
+    group::ff::{Field, PrimeField},
     ops::{Invert, Reduce, ReduceNonZero},
     rand_core::RngCore,
     scalar::{FromUintUnchecked, IsHigh},

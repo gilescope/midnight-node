@@ -1,4 +1,4 @@
-use std::{convert::TryInto, fmt::Debug};
+use std::fmt::Debug;
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
@@ -93,7 +93,7 @@ impl<const T: usize> std::ops::IndexMut<std::ops::Range<usize>> for Repr<T> {
 pub use crate::serde_traits::SerdeObject;
 
 pub mod endian {
-    use std::convert::TryInto;
+    
 
     pub trait EndianRepr: Sized {
         const ENDIAN: Endian;
@@ -171,20 +171,20 @@ impl CompressedFlagConfig {
 pub(crate) struct Flag {}
 
 impl Flag {
-    fn flag(pos: u8) -> u8 { unreachable!() 
-
-}
-
-    fn set(pos: u8, value: bool, flag_byte: &mut u8) { unreachable!() 
-
-}
-
-    fn get(pos: u8, flag_byte: &mut u8) -> subtle::Choice { unreachable!() 
+    
 
 
 
+    
 
-}
+
+
+    
+
+
+
+
+
 }
 
 pub(crate) trait Compressed<C: crate::CurveAffine>:

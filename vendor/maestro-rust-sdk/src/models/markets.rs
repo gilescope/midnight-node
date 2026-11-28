@@ -1,7 +1,7 @@
 use chrono::{DateTime, Utc};
 use rust_decimal::Decimal;
 use serde::{Deserialize, Serialize};
-use serde::de::{self, Deserializer};
+use serde::de::Deserializer;
 use rust_decimal::prelude::FromPrimitive;
 
 fn deserialize_decimal_from_f64<'de, D>(deserializer: D) -> Result<Decimal, D::Error>

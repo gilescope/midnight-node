@@ -1,6 +1,6 @@
 use std::borrow::Cow;
 
-use futures::{future::BoxFuture, FutureExt};
+use futures::future::BoxFuture;
 
 use crate::core::logs::{consumer::LogConsumer, LogFrame};
 
@@ -42,7 +42,7 @@ impl LoggingConsumer {
 
 }
 
-    fn format_message<'a>(&self, message: &'a str) -> Cow<'a, str> { unreachable!() 
+    
 
 
 
@@ -51,7 +51,7 @@ impl LoggingConsumer {
 
 
 
-}
+
 }
 
 impl Default for LoggingConsumer {

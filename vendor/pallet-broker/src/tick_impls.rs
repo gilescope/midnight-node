@@ -17,7 +17,7 @@
 
 use super::*;
 use alloc::{vec, vec::Vec};
-use frame_support::{pallet_prelude::*, traits::defensive_prelude::*, weights::WeightMeter};
+use frame_support::pallet_prelude::*;
 use sp_arithmetic::traits::{One, SaturatedConversion, Saturating, Zero};
 use sp_runtime::traits::{BlockNumberProvider, ConvertBack, MaybeConvert};
 use CompletionStatus::Complete;
@@ -354,8 +354,7 @@ impl<T: Config> Pallet<T> {
 
 }
 
-	/// Renews all the cores which have auto-renewal enabled.
-	pub(crate) fn renew_cores(sale: &SaleInfoRecordOf<T>) { unreachable!() 
+	
 
 
 
@@ -414,5 +413,6 @@ impl<T: Config> Pallet<T> {
 
 
 
-}
+
+
 }

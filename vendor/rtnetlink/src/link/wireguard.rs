@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-use crate::{link::LinkMessageBuilder, packet_route::link::InfoKind};
+use crate::link::LinkMessageBuilder;
 
 /// Represent wireguard interface.
 /// Example code on creating a wireguard interface

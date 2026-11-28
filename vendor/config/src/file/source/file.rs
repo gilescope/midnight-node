@@ -5,7 +5,7 @@ use std::io;
 use std::path::PathBuf;
 
 use crate::file::{
-    format::all_extensions, source::FileSourceResult, FileSource, FileStoredFormat, Format,
+    source::FileSourceResult, FileSource, FileStoredFormat, Format,
 };
 
 /// Describes a file sourced from a file

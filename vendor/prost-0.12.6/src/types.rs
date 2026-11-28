@@ -14,7 +14,7 @@ use ::bytes::{Buf, BufMut, Bytes};
 
 use crate::{
     encoding::{
-        bool, bytes, double, float, int32, int64, skip_field, string, uint32, uint64,
+        bool,
         DecodeContext, WireType,
     },
     DecodeError, Message,

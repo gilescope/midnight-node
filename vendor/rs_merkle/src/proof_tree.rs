@@ -1,7 +1,7 @@
 use crate::{utils, Hasher};
 use alloc::vec;
 use parity_scale_codec::{Decode, Encode};
-use std::{boxed::Box, fmt::Debug, println, vec::Vec};
+use std::{boxed::Box, fmt::Debug, vec::Vec};
 
 #[derive(Clone, PartialEq, Eq, Encode, Decode)]
 pub enum ProofNode<Hash> {

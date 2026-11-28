@@ -18,14 +18,14 @@
 
 //! Mixnet RPC module errors.
 
-use jsonrpsee::types::error::{ErrorObject, ErrorObjectOwned};
+use jsonrpsee::types::error::ErrorObjectOwned;
 use sc_mixnet::{PostErr, RemoteErr, TopologyErr};
 
 /// Mixnet RPC error type.
 pub struct Error(pub sc_mixnet::Error);
 
-/// Base code for all mixnet errors.
-const BASE_ERROR: i32 = crate::error::base::MIXNET;
+
+
 
 impl From<Error> for ErrorObjectOwned {
 	fn from(err: Error) -> Self { unreachable!() 

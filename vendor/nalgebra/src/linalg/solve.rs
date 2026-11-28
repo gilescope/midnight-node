@@ -71,11 +71,7 @@ impl<T: ComplexField, D: Dim, S: Storage<T, D, D>> SquareMatrix<T, D, S> {
 
 }
 
-    fn solve_lower_triangular_vector_mut<R2: Dim, S2>(&self, b: &mut Vector<T, R2, S2>) -> bool
-    where
-        S2: StorageMut<T, R2, U1>,
-        ShapeConstraint: SameNumberOfRows<R2, D>,
-    { unreachable!() 
+    
 
 
 
@@ -97,7 +93,11 @@ impl<T: ComplexField, D: Dim, S: Storage<T, D, D>> SquareMatrix<T, D, S> {
 
 
 
-}
+
+
+
+
+
 
     // TODO: add the same but for solving upper-triangular.
     /// Solves the linear system `self . x = b` where `x` is the unknown and only the
@@ -153,11 +153,7 @@ impl<T: ComplexField, D: Dim, S: Storage<T, D, D>> SquareMatrix<T, D, S> {
 
 }
 
-    fn solve_upper_triangular_vector_mut<R2: Dim, S2>(&self, b: &mut Vector<T, R2, S2>) -> bool
-    where
-        S2: StorageMut<T, R2, U1>,
-        ShapeConstraint: SameNumberOfRows<R2, D>,
-    { unreachable!() 
+    
 
 
 
@@ -179,7 +175,11 @@ impl<T: ComplexField, D: Dim, S: Storage<T, D, D>> SquareMatrix<T, D, S> {
 
 
 
-}
+
+
+
+
+
 
     /*
      *
@@ -370,74 +370,74 @@ impl<T: ComplexField, D: Dim, S: Storage<T, D, D>> SquareMatrix<T, D, S> {
 
 }
 
-    #[inline(always)]
-    fn xx_solve_lower_triangular_vector_mut<R2: Dim, S2>(
-        &self,
-        b: &mut Vector<T, R2, S2>,
-        conjugate: impl Fn(T) -> T,
-        dot: impl Fn(
-            &DVectorView<'_, T, S::RStride, S::CStride>,
-            &DVectorView<'_, T, S2::RStride, S2::CStride>,
-        ) -> T,
-    ) -> bool
-    where
-        S2: StorageMut<T, R2, U1>,
-        ShapeConstraint: SameNumberOfRows<R2, D>,
-    {
-        let dim = self.nrows();
+    
 
-        for i in (0..dim).rev() {
-            let dot = dot(&self.view_range(i + 1.., i), &b.view_range(i + 1.., 0));
 
-            unsafe {
-                let b_i = b.vget_unchecked_mut(i);
 
-                let diag = conjugate(self.get_unchecked((i, i)).clone());
 
-                if diag.is_zero() {
-                    return false;
-                }
 
-                *b_i = (b_i.clone() - dot) / diag;
-            }
-        }
 
-        true
-    }
 
-    #[inline(always)]
-    fn xx_solve_upper_triangular_vector_mut<R2: Dim, S2>(
-        &self,
-        b: &mut Vector<T, R2, S2>,
-        conjugate: impl Fn(T) -> T,
-        dot: impl Fn(
-            &DVectorView<'_, T, S::RStride, S::CStride>,
-            &DVectorView<'_, T, S2::RStride, S2::CStride>,
-        ) -> T,
-    ) -> bool
-    where
-        S2: StorageMut<T, R2, U1>,
-        ShapeConstraint: SameNumberOfRows<R2, D>,
-    {
-        let dim = self.nrows();
 
-        for i in 0..dim {
-            let dot = dot(&self.view_range(..i, i), &b.view_range(..i, 0));
 
-            unsafe {
-                let b_i = b.vget_unchecked_mut(i);
-                let diag = conjugate(self.get_unchecked((i, i)).clone());
 
-                if diag.is_zero() {
-                    return false;
-                }
 
-                *b_i = (b_i.clone() - dot) / diag;
-            }
-        }
 
-        true
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /*
@@ -497,11 +497,7 @@ impl<T: SimdComplexField, D: Dim, S: Storage<T, D, D>> SquareMatrix<T, D, S> {
 
 }
 
-    fn solve_lower_triangular_vector_unchecked_mut<R2: Dim, S2>(&self, b: &mut Vector<T, R2, S2>)
-    where
-        S2: StorageMut<T, R2, U1>,
-        ShapeConstraint: SameNumberOfRows<R2, D>,
-    { unreachable!() 
+    
 
 
 
@@ -516,7 +512,11 @@ impl<T: SimdComplexField, D: Dim, S: Storage<T, D, D>> SquareMatrix<T, D, S> {
 
 
 
-}
+
+
+
+
+
 
     // TODO: add the same but for solving upper-triangular.
     /// Solves the linear system `self . x = b` where `x` is the unknown and only the
@@ -558,11 +558,7 @@ impl<T: SimdComplexField, D: Dim, S: Storage<T, D, D>> SquareMatrix<T, D, S> {
 
 }
 
-    fn solve_upper_triangular_vector_unchecked_mut<R2: Dim, S2>(&self, b: &mut Vector<T, R2, S2>)
-    where
-        S2: StorageMut<T, R2, U1>,
-        ShapeConstraint: SameNumberOfRows<R2, D>,
-    { unreachable!() 
+    
 
 
 
@@ -577,7 +573,11 @@ impl<T: SimdComplexField, D: Dim, S: Storage<T, D, D>> SquareMatrix<T, D, S> {
 
 
 
-}
+
+
+
+
+
 
     /*
      *
@@ -728,53 +728,53 @@ impl<T: SimdComplexField, D: Dim, S: Storage<T, D, D>> SquareMatrix<T, D, S> {
 
 }
 
-    #[inline(always)]
-    fn xx_solve_lower_triangular_vector_unchecked_mut<R2: Dim, S2>(
-        &self,
-        b: &mut Vector<T, R2, S2>,
-        conjugate: impl Fn(T) -> T,
-        dot: impl Fn(
-            &DVectorView<'_, T, S::RStride, S::CStride>,
-            &DVectorView<'_, T, S2::RStride, S2::CStride>,
-        ) -> T,
-    ) where
-        S2: StorageMut<T, R2, U1>,
-        ShapeConstraint: SameNumberOfRows<R2, D>,
-    {
-        let dim = self.nrows();
+    
 
-        for i in (0..dim).rev() {
-            let dot = dot(&self.view_range(i + 1.., i), &b.view_range(i + 1.., 0));
 
-            unsafe {
-                let b_i = b.vget_unchecked_mut(i);
-                let diag = conjugate(self.get_unchecked((i, i)).clone());
-                *b_i = (b_i.clone() - dot) / diag;
-            }
-        }
-    }
 
-    #[inline(always)]
-    fn xx_solve_upper_triangular_vector_unchecked_mut<R2: Dim, S2>(
-        &self,
-        b: &mut Vector<T, R2, S2>,
-        conjugate: impl Fn(T) -> T,
-        dot: impl Fn(
-            &DVectorView<'_, T, S::RStride, S::CStride>,
-            &DVectorView<'_, T, S2::RStride, S2::CStride>,
-        ) -> T,
-    ) where
-        S2: StorageMut<T, R2, U1>,
-        ShapeConstraint: SameNumberOfRows<R2, D>,
-    {
-        for i in 0..self.nrows() {
-            let dot = dot(&self.view_range(..i, i), &b.view_range(..i, 0));
 
-            unsafe {
-                let b_i = b.vget_unchecked_mut(i);
-                let diag = conjugate(self.get_unchecked((i, i)).clone());
-                *b_i = (b_i.clone() - dot) / diag;
-            }
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

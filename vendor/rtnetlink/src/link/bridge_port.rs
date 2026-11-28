@@ -2,8 +2,8 @@
 
 use crate::{
     packet_route::link::{
-        BridgeMulticastRouterType, BridgePortState, InfoBridgePort,
-        InfoPortData, InfoPortKind,
+        BridgeMulticastRouterType, BridgePortState, InfoBridgePort
+,
     },
     LinkMessageBuilder,
 };

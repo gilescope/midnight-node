@@ -15,7 +15,7 @@
 
 use crate::prelude::*;
 use crate::{
-    stringify::{ParseError, ParseErrorKind},
+    stringify::ParseError,
     Value,
 };
 

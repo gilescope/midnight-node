@@ -21,16 +21,16 @@ use frame_support::{
 	dispatch::GetDispatchInfo,
 	traits::{
 		fungible::{Balanced, Credit, Imbalance, Inspect},
-		tokens::imbalance::{ImbalanceAccounting, UnsafeManualAccounting},
-		Get, Imbalance as ImbalanceT, OnUnbalanced as OnUnbalancedT,
+		tokens::imbalance::ImbalanceAccounting,
+		Get, OnUnbalanced as OnUnbalancedT,
 	},
-	weights::{
-		constants::{WEIGHT_PROOF_SIZE_PER_MB, WEIGHT_REF_TIME_PER_SECOND},
-		WeightToFee as WeightToFeeT,
-	},
+	weights::
+
+WeightToFee as WeightToFeeT
+,
 };
 use sp_runtime::traits::Zero;
-use xcm::latest::{prelude::*, GetWeight, Weight};
+use xcm::latest::{prelude::*, Weight};
 use xcm_executor::{
 	traits::{WeightBounds, WeightTrader},
 	AssetsInHolding,
@@ -73,11 +73,7 @@ impl<T: Get<Weight>, C: Decode + GetDispatchInfo, M: Get<u32>> WeightBounds<C>
 }
 
 impl<T: Get<Weight>, C: Decode + GetDispatchInfo, M> FixedWeightBounds<T, C, M> {
-	fn weight_with_limit(
-		message: &mut Xcm<C>,
-		instructions_left: &mut u32,
-		weight_limit: Weight,
-	) -> Result<Weight, InstructionError> { unreachable!() 
+	
 
 
 
@@ -98,15 +94,13 @@ impl<T: Get<Weight>, C: Decode + GetDispatchInfo, M> FixedWeightBounds<T, C, M> 
 
 
 
-}
-
-	fn instr_weight_with_limit(
-		instruction: &mut Instruction<C>,
-		instructions_left: &mut u32,
-		weight_limit: Weight,
-	) -> Result<Weight, XcmError> { unreachable!() 
 
 
+
+
+
+
+	
 
 
 
@@ -120,7 +114,13 @@ impl<T: Get<Weight>, C: Decode + GetDispatchInfo, M> FixedWeightBounds<T, C, M> 
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 pub struct WeightInfoBounds<W, C, M>(PhantomData<(W, C, M)>);
@@ -170,11 +170,7 @@ where
 	M: Get<u32>,
 	Instruction<C>: xcm::latest::GetWeight<W>,
 {
-	fn weight_with_limit(
-		message: &mut Xcm<C>,
-		instructions_left: &mut u32,
-		weight_limit: Weight,
-	) -> Result<Weight, InstructionError> { unreachable!() 
+	
 
 
 
@@ -195,15 +191,13 @@ where
 
 
 
-}
-
-	fn instr_weight_with_limit(
-		instruction: &mut Instruction<C>,
-		instructions_left: &mut u32,
-		weight_limit: Weight,
-	) -> Result<Weight, XcmError> { unreachable!() 
 
 
+
+
+
+
+	
 
 
 
@@ -220,7 +214,13 @@ where
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 /// Function trait for handling some revenue. Similar to a negative imbalance (credit) handler, but

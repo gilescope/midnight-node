@@ -110,15 +110,15 @@ impl<T: TrieValue> CodePointMapData<T> {
 
 }
 
-    /// Construct a new one from loaded data
-    ///
-    /// Typically it is preferable to use getters like [`load_general_category()`] instead
-    pub(crate) fn from_data<M>(data: DataPayload<M>) -> Self
-    where
-        M: DynamicDataMarker<DataStruct = PropertyCodePointMap<'static, T>>,
-    { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
 
     /// Construct a new one an owned [`CodePointTrie`]
     pub fn from_code_point_trie(trie: CodePointTrie<'static, T>) -> Self { unreachable!() 

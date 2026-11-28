@@ -2,7 +2,7 @@ use alloc::vec::Vec;
 use std::iter::Fuse;
 use std::ops::Index;
 
-use crate::size_hint::{self, SizeHint};
+use crate::size_hint::SizeHint;
 
 #[derive(Debug, Clone)]
 pub struct LazyBuffer<I: Iterator> {
@@ -14,41 +14,41 @@ impl<I> LazyBuffer<I>
 where
     I: Iterator,
 {
-    pub fn new(it: I) -> Self { unreachable!() 
-
-
-
-
-}
-
-    pub fn len(&self) -> usize { unreachable!() 
-
-}
-
-    pub fn size_hint(&self) -> SizeHint { unreachable!() 
-
-}
-
-    pub fn count(self) -> usize { unreachable!() 
-
-}
-
-    pub fn get_next(&mut self) -> bool { unreachable!() 
+    
 
 
 
 
 
 
-}
-
-    pub fn prefill(&mut self, len: usize) { unreachable!() 
+    
 
 
 
+    
 
 
-}
+
+    
+
+
+
+    
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
 }
 
 impl<I> LazyBuffer<I>
@@ -56,9 +56,9 @@ where
     I: Iterator,
     I::Item: Clone,
 {
-    pub fn get_at(&self, indices: &[usize]) -> Vec<I::Item> { unreachable!() 
+    
 
-}
+
 }
 
 impl<I, J> Index<J> for LazyBuffer<I>

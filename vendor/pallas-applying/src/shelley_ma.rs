@@ -1,35 +1,35 @@
 //! Utilities required for ShelleyMA-era transaction validation.
 
 use crate::utils::{
-    add_minted_value, add_values, aux_data_from_alonzo_minted_tx, empty_value,
-    get_alonzo_comp_tx_size, get_lovelace_from_alonzo_val, get_payment_part, get_shelley_address,
-    get_val_size_in_words, mk_alonzo_vk_wits_check_list, values_are_equal, verify_signature,
-    AccountState, CertPointer, CertState, DState, PState, PoolParam,
-    ShelleyMAError::*,
+    
+
+
+AccountState, CertPointer, CertState, DState, PState, PoolParam
+,
     ShelleyProtParams, UTxOs,
-    ValidationError::{self, *},
+    ValidationError::{self},
     ValidationResult,
 };
-use pallas_addresses::{PaymentKeyHash, ScriptHash, ShelleyAddress, ShelleyPaymentPart};
+use pallas_addresses::{PaymentKeyHash, ScriptHash};
 use pallas_codec::minicbor::encode;
 use pallas_crypto::hash::Hasher as PallasHasher;
-use pallas_primitives::{
-    alonzo::{
-        Certificate::{self, *},
-        Coin, Epoch, GenesisDelegateHash, Genesishash,
-        InstantaneousRewardSource::*,
-        InstantaneousRewardTarget::*,
+use pallas_primitives::
+alonzo::{
+        Certificate::{self},
+        Coin, Epoch, GenesisDelegateHash, Genesishash
+
+,
         MintedTx, MintedWitnessSet, MoveInstantaneousReward, NativeScript, PolicyId, PoolKeyhash,
         StakeCredential::{self},
         TransactionBody, TransactionIndex, TransactionOutput, VKeyWitness, Value, VrfKeyhash,
-    },
-    byron::TxOut,
-};
+    }
+
+;
 use pallas_traverse::{
-    time::Slot, wellknown::GenesisValues, ComputeHash, Era, MultiEraInput, MultiEraOutput,
+    time::Slot, wellknown::GenesisValues, Era,
 };
 
-use std::{cmp::max, collections::HashMap, ops::Deref};
+use std::collections::HashMap;
 // TODO: remove when fixed missing args
 
 #[allow(clippy::too_many_arguments)]
@@ -86,23 +86,18 @@ pub fn validate_shelley_ma_tx(
 
 }
 
-fn check_ins_not_empty(tx_body: &TransactionBody) -> ValidationResult { unreachable!() 
 
 
 
 
-}
 
-fn check_ins_in_utxos(tx_body: &TransactionBody, utxos: &UTxOs) -> ValidationResult { unreachable!() 
 
 
 
 
 
 
-}
 
-fn check_ttl(tx_body: &TransactionBody, block_slot: &u64) -> ValidationResult { unreachable!() 
 
 
 
@@ -113,20 +108,12 @@ fn check_ttl(tx_body: &TransactionBody, block_slot: &u64) -> ValidationResult { 
 
 
 
-}
 
-fn check_tx_size(size: &u32, prot_pps: &ShelleyProtParams) -> ValidationResult { unreachable!() 
 
 
 
 
-}
 
-fn check_min_lovelace(
-    tx_body: &TransactionBody,
-    prot_pps: &ShelleyProtParams,
-    era: &Era,
-) -> ValidationResult { unreachable!() 
 
 
 
@@ -140,9 +127,7 @@ fn check_min_lovelace(
 
 
 
-}
 
-fn compute_min_lovelace(output: &TransactionOutput, prot_pps: &ShelleyProtParams) -> u64 { unreachable!() 
 
 
 
@@ -151,17 +136,7 @@ fn compute_min_lovelace(output: &TransactionOutput, prot_pps: &ShelleyProtParams
 
 
 
-}
 
-fn check_preservation_of_value(
-    tx_body: &TransactionBody,
-    utxos: &UTxOs,
-    stk_dep_count: &u64,
-    stk_refund_count: &u64,
-    pool_count: &u64,
-    era: &Era,
-    prot_pps: &ShelleyProtParams,
-) -> ValidationResult { unreachable!() 
 
 
 
@@ -169,15 +144,7 @@ fn check_preservation_of_value(
 
 
 
-}
 
-fn get_consumed(
-    tx_body: &TransactionBody,
-    utxos: &UTxOs,
-    stk_refund_count: &u64,
-    era: &Era,
-    prot_pps: &ShelleyProtParams,
-) -> Result<Value, ValidationError> { unreachable!() 
 
 
 
@@ -209,7 +176,40 @@ fn get_consumed(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 fn get_produced(
     tx_body: &TransactionBody,

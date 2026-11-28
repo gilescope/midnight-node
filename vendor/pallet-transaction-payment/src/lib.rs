@@ -67,7 +67,7 @@ use sp_runtime::{
 		Saturating, TransactionExtension, Zero,
 	},
 	transaction_validity::{TransactionPriority, TransactionValidityError, ValidTransaction},
-	Debug, FixedPointNumber, FixedU128, Perbill, Perquintill,
+	Debug, FixedPointNumber, FixedU128, Perquintill,
 };
 pub use types::{FeeDetails, InclusionFee, RuntimeDispatchInfo};
 pub use weights::WeightInfo;
@@ -660,13 +660,7 @@ impl<T: Config> Pallet<T> {
 
 }
 
-	fn compute_fee_raw(
-		len: u32,
-		weight: Weight,
-		tip: BalanceOf<T>,
-		pays_fee: Pays,
-		class: DispatchClass,
-	) -> FeeDetails<BalanceOf<T>> { unreachable!() 
+	
 
 
 
@@ -685,7 +679,13 @@ impl<T: Config> Pallet<T> {
 
 
 
-}
+
+
+
+
+
+
+
 
 	/// Compute the length portion of a fee by invoking the configured `LengthToFee` impl.
 	pub fn length_to_fee(length: u32) -> BalanceOf<T> { unreachable!() 
@@ -810,38 +810,7 @@ where
 
 }
 
-	fn withdraw_fee(
-		&self,
-		who: &T::AccountId,
-		call: &T::RuntimeCall,
-		info: &DispatchInfoOf<T::RuntimeCall>,
-		fee_with_tip: BalanceOf<T>,
-	) -> Result<
-		(
-			BalanceOf<T>,
-			<<T as Config>::OnChargeTransaction as OnChargeTransaction<T>>::LiquidityInfo,
-		),
-		TransactionValidityError,
-	> { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-}
-
-	fn can_withdraw_fee(
-		&self,
-		who: &T::AccountId,
-		call: &T::RuntimeCall,
-		info: &DispatchInfoOf<T::RuntimeCall>,
-		len: usize,
-	) -> Result<BalanceOf<T>, TransactionValidityError> { unreachable!() 
+	
 
 
 
@@ -853,7 +822,38 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	/// Get an appropriate priority for a transaction with the given `DispatchInfo`, encoded length
 	/// and user-included tip.

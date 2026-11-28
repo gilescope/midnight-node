@@ -2,7 +2,7 @@
 
 use crate::{Encoding, Error, Result};
 use core::{
-    cmp::{Ordering, PartialEq},
+    cmp::PartialEq,
     fmt,
     str::FromStr,
 };

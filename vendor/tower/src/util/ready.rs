@@ -3,7 +3,7 @@ use std::{fmt, marker::PhantomData};
 use std::{
     future::Future,
     pin::Pin,
-    task::{ready, Context, Poll},
+    task::{Context, Poll},
 };
 use tower_service::Service;
 

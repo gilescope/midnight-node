@@ -27,7 +27,7 @@ use proptest::{
     prop_oneof,
     strategy::{BoxedStrategy, Just},
 };
-use serde::{Deserialize, Deserializer, Serialize, Serializer, de};
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serialize::{Deserializable, Serializable, Tagged};
 use transient_crypto::curve::{Fr, outer};
 
@@ -145,31 +145,7 @@ impl IrType {
         )
     }
 
-    /// Canonical string representation used in the serde (JSON) encoding.
-    fn to_type_string(&self) -> String { unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-    /// Parses the canonical string representation. Returns `None` for unknown
-    /// or non-canonical strings, including `Bytes<0>`, non-canonical integer
-    /// forms (e.g. leading zeros), and lengths outside `1..=`[`MAX_BYTES_LEN`].
-    fn from_type_string(s: &str) -> Option<Self> { unreachable!() 
+    
 
 
 
@@ -190,6 +166,7 @@ impl IrType {
 
 
 
+    
 
 
 
@@ -202,7 +179,30 @@ impl IrType {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl Serialize for IrType {
@@ -220,10 +220,7 @@ impl<'de> Deserialize<'de> for IrType {
 }
 
 impl IrType {
-    /// Binary discriminant. `0..=12` is the ZKIR 3.0 layout, where `1` was
-    /// `Bytes32` (now `Bytes(32)`, still without payload). Newer types are
-    /// appended; `15` is `Bytes(n)` for `n != 32`, followed by `n`.
-    fn discriminant(&self) -> u8 { unreachable!() 
+    
 
 
 
@@ -245,7 +242,10 @@ impl IrType {
 
 
 
-}
+
+
+
+
 }
 
 impl Serializable for IrType {

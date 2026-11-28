@@ -1,5 +1,5 @@
 use crate::{prelude::*, Hasher};
-use sha2::{digest::FixedOutput, Digest, Sha256};
+use sha2::{digest::FixedOutput, Digest};
 
 /// Sha256 implementation of the [`Hasher`] trait.
 ///

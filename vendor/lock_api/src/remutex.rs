@@ -12,8 +12,8 @@ use crate::{
 use core::{
     cell::{Cell, UnsafeCell},
     fmt,
-    marker::PhantomData,
-    mem,
+    marker::PhantomData
+,
     num::NonZeroUsize,
     ops::Deref,
     sync::atomic::{AtomicUsize, Ordering},

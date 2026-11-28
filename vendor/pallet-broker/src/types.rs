@@ -288,14 +288,14 @@ impl<RelayBlockNumber> ConfigRecord<RelayBlockNumber>
 where
 	RelayBlockNumber: sp_arithmetic::traits::Zero,
 {
-	/// Check the config for basic validity constraints.
-	pub(crate) fn validate(&self) -> Result<(), ()> { unreachable!() 
+	
 
 
 
 
 
-}
+
+
 }
 
 /// A record containing information regarding auto-renewal for a specific core.

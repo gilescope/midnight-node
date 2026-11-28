@@ -1,6 +1,6 @@
 use crate::raw;
 use core::mem::MaybeUninit;
-use core::{slice, str};
+use core::str;
 #[cfg(feature = "no-panic")]
 use no_panic::no_panic;
 

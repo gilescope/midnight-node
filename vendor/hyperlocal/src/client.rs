@@ -5,7 +5,7 @@ use hyper_util::{
         connect::{Connected, Connection},
         Client,
     },
-    rt::{TokioExecutor, TokioIo},
+    rt::TokioIo,
 };
 use pin_project_lite::pin_project;
 use std::{

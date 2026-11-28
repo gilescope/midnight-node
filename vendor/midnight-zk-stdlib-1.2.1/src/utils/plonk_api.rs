@@ -15,13 +15,13 @@
 
 #[cfg(test)]
 use std::time::Instant;
-use std::{
-    env,
-    fs::File,
-    io::{BufReader, Read, Write},
-    marker::PhantomData,
-    path::Path,
-};
+use std::
+
+
+
+marker::PhantomData
+
+;
 
 use midnight_curves::Bls12;
 use midnight_proofs::{
@@ -35,13 +35,13 @@ use midnight_proofs::{
             KZGCommitmentScheme,
         },
     },
-    transcript::{CircuitTranscript, Hashable, Sampleable, Transcript, TranscriptHash},
-    utils::SerdeFormat,
+    transcript::{CircuitTranscript, Hashable, Sampleable, Transcript, TranscriptHash}
+,
 };
 use rand::{CryptoRng, RngCore};
 use sha2::Digest;
 
-use crate::{cost_model, MidnightVK, Relation};
+use crate::{MidnightVK, Relation};
 
 macro_rules! plonk_api {
     ($name:ident, $engine:ty, $native:ty, $curve:ty, $projective:ty) => {

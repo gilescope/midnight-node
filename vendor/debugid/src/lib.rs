@@ -246,7 +246,7 @@ impl DebugId {
 
 }
 
-    fn parse_str(string: &str, options: ParseOptions) -> Option<Self> { unreachable!() 
+    
 
 
 
@@ -286,14 +286,14 @@ impl DebugId {
 
 
 
-}
 
-    /// Returns the PDB 2.0 timestamp.
-    ///
-    /// Only valid if you know this is a PDB 2.0 debug identifier.
-    fn timestamp(&self) -> u32 { unreachable!() 
 
-}
+    
+
+
+
+
+
 }
 
 impl fmt::Debug for DebugId {

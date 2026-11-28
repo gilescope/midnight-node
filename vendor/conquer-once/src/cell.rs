@@ -4,8 +4,8 @@ use core::{
     cell::UnsafeCell,
     fmt,
     marker::PhantomData,
-    mem::{self, MaybeUninit},
-    ptr,
+    mem::{self, MaybeUninit}
+,
     sync::atomic::Ordering,
 };
 
@@ -204,20 +204,7 @@ impl<T, B> OnceCell<T, B> {
         &*inner.as_ptr()
     }
 
-    /// Moves the inner cell value out of the [`OnceCell`] and returns it
-    /// wrapped in [`Some`], if it has been successfully initialized.
-    ///
-    /// # Safety
-    ///
-    /// If the cell is initialized, this must be called at most once.
-    ///
-    /// # Panics
-    ///
-    /// If `ignore_poisoning` is `false`, this method will panic if the
-    /// [`OnceCell`] has been poisoned, otherwise it will simply return
-    /// [`None`].
-    #[inline]
-    unsafe fn take_inner(&mut self, ignore_poisoning: bool) -> Option<T> { unreachable!() 
+    
 
 
 
@@ -230,7 +217,20 @@ impl<T, B> OnceCell<T, B> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<T, B: Unblock> OnceCell<T, B> {
@@ -507,9 +507,9 @@ impl<T, B> Drop for OnceCell<T, B> {
 }
 }
 
-const UNINIT_MSG: &str = "the `OnceCell` is uninitialized";
-const ALREADY_INIT_MSG: &str = "the `OnceCell` has already been initialized";
-const WOULD_BLOCK_MSG: &str = "the `OnceCell` is currently being initialized";
+
+
+
 
 /// Possible error variants of non-blocking initialization calls.
 #[derive(Copy, Clone, Debug, Hash, Eq, Ord, PartialEq, PartialOrd)]

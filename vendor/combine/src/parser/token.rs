@@ -2,7 +2,7 @@
 
 use crate::{
     error::{
-        self, ErrorInfo, ParseError,
+        ErrorInfo, ParseError,
         ParseResult::{self, *},
         ResultExt, StreamError, Tracked,
     },

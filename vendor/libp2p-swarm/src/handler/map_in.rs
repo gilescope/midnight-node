@@ -32,14 +32,14 @@ pub struct MapInEvent<TConnectionHandler, TNewIn, TMap> {
 }
 
 impl<TConnectionHandler, TMap, TNewIn> MapInEvent<TConnectionHandler, TNewIn, TMap> {
-    /// Creates a `MapInEvent`.
-    pub(crate) fn new(inner: TConnectionHandler, map: TMap) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
+
 }
 
 impl<TConnectionHandler, TMap, TNewIn> ConnectionHandler

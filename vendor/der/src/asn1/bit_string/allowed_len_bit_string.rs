@@ -1,6 +1,6 @@
 use core::ops::RangeInclusive;
 
-use crate::{Error, ErrorKind, Tag};
+use crate::Error;
 
 /// Trait automatically derived on structs, by the `BitString` macro.
 /// Used for checking if binary data fits into defined struct.

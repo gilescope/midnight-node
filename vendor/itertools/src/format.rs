@@ -26,26 +26,26 @@ pub struct Format<'a, I> {
     inner: Cell<Option<I>>,
 }
 
-pub fn new_format<I, F>(iter: I, separator: &str, f: F) -> FormatWith<'_, I, F>
-where
-    I: Iterator,
-    F: FnMut(I::Item, &mut dyn FnMut(&dyn fmt::Display) -> fmt::Result) -> fmt::Result,
-{ unreachable!() 
 
 
 
 
-}
-
-pub fn new_format_default<I>(iter: I, separator: &str) -> Format<'_, I>
-where
-    I: Iterator,
-{ unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl<I, F> fmt::Display for FormatWith<'_, I, F>
 where

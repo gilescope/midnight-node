@@ -162,10 +162,10 @@ impl QueryPool {
         id
     }
 
-    /// Returns a reference to a query with the given ID, if it is in the pool.
-    pub(crate) fn get(&self, id: &QueryId) -> Option<&Query> { unreachable!() 
+    
 
-}
+
+
 
     /// Returns a mutablereference to a query with the given ID, if it is in the pool.
     pub(crate) fn get_mut(&mut self, id: &QueryId) -> Option<&mut Query> {

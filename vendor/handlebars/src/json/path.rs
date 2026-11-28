@@ -4,7 +4,7 @@ use pest::iterators::Pair;
 use pest::Parser;
 
 use crate::error::RenderError;
-use crate::grammar::{HandlebarsParser, Rule};
+use crate::grammar::Rule;
 use crate::RenderErrorReason;
 
 #[derive(PartialEq, Eq, Clone, Debug)]

@@ -16,23 +16,23 @@
 // limitations under the License.
 
 /// ! Traits and default implementation for paying transaction fees.
-use crate::{Config, Pallet, TxPaymentCredit, LOG_TARGET};
+use crate::Config;
 
 use codec::{DecodeWithMemTracking, FullCodec, MaxEncodedLen};
 use core::marker::PhantomData;
 use frame_support::{
 	traits::{
-		fungible::{Balanced, Credit, Inspect},
-		tokens::{Precision, WithdrawConsequence},
+		fungible::{Balanced, Credit, Inspect}
+,
 		Imbalance, NoDrop, OnUnbalanced, SuppressedDrop,
 	},
 	unsigned::TransactionValidityError,
 };
 use scale_info::TypeInfo;
-use sp_runtime::{
-	traits::{DispatchInfoOf, PostDispatchInfoOf, Saturating, Zero},
-	transaction_validity::InvalidTransaction,
-};
+use sp_runtime::
+traits::{DispatchInfoOf, PostDispatchInfoOf, Saturating, Zero}
+
+;
 
 /// Handle withdrawing, refunding and depositing of transaction fees.
 pub trait OnChargeTransaction<T: Config>: TxCreditHold<T> {

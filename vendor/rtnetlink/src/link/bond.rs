@@ -7,7 +7,7 @@ use crate::{
     packet_route::link::{
         BondAllPortActive, BondArpAllTargets, BondArpValidate, BondFailOverMac,
         BondLacpRate, BondMode, BondPrimaryReselect, BondXmitHashPolicy,
-        InfoBond, InfoData, InfoKind,
+        InfoBond,
     },
 };
 

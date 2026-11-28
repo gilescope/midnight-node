@@ -3,9 +3,9 @@ use std::fmt;
 use std::iter::FusedIterator;
 use std::usize;
 
-use super::combinations::{combinations, Combinations};
+use super::combinations::Combinations;
 use crate::adaptors::checked_binomial;
-use crate::size_hint::{self, SizeHint};
+use crate::size_hint::SizeHint;
 
 /// An iterator to iterate through the powerset of the elements from an iterator.
 ///
@@ -32,16 +32,16 @@ where
     debug_fmt_fields!(Powerset, combs);
 }
 
-/// Create a new `Powerset` from a clonable iterator.
-pub fn powerset<I>(src: I) -> Powerset<I>
-where
-    I: Iterator,
-    I::Item: Clone,
-{ unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
 
 impl<I> Iterator for Powerset<I>
 where
@@ -102,6 +102,6 @@ where
 {
 }
 
-fn remaining_for(n: usize, k: usize) -> Option<usize> { unreachable!() 
 
-}
+
+

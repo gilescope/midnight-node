@@ -107,10 +107,10 @@ where
 }
 }
 
-pub fn get<I, R>(iter: I, index: R) -> R::Output
-where
-    I: IntoIterator,
-    R: IteratorIndex<I::IntoIter>,
-{ unreachable!() 
 
-}
+
+
+
+
+
+

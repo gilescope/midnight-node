@@ -27,24 +27,24 @@ impl<V, K, F: FnMut(&V) -> K> MapSpecialCaseFn<V> for GroupingMapFn<F> {
 }
 }
 
-pub(crate) fn new_map_for_grouping<K, I: Iterator, F: FnMut(&I::Item) -> K>(
-    iter: I,
-    key_mapper: F,
-) -> MapForGrouping<I, F> { unreachable!() 
 
 
 
 
-}
 
-/// Creates a new `GroupingMap` from `iter`
-pub fn new<I, K, V>(iter: I) -> GroupingMap<I>
-where
-    I: Iterator<Item = (K, V)>,
-    K: Hash + Eq,
-{ unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// `GroupingMapBy` is an intermediate struct for efficient group-and-fold operations.
 ///

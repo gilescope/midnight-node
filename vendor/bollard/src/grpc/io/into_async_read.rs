@@ -1,8 +1,8 @@
 #![cfg(feature = "buildkit_providerless")]
 
 use std::{
-    cmp,
-    pin::Pin,
+    
+pin::Pin,
     task::{Context, Poll},
 };
 

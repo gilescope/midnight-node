@@ -1,4 +1,4 @@
-use crate::{Config, PAD_BYTE};
+use crate::Config;
 #[cfg(any(feature = "alloc", feature = "std", test))]
 use crate::{chunked_encoder, STANDARD};
 #[cfg(any(feature = "alloc", feature = "std", test))]

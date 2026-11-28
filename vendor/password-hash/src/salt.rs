@@ -1,6 +1,6 @@
 //! Salt string support.
 
-use crate::{Encoding, Error, Result, Value};
+use crate::{Error, Result, Value};
 use core::{fmt, str};
 
 use crate::errors::InvalidValue;

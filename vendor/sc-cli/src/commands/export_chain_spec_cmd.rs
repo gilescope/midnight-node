@@ -18,10 +18,10 @@
 
 use crate::error::Result;
 use clap::Parser;
-use sc_service::{chain_ops, ChainSpec};
+use sc_service::ChainSpec;
 use std::{
-	fs,
-	io::{self, Write},
+	
+io::Write,
 	path::PathBuf,
 };
 

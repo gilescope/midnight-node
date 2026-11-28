@@ -64,14 +64,14 @@
 #![allow(dead_code, irrefutable_let_patterns)]
 
 use std::{
-	collections::{hash_map, HashMap},
+	collections::HashMap,
 	fmt::{self},
 	pin::Pin,
 	sync::Arc,
 	time::Duration,
 };
 
-use futures::{channel::oneshot, future::BoxFuture, select, Future, FutureExt, StreamExt};
+use futures::{channel::oneshot, future::BoxFuture, Future, FutureExt, StreamExt};
 
 use polkadot_primitives::{Block, BlockNumber, Hash};
 use sc_client_api::{BlockImportNotification, BlockchainEvents, FinalityNotification};

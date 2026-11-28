@@ -27,13 +27,13 @@ use std::{env::var, pin::Pin, sync::LazyLock};
 use bounded_vec::BoundedVec;
 use codec::{Decode, Encode, Error as CodecError, Input};
 use futures::Future;
-use serde::{de, Deserialize, Deserializer, Serialize, Serializer};
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use polkadot_primitives::{
-	BlakeTwo256, BlockNumber, CandidateCommitments, CandidateDescriptorVersion, CandidateHash,
+	BlockNumber, CandidateCommitments, CandidateDescriptorVersion, CandidateHash,
 	ChunkIndex, CollatorPair, CommittedCandidateReceiptError,
 	CommittedCandidateReceiptV2 as CommittedCandidateReceipt, CompactStatement, CoreIndex,
-	EncodeAs, Hash, HashT, HeadData, Id as ParaId, PersistedValidationData, SessionIndex, Signed,
+	EncodeAs, Hash, HeadData, Id as ParaId, PersistedValidationData, SessionIndex, Signed,
 	UncheckedSigned, ValidationCode, ValidationCodeHash, MAX_CODE_SIZE, MAX_POV_SIZE,
 };
 pub use sp_consensus_babe::{

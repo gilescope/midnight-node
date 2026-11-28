@@ -468,7 +468,7 @@ impl Error {
 
 }
 
-    fn add_sibling_alts_for_unknown_field_internal(mut self, alternates: &[&str]) -> Self { unreachable!() 
+    
 
 
 
@@ -487,7 +487,7 @@ impl Error {
 
 
 
-}
+
 
     /// Adds a location chain to the head of the error's existing locations.
     fn prepend_at(mut self, mut locations: Vec<String>) -> Self {

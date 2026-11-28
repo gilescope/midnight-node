@@ -1,8 +1,8 @@
 use super::CSLParser;
 use crate::csl;
-use crate::tx_parser::context::{ParserContext, RedeemerIndex, Script};
+use crate::tx_parser::context::ParserContext;
 use whisky_common::{
-    MintItem, MintParameter, ScriptMint, ScriptSource, SimpleScriptMint, SimpleScriptSource, WError,
+    MintItem, WError,
 };
 
 impl CSLParser {

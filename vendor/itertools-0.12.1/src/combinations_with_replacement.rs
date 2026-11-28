@@ -35,27 +35,27 @@ where
     I: Iterator,
     I::Item: Clone,
 {
-    /// Map the current mask over the pool to get an output combination
-    fn current(&self) -> Vec<I::Item> { unreachable!() 
-
-}
-}
-
-/// Create a new `CombinationsWithReplacement` from a clonable iterator.
-pub fn combinations_with_replacement<I>(iter: I, k: usize) -> CombinationsWithReplacement<I>
-where
-    I: Iterator,
-    I::Item: Clone,
-{ unreachable!() 
-
-
-
-
-
+    
 
 
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl<I> Iterator for CombinationsWithReplacement<I>
 where
@@ -129,8 +129,6 @@ where
 {
 }
 
-/// For a given size `n`, return the count of remaining combinations with replacement or None if it would overflow.
-fn remaining_for(n: usize, first: bool, indices: &[usize]) -> Option<usize> { unreachable!() 
 
 
 
@@ -169,4 +167,6 @@ fn remaining_for(n: usize, first: bool, indices: &[usize]) -> Option<usize> { un
 
 
 
-}
+
+
+

@@ -55,7 +55,7 @@ use portable_atomic::{AtomicUsize, Ordering};
 #[cfg(feature = "portable-atomic")]
 use portable_atomic_util::Arc;
 
-use concurrent_queue::{ConcurrentQueue, ForcePushError, PopError, PushError};
+use concurrent_queue::{ConcurrentQueue, PopError, PushError};
 use event_listener_strategy::{
     easy_wrapper,
     event_listener::{Event, EventListener},

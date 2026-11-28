@@ -1,4 +1,4 @@
-use crate::fraction::{GenericFraction, Sign};
+use crate::fraction::GenericFraction;
 use crate::{CheckedAdd, CheckedMul, CheckedSub, Integer};
 
 impl<T> CheckedSub for GenericFraction<T>

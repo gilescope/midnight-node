@@ -21,12 +21,12 @@ use alloc::vec;
 use core::{fmt::Debug, marker::PhantomData};
 use frame_support::traits::Get;
 use sp_runtime::traits::TryConvert;
-use xcm::{latest::Error, opaque::lts::Weight, prelude::*};
-use xcm_executor::traits::{QueryHandler, QueryResponseStatus};
+use xcm::{latest::Error, prelude::*};
+use xcm_executor::traits::QueryHandler;
 
 pub use frame_support::traits::tokens::transfer::{Transfer, TransferStatus};
 
-const LOG_TARGET: &str = "xcm::transfer_over_xcm";
+
 
 /// Transfers an asset to a beneficiary on a remote chain via XCM.
 ///
@@ -299,33 +299,7 @@ impl<
 
 }
 
-	fn origin_location_on_remote(asset_location: &Location) -> Result<Location, Error> { unreachable!() 
-
-
-
-
-
-
-
-}
-
-	fn locatable_asset_id(asset_kind: AssetKind) -> Result<LocatableAssetId, Error> { unreachable!() 
-
-
-
-
-}
-}
-
-fn remote_transfer_xcm_paying_fees(
-	from_location: Location,
-	origin_relative_to_remote: Location,
-	beneficiary: Location,
-	asset_id: AssetId,
-	amount: u128,
-	remote_fee: Asset,
-	_: QueryId,
-) -> Result<Xcm<()>, Error> { unreachable!() 
+	
 
 
 
@@ -335,12 +309,7 @@ fn remote_transfer_xcm_paying_fees(
 
 
 
-
-
-
-
-
-
+	
 
 
 
@@ -348,14 +317,6 @@ fn remote_transfer_xcm_paying_fees(
 
 }
 
-fn remote_transfer_xcm_free_execution(
-	from_location: Location,
-	origin_relative_to_remote: Location,
-	beneficiary: Location,
-	asset_id: AssetId,
-	amount: u128,
-	query_id: QueryId,
-) -> Result<Xcm<()>, Error> { unreachable!() 
 
 
 
@@ -374,9 +335,48 @@ fn remote_transfer_xcm_free_execution(
 
 
 
-}
-
-fn append_from_to_target(from: Location, target: Location) -> Result<Location, Error> { unreachable!() 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

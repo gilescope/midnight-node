@@ -1,5 +1,5 @@
 use crate::de;
-use crate::error::{self, Error, ErrorImpl};
+use crate::error::Error;
 use serde::de::{Unexpected, Visitor};
 use serde::{forward_to_deserialize_any, Deserialize, Deserializer, Serialize, Serializer};
 use std::cmp::Ordering;
@@ -362,7 +362,7 @@ impl PartialOrd for N {
 }
 
 impl N {
-    fn total_cmp(&self, other: &Self) -> Ordering { unreachable!() 
+    
 
 
 
@@ -384,13 +384,13 @@ impl N {
 
 
 
-}
+
 }
 
 impl Number {
-    pub(crate) fn total_cmp(&self, other: &Self) -> Ordering { unreachable!() 
+    
 
-}
+
 }
 
 impl Serialize for Number {
@@ -552,10 +552,10 @@ impl Hash for Number {
 }
 }
 
-pub(crate) fn unexpected(number: &Number) -> Unexpected { unreachable!() 
 
 
 
 
 
-}
+
+

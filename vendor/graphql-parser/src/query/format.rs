@@ -1,6 +1,6 @@
 use std::fmt;
 
-use crate::format::{format_directives, Displayable, Formatter, Style};
+use crate::format::{Displayable, Formatter, Style};
 
 use crate::query::ast::*;
 

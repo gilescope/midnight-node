@@ -2,8 +2,8 @@
 Default trait implementations for [`SourceCode`].
 */
 use std::{
-    borrow::{Cow, ToOwned},
-    collections::VecDeque,
+    borrow::{Cow, ToOwned}
+,
     fmt::Debug,
     sync::Arc,
 };

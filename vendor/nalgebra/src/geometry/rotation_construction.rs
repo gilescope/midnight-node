@@ -2,7 +2,7 @@ use num::{One, Zero};
 
 use simba::scalar::{ClosedAddAssign, ClosedMulAssign, SupersetOf};
 
-use crate::base::{SMatrix, Scalar};
+use crate::base::Scalar;
 
 use crate::geometry::Rotation;
 

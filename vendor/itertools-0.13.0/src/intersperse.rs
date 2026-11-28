@@ -24,13 +24,13 @@ impl<Item: Clone> IntersperseElement<Item> for IntersperseElementSimple<Item> {
 /// See [`.intersperse()`](crate::Itertools::intersperse) for more information.
 pub type Intersperse<I> = IntersperseWith<I, IntersperseElementSimple<<I as Iterator>::Item>>;
 
-/// Create a new Intersperse iterator
-pub fn intersperse<I>(iter: I, elt: I::Item) -> Intersperse<I>
-where
-    I: Iterator,
-{ unreachable!() 
 
-}
+
+
+
+
+
+
 
 impl<Item, F: FnMut() -> Item> IntersperseElement<Item> for F {
     fn generate(&mut self) -> Item { unreachable!() 
@@ -60,17 +60,17 @@ where
     peek: Option<Option<I::Item>>,
 }
 
-/// Create a new `IntersperseWith` iterator
-pub fn intersperse_with<I, ElemF>(iter: I, elt: ElemF) -> IntersperseWith<I, ElemF>
-where
-    I: Iterator,
-{ unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
 
 impl<I, ElemF> Iterator for IntersperseWith<I, ElemF>
 where

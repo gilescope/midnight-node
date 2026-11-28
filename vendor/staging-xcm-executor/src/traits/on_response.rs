@@ -20,7 +20,7 @@ use core::{fmt::Debug, result};
 use frame_support::{pallet_prelude::Get, parameter_types};
 use sp_arithmetic::traits::Zero;
 use xcm::latest::{
-	Error as XcmError, InteriorLocation, Location, QueryId, Response, Result as XcmResult, Weight,
+	InteriorLocation, Location, QueryId, Response, Result as XcmResult, Weight,
 	XcmContext,
 };
 

@@ -6,7 +6,7 @@ use simba::scalar::ComplexField;
 use simba::simd::SimdComplexField;
 
 use crate::allocator::Allocator;
-use crate::base::{Const, DefaultAllocator, Matrix, OMatrix, Vector};
+use crate::base::{DefaultAllocator, Matrix, OMatrix, Vector};
 use crate::constraint::{SameNumberOfRows, ShapeConstraint};
 use crate::dimension::{Dim, DimAdd, DimDiff, DimSub, DimSum, U1};
 use crate::storage::{Storage, StorageMut};
@@ -216,8 +216,7 @@ where
 
 }
 
-    /// Common implementation for `new` and `new_with_substitute`.
-    fn new_internal(mut matrix: OMatrix<T, D, D>, substitute: Option<T>) -> Option<Self> { unreachable!() 
+    
 
 
 
@@ -260,7 +259,8 @@ where
 
 
 
-}
+
+
 
     /// Given the Cholesky decomposition of a matrix `M`, a scalar `sigma` and a vector `v`,
     /// performs a rank one update such that we end up with the decomposition of `M + sigma * (v * v.adjoint())`.
@@ -387,22 +387,7 @@ where
 
 }
 
-    /// Given the Cholesky decomposition of a matrix `M`, a scalar `sigma` and a vector `x`,
-    /// performs a rank one update such that we end up with the decomposition of `M + sigma * (x * x.adjoint())`.
-    ///
-    /// This helper method is called by `rank_one_update` but also `insert_column` and `remove_column`
-    /// where it is used on a square view of the decomposition
-    fn xx_rank_one_update<Dm, Sm, Rx, Sx>(
-        chol: &mut Matrix<T, Dm, Dm, Sm>,
-        x: &mut Vector<T, Rx, Sx>,
-        sigma: T::RealField,
-    ) where
-        //T: ComplexField,
-        Dm: Dim,
-        Rx: Dim,
-        Sm: StorageMut<T, Dm, Dm>,
-        Sx: StorageMut<T, Rx, U1>,
-    { unreachable!() 
+    
 
 
 
@@ -437,5 +422,20 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

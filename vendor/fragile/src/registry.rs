@@ -36,7 +36,7 @@ mod slab_impl {
 mod map_impl {
     use std::cell::UnsafeCell;
     use std::num::NonZeroUsize;
-    use std::sync::atomic::{AtomicUsize, Ordering};
+    
 
     use super::Entry;
 

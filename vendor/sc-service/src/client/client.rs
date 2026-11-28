@@ -68,8 +68,8 @@ use sp_core::{
 use sp_runtime::{
 	generic::{BlockId, SignedBlock},
 	traits::{
-		Block as BlockT, BlockIdTo, HashingFor, Header as HeaderT, NumberFor, One,
-		SaturatedConversion, Zero,
+		Block as BlockT, BlockIdTo, HashingFor, Header as HeaderT, NumberFor,
+		SaturatedConversion,
 	},
 	Justification, Justifications, StateVersion,
 };

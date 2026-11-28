@@ -7,7 +7,7 @@ use base64::{engine::general_purpose::URL_SAFE, Engine as _};
 pub use fixtures::FixtureSnapshot;
 use sha2::{Digest, Sha512};
 
-use crate::connection::{ConnectOptions, Connection};
+use crate::connection::Connection;
 use crate::database::Database;
 use crate::error::Error;
 use crate::executor::Executor;
@@ -181,74 +181,6 @@ impl<T, E> TestTermination for Result<T, E> {
 }
 }
 
-fn run_test_with_pool<DB, F, Fut>(args: TestArgs, test_fn: F) -> Fut::Output
-where
-    DB: TestSupport,
-    DB::Connection: Migrate,
-    for<'c> &'c mut DB::Connection: Executor<'c, Database = DB>,
-    F: FnOnce(Pool<DB>) -> Fut,
-    Fut: Future,
-    Fut::Output: TestTermination,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-fn run_test<DB, F, Fut>(args: TestArgs, test_fn: F) -> Fut::Output
-where
-    DB: TestSupport,
-    DB::Connection: Migrate,
-    for<'c> &'c mut DB::Connection: Executor<'c, Database = DB>,
-    F: FnOnce(PoolOptions<DB>, <DB::Connection as Connection>::Options) -> Fut,
-    Fut: Future,
-    Fut::Output: TestTermination,
-{ unreachable!() 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-async fn setup_test_db<DB: Database>(
-    copts: &<DB::Connection as Connection>::Options,
-    args: &TestArgs,
-) where
-    DB::Connection: Migrate + Sized,
-    for<'c> &'c mut DB::Connection: Executor<'c, Database = DB>,
-{ unreachable!() 
 
 
 
@@ -271,4 +203,72 @@ async fn setup_test_db<DB: Database>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

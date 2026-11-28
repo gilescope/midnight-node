@@ -2,7 +2,7 @@ use num_rational::BigRational;
 use pallas_crypto::hash::Hash;
 use pallas_primitives::conway::{Epoch, RationalNumber};
 use serde::{Deserialize, Deserializer};
-use std::{collections::HashMap, str::FromStr};
+use std::collections::HashMap;
 
 fn deserialize_rational<'de, D>(
     deserializer: D,

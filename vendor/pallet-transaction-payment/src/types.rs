@@ -23,7 +23,7 @@ use serde::{Deserialize, Serialize};
 
 use scale_info::TypeInfo;
 
-use sp_runtime::traits::{AtLeast32BitUnsigned, Zero};
+use sp_runtime::traits::AtLeast32BitUnsigned;
 
 use frame_support::dispatch::DispatchClass;
 
@@ -117,7 +117,7 @@ pub struct RuntimeDispatchInfo<Balance, Weight = frame_support::weights::Weight>
 
 #[cfg(feature = "std")]
 mod serde_balance {
-	use serde::{Deserialize, Deserializer, Serializer};
+	use serde::{Deserializer, Serializer};
 
 	pub fn serialize<S: Serializer, T: std::fmt::Display>(
 		t: &T,

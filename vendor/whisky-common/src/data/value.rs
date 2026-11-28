@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    data::{ByteString, Int, Map, PlutusDataJson},
+    data::PlutusDataJson,
     models::Asset,
 };
 use std::collections::BTreeMap;

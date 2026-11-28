@@ -27,7 +27,6 @@ pub fn parse_ss58(s: &mut &str) -> Option<Result<Value<()>, ParseError>> { unrea
 
 }
 
-fn parse_ss58_bytes(s: &mut &str) -> Option<Vec<u8>> { unreachable!() 
 
 
 
@@ -87,16 +86,17 @@ fn parse_ss58_bytes(s: &mut &str) -> Option<Vec<u8>> { unreachable!()
 
 
 
-}
 
-fn ss58hash(data: &[u8]) -> Vec<u8> { unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
 
 #[cfg(test)]
 mod test {

@@ -27,23 +27,23 @@ where
     debug_fmt_fields!(CoalesceBy, 0);
 }
 
-/// Create a new cartesian product iterator over an arbitrary number
-/// of iterators of the same type.
-///
-/// Iterator element is of type `Vec<H::Item::Item>`.
-pub fn multi_cartesian_product<H>(iters: H) -> MultiProduct<<H::Item as IntoIterator>::IntoIter>
-where
-    H: Iterator,
-    H::Item: IntoIterator,
-    <H::Item as IntoIterator>::IntoIter: Clone,
-    <H::Item as IntoIterator>::Item: Clone,
-{ unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[derive(Clone, Debug)]
 /// Holds the state of a single iterator within a `MultiProduct`.
@@ -69,14 +69,7 @@ where
     I: Iterator + Clone,
     I::Item: Clone,
 {
-    /// Iterates the rightmost iterator, then recursively iterates iterators
-    /// to the left if necessary.
-    ///
-    /// Returns true if the iteration succeeded, else false.
-    fn iterate_last(
-        multi_iters: &mut [MultiProductIter<I>],
-        mut state: MultiProductIterState,
-    ) -> bool { unreachable!() 
+    
 
 
 
@@ -112,25 +105,32 @@ where
 
 
 
-}
-
-    /// Returns the unwrapped value of the next iteration.
-    fn curr_iterator(&self) -> Vec<I::Item> { unreachable!() 
-
-
-
-
-}
-
-    /// Returns true if iteration has started and has not yet finished; false
-    /// otherwise.
-    fn in_progress(&self) -> bool { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+    
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
 }
 
 impl<I> MultiProductIter<I>
@@ -138,29 +138,29 @@ where
     I: Iterator + Clone,
     I::Item: Clone,
 {
-    fn new(iter: I) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
 
-    /// Iterate the managed iterator.
-    fn iterate(&mut self) { unreachable!() 
 
-}
+    
 
-    /// Reset the managed iterator.
-    fn reset(&mut self) { unreachable!() 
 
-}
 
-    /// Returns true if the current iterator has been started and has not yet
-    /// finished; false otherwise.
-    fn in_progress(&self) -> bool { unreachable!() 
 
-}
+    
+
+
+
+
+    
+
+
+
+
 }
 
 impl<I> Iterator for MultiProduct<I>

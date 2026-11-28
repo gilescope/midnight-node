@@ -1,6 +1,6 @@
 use std::pin::Pin;
 use std::task::{Poll, Context};
-use futures::{Future, FutureExt, channel::oneshot, future::{select, Either, Shared, FusedFuture}, executor::block_on};
+use futures::{Future, FutureExt, channel::oneshot, future::{select, Either, Shared, FusedFuture}};
 
 /// Future that resolves when the exit signal has fired.
 #[derive(Clone)]

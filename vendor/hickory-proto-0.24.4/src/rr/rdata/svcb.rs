@@ -20,7 +20,7 @@ use serde::{Deserialize, Serialize};
 use enum_as_inner::EnumAsInner;
 
 use crate::{
-    error::{ProtoError, ProtoErrorKind, ProtoResult},
+    error::{ProtoError, ProtoResult},
     rr::{
         rdata::{A, AAAA},
         Name, RData, RecordData, RecordDataDecodable, RecordType,

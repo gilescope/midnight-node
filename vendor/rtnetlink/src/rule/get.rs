@@ -7,8 +7,8 @@ use futures_util::{
 };
 use netlink_packet_core::{NetlinkMessage, NLM_F_DUMP, NLM_F_REQUEST};
 use netlink_packet_route::{
-    route::RouteHeader,
-    rule::{RuleAction, RuleMessage},
+    
+rule::RuleMessage,
     RouteNetlinkMessage,
 };
 
@@ -21,7 +21,7 @@ pub struct RuleGetRequest {
 }
 
 impl RuleGetRequest {
-    pub(crate) fn new(handle: Handle, ip_version: IpVersion) -> Self { unreachable!() 
+    
 
 
 
@@ -32,7 +32,7 @@ impl RuleGetRequest {
 
 
 
-}
+
 
     pub fn message_mut(&mut self) -> &mut RuleMessage { unreachable!() 
 

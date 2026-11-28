@@ -19,7 +19,7 @@
 // DEALINGS IN THE SOFTWARE.
 
 use crate::{
-    multiaddr::{Multiaddr, Protocol},
+    multiaddr::Multiaddr,
     transport::{DialOpts, ListenerId, TransportError, TransportEvent},
 };
 use std::{

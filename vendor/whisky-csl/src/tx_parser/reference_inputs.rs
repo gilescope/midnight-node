@@ -1,6 +1,6 @@
 use whisky_common::{RefTxIn, WError};
 
-use super::{utxo_converter::utxo_to_ref_tx_in, CSLParser};
+use super::CSLParser;
 
 impl CSLParser {
     pub fn get_reference_inputs(&self) -> &Vec<RefTxIn> { unreachable!() 

@@ -1,6 +1,6 @@
 use super::invoke::{Identity, Invoke};
 use crate::elements;
-use alloc::{borrow::ToOwned, string::String};
+use alloc::string::String;
 
 /// Import builder
 pub struct ImportBuilder<F = Identity> {

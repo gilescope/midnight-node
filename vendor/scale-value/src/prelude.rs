@@ -29,5 +29,5 @@ mod prelude_contents {
     pub use alloc::borrow::ToOwned;
     pub use alloc::string::{String, ToString};
     pub use alloc::vec::Vec;
-    pub use alloc::{boxed::Box, format, vec};
+    pub use alloc::{boxed::Box, format};
 }

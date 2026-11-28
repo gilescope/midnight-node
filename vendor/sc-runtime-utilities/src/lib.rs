@@ -22,11 +22,11 @@
 //! runtime WASM blob.
 #![warn(missing_docs)]
 
-use codec::{Decode, Encode};
-use error::{Error, Result};
+use codec::Encode;
+use error::Result;
 use sc_executor::WasmExecutor;
 use sp_core::{
-	traits::{CallContext, CodeExecutor, FetchRuntimeCode, RuntimeCode},
+	traits::{FetchRuntimeCode, RuntimeCode},
 	OpaqueMetadata,
 };
 use sp_state_machine::BasicExternalities;
@@ -78,17 +78,17 @@ impl<'a> FetchRuntimeCode for BasicCodeFetcher<'a> {
 }
 
 impl<'a> BasicCodeFetcher<'a> {
-	fn new(code: Cow<'a, [u8]>) -> Self { unreachable!() 
-
-}
-
-	fn runtime_code(&'a self) -> RuntimeCode<'a> { unreachable!() 
+	
 
 
 
+	
 
 
-}
+
+
+
+
 }
 
 /// Simple utility that is used to call into the runtime.

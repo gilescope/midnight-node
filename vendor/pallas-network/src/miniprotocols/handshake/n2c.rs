@@ -7,22 +7,22 @@ use super::protocol::NetworkMagic;
 
 pub type VersionTable = super::protocol::VersionTable<VersionData>;
 
-const PROTOCOL_V1: u64 = 1;
-const PROTOCOL_V2: u64 = 32770;
-const PROTOCOL_V3: u64 = 32771;
-const PROTOCOL_V4: u64 = 32772;
-const PROTOCOL_V5: u64 = 32773;
-const PROTOCOL_V6: u64 = 32774;
-const PROTOCOL_V7: u64 = 32775;
-const PROTOCOL_V8: u64 = 32776;
-const PROTOCOL_V9: u64 = 32777;
-const PROTOCOL_V10: u64 = 32778;
-const PROTOCOL_V11: u64 = 32779;
-const PROTOCOL_V12: u64 = 32780;
-const PROTOCOL_V13: u64 = 32781;
-const PROTOCOL_V14: u64 = 32782;
-const PROTOCOL_V15: u64 = 32783;
-const PROTOCOL_V16: u64 = 32784;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl VersionTable {
     pub fn v1_and_above(network_magic: u64) -> VersionTable { unreachable!() 

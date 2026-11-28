@@ -19,11 +19,11 @@
 //! implementation of the `vanity` subcommand
 
 use crate::{
-	error, utils, with_crypto_scheme, CryptoSchemeFlag, NetworkSchemeFlag, OutputTypeFlag,
+	error, utils, CryptoSchemeFlag, NetworkSchemeFlag, OutputTypeFlag,
 };
 use clap::Parser;
 use rand::{rngs::OsRng, RngCore};
-use sp_core::crypto::{unwrap_or_default_ss58_version, Ss58AddressFormat, Ss58Codec};
+use sp_core::crypto::{Ss58AddressFormat, Ss58Codec};
 use sp_runtime::traits::IdentifyAccount;
 use utils::print_from_uri;
 
@@ -72,16 +72,6 @@ impl VanityCmd {
 }
 }
 
-/// genertae a key based on given pattern
-fn generate_key<Pair>(
-	desired: &str,
-	network_override: Ss58AddressFormat,
-) -> Result<String, &'static str>
-where
-	Pair: sp_core::Pair,
-	Pair::Public: IdentifyAccount,
-	<Pair::Public as IdentifyAccount>::AccountId: Ss58Codec,
-{ unreachable!() 
 
 
 
@@ -112,18 +102,6 @@ where
 
 
 
-}
-
-fn good_waypoint(done: u64) -> u64 { unreachable!() 
-
-
-
-
-
-
-}
-
-fn next_seed(seed: &mut [u8]) { unreachable!() 
 
 
 
@@ -135,11 +113,6 @@ fn next_seed(seed: &mut [u8]) { unreachable!()
 
 
 
-}
-
-/// Calculate the score of a key based on the desired
-/// input.
-fn calculate_score(_desired: &str, key: &str) -> usize { unreachable!() 
 
 
 
@@ -148,7 +121,34 @@ fn calculate_score(_desired: &str, key: &str) -> usize { unreachable!()
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// checks that `pattern` is non-empty
 fn assert_non_empty_string(pattern: &str) -> Result<String, &'static str> { unreachable!() 

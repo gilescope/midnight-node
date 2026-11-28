@@ -141,8 +141,8 @@
 pub extern crate termcolor;
 
 use std::{
-    borrow::Cow,
-    convert::TryInto,
+    borrow::Cow
+,
     fmt, io,
     ops::{Add, AddAssign, Deref},
     rc::Rc,

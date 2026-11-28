@@ -359,17 +359,7 @@ struct RawIter {
     index: usize,
 }
 impl RawIter {
-    #[inline]
-    fn new() -> Self { unreachable!() 
-
-
-
-
-
-
-}
-
-    fn next<'a, T: Send + Sync>(&mut self, thread_local: &'a ThreadLocal<T>) -> Option<&'a T> { unreachable!() 
+    
 
 
 
@@ -379,20 +369,7 @@ impl RawIter {
 
 
 
-
-
-
-
-
-
-
-
-
-}
-    fn next_mut<'a, T: Send>(
-        &mut self,
-        thread_local: &'a mut ThreadLocal<T>,
-    ) -> Option<&'a mut Entry<T>> { unreachable!() 
+    
 
 
 
@@ -412,26 +389,49 @@ impl RawIter {
 
 
 
-
-
-}
-
-    #[inline]
-    fn next_bucket(&mut self) { unreachable!() 
+    
 
 
 
-}
-
-    fn size_hint<T: Send>(&self, thread_local: &ThreadLocal<T>) -> (usize, Option<usize>) { unreachable!() 
-
-
-}
-    fn size_hint_frozen<T: Send>(&self, thread_local: &ThreadLocal<T>) -> (usize, Option<usize>) { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+    
+
+
+
+    
+
+
+
+
 }
 
 /// Iterator over the contents of a `ThreadLocal`.

@@ -121,11 +121,11 @@ impl Version {
 
 }
 
-    /// Clears the build metadata
-    fn clear_metadata(&mut self) { unreachable!() 
+    
 
 
-}
+
+
 
     /// Increments the patch number for this Version (Must be mutable)
     pub fn increment_patch(&mut self) { unreachable!() 

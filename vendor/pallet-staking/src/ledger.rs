@@ -33,11 +33,11 @@
 
 use frame_support::{defensive, ensure, traits::Defensive};
 use sp_runtime::DispatchResult;
-use sp_staking::{StakingAccount, StakingInterface};
+use sp_staking::StakingAccount;
 
 use crate::{
-	asset, BalanceOf, Bonded, Config, Error, Ledger, Pallet, Payee, RewardDestination,
-	StakingLedger, VirtualStakers,
+	BalanceOf, Config, Error, RewardDestination,
+	StakingLedger,
 };
 
 #[cfg(any(feature = "runtime-benchmarks", test))]
@@ -75,22 +75,22 @@ impl<T: Config> StakingLedger<T> {
 
 }
 
-	/// Returns the paired account, if any.
-	///
-	/// A "pair" refers to the tuple (stash, controller). If the input is a
-	/// [`StakingAccount::Stash`] variant, its pair account will be of type
-	/// [`StakingAccount::Controller`] and vice-versa.
-	///
-	/// This method is meant to abstract from the runtime development the difference between stash
-	/// and controller. This will be deprecated once the controller is fully deprecated as well.
-	pub(crate) fn paired_account(account: StakingAccount<T::AccountId>) -> Option<T::AccountId> { unreachable!() 
+	
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
 	/// Returns whether a given account is bonded.
 	pub(crate) fn is_bonded(account: StakingAccount<T::AccountId>) -> bool { unreachable!() 
@@ -100,15 +100,7 @@ impl<T: Config> StakingLedger<T> {
 
 }
 
-	/// Returns a staking ledger, if it is bonded and it exists in storage.
-	///
-	/// This getter can be called with either a controller or stash account, provided that the
-	/// account is properly wrapped in the respective [`StakingAccount`] variant. This is meant to
-	/// abstract the concept of controller/stash accounts from the caller.
-	///
-	/// Returns [`Error::BadState`] when a bond is in "bad state". A bond is in a bad state when a
-	/// stash has a controller which is bonding a ledger associated with another stash.
-	pub(crate) fn get(account: StakingAccount<T::AccountId>) -> Result<StakingLedger<T>, Error<T>> { unreachable!() 
+	
 
 
 
@@ -139,15 +131,6 @@ impl<T: Config> StakingLedger<T> {
 
 
 
-}
-
-	/// Returns the reward destination of a staking ledger, stored in [`Payee`].
-	///
-	/// Note: if the stash is not bonded and/or does not have an entry in [`Payee`], it returns the
-	/// default reward destination.
-	pub(crate) fn reward_destination(
-		account: StakingAccount<T::AccountId>,
-	) -> Option<RewardDestination<T::AccountId>> { unreachable!() 
 
 
 
@@ -158,10 +141,27 @@ impl<T: Config> StakingLedger<T> {
 
 
 
+	
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	/// Returns the controller account of a staking ledger.
 	///
@@ -253,9 +253,7 @@ impl<T: Config> StakingLedger<T> {
 
 }
 
-	/// Clears all data related to a staking ledger and its bond in both [`Ledger`] and [`Bonded`]
-	/// storage items and updates the stash staking lock.
-	pub(crate) fn kill(stash: &T::AccountId) -> DispatchResult { unreachable!() 
+	
 
 
 
@@ -271,7 +269,9 @@ impl<T: Config> StakingLedger<T> {
 
 
 
-}
+
+
+
 }
 
 #[cfg(test)]

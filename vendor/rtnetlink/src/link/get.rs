@@ -7,7 +7,7 @@ use futures_util::{
 };
 use netlink_packet_core::{NetlinkMessage, NLM_F_DUMP, NLM_F_REQUEST};
 use netlink_packet_route::{
-    link::{LinkAttribute, LinkExtentMask, LinkMessage},
+    link::{LinkExtentMask, LinkMessage},
     AddressFamily, RouteNetlinkMessage,
 };
 
@@ -26,13 +26,13 @@ pub struct LinkGetRequest {
 }
 
 impl LinkGetRequest {
-    pub(crate) fn new(handle: Handle) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
 
     /// Setting filter mask
     pub fn set_filter_mask(

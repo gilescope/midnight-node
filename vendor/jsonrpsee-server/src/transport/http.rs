@@ -1,5 +1,5 @@
 use crate::{
-	middleware::rpc::{RpcService, RpcServiceBuilder, RpcServiceCfg, RpcServiceT},
+	middleware::rpc::{RpcService, RpcServiceBuilder, RpcServiceT},
 	server::{handle_rpc_call, ServerConfig},
 	BatchRequestConfig, ConnectionState, HttpRequest, HttpResponse, LOG_TARGET,
 };

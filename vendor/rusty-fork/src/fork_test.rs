@@ -148,8 +148,6 @@ pub fn fix_module_path(path: &str) -> &str {
     path.find("::").map(|ix| &path[ix+2..]).unwrap_or(path)
 }
 
-#[cfg(feature = "timeout")]
-fn wait_timeout(child: &mut ChildWrapper, timeout_ms: u64) { unreachable!() 
 
 
 
@@ -160,7 +158,9 @@ fn wait_timeout(child: &mut ChildWrapper, timeout_ms: u64) { unreachable!()
 
 
 
-}
+
+
+
 
 #[cfg(not(feature = "timeout"))]
 fn wait_timeout(_: &mut ChildWrapper, _: u64) { unreachable!() 

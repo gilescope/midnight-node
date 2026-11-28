@@ -4,8 +4,8 @@ use super::context::Script;
 use super::CSLParser;
 use cardano_serialization_lib as csl;
 use whisky_common::{
-    PlutusScriptWithdrawal, PubKeyWithdrawal, ScriptSource, SimpleScriptSource,
-    SimpleScriptWithdrawal, WError, Withdrawal,
+    
+WError, Withdrawal,
 };
 
 impl CSLParser {

@@ -5,7 +5,7 @@
 
 use crate::errors::{OverflowError, StreamCipherError};
 use crate::stream_core::Counter;
-use crate::{Block, BlockDecryptMut, BlockEncryptMut};
+use crate::{BlockDecryptMut, BlockEncryptMut};
 use inout::{InOutBuf, NotEqualError};
 
 /// Marker trait for block-level asynchronous stream ciphers

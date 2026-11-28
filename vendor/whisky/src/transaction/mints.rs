@@ -1,7 +1,7 @@
 use crate::builder::WRedeemer;
 use crate::*;
 
-use super::{WhiskyScriptType, WhiskyTx};
+use super::WhiskyTx;
 
 impl WhiskyTx {
     pub fn mint_asset(

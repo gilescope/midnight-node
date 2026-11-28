@@ -1,4 +1,4 @@
-use crate::hash::{Hash, Hasher};
+use crate::hash::Hash;
 
 /// A nonce generator function that calculates an epoch nonce from the eta_v value (nc) of the block right before
 /// the stability window and the block hash of the first block from the previous epoch (nh).

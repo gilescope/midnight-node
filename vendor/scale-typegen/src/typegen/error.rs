@@ -166,9 +166,9 @@ impl std::fmt::Display for SettingsValidationError {
 }
 
 impl SettingsValidationError {
-    pub(crate) fn is_empty(&self) -> bool { unreachable!() 
+    
 
 
 
-}
+
 }

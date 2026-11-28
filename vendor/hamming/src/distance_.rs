@@ -1,9 +1,9 @@
-use std::{error, fmt, mem, slice};
-
-fn naive(x: &[u8], y: &[u8]) -> u64 { unreachable!() 
+use std::{error, fmt};
 
 
-}
+
+
+
 
 #[derive(PartialEq, Eq, Ord, PartialOrd, Hash, Clone)]
 pub struct DistanceError {

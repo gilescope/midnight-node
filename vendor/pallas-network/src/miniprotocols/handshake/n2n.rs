@@ -4,16 +4,16 @@ use pallas_codec::minicbor::{decode, encode, Decode, Decoder, Encode, Encoder};
 
 pub type VersionTable = super::protocol::VersionTable<VersionData>;
 
-const PROTOCOL_V7: u64 = 7;
-const PROTOCOL_V8: u64 = 8;
-const PROTOCOL_V9: u64 = 9;
-const PROTOCOL_V10: u64 = 10;
-const PROTOCOL_V11: u64 = 11;
-const PROTOCOL_V12: u64 = 12;
-const PROTOCOL_V13: u64 = 13;
-const PROTOCOL_V14: u64 = 14;
 
-const PEER_SHARING_DISABLED: u8 = 0;
+
+
+
+
+
+
+
+
+
 
 impl VersionTable {
     #[deprecated(note = "no longer supported by spec")]

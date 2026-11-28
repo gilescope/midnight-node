@@ -1,4 +1,4 @@
-use crate::{RealField, Rotation2, Rotation3, SimdRealField, UnitComplex, UnitQuaternion};
+use crate::{RealField, Rotation2, Rotation3, SimdRealField};
 
 /// # Interpolation
 impl<T: SimdRealField> Rotation2<T> {

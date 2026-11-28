@@ -6,7 +6,7 @@ use simba::simd::{PrimitiveSimdValue, SimdRealField, SimdValue};
 use crate::base::{Matrix3, Matrix4, Scalar, Vector4};
 use crate::geometry::{
     AbstractRotation, Isometry, Quaternion, Rotation, Rotation3, Similarity, SuperTCategoryOf,
-    TAffine, Transform, Translation, UnitDualQuaternion, UnitQuaternion,
+    TAffine, Transform, UnitDualQuaternion, UnitQuaternion,
 };
 
 /*

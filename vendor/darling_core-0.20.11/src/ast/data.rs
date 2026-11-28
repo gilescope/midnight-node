@@ -1,7 +1,7 @@
 use std::{slice, vec};
 
 use proc_macro2::{Span, TokenStream};
-use quote::{quote, quote_spanned, ToTokens};
+use quote::ToTokens;
 use syn::ext::IdentExt;
 use syn::parse::Parser;
 use syn::spanned::Spanned;
@@ -391,10 +391,10 @@ impl Style {
         self == Style::Struct
     }
 
-    /// Creates a new `Fields` of the specified style with the passed-in fields.
-    fn with_fields<T, U: Into<Vec<T>>>(self, fields: U) -> Fields<T> { unreachable!() 
+    
 
-}
+
+
 }
 
 impl From<syn::Fields> for Style {

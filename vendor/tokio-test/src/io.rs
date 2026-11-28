@@ -20,7 +20,7 @@
 
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 use tokio::sync::mpsc;
-use tokio::time::{self, Duration, Instant, Sleep};
+use tokio::time::{Duration, Instant, Sleep};
 use tokio_stream::wrappers::UnboundedReceiverStream;
 
 use futures_core::Stream;
@@ -29,8 +29,8 @@ use std::fmt;
 use std::future::Future;
 use std::pin::Pin;
 use std::sync::Arc;
-use std::task::{self, ready, Poll, Waker};
-use std::{cmp, io};
+use std::task::{self, Poll, Waker};
+use std::io;
 
 /// An I/O object that follows a predefined script.
 ///

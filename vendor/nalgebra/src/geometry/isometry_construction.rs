@@ -17,7 +17,7 @@ use crate::base::{Vector2, Vector3};
 
 use crate::{
     AbstractRotation, Isometry, Isometry2, Isometry3, IsometryMatrix2, IsometryMatrix3, Point,
-    Point3, Rotation, Rotation3, Scalar, Translation, Translation2, Translation3, UnitComplex,
+    Point3, Rotation3, Scalar, Translation, Translation3,
     UnitQuaternion,
 };
 

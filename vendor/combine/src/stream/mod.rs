@@ -18,7 +18,7 @@ use crate::{
     error::{
         ParseError,
         ParseResult::{self, *},
-        StreamError, StringStreamError, Tracked, UnexpectedParse,
+        StreamError, StringStreamError, UnexpectedParse,
     },
     Parser,
 };
@@ -504,11 +504,6 @@ impl<'a> Positioned for &'a str {
 }
 }
 
-#[allow(clippy::while_let_loop)]
-fn str_uncons_while<'a, F>(slice: &mut &'a str, mut chars: Chars<'a>, mut f: F) -> &'a str
-where
-    F: FnMut(char) -> bool,
-{ unreachable!() 
 
 
 
@@ -539,7 +534,12 @@ where
 
 
 
-}
+
+
+
+
+
+
 
 impl<'a> RangeStreamOnce for &'a str {
     fn uncons_while<F>(&mut self, f: F) -> Result<&'a str, StreamErrorFor<Self>>
@@ -621,11 +621,6 @@ enum UnconsStart {
     One = 1,
 }
 
-fn slice_uncons_while<'a, T, F>(slice: &mut &'a [T], start: UnconsStart, mut f: F) -> &'a [T]
-where
-    F: FnMut(T) -> bool,
-    T: Clone,
-{ unreachable!() 
 
 
 
@@ -666,7 +661,12 @@ where
 
 
 
-}
+
+
+
+
+
+
 
 impl<'a, T> RangeStreamOnce for &'a [T]
 where
@@ -1069,10 +1069,6 @@ where
 }
 }
 
-fn slice_uncons_while_ref<'a, T, F>(slice: &mut &'a [T], start: UnconsStart, mut f: F) -> &'a [T]
-where
-    F: FnMut(&'a T) -> bool,
-{ unreachable!() 
 
 
 
@@ -1113,7 +1109,11 @@ where
 
 
 
-}
+
+
+
+
+
 
 impl<'a, T> RangeStreamOnce for SliceStream<'a, T>
 where

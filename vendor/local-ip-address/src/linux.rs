@@ -5,12 +5,12 @@ use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
 use neli::attr::Attribute;
 use neli::consts::nl::{NlmF};
 use neli::consts::socket::NlFamily;
-use neli::consts::rtnl::{Ifa, Ifla, RtAddrFamily, RtScope, RtTable, Rta, Rtm, RtmF, Rtn, Rtprot};
+use neli::consts::rtnl::{Ifa, RtAddrFamily, RtScope, RtTable, Rta, Rtm, RtmF, Rtn, Rtprot};
 use neli::err::RouterError;
 use neli::nl::{NlPayload, Nlmsghdr};
 use neli::router::synchronous::NlRouter;
 use neli::rtnl::{
-    Ifaddrmsg, IfaddrmsgBuilder, Ifinfomsg, IfinfomsgBuilder, RtattrBuilder, Rtmsg, RtmsgBuilder,
+    Ifaddrmsg, IfaddrmsgBuilder, RtattrBuilder, Rtmsg, RtmsgBuilder,
 };
 use neli::types::RtBuffer;
 use neli::consts::rtnl::RtAddrFamily::{Inet, Inet6};
@@ -38,7 +38,6 @@ pub fn local_broadcast_ip() -> Result<IpAddr, Error> { unreachable!()
 
 }
 
-fn local_broadcast_impl(family: RtAddrFamily) -> Result<IpAddr, Error> { unreachable!() 
 
 
 
@@ -143,7 +142,8 @@ fn local_broadcast_impl(family: RtAddrFamily) -> Result<IpAddr, Error> { unreach
 
 
 
-}
+
+
 
 fn local_ip_impl(family: RtAddrFamily) -> Result<IpAddr, Error> {
     let (netlink_socket, _) = NlRouter::connect(NlFamily::Route, None, Groups::empty())
@@ -532,9 +532,6 @@ pub fn list_afinet_netifas() -> Result<Vec<(String, IpAddr)>, Error> { unreachab
 
 }
 
-/// Parse network interface name of slice type to string type.
-/// If the slice is suffixed with '\0', this suffix will be removed when parsing.
-fn parse_ifname(bytes: &[u8]) -> Result<String, Error> { unreachable!() 
 
 
 
@@ -549,7 +546,10 @@ fn parse_ifname(bytes: &[u8]) -> Result<String, Error> { unreachable!()
 
 
 
-}
+
+
+
+
 
 #[cfg(test)]
 mod tests {

@@ -14,11 +14,7 @@ pub struct GenConst<'a> {
 }
 
 impl<'a> GenConst<'a> {
-    pub(crate) fn new(
-        consts: &'a mut Vec<StreamBuilder>,
-        name: impl Into<String>,
-        ty: impl Into<String>,
-    ) -> Self { unreachable!() 
+    
 
 
 
@@ -26,7 +22,11 @@ impl<'a> GenConst<'a> {
 
 
 
-}
+
+
+
+
+
 
     /// Make the const `pub`. By default the const will have no visibility modifier and will only be visible in the current scope.
     #[must_use]

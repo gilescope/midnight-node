@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::iter::FromIterator;
 
-use serde_json::{json, Value};
+use serde_json::Value;
 
 use crate::data::PlutusDataJson;
 

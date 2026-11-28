@@ -1,7 +1,7 @@
 use cardano_serialization_lib as csl;
 use whisky_common::{TxIn, UtxoInput, WError};
 
-use super::{utxo_converter::utxo_to_tx_in, CSLParser};
+use super::CSLParser;
 
 impl CSLParser {
     pub fn get_inputs(&self) -> &Vec<TxIn> { unreachable!() 

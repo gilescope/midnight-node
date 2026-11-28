@@ -1,4 +1,4 @@
-use std::{borrow::Cow, collections::HashSet, ops::Deref};
+use std::borrow::Cow;
 
 use itertools::Itertools;
 use pallas_codec::{minicbor, utils::KeepRaw};
@@ -11,7 +11,7 @@ use pallas_primitives::{
 
 use crate::{
     Era, Error, MultiEraCert, MultiEraInput, MultiEraMeta, MultiEraOutput, MultiEraPolicyAssets,
-    MultiEraSigners, MultiEraTx, MultiEraUpdate, MultiEraWithdrawals, OriginalHash,
+    MultiEraSigners, MultiEraTx, MultiEraUpdate, MultiEraWithdrawals,
 };
 
 impl<'b> MultiEraTx<'b> {
@@ -508,7 +508,7 @@ impl<'b> MultiEraTx<'b> {
 
 }
 
-    pub(crate) fn aux_data(&self) -> Option<&KeepRaw<'_, alonzo::AuxiliaryData>> { unreachable!() 
+    
 
 
 
@@ -527,7 +527,7 @@ impl<'b> MultiEraTx<'b> {
 
 
 
-}
+
 
     pub fn metadata(&self) -> MultiEraMeta { unreachable!() 
 

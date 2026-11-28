@@ -19,7 +19,7 @@ use super::*;
 use crate::types::RegionRecord;
 use codec::{Decode, Encode};
 use core::marker::PhantomData;
-use frame_support::traits::{Get, UncheckedOnRuntimeUpgrade};
+use frame_support::traits::UncheckedOnRuntimeUpgrade;
 use sp_runtime::Saturating;
 
 #[cfg(feature = "try-runtime")]
@@ -135,7 +135,7 @@ mod v3 {
 		pallet_prelude::{Debug, OptionQuery, TypeInfo},
 		storage_alias,
 	};
-	use frame_system::Pallet as System;
+	
 	use sp_arithmetic::Perbill;
 
 	pub struct MigrateToV3Impl<T>(PhantomData<T>);
@@ -165,8 +165,8 @@ mod v3 {
 
 	#[storage_alias]
 	pub type Configuration<T: Config> = StorageValue<Pallet<T>, ConfigRecordOf<T>, OptionQuery>;
-	pub type ConfigRecordOf<T> =
-		ConfigRecord<frame_system::pallet_prelude::BlockNumberFor<T>, RelayBlockNumberOf<T>>;
+	
+
 
 	// types added here for v4 migration
 	#[derive(Encode, Decode, Clone, PartialEq, Eq, Debug, TypeInfo, MaxEncodedLen)]
@@ -194,8 +194,8 @@ mod v3 {
 
 	#[storage_alias]
 	pub type SaleInfo<T: Config> = StorageValue<Pallet<T>, SaleInfoRecordOf<T>, OptionQuery>;
-	pub type SaleInfoRecordOf<T> =
-		SaleInfoRecord<BalanceOf<T>, frame_system::pallet_prelude::BlockNumberFor<T>>;
+	
+
 
 	/// The status of a Bulk Coretime Sale.
 	#[derive(Encode, Decode, Clone, PartialEq, Eq, Debug, TypeInfo, MaxEncodedLen)]
@@ -405,7 +405,7 @@ pub mod v4 {
 
 pub mod v5 {
 	use super::*;
-	use frame_support::traits::Get;
+	
 
 	/// Pre-v5 `SaleInfo` storage: the `SaleInfoRecord` layout without `sale_index`.
 	pub(crate) mod old {
@@ -418,7 +418,7 @@ pub mod v5 {
 
 		#[storage_alias]
 		pub type SaleInfo<T: Config> = StorageValue<Pallet<T>, SaleInfoRecordOf<T>, OptionQuery>;
-		pub type SaleInfoRecordOf<T> = SaleInfoRecord<BalanceOf<T>, RelayBlockNumberOf<T>>;
+		
 
 		/// Pre-v5 `SaleInfoRecord`: the current layout without `sale_index`.
 		#[derive(Encode, Decode, Clone, PartialEq, Eq, Debug, TypeInfo, MaxEncodedLen)]

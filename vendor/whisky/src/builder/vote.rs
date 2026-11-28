@@ -1,6 +1,6 @@
 use crate::*;
 
-use super::{TxBuilder, Vote, WRedeemer};
+use super::{TxBuilder, WRedeemer};
 
 impl TxBuilder {
     /// ## Transaction building method

@@ -23,13 +23,13 @@ use cumulus_primitives_core::{
 };
 use polkadot_primitives::{Header, UpgradeGoAhead};
 use sp_consensus_babe::{
-	digests::{CompatibleDigestItem, PreDigest, PrimaryPreDigest},
-	AuthorityId, AuthorityPair, BabeAuthorityWeight,
+	
+AuthorityId, AuthorityPair, BabeAuthorityWeight,
 };
-use sp_core::{
-	sr25519::vrf::{VrfPreOutput, VrfProof, VrfSignature},
-	Pair, H256,
-};
+use sp_core::
+
+H256
+;
 use sp_runtime::{
 	traits::{HashingFor, Header as HeaderT},
 	Digest, DigestItem,
@@ -130,9 +130,7 @@ impl RelayStateSproofBuilder {
 
 }
 
-	/// Creates a new default entry in the hrmp channels mapping if not exists, and returns mutable
-	/// reference to it.
-	fn upsert_channel(&mut self, id: relay_chain::HrmpChannelId) -> &mut AbridgedHrmpChannel { unreachable!() 
+	
 
 
 
@@ -141,7 +139,9 @@ impl RelayStateSproofBuilder {
 
 
 
-}
+
+
+
 
 	/// Build sproof and generate relay parent descendants with the configured authorities.
 	///
@@ -263,18 +263,6 @@ pub fn generate_authority_pairs(num_authorities: u64) -> Vec<AuthorityPair> { un
 
 }
 
-/// Convert AuthorityPair to (AuthorityId, BabeAuthorityWeight)
-fn convert_to_authority_weight_pair(
-	authorities: &[AuthorityPair],
-) -> Vec<(AuthorityId, BabeAuthorityWeight)> { unreachable!() 
-
-
-
-
-}
-
-/// Add a BABE pre-digest to a generic header
-fn add_babe_pre_digest(header: &mut Header, authority_index: u32, block_number: u64) { unreachable!() 
 
 
 
@@ -294,7 +282,19 @@ fn add_babe_pre_digest(header: &mut Header, authority_index: u32, block_number: 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Create a mock chain of relay headers as descendants of the relay parent
 pub fn build_relay_parent_descendants(

@@ -12,7 +12,7 @@ use crate::base::allocator::Allocator;
 use crate::base::dimension::{DimNameAdd, DimNameSum, U1};
 use crate::base::{DefaultAllocator, Scalar};
 use crate::{
-    Const, DimName, OPoint, OVector, Point1, Point2, Point3, Point4, Point5, Point6, Vector1,
+    DimName, OPoint, OVector, Point1, Point2, Point3, Point4, Point5, Point6, Vector1,
     Vector2, Vector3, Vector4, Vector5, Vector6,
 };
 use simba::scalar::{ClosedDivAssign, SupersetOf};

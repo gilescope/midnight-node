@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: MIT
 
-use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
+use std::net::IpAddr;
 
 use futures_util::stream::StreamExt;
 use netlink_packet_core::{
     NetlinkMessage, NLM_F_ACK, NLM_F_CREATE, NLM_F_EXCL, NLM_F_REPLACE,
     NLM_F_REQUEST,
 };
-use netlink_packet_route::{address::AddressMessage, RouteNetlinkMessage};
+use netlink_packet_route::address::AddressMessage;
 
-use crate::{addr::AddressMessageBuilder, try_nl, Error, Handle};
+use crate::{Error, Handle};
 
 /// A request to create a new address. This is equivalent to the `ip address
 /// add` commands.
@@ -20,12 +20,7 @@ pub struct AddressAddRequest {
 }
 
 impl AddressAddRequest {
-    pub(crate) fn new(
-        handle: Handle,
-        index: u32,
-        address: IpAddr,
-        prefix_len: u8,
-    ) -> Self { unreachable!() 
+    
 
 
 
@@ -42,7 +37,12 @@ impl AddressAddRequest {
 
 
 
-}
+
+
+
+
+
+
 
     /// Replace existing matching address.
     pub fn replace(self) -> Self { unreachable!() 

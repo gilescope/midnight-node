@@ -38,14 +38,7 @@ pub struct MessageParams {
 }
 
 impl MessageParams {
-	/// Produces the message by either using its immediate value or reading from stdin.
-	///
-	/// This function should only be called once and the result cached.
-	pub(crate) fn message_from<F, R>(&self, create_reader: F) -> Result<Vec<u8>, Error>
-	where
-		R: BufRead,
-		F: FnOnce() -> R,
-	{ unreachable!() 
+	
 
 
 
@@ -59,7 +52,14 @@ impl MessageParams {
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 #[cfg(test)]

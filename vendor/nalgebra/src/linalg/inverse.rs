@@ -136,13 +136,6 @@ impl<T: ComplexField, D: Dim, S: StorageMut<T, D, D>> SquareMatrix<T, D, S> {
 }
 
 // NOTE: this is an extremely efficient, loop-unrolled matrix inverse from MESA (MIT licensed).
-fn do_inverse4<T: ComplexField, D: Dim, S: StorageMut<T, D, D>>(
-    m: &OMatrix<T, D, D>,
-    out: &mut SquareMatrix<T, D, S>,
-) -> bool
-where
-    DefaultAllocator: Allocator<D, D>,
-{ unreachable!() 
 
 
 
@@ -281,4 +274,11 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+

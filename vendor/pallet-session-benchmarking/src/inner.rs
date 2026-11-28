@@ -29,7 +29,7 @@ use frame_support::{
 use frame_system::{pallet_prelude::BlockNumberFor, RawOrigin};
 use pallet_session::{historical::Pallet as Historical, Pallet as Session, *};
 use pallet_staking::{
-	benchmarking::create_validator_with_nominators, testing_utils::create_validators,
+	benchmarking::create_validator_with_nominators,
 	MaxNominationsOf, RewardDestination,
 };
 

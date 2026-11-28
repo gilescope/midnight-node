@@ -9,7 +9,7 @@ use crate::base::dimension::{DimMin, DimNameAdd, DimNameSum, U1};
 use crate::base::{Const, DefaultAllocator, OMatrix, Scalar};
 
 use crate::geometry::{
-    AbstractRotation, Isometry, Similarity, SuperTCategoryOf, TAffine, Transform, Translation,
+    AbstractRotation, Similarity, SuperTCategoryOf, TAffine, Transform,
 };
 
 /*

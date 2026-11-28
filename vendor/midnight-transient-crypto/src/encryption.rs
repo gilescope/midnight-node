@@ -32,7 +32,7 @@ use rand::prelude::Distribution;
 use rand::{CryptoRng, Rng};
 use serde::{
     de::{Deserialize, Deserializer},
-    ser::{Error, Serialize, Serializer},
+    ser::{Serialize, Serializer},
 };
 #[cfg(feature = "proptest")]
 use serialize::randomised_serialization_test;

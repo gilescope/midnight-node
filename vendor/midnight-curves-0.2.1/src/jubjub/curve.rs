@@ -36,7 +36,7 @@ use core::{
     ops::{Add, Mul, Neg, Sub},
 };
 
-use bitvec::{order::Lsb0, view::AsBits};
+use bitvec::view::AsBits;
 use ff::{BatchInverter, Field};
 use group::{
     cofactor::{CofactorCurve, CofactorCurveAffine, CofactorGroup},

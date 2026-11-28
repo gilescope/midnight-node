@@ -1,6 +1,6 @@
 use simba::simd::{SimdRealField, SimdValue};
 
-use crate::geometry::{AbstractRotation, Isometry, Similarity};
+use crate::geometry::{AbstractRotation, Similarity};
 
 impl<T: SimdRealField, R, const D: usize> SimdValue for Similarity<T, R, D>
 where

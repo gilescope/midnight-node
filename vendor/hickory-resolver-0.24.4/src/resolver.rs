@@ -13,7 +13,7 @@ use std::sync::Mutex;
 use proto::rr::domain::TryParseIp;
 use proto::rr::IntoName;
 use proto::rr::RecordType;
-use tokio::runtime::{self, Runtime};
+use tokio::runtime::Runtime;
 
 use crate::config::{ResolverConfig, ResolverOpts};
 use crate::error::*;

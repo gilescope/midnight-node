@@ -501,7 +501,7 @@ pub fn extract_relay_parent(digest: &Digest) -> Option<relay_chain::Hash> { unre
 /// blocks in low-value scenarios such as performance optimizations.
 #[doc(hidden)]
 pub mod rpsr_digest {
-	use super::{relay_chain, ConsensusEngineId, DecodeAll, Digest, DigestItem, Encode};
+	use super::{relay_chain, ConsensusEngineId, Digest, DigestItem};
 	use codec::Compact;
 
 	/// The type used to store the relay-parent storage root and number.

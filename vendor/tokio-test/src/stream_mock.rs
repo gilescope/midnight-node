@@ -41,7 +41,7 @@ use std::time::Duration;
 
 use futures_core::Stream;
 use std::future::Future;
-use tokio::time::{sleep_until, Instant, Sleep};
+use tokio::time::Sleep;
 
 #[derive(Debug, Clone)]
 enum Action<T: Unpin> {

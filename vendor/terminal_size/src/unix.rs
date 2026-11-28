@@ -1,5 +1,5 @@
 use super::{Height, Width};
-use std::os::unix::io::{AsFd, BorrowedFd, RawFd};
+use std::os::unix::io::{AsFd, RawFd};
 
 /// Returns the size of the terminal.
 ///

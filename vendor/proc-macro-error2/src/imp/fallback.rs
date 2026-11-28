@@ -1,9 +1,9 @@
 //! This implementation uses self-written stable facilities.
 
-use crate::{
-    abort_now, check_correctness,
-    diagnostic::{Diagnostic, Level},
-};
+use crate::
+
+diagnostic::{Diagnostic, Level}
+;
 use std::cell::RefCell;
 
 pub fn abort_if_dirty() { unreachable!() 

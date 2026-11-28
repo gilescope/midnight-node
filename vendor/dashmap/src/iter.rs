@@ -30,13 +30,13 @@ pub struct OwningIter<K, V, S = RandomState> {
 }
 
 impl<K: Eq + Hash, V, S: BuildHasher + Clone> OwningIter<K, V, S> {
-    pub(crate) fn new(map: DashMap<K, V, S>) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
 }
 
 type GuardOwningIter<K, V> = hash_map::IntoIter<K, SharedValue<V>>;
@@ -143,13 +143,13 @@ where
 }
 
 impl<'a, K: Eq + Hash, V, S: 'a + BuildHasher + Clone, M: Map<'a, K, V, S>> Iter<'a, K, V, S, M> {
-    pub(crate) fn new(map: &'a M) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
 }
 
 impl<'a, K: Eq + Hash, V, S: 'a + BuildHasher + Clone, M: Map<'a, K, V, S>> Iterator
@@ -223,13 +223,13 @@ where
 impl<'a, K: Eq + Hash, V, S: 'a + BuildHasher + Clone, M: Map<'a, K, V, S>>
     IterMut<'a, K, V, S, M>
 {
-    pub(crate) fn new(map: &'a M) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
 }
 
 impl<'a, K: Eq + Hash, V, S: 'a + BuildHasher + Clone, M: Map<'a, K, V, S>> Iterator

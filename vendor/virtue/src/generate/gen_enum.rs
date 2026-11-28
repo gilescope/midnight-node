@@ -3,7 +3,7 @@ use super::{
     StringOrIdent,
 };
 use crate::parse::{Generic, Generics, Visibility};
-use crate::prelude::{Delimiter, Ident, Span, TokenStream};
+use crate::prelude::{Ident, TokenStream};
 use crate::Result;
 
 /// Builder to generate an `enum <Name> { <value> { ... }, ... }`
@@ -53,7 +53,7 @@ pub struct GenEnum<'a, P: Parent> {
 }
 
 impl<'a, P: Parent> GenEnum<'a, P> {
-    pub(crate) fn new(parent: &'a mut P, name: impl Into<String>) -> Self { unreachable!() 
+    
 
 
 
@@ -64,7 +64,7 @@ impl<'a, P: Parent> GenEnum<'a, P> {
 
 
 
-}
+
 
     /// Make the enum `pub`. By default the struct will have no visibility modifier and will only be visible in the current scope.
     pub fn make_pub(&mut self) -> &mut Self { unreachable!() 
@@ -377,7 +377,6 @@ impl<'a, P: Parent> Drop for GenEnum<'a, P> {
 }
 }
 
-fn build_value(builder: &mut StreamBuilder, value: &mut EnumValue) -> Result { unreachable!() 
 
 
 
@@ -411,7 +410,8 @@ fn build_value(builder: &mut StreamBuilder, value: &mut EnumValue) -> Result { u
 
 
 
-}
+
+
 
 pub struct EnumValue {
     name: Ident,
@@ -421,14 +421,14 @@ pub struct EnumValue {
 }
 
 impl EnumValue {
-    fn new(name: impl Into<String>) -> Self { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 
     /// Make the struct a zero-sized type (no fields)
     ///

@@ -1,8 +1,8 @@
 //! An asynchronously awaitable event for signalization between tasks
 
 use crate::{
-    intrusive_double_linked_list::{LinkedList, ListNode},
-    utils::update_waker_ref,
+    intrusive_double_linked_list::{LinkedList, ListNode}
+,
     NoopLock,
 };
 use core::pin::Pin;
@@ -33,13 +33,13 @@ struct WaitQueueEntry {
 }
 
 impl WaitQueueEntry {
-    /// Creates a new WaitQueueEntry
-    fn new() -> WaitQueueEntry { unreachable!() 
+    
 
 
 
 
-}
+
+
 }
 
 /// Internal state of the `ManualResetEvent` pair above
@@ -49,20 +49,18 @@ struct EventState {
 }
 
 impl EventState {
-    fn new(is_set: bool) -> EventState { unreachable!() 
+    
 
 
 
 
-}
 
-    fn reset(&mut self) { unreachable!() 
 
-}
+    
 
-    fn set(&mut self) { unreachable!() 
 
 
+    
 
 
 
@@ -81,26 +79,15 @@ impl EventState {
 
 
 
-}
 
-    fn is_set(&self) -> bool { unreachable!() 
 
-}
 
-    /// Checks if the event is set. If it is this returns immediately.
-    /// If the event isn't set, the WaitForEventFuture gets added to the wait
-    /// queue at the event, and will be signalled once ready.
-    /// This function is only safe as long as the `wait_node`s address is guaranteed
-    /// to be stable until it gets removed from the queue.
-    unsafe fn try_wait(
-        &mut self,
-        wait_node: &mut ListNode<WaitQueueEntry>,
-        cx: &mut Context<'_>,
-    ) -> Poll<()> { unreachable!() 
 
+    
 
 
 
+    
 
 
 
@@ -126,9 +113,7 @@ impl EventState {
 
 
 
-}
 
-    fn remove_waiter(&mut self, wait_node: &mut ListNode<WaitQueueEntry>) { unreachable!() 
 
 
 
@@ -141,7 +126,22 @@ impl EventState {
 
 
 
-}
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A synchronization primitive which can be either in the set or reset state.
@@ -204,17 +204,17 @@ impl<MutexType: RawMutex> GenericManualResetEvent<MutexType> {
 
 }
 
-    unsafe fn try_wait(
-        &self,
-        wait_node: &mut ListNode<WaitQueueEntry>,
-        cx: &mut Context<'_>,
-    ) -> Poll<()> { unreachable!() 
+    
 
-}
 
-    fn remove_waiter(&self, wait_node: &mut ListNode<WaitQueueEntry>) { unreachable!() 
 
-}
+
+
+
+
+    
+
+
 }
 
 /// A Future that is resolved once the corresponding ManualResetEvent has been set

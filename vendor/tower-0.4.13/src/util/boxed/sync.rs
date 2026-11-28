@@ -1,5 +1,5 @@
 use crate::ServiceExt;
-use tower_layer::{layer_fn, LayerFn};
+use tower_layer::LayerFn;
 use tower_service::Service;
 
 use std::fmt;

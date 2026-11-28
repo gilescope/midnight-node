@@ -5,11 +5,11 @@ use rand::{CryptoRng, RngCore};
 
 use crate::{Error, PrivateKey};
 
-const ITERATIONS: u32 = 2500;
-const VERSION_SIZE: usize = 1;
-const SALT_SIZE: usize = 16;
-const NONCE_SIZE: usize = 12;
-const TAG_SIZE: usize = 16;
+
+
+
+
+
 
 pub fn encrypt_private_key<Rng>(mut rng: Rng, private_key: PrivateKey, password: &String) -> Vec<u8>
 where

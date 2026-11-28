@@ -3,7 +3,7 @@ use std::collections::HashSet as Set;
 use std::iter::FromIterator;
 
 use proc_macro2::{Delimiter, Group, TokenStream, TokenTree};
-use quote::{format_ident, quote, quote_spanned, ToTokens};
+use quote::{format_ident, quote_spanned, ToTokens};
 use syn::ext::IdentExt;
 use syn::parse::{ParseStream, Parser};
 use syn::{braced, bracketed, parenthesized, Ident, Index, LitStr, Member, Result, Token};

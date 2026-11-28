@@ -1,7 +1,7 @@
 use self::RuleResult::{Failed, Matched};
-fn escape_default(s: &str) -> String { unreachable!() 
 
-}
+
+
 fn char_range_at(s: &str, pos: usize) -> (char, usize) {
     let c = &s[pos..].chars().next().unwrap();
     let next_pos = pos + c.len_utf8();
@@ -64,12 +64,6 @@ fn slice_eq(
         state.mark_failure(pos, m)
     }
 }
-fn slice_eq_case_insensitive(
-    input: &str,
-    state: &mut ParseState,
-    pos: usize,
-    m: &'static str,
-) -> RuleResult<()> { unreachable!() 
 
 
 
@@ -82,7 +76,13 @@ fn slice_eq_case_insensitive(
 
 
 
-}
+
+
+
+
+
+
+
 fn any_char(input: &str, state: &mut ParseState, pos: usize) -> RuleResult<()> {
     #![inline]
     #![allow(dead_code)]

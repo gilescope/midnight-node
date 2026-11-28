@@ -35,7 +35,7 @@ use core::hash::{BuildHasher, Hash, Hasher};
 use core::iter::FromIterator;
 use core::ops::{BitAnd, BitOr, Shl, Shr, Sub};
 use iter::{Iter, IterMut, OwningIter};
-use mapref::entry::{Entry, OccupiedEntry, VacantEntry};
+use mapref::entry::Entry;
 use mapref::multiple::RefMulti;
 use mapref::one::{Ref, RefMut};
 use once_cell::sync::OnceCell;
@@ -63,16 +63,16 @@ pub(crate) type HashMap<K, V, S> = hashbrown::HashMap<K, SharedValue<V>, S>;
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct TryReserveError {}
 
-fn default_shard_amount() -> usize { unreachable!() 
 
 
 
 
-}
 
-fn ncb(shard_amount: usize) -> usize { unreachable!() 
 
-}
+
+
+
+
 
 /// DashMap is an implementation of a concurrent associative array/hashmap in Rust.
 ///

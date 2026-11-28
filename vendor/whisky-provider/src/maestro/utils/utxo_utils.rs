@@ -1,13 +1,13 @@
 use whisky_common::{
-    models::{Asset, UTxO, UtxoInput, UtxoOutput},
+    models::UTxO,
     WError,
 };
-use whisky_csl::{
-    apply_double_cbor_encoding,
-    csl::{self, NativeScript, PlutusScript, ScriptRef},
-};
+use whisky_csl::
 
-use crate::maestro::models::{utxo::Utxo, ScriptVersion};
+csl::{NativeScript, PlutusScript, ScriptRef}
+;
+
+use crate::maestro::models::utxo::Utxo;
 
 #[derive(Debug, Clone)]
 pub enum ScriptType {

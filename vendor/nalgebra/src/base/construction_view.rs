@@ -1,4 +1,4 @@
-use crate::base::dimension::{Const, Dim, DimName, Dyn};
+use crate::base::dimension::{Dim, DimName, Dyn};
 use crate::base::matrix_view::{ViewStorage, ViewStorageMut};
 use crate::base::{MatrixView, MatrixViewMut, Scalar};
 

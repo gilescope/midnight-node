@@ -1,5 +1,5 @@
 use crate::SchemaGenerator;
-use crate::{json_schema, JsonSchema, Schema};
+use crate::{JsonSchema, Schema};
 use alloc::borrow::Cow;
 
 impl JsonSchema for core::time::Duration {

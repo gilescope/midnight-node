@@ -74,16 +74,16 @@ pub use weights::WeightInfo;
 
 extern crate alloc;
 
-use alloc::{boxed::Box, collections::btree_set::BTreeSet, vec::Vec};
+use alloc::{boxed::Box, vec::Vec};
 use codec::Codec;
 use frame_support::{
 	traits::{
 		fungibles::{Balanced, Create, Credit, Inspect, Mutate},
 		tokens::{
 			AssetId, Balance,
-			Fortitude::Polite,
-			Precision::Exact,
-			Preservation::{Expendable, Preserve},
+			Fortitude::Polite
+,
+			Preservation::Preserve,
 		},
 		AccountTouch, Incrementable, OnUnbalanced,
 	},
@@ -93,9 +93,9 @@ use sp_core::Get;
 use sp_runtime::{
 	traits::{
 		CheckedAdd, CheckedDiv, CheckedMul, CheckedSub, Ensure, IntegerSquareRoot, MaybeDisplay,
-		MaybeSerializeDeserialize, One, TrailingZeroInput, Zero,
+		MaybeSerializeDeserialize, One, Zero,
 	},
-	DispatchError, Saturating, TokenError, TransactionOutcome,
+	DispatchError, Saturating,
 };
 
 #[frame_support::pallet]

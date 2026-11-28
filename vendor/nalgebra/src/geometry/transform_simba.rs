@@ -2,7 +2,7 @@ use simba::simd::SimdValue;
 
 use crate::base::allocator::Allocator;
 use crate::base::dimension::{DimNameAdd, DimNameSum, U1};
-use crate::base::{Const, DefaultAllocator, OMatrix, Scalar};
+use crate::base::{Const, DefaultAllocator, Scalar};
 use crate::RealField;
 
 use crate::geometry::{TCategory, Transform};

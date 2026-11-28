@@ -2,7 +2,7 @@
 
 use crate::branch::alt;
 use crate::bytes::complete::tag;
-use crate::character::complete::{char, digit1, sign};
+use crate::character::complete::{char, digit1};
 use crate::combinator::{cut, map, opt, recognize};
 use crate::error::ParseError;
 use crate::error::{make_error, ErrorKind};

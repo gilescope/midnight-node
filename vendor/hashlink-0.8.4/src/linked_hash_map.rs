@@ -6,9 +6,9 @@ use core::{
     hash::{BuildHasher, Hash, Hasher},
     iter::FromIterator,
     marker::PhantomData,
-    mem::{self, MaybeUninit},
+    mem::MaybeUninit,
     ops::{Index, IndexMut},
-    ptr::{self, NonNull},
+    ptr::NonNull,
 };
 
 use alloc::boxed::Box;
@@ -1386,39 +1386,39 @@ pub struct Drain<'a, K, V> {
 }
 
 impl<K, V> IterMut<'_, K, V> {
-    #[inline]
-    pub(crate) fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
 }
 
 impl<K, V> IntoIter<K, V> {
-    #[inline]
-    pub(crate) fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
 }
 
 impl<K, V> Drain<'_, K, V> {
-    #[inline]
-    pub(crate) fn iter(&self) -> Iter<'_, K, V> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
 }
 
 unsafe impl<'a, K, V> Send for Iter<'a, K, V>
@@ -1979,30 +1979,30 @@ struct Node<K, V> {
 }
 
 impl<K, V> Node<K, V> {
-    #[inline]
-    unsafe fn put_entry(&mut self, entry: (K, V)) { unreachable!() 
+    
 
-}
 
-    #[inline]
-    unsafe fn entry_ref(&self) -> &(K, V) { unreachable!() 
 
-}
 
-    #[inline]
-    unsafe fn key_ref(&self) -> &K { unreachable!() 
+    
 
-}
 
-    #[inline]
-    unsafe fn entry_mut(&mut self) -> &mut (K, V) { unreachable!() 
 
-}
 
-    #[inline]
-    unsafe fn take_entry(&mut self) -> (K, V) { unreachable!() 
+    
 
-}
+
+
+
+    
+
+
+
+
+    
+
+
+
 }
 
 trait OptNonNullExt<T> {
@@ -2020,8 +2020,6 @@ impl<T> OptNonNullExt<T> for Option<NonNull<T>> {
 }
 
 // Allocate a circular list guard node if not present.
-#[inline]
-unsafe fn ensure_guard_node<K, V>(head: &mut Option<NonNull<Node<K, V>>>) { unreachable!() 
 
 
 
@@ -2035,51 +2033,11 @@ unsafe fn ensure_guard_node<K, V>(head: &mut Option<NonNull<Node<K, V>>>) { unre
 
 
 
-}
+
+
+
 
 // Attach the `to_attach` node to the existing circular list *before* `node`.
-#[inline]
-unsafe fn attach_before<K, V>(mut to_attach: NonNull<Node<K, V>>, mut node: NonNull<Node<K, V>>) { unreachable!() 
-
-
-
-
-
-
-
-
-
-}
-
-#[inline]
-unsafe fn detach_node<K, V>(mut node: NonNull<Node<K, V>>) { unreachable!() 
-
-
-}
-
-#[inline]
-unsafe fn push_free<K, V>(
-    free_list: &mut Option<NonNull<Node<K, V>>>,
-    mut node: NonNull<Node<K, V>>,
-) { unreachable!() 
-
-
-}
-
-#[inline]
-unsafe fn pop_free<K, V>(
-    free_list: &mut Option<NonNull<Node<K, V>>>,
-) -> Option<NonNull<Node<K, V>>> { unreachable!() 
-
-
-
-
-
-
-}
-
-#[inline]
-unsafe fn allocate_node<K, V>(free_list: &mut Option<NonNull<Node<K, V>>>) -> NonNull<Node<K, V>> { unreachable!() 
 
 
 
@@ -2097,11 +2055,51 @@ unsafe fn allocate_node<K, V>(free_list: &mut Option<NonNull<Node<K, V>>>) -> No
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Given node is assumed to be the guard node and is *not* dropped.
-#[inline]
-unsafe fn drop_value_nodes<K, V>(guard: NonNull<Node<K, V>>) { unreachable!() 
 
 
 
@@ -2109,39 +2107,41 @@ unsafe fn drop_value_nodes<K, V>(guard: NonNull<Node<K, V>>) { unreachable!()
 
 
 
-}
+
+
+
 
 // Drops all linked free nodes starting with the given node.  Free nodes are only non-circular
 // singly linked, and should have uninitialized keys / values.
-#[inline]
-unsafe fn drop_free_nodes<K, V>(mut free: Option<NonNull<Node<K, V>>>) { unreachable!() 
 
 
 
 
 
-}
-
-#[inline]
-unsafe fn remove_node<K, V>(
-    free_list: &mut Option<NonNull<Node<K, V>>>,
-    mut node: NonNull<Node<K, V>>,
-) -> (K, V) { unreachable!() 
 
 
 
-}
-
-#[inline]
-fn hash_key<S, Q>(s: &S, k: &Q) -> u64
-where
-    S: BuildHasher,
-    Q: Hash + ?Sized,
-{ unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // We do not drop the key and value when a value is filtered from the map during the call to
 // `retain`.  We need to be very careful not to have a live `HashMap` entry pointing to
@@ -2156,13 +2156,13 @@ struct DropFilteredValues<'a, K, V> {
 }
 
 impl<'a, K, V> DropFilteredValues<'a, K, V> {
-    #[inline]
-    fn drop_later(&mut self, node: NonNull<Node<K, V>>) { unreachable!() 
+    
 
 
 
 
-}
+
+
 }
 
 impl<'a, K, V> Drop for DropFilteredValues<'a, K, V> {

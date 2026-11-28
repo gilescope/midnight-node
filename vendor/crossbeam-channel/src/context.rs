@@ -4,7 +4,7 @@ use std::cell::Cell;
 use std::ptr;
 use std::sync::atomic::{AtomicPtr, AtomicUsize, Ordering};
 use std::sync::Arc;
-use std::thread::{self, Thread, ThreadId};
+use std::thread::{Thread, ThreadId};
 use std::time::Instant;
 
 use crossbeam_utils::Backoff;
@@ -65,9 +65,7 @@ impl Context {
 
 }
 
-    /// Creates a new `Context`.
-    #[cold]
-    fn new() -> Context { unreachable!() 
+    
 
 
 
@@ -76,16 +74,18 @@ impl Context {
 
 
 
-}
-
-    /// Resets `select` and `packet`.
-    #[inline]
-    fn reset(&self) { unreachable!() 
 
 
 
 
-}
+    
+
+
+
+
+
+
+
 
     /// Attempts to select an operation.
     ///

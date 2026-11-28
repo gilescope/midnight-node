@@ -15,7 +15,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::mpsc::{tracing_unbounded, TracingUnboundedReceiver, TracingUnboundedSender};
+use crate::mpsc::{TracingUnboundedReceiver, TracingUnboundedSender};
 use futures::{lock::Mutex, prelude::*};
 use futures_timer::Delay;
 use std::{

@@ -20,7 +20,7 @@ use std::os::unix::io::{FromRawFd, IntoRawFd};
 use std::os::windows::io::{FromRawSocket, IntoRawSocket};
 use std::time::Duration;
 
-use crate::sys::{self, c_int, getsockopt, setsockopt, Bool};
+use crate::sys::{self, c_int, getsockopt, setsockopt};
 #[cfg(all(unix, not(target_os = "redox")))]
 use crate::MsgHdrMut;
 use crate::{Domain, Protocol, SockAddr, TcpKeepalive, Type};
@@ -1128,26 +1128,26 @@ impl Socket {
 }
 }
 
-const fn from_linger(linger: sys::linger) -> Option<Duration> {
-    if linger.l_onoff == 0 {
-        None
-    } else {
-        Some(Duration::from_secs(linger.l_linger as u64))
-    }
-}
 
-const fn into_linger(duration: Option<Duration>) -> sys::linger {
-    match duration {
-        Some(duration) => sys::linger {
-            l_onoff: 1,
-            l_linger: duration.as_secs() as _,
-        },
-        None => sys::linger {
-            l_onoff: 0,
-            l_linger: 0,
-        },
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Socket options for IPv4 sockets, get/set using `IPPROTO_IP`.
 ///

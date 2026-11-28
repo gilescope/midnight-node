@@ -9,7 +9,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use crate::base::allocator::Allocator;
 use crate::base::dimension::{DimNameAdd, DimNameSum, U1};
 use crate::base::storage::Owned;
-use crate::base::{Const, DefaultAllocator, OMatrix, OVector, SVector, Scalar};
+use crate::base::{Const, DefaultAllocator, OMatrix, SVector, Scalar};
 use crate::ClosedDivAssign;
 use crate::ClosedMulAssign;
 

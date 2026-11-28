@@ -289,12 +289,7 @@ where
         true
     }
 
-    /// Computes the complex eigenvalues of the decomposed matrix.
-    fn do_complex_eigenvalues(t: &OMatrix<T, D, D>, out: &mut UninitVector<NumComplex<T>, D>)
-    where
-        T: RealField,
-        DefaultAllocator: Allocator<D>,
-    { unreachable!() 
+    
 
 
 
@@ -333,7 +328,12 @@ where
 
 
 
-}
+
+
+
+
+
+
 
     fn delimit_subproblem(t: &mut OMatrix<T, D, D>, eps: T::RealField, end: usize) -> (usize, usize)
     where

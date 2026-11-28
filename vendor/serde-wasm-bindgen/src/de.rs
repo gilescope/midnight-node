@@ -1,4 +1,4 @@
-use js_sys::{Array, ArrayBuffer, JsString, Map, Number, Object, Symbol, Uint8Array};
+use js_sys::Array;
 use serde::de::value::{MapDeserializer, SeqDeserializer};
 use serde::de::{self, IntoDeserializer};
 use std::convert::TryFrom;
@@ -6,7 +6,7 @@ use wasm_bindgen::convert::IntoWasmAbi;
 use wasm_bindgen::{JsCast, JsValue, UnwrapThrowExt};
 
 use crate::preserve::PRESERVED_VALUE_MAGIC;
-use crate::{static_str_to_js, Error, ObjectExt, Result};
+use crate::{Error, ObjectExt, Result};
 
 /// Provides [`de::SeqAccess`] from any JS iterator.
 struct SeqAccess {
@@ -34,12 +34,12 @@ struct MapAccess {
 }
 
 impl MapAccess {
-    const fn new(iter: js_sys::IntoIter) -> Self {
-        Self {
-            iter,
-            next_value: None,
-        }
-    }
+    
+
+
+
+
+
 }
 
 impl<'de> de::MapAccess<'de> for MapAccess {
@@ -70,18 +70,18 @@ struct ObjectAccess {
 }
 
 impl ObjectAccess {
-    fn new(obj: ObjectExt, fields: &'static [&'static str]) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
-}
-
-fn str_deserializer(s: &str) -> de::value::StrDeserializer<Error> { unreachable!() 
 
 }
+
+
+
+
 
 impl<'de> de::MapAccess<'de> for ObjectAccess {
     type Error = Error;

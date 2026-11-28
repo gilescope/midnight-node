@@ -28,7 +28,7 @@ use crate::{Composite, Primitive, Value, ValueDef, Variant};
 use alloc::{borrow::Cow, fmt::Display};
 use serde::{
     de::{self, EnumAccess, IntoDeserializer, VariantAccess},
-    forward_to_deserialize_any, ser, Deserialize, Deserializer,
+    forward_to_deserialize_any, ser, Deserializer,
 };
 
 /// An opaque error to describe in human terms what went wrong.
@@ -40,12 +40,12 @@ use serde::{
 pub struct DeserializerError(Cow<'static, str>);
 
 impl DeserializerError {
-    fn from_string<S: Into<String>>(s: S) -> DeserializerError { unreachable!() 
+    
 
-}
-    fn from_str(s: &'static str) -> DeserializerError { unreachable!() 
 
-}
+    
+
+
 }
 
 impl de::Error for DeserializerError {

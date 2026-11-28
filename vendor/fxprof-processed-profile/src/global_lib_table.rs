@@ -17,41 +17,41 @@ pub struct GlobalLibTable {
 }
 
 impl GlobalLibTable {
-    pub fn new() -> Self { unreachable!() 
+    
 
 
 
 
 
 
-}
-
-    pub fn handle_for_lib(&mut self, lib: LibraryInfo) -> LibraryHandle { unreachable!() 
 
 
-
-
-
-
-}
-
-    pub fn set_lib_symbol_table(&mut self, library: LibraryHandle, symbol_table: Arc<SymbolTable>) { unreachable!() 
-
-}
-
-    pub fn index_for_used_lib(&mut self, lib_handle: LibraryHandle) -> GlobalLibIndex { unreachable!() 
+    
 
 
 
 
 
 
-}
-
-    pub fn get_lib(&self, index: GlobalLibIndex) -> Option<&LibraryInfo> { unreachable!() 
 
 
-}
+    
+
+
+
+    
+
+
+
+
+
+
+
+
+    
+
+
+
 }
 
 impl Serialize for GlobalLibTable {

@@ -2,7 +2,7 @@
 //! `SEQUENCE`s to Rust structs.
 
 use crate::{
-    BytesRef, DecodeValue, EncodeValue, Error, ErrorKind, FixedTag, Header, Length, Reader, Result,
+    BytesRef, DecodeValue, EncodeValue, Error, FixedTag, Header, Length, Reader, Result,
     Tag, Writer,
 };
 
@@ -46,16 +46,16 @@ impl SequenceRef {
 
 }
 
-    /// Create a [`SequenceRef`] from a [`BytesRef`].
-    ///
-    /// Implemented as an inherent method to keep [`BytesRef`] out of the public API.
-    fn from_bytes_ref(bytes_ref: &BytesRef) -> &Self { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
 
     /// Borrow the inner byte slice.
     #[must_use]

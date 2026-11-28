@@ -1,7 +1,7 @@
 use std::fmt::{self, Write};
 
 use crate::{
-    diagnostic_chain::DiagnosticChain, protocol::Diagnostic, ReportHandler, Severity, SourceCode,
+    protocol::Diagnostic, ReportHandler, SourceCode,
 };
 
 /**

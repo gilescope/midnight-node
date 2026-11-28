@@ -25,18 +25,18 @@
 //! has signed validity statements, the candidate may be marked includable.
 
 use std::{
-	collections::hash_map::{self, Entry, HashMap},
+	collections::hash_map::{self, HashMap},
 	fmt::Debug,
 	hash::Hash,
 };
 
 use polkadot_primitives::{
-	effective_minimum_backing_votes, ValidatorSignature,
+	ValidatorSignature,
 	ValidityAttestation as PrimitiveValidityAttestation,
 };
 
 use codec::{Decode, Encode};
-const LOG_TARGET: &str = "parachain::statement-table";
+
 
 /// Context for the statement table.
 pub trait Context {
@@ -252,13 +252,13 @@ impl<Ctx: Context> CandidateData<Ctx> {
 
 }
 
-	fn summary(&self, digest: Ctx::Digest) -> Summary<Ctx::Digest, Ctx::GroupId> { unreachable!() 
+	
 
 
 
 
 
-}
+
 }
 
 // authority metadata
@@ -363,14 +363,7 @@ impl<Ctx: Context> Table<Ctx> {
 
 }
 
-	fn import_candidate(
-		&mut self,
-		context: &Ctx,
-		authority: Ctx::AuthorityId,
-		candidate: Ctx::Candidate,
-		signature: Ctx::Signature,
-		group: Ctx::GroupId,
-	) -> ImportResult<Ctx> { unreachable!() 
+	
 
 
 
@@ -417,15 +410,7 @@ impl<Ctx: Context> Table<Ctx> {
 
 
 
-}
 
-	fn validity_vote(
-		&mut self,
-		context: &Ctx,
-		from: Ctx::AuthorityId,
-		digest: Ctx::Digest,
-		vote: ValidityVote<Ctx::Signature>,
-	) -> ImportResult<Ctx> { unreachable!() 
 
 
 
@@ -434,6 +419,7 @@ impl<Ctx: Context> Table<Ctx> {
 
 
 
+	
 
 
 
@@ -483,7 +469,21 @@ impl<Ctx: Context> Table<Ctx> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 type Drain<'a, Ctx> = hash_map::Drain<'a, <Ctx as Context>::AuthorityId, Vec<MisbehaviorFor<Ctx>>>;
@@ -524,9 +524,9 @@ impl<'a, Ctx: Context> From<Drain<'a, Ctx>> for DrainMisbehaviors<'a, Ctx> {
 }
 
 impl<'a, Ctx: Context> DrainMisbehaviors<'a, Ctx> {
-	fn maybe_item(&mut self) -> Option<(Ctx::AuthorityId, MisbehaviorFor<Ctx>)> { unreachable!() 
+	
 
-}
+
 }
 
 impl<'a, Ctx: Context> Iterator for DrainMisbehaviors<'a, Ctx> {

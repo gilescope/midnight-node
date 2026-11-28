@@ -45,7 +45,7 @@ pub struct Acquired {
 }
 
 impl Client {
-    pub fn new(mut limit: usize) -> io::Result<Client> { unreachable!() 
+    
 
 
 
@@ -66,11 +66,9 @@ impl Client {
 
 
 
-}
-
-    unsafe fn mk() -> io::Result<Client> { unreachable!() 
 
 
+    
 
 
 
@@ -85,7 +83,9 @@ impl Client {
 
 
 
-}
+
+
+
 
     pub(crate) unsafe fn open(s: &str, check_pipe: bool) -> Result<Client, FromEnvErrorInner> {
         if let Some(client) = Self::from_fifo(s)? {
@@ -206,23 +206,23 @@ impl Client {
         }))
     }
 
-    unsafe fn from_fds(read: c_int, write: c_int) -> Client { unreachable!() 
+    
 
 
 
 
 
 
-}
-
-    pub fn acquire(&self) -> io::Result<Acquired> { unreachable!() 
 
 
+    
 
 
 
 
-}
+
+
+
 
     /// Block waiting for a token, returning `None` if we're interrupted with
     /// EINTR.
@@ -339,11 +339,11 @@ impl Client {
         }
     }
 
-    pub fn available(&self) -> io::Result<usize> { unreachable!() 
+    
 
 
 
-}
+
 
     pub fn configure(&self, cmd: &mut Command) {
         if matches!(self.creation_arg, ClientCreationArg::Fifo { .. }) {

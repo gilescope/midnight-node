@@ -17,14 +17,14 @@ use crate::prelude::*;
 
 use super::error::TraceDecodingError;
 use super::path::Path;
-use crate::{Composite, Primitive, Value, ValueDef, Variant};
+use crate::{Composite, Value};
 use core::marker::PhantomData;
 use scale_decode::visitor::TypeIdFor;
 use scale_type_resolver::TypeResolver;
 
 // Don't alloc more than 100M entries; error instead if we try to exceed this.
 // Helps to catch issues with bad data which leads panics instead of helpful errors.
-const MAX_CAPACITY: usize = 100_000_000;
+
 
 /// A visitor that will attempt to decode some bytes into a [`crate::Value`],
 /// returning a detailed error of where the decoding fails if it does.
@@ -34,15 +34,15 @@ pub struct TraceDecodingVisitor<Resolver> {
 }
 
 impl<Resolver> TraceDecodingVisitor<Resolver> {
-    fn at_path(&self, path: Path) -> Self { unreachable!() 
+    
 
-}
-    fn at_idx(&self, idx: usize) -> Self { unreachable!() 
 
-}
-    fn at_field(&self, field: String) -> Self { unreachable!() 
+    
 
-}
+
+    
+
+
 }
 
 impl<Resolver> Default for TraceDecodingVisitor<Resolver> {
@@ -328,13 +328,6 @@ where
 }
 }
 
-fn visit_composite<R>(
-    this: &TraceDecodingVisitor<R>,
-    value: &mut scale_decode::visitor::types::Composite<'_, '_, R>,
-) -> Result<Composite<R::TypeId>, TraceDecodingError<Composite<R::TypeId>>>
-where
-    R: TypeResolver,
-{ unreachable!() 
 
 
 
@@ -372,4 +365,11 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+

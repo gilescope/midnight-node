@@ -3,9 +3,9 @@
 use crate::{
     link::LinkMessageBuilder,
     packet_route::link::{
-        BridgeBooleanOptionFlags, BridgeBooleanOptions,
-        BridgeMulticastRouterType, BridgeStpState, InfoBridge, InfoData,
-        InfoKind, VlanProtocol,
+        BridgeBooleanOptionFlags,
+        BridgeMulticastRouterType, BridgeStpState, InfoBridge
+, VlanProtocol,
     },
 };
 

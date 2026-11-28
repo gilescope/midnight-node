@@ -1,12 +1,12 @@
 use crate::{
     Array, ArraySize,
-    typenum::{Prod, Quot, U0, Unsigned},
+    typenum::{Prod, Quot, U0},
 };
-use core::{
-    mem::ManuallyDrop,
-    ops::{Div, Mul, Rem},
-    ptr,
-};
+use core::
+
+ops::{Div, Mul, Rem}
+
+;
 
 /// Defines a sequence of sequences that can be merged into a bigger overall sequence.
 pub trait Flatten<T, M: ArraySize> {

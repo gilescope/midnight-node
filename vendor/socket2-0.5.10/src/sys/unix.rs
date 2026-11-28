@@ -11,7 +11,7 @@ use std::ffi::OsStr;
 #[cfg(not(target_os = "redox"))]
 use std::io::IoSlice;
 use std::marker::PhantomData;
-use std::mem::{self, size_of, MaybeUninit};
+use std::mem::{self, MaybeUninit};
 use std::net::Shutdown;
 use std::net::{Ipv4Addr, Ipv6Addr};
 #[cfg(all(
@@ -63,8 +63,8 @@ use std::os::unix::io::{AsFd, AsRawFd, BorrowedFd, FromRawFd, IntoRawFd, OwnedFd
 use std::os::unix::net::{UnixDatagram, UnixListener, UnixStream};
 use std::path::Path;
 use std::ptr;
-use std::time::{Duration, Instant};
-use std::{io, slice};
+use std::time::Duration;
+use std::io;
 
 #[cfg(not(any(
     target_os = "ios",
@@ -203,11 +203,11 @@ pub(crate) use libc::SO_LINGER_SEC as SO_LINGER;
 #[cfg(any(target_os = "linux", target_os = "cygwin"))]
 pub(crate) use libc::SO_PASSCRED;
 pub(crate) use libc::{
-    ip_mreq as IpMreq, linger, IPPROTO_IP, IPPROTO_IPV6, IPV6_MULTICAST_HOPS, IPV6_MULTICAST_IF,
-    IPV6_MULTICAST_LOOP, IPV6_UNICAST_HOPS, IPV6_V6ONLY, IP_ADD_MEMBERSHIP, IP_DROP_MEMBERSHIP,
-    IP_MULTICAST_IF, IP_MULTICAST_LOOP, IP_MULTICAST_TTL, IP_TTL, MSG_OOB, MSG_PEEK, SOL_SOCKET,
-    SO_BROADCAST, SO_ERROR, SO_KEEPALIVE, SO_RCVBUF, SO_RCVTIMEO, SO_REUSEADDR, SO_SNDBUF,
-    SO_SNDTIMEO, SO_TYPE, TCP_NODELAY,
+    ip_mreq as IpMreq, linger, IPPROTO_IP, IPPROTO_IPV6,
+    IPV6_MULTICAST_LOOP, IPV6_V6ONLY, IP_ADD_MEMBERSHIP, IP_DROP_MEMBERSHIP
+, IP_MULTICAST_LOOP, IP_MULTICAST_TTL, IP_TTL, SOL_SOCKET
+, SO_REUSEADDR
+, TCP_NODELAY,
 };
 #[cfg(not(any(
     target_os = "dragonfly",
@@ -315,16 +315,16 @@ macro_rules! syscall {
     }};
 }
 
-/// Maximum size of a buffer passed to system call like `recv` and `send`.
-#[cfg(not(any(
-    target_os = "ios",
-    target_os = "visionos",
-    target_os = "macos",
-    target_os = "tvos",
-    target_os = "watchos",
-    target_os = "cygwin",
-)))]
-const MAX_BUF_LEN: usize = ssize_t::MAX as usize;
+
+
+
+
+
+
+
+
+
+
 
 // The maximum read limit on most posix-like systems is `SSIZE_MAX`, with the
 // man page quoting that if the count of bytes to read is greater than
@@ -707,15 +707,6 @@ impl<'a> MaybeUninitSlice<'a> {
 }
 }
 
-/// Returns the offset of the `sun_path` member of the passed unix socket address.
-pub(crate) fn offset_of_path(storage: &libc::sockaddr_un) -> usize { unreachable!() 
-
-
-
-}
-
-#[allow(unsafe_op_in_unsafe_fn)]
-pub(crate) fn unix_sockaddr(path: &Path) -> io::Result<SockAddr> { unreachable!() 
 
 
 
@@ -757,7 +748,16 @@ pub(crate) fn unix_sockaddr(path: &Path) -> io::Result<SockAddr> { unreachable!(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 // Used in `MsgHdr`.
 #[cfg(not(target_os = "redox"))]
@@ -857,32 +857,26 @@ impl SockAddr {
 
 }
 
-    /// Returns the underlying `sockaddr_un` object if this addres is from the `AF_UNIX` family,
-    /// otherwise returns `None`.
-    pub(crate) fn as_sockaddr_un(&self) -> Option<&libc::sockaddr_un> { unreachable!() 
+    
 
 
 
 
 
-}
-
-    /// Get the length of the path bytes of the address, not including the terminating or initial
-    /// (for abstract names) null byte.
-    ///
-    /// Should not be called on unnamed addresses.
-    fn path_len(&self, storage: &libc::sockaddr_un) -> usize { unreachable!() 
-
-
-}
-
-    /// Get a u8 slice for the bytes of the pathname or abstract name.
-    ///
-    /// Should not be called on unnamed addresses.
-    fn path_bytes(&self, storage: &libc::sockaddr_un, abstract_name: bool) -> &[u8] { unreachable!() 
 
 
 
+
+    
+
+
+
+
+
+
+
+
+    
 
 
 
@@ -894,7 +888,13 @@ impl SockAddr {
 
 
 
-}
+
+
+
+
+
+
+
 
     /// Returns this address as Unix `SocketAddr` if it is an `AF_UNIX` pathname
     /// address, otherwise returns `None`.
@@ -969,7 +969,6 @@ pub(crate) fn connect(fd: Socket, addr: &SockAddr) -> io::Result<()> {
     syscall!(connect(fd, addr.as_ptr(), addr.len())).map(|_| ())
 }
 
-pub(crate) fn poll_connect(socket: &crate::Socket, timeout: Duration) -> io::Result<()> { unreachable!() 
 
 
 
@@ -1009,22 +1008,23 @@ pub(crate) fn poll_connect(socket: &crate::Socket, timeout: Duration) -> io::Res
 
 
 
-}
+
+
 
 pub(crate) fn listen(fd: Socket, backlog: c_int) -> io::Result<()> {
     syscall!(listen(fd, backlog)).map(|_| ())
 }
 
-pub(crate) fn accept(fd: Socket) -> io::Result<(Socket, SockAddr)> { unreachable!() 
-
-
-}
-
-pub(crate) fn getsockname(fd: Socket) -> io::Result<SockAddr> { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
 
 pub(crate) fn getpeername(fd: Socket) -> io::Result<SockAddr> { unreachable!() 
 

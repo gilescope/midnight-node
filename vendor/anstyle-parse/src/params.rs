@@ -91,9 +91,9 @@ pub struct ParamsIter<'a> {
 }
 
 impl<'a> ParamsIter<'a> {
-    fn new(params: &'a Params) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<'a> Iterator for ParamsIter<'a> {

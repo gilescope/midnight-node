@@ -1,9 +1,9 @@
 use crate::value::tagged::{self, TagStringVisitor};
 use crate::value::TaggedValue;
-use crate::{number, Error, Mapping, Sequence, Value};
+use crate::{Error, Mapping, Sequence, Value};
 use serde::de::value::{BorrowedStrDeserializer, StrDeserializer};
 use serde::de::{
-    self, Deserialize, DeserializeSeed, Deserializer, EnumAccess, Error as _, Expected, MapAccess,
+    self, Deserialize, DeserializeSeed, Deserializer, EnumAccess, Expected, MapAccess,
     SeqAccess, Unexpected, VariantAccess, Visitor,
 };
 use serde::forward_to_deserialize_any;
@@ -121,22 +121,7 @@ impl<'de> Deserialize<'de> for Value {
 }
 
 impl Value {
-    fn deserialize_number<'de, V>(&self, visitor: V) -> Result<V::Value, Error>
-    where
-        V: Visitor<'de>,
-    { unreachable!() 
-
-
-
-
-}
-}
-
-fn visit_sequence<'de, V>(sequence: Sequence, visitor: V) -> Result<V::Value, Error>
-where
-    V: Visitor<'de>,
-{ unreachable!() 
-
+    
 
 
 
@@ -147,10 +132,6 @@ where
 
 }
 
-fn visit_sequence_ref<'de, V>(sequence: &'de Sequence, visitor: V) -> Result<V::Value, Error>
-where
-    V: Visitor<'de>,
-{ unreachable!() 
 
 
 
@@ -160,12 +141,6 @@ where
 
 
 
-}
-
-fn visit_mapping<'de, V>(mapping: Mapping, visitor: V) -> Result<V::Value, Error>
-where
-    V: Visitor<'de>,
-{ unreachable!() 
 
 
 
@@ -175,12 +150,6 @@ where
 
 
 
-}
-
-fn visit_mapping_ref<'de, V>(mapping: &'de Mapping, visitor: V) -> Result<V::Value, Error>
-where
-    V: Visitor<'de>,
-{ unreachable!() 
 
 
 
@@ -190,7 +159,38 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl<'de> Deserializer<'de> for Value {
     type Error = Error;
@@ -570,11 +570,11 @@ pub(crate) struct SeqDeserializer {
 }
 
 impl SeqDeserializer {
-    pub(crate) fn new(vec: Vec<Value>) -> Self { unreachable!() 
+    
 
 
 
-}
+
 }
 
 impl<'de> Deserializer<'de> for SeqDeserializer {
@@ -641,12 +641,12 @@ pub(crate) struct MapDeserializer {
 }
 
 impl MapDeserializer {
-    pub(crate) fn new(map: Mapping) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl<'de> MapAccess<'de> for MapDeserializer {
@@ -1083,9 +1083,9 @@ pub(crate) struct SeqRefDeserializer<'de> {
 }
 
 impl<'de> SeqRefDeserializer<'de> {
-    pub(crate) fn new(slice: &'de [Value]) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<'de> Deserializer<'de> for SeqRefDeserializer<'de> {
@@ -1151,12 +1151,12 @@ pub(crate) struct MapRefDeserializer<'de> {
 }
 
 impl<'de> MapRefDeserializer<'de> {
-    pub(crate) fn new(map: &'de Mapping) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl<'de> MapAccess<'de> for MapRefDeserializer<'de> {
@@ -1219,17 +1219,15 @@ impl<'de> Deserializer<'de> for MapRefDeserializer<'de> {
 }
 
 impl Value {
-    #[cold]
-    fn invalid_type<E>(&self, exp: &dyn Expected) -> E
-    where
-        E: de::Error,
-    { unreachable!() 
+    
 
-}
 
-    #[cold]
-    pub(crate) fn unexpected(&self) -> Unexpected { unreachable!() 
 
+
+
+
+
+    
 
 
 
@@ -1238,5 +1236,7 @@ impl Value {
 
 
 
-}
+
+
+
 }

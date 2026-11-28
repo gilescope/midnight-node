@@ -1,7 +1,7 @@
 use crate::{Config, PrintTermcolor, Printer};
 use wasmparser::{
-    BinaryReader, Frame, OperatorsReader, Payload, Result, ValType, ValidPayload,
-    ValidatorResources, WasmFeatures,
+    BinaryReader, OperatorsReader, Payload, Result,
+    ValidatorResources,
 };
 
 pub struct Validator {
@@ -10,30 +10,30 @@ pub struct Validator {
 }
 
 impl Validator {
-    pub fn new() -> Option<Validator> { unreachable!() 
-
-
-
-
-}
-
-    pub fn payload(&mut self, payload: &Payload<'_>) -> Result<()> { unreachable!() 
+    
 
 
 
 
 
 
+    
 
 
 
 
 
-}
 
-    pub fn next_func(&mut self) -> Option<FuncValidator> { unreachable!() 
 
-}
+
+
+
+
+
+
+    
+
+
 }
 
 pub struct FuncValidator {
@@ -42,12 +42,11 @@ pub struct FuncValidator {
 }
 
 impl FuncValidator {
-    pub fn read_locals(&mut self, mut reader: BinaryReader<'_>) -> Result<()> { unreachable!() 
+    
 
-}
 
-    pub fn visit_operator(&mut self, reader: &OperatorsReader<'_>, is_end: bool) -> Result<()> { unreachable!() 
 
+    
 
 
 
@@ -60,11 +59,10 @@ impl FuncValidator {
 
 
 
-}
 
-    pub fn visualize_operand_stack(&self, use_color: bool) -> crate::Result<String> { unreachable!() 
 
 
+    
 
 
 
@@ -124,5 +122,7 @@ impl FuncValidator {
 
 
 
-}
+
+
+
 }

@@ -44,37 +44,37 @@ where
 
 }
 
-    fn assert_agency_is_ours(&self) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-}
-
-    fn assert_agency_is_theirs(&self) -> Result<(), Error> { unreachable!() 
-
-
-
-
-
-}
-
-    fn assert_outbound_state(&self, msg: &Message<D>) -> Result<(), Error> { unreachable!() 
-
-
-
-
-}
-
-    fn assert_inbound_state(&self, msg: &Message<D>) -> Result<(), Error> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+    
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
 
     pub async fn send_message(&mut self, msg: &Message<D>) -> Result<(), Error> { unreachable!() 
 

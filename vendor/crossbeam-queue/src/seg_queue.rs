@@ -1,4 +1,4 @@
-use alloc::alloc::{alloc_zeroed, handle_alloc_error, Layout};
+use alloc::alloc::Layout;
 use alloc::boxed::Box;
 use core::cell::UnsafeCell;
 use core::fmt;
@@ -6,26 +6,26 @@ use core::marker::PhantomData;
 use core::mem::MaybeUninit;
 use core::panic::{RefUnwindSafe, UnwindSafe};
 use core::ptr;
-use core::sync::atomic::{self, AtomicPtr, AtomicUsize, Ordering};
+use core::sync::atomic::{AtomicPtr, AtomicUsize};
 
-use crossbeam_utils::{Backoff, CachePadded};
+use crossbeam_utils::CachePadded;
 
 // Bits indicating the state of a slot:
 // * If a value has been written into the slot, `WRITE` is set.
 // * If a value has been read from the slot, `READ` is set.
 // * If the block is being destroyed, `DESTROY` is set.
-const WRITE: usize = 1;
-const READ: usize = 2;
-const DESTROY: usize = 4;
+
+
+
 
 // Each block covers one "lap" of indices.
 const LAP: usize = 32;
 // The maximum number of values a block can hold.
 const BLOCK_CAP: usize = LAP - 1;
 // How many lower bits are reserved for metadata.
-const SHIFT: usize = 1;
+
 // Indicates that the block is not the last one.
-const HAS_NEXT: usize = 1;
+
 
 /// A slot in a block.
 struct Slot<T> {
@@ -37,13 +37,13 @@ struct Slot<T> {
 }
 
 impl<T> Slot<T> {
-    /// Waits until a value is written into the slot.
-    fn wait_write(&self) { unreachable!() 
+    
 
 
 
 
-}
+
+
 }
 
 /// A block in a linked list.
@@ -58,17 +58,7 @@ struct Block<T> {
 }
 
 impl<T> Block<T> {
-    const LAYOUT: Layout = {
-        let layout = Layout::new::<Self>();
-        assert!(
-            layout.size() != 0,
-            "Block should never be zero-sized, as it has an AtomicPtr field"
-        );
-        layout
-    };
-
-    /// Creates an empty block.
-    fn new() -> Box<Self> { unreachable!() 
+    
 
 
 
@@ -77,28 +67,7 @@ impl<T> Block<T> {
 
 
 
-
-
-
-
-
-
-}
-
-    /// Waits until the next pointer is set.
-    fn wait_next(&self) -> *mut Block<T> { unreachable!() 
-
-
-
-
-
-
-
-
-}
-
-    /// Sets the `DESTROY` bit in slots starting from `start` and destroys the block.
-    unsafe fn destroy(this: *mut Block<T>, start: usize) { unreachable!() 
+    
 
 
 
@@ -115,7 +84,38 @@ impl<T> Block<T> {
 
 
 
-}
+
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A position in a queue.

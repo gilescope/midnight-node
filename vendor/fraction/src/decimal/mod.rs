@@ -6,12 +6,12 @@ use num::traits::{
     Bounded, CheckedAdd, CheckedMul, CheckedSub, FromPrimitive, Num, One, Signed, ToPrimitive, Zero,
 };
 
-use std::cmp::{self, Eq, Ordering, PartialEq, PartialOrd};
+use std::cmp::{Eq, Ordering, PartialEq, PartialOrd};
 use std::fmt;
 use std::hash::{Hash, Hasher};
 use std::iter::{Product, Sum};
 use std::num::FpCategory;
-use std::ops::{Add, DivAssign, Mul, MulAssign, Neg, SubAssign};
+use std::ops::{DivAssign, MulAssign, Neg, SubAssign};
 use std::str::FromStr;
 
 use super::{GenericFraction, Sign};

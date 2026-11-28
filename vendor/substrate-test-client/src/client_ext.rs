@@ -17,7 +17,7 @@
 
 //! Client extension for tests.
 
-use sc_client_api::{backend::Finalizer, client::BlockBackend};
+use sc_client_api::client::BlockBackend;
 use sc_consensus::{BlockImport, BlockImportParams, ForkChoiceStrategy};
 use sc_service::client::Client;
 use sp_consensus::Error as ConsensusError;

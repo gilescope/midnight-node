@@ -7,7 +7,7 @@ use core::{
 
 use hashbrown::hash_map;
 
-use crate::linked_hash_map::{self, LinkedHashMap};
+use crate::linked_hash_map::LinkedHashMap;
 
 pub use crate::linked_hash_map::{
     Drain, Entry, IntoIter, Iter, IterMut, OccupiedEntry, RawEntryBuilder, RawEntryBuilderMut,

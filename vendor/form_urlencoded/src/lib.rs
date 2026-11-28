@@ -375,15 +375,15 @@ fn append_pair(
     append_encoded(value, string, encoding);
 }
 
-fn append_key_only(
-    string: &mut String,
-    start_position: usize,
-    encoding: EncodingOverride,
-    name: &str,
-) { unreachable!() 
 
 
-}
+
+
+
+
+
+
+
 
 fn append_encoded(s: &str, string: &mut String, encoding: EncodingOverride<'_>) {
     string.extend(byte_serialize(&encode(encoding, s)))

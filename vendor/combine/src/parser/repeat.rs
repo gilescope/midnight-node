@@ -4,18 +4,18 @@ use crate::{
     error::{
         Commit, ParseError,
         ParseResult::{self, *},
-        ResultExt, StdParseResult, StreamError, Tracked,
+        ResultExt, StdParseResult, Tracked,
     },
-    lib::{borrow::BorrowMut, cmp, marker::PhantomData, mem},
+    lib::{borrow::BorrowMut, marker::PhantomData, mem},
     parser::{
-        choice::{optional, Optional, Or},
+        choice::{Optional, Or},
         combinator::{ignore, Ignore},
-        function::{parser, FnParser},
+        function::FnParser,
         sequence::With,
-        token::{value, Value},
-        FirstMode, ParseMode,
+        token::{value, Value}
+, ParseMode,
     },
-    stream::{uncons, Stream, StreamOnce},
+    stream::{Stream, StreamOnce},
     ErrorOffset, Parser,
 };
 
@@ -103,10 +103,6 @@ where
 }
 }
 
-fn suggest_size_hint<I>(iterator: I, (min, max): (usize, Option<usize>)) -> SuggestSizeHint<I>
-where
-    I: Iterator,
-{ unreachable!() 
 
 
 
@@ -114,7 +110,11 @@ where
 
 
 
-}
+
+
+
+
+
 
 impl<Input, P, F> Parser<Input> for CountMinMax<F, P>
 where
@@ -271,7 +271,7 @@ where
 
 }
 
-    fn into_result_<O>(self, value: O) -> ParseResult<O, Input::Error> { unreachable!() 
+    
 
 
 
@@ -282,7 +282,7 @@ where
 
 
 
-}
+
 
     fn into_result_fast<O>(self, value: &mut O) -> ParseResult<O, Input::Error>
     where
@@ -301,14 +301,7 @@ where
         }
     }
 
-    fn fail<T>(
-        self,
-        err: <<Input as StreamOnce>::Error as ParseError<
-            <Input as StreamOnce>::Token,
-            <Input as StreamOnce>::Range,
-            <Input as StreamOnce>::Position,
-        >>::StreamError,
-    ) -> ParseResult<T, Input::Error> { unreachable!() 
+    
 
 
 
@@ -332,7 +325,14 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 impl<'a, Input, P, S, M> Iterator for Iter<'a, Input, P, S, M>

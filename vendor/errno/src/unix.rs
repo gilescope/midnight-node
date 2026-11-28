@@ -13,21 +13,10 @@
 // except according to those terms.
 
 use core::str;
-use libc::{self, c_int, size_t, strerror_r, strlen};
+use libc::{self, c_int};
 
 use crate::Errno;
 
-fn from_utf8_lossy(input: &[u8]) -> &str { unreachable!() 
-
-
-
-
-}
-
-pub fn with_description<F, T>(err: Errno, callback: F) -> T
-where
-    F: FnOnce(Result<&str, Errno>) -> T,
-{ unreachable!() 
 
 
 
@@ -45,9 +34,20 @@ where
 
 
 
-}
 
-pub const STRERROR_NAME: &str = "strerror_r";
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub fn errno() -> Errno {
     unsafe { Errno(*errno_location()) }

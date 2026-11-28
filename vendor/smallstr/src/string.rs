@@ -5,7 +5,7 @@ use core::{
     fmt,
     hash::{Hash, Hasher},
     iter::{FromIterator, FusedIterator},
-    ops, ptr, slice,
+    ops,
     str::{self, Chars, Utf8Error},
 };
 

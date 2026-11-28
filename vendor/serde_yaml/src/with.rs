@@ -73,13 +73,13 @@
 ///   value: 1
 /// ```
 pub mod singleton_map {
-    use crate::value::{Mapping, Sequence, Value};
+    use crate::value::{Mapping, Sequence};
     use serde::de::{
-        self, Deserialize, DeserializeSeed, Deserializer, EnumAccess, IgnoredAny, MapAccess,
-        Unexpected, VariantAccess, Visitor,
+        self, Deserialize, DeserializeSeed, Deserializer, EnumAccess, MapAccess
+, VariantAccess, Visitor,
     };
     use serde::ser::{
-        self, Serialize, SerializeMap, SerializeStructVariant, SerializeTupleVariant, Serializer,
+        Serialize, SerializeMap, SerializeStructVariant, SerializeTupleVariant, Serializer,
     };
     use std::fmt::{self, Display};
 
@@ -933,10 +933,10 @@ pub mod singleton_map {
 /// }
 /// ```
 pub mod singleton_map_recursive {
-    use crate::value::{Mapping, Sequence, Value};
+    use crate::value::{Mapping, Sequence};
     use serde::de::{
-        self, Deserialize, DeserializeSeed, Deserializer, EnumAccess, IgnoredAny, MapAccess,
-        SeqAccess, Unexpected, VariantAccess, Visitor,
+        self, Deserialize, DeserializeSeed, Deserializer, EnumAccess, MapAccess,
+        SeqAccess, VariantAccess, Visitor,
     };
     use serde::ser::{
         self, Serialize, SerializeMap, SerializeSeq, SerializeStruct, SerializeStructVariant,

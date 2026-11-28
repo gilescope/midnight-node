@@ -1,5 +1,5 @@
 use crate::signed_envelope::SignedEnvelope;
-use crate::{proto, signed_envelope, DecodeError, Multiaddr};
+use crate::{signed_envelope, DecodeError, Multiaddr};
 use libp2p_identity::Keypair;
 use libp2p_identity::PeerId;
 use libp2p_identity::SigningError;

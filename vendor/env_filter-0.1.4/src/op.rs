@@ -17,9 +17,9 @@ impl FilterOp {
         }
     }
 
-    pub(crate) fn is_match(&self, s: &str) -> bool { unreachable!() 
+    
 
-}
+
 }
 
 #[cfg(not(feature = "regex"))]

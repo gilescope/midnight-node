@@ -9,8 +9,8 @@
 #![deny(missing_docs)]
 #![cfg_attr(docsrs, feature(doc_auto_cfg))]
 
-use anyhow::{Context, Result, anyhow, bail};
-use operator::{OpPrinter, OperatorSeparator, OperatorState, PrintOperator, PrintOperatorFolded};
+use anyhow::Result;
+use operator::OpPrinter;
 use std::collections::{HashMap, HashSet};
 use std::fmt;
 use std::io;
@@ -19,10 +19,10 @@ use std::mem;
 use std::path::Path;
 use wasmparser::*;
 
-const MAX_LOCALS: u32 = 50000;
-const MAX_NESTING_TO_PRINT: u32 = 50;
-const MAX_WASM_FUNCTIONS: u32 = 1_000_000;
-const MAX_WASM_FUNCTION_SIZE: u32 = 128 * 1024;
+
+
+
+
 
 #[cfg(feature = "component-model")]
 mod component;
@@ -176,7 +176,7 @@ struct State {
 }
 
 impl State {
-    fn new(encoding: Encoding) -> Self { unreachable!() 
+    
 
 
 
@@ -185,7 +185,7 @@ impl State {
 
 
 
-}
+
 }
 
 struct Naming {
@@ -2071,23 +2071,16 @@ struct NamedLocalPrinter {
 }
 
 impl NamedLocalPrinter {
-    fn new(group_name: &'static str) -> NamedLocalPrinter { unreachable!() 
+    
 
 
 
 
 
 
-}
 
-    fn start_local(
-        &mut self,
-        func: Option<u32>,
-        local: u32,
-        dst: &mut Printer,
-        state: &State,
-    ) -> Result<()> { unreachable!() 
 
+    
 
 
 
@@ -2130,22 +2123,29 @@ impl NamedLocalPrinter {
 
 
 
-}
-
-    fn end_local(&mut self, dst: &mut Printer) -> Result<()> { unreachable!() 
 
 
 
 
 
 
-}
-    fn finish(self, dst: &mut Printer) -> Result<()> { unreachable!() 
+
+
+
+    
 
 
 
 
-}
+
+
+
+    
+
+
+
+
+
 }
 
 macro_rules! print_float {
@@ -2251,12 +2251,7 @@ impl Printer<'_, '_> {
 }
 
 impl Naming {
-    fn new<'a>(
-        name: &'a str,
-        index: u32,
-        group: &str,
-        used: Option<&mut HashSet<&'a str>>,
-    ) -> Naming { unreachable!() 
+    
 
 
 
@@ -2323,15 +2318,14 @@ impl Naming {
 
 
 
-}
 
-    fn write_identifier(&self, printer: &mut Printer<'_, '_>) -> Result<()> { unreachable!() 
 
 
 
 
 
 
+    
 
 
 
@@ -2345,9 +2339,7 @@ impl Naming {
 
 
 
-}
 
-    fn write(&self, dst: &mut Printer<'_, '_>) -> Result<()> { unreachable!() 
 
 
 
@@ -2355,13 +2347,21 @@ impl Naming {
 
 
 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 /// Helper trait for the `NamingMap` type's `K` type parameter.
@@ -2401,7 +2401,6 @@ naming_namespaces! {
     struct NameComponent => "component"
 }
 
-fn name_map<K>(into: &mut NamingMap<u32, K>, names: NameMap<'_>, name: &str) -> Result<()> { unreachable!() 
 
 
 
@@ -2411,4 +2410,5 @@ fn name_map<K>(into: &mut NamingMap<u32, K>, names: NameMap<'_>, name: &str) -> 
 
 
 
-}
+
+

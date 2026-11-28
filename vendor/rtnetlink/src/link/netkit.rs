@@ -2,9 +2,9 @@
 
 use crate::{
     packet_route::link::{
-        InfoData, InfoKind, InfoNetkit, NetkitMode, NetkitPolicy, NetkitScrub,
+        InfoNetkit, NetkitMode, NetkitPolicy, NetkitScrub,
     },
-    LinkMessageBuilder, LinkUnspec,
+    LinkMessageBuilder,
 };
 
 #[derive(Debug)]
@@ -100,8 +100,7 @@ impl LinkMessageBuilder<LinkNetkit> {
 
 }
 
-    /// Helper to append netkit-specific info data
-    fn append_info_data(mut self, info: InfoNetkit) -> Self { unreachable!() 
+    
 
 
 
@@ -109,5 +108,6 @@ impl LinkMessageBuilder<LinkNetkit> {
 
 
 
-}
+
+
 }

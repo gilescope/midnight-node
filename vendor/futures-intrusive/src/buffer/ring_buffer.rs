@@ -77,12 +77,12 @@ impl<T, A> ArrayBuf<T, A>
 where
     A: core::convert::AsMut<[T]> + core::convert::AsRef<[T]> + RealArray<T>,
 {
-    fn next_idx(&mut self, last_idx: usize) -> usize { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl<T, A> RingBuf for ArrayBuf<T, A>

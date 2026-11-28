@@ -2,8 +2,8 @@
 
 use super::clock::Clock;
 use crate::{
-    intrusive_pairing_heap::{HeapNode, PairingHeap},
-    utils::update_waker_ref,
+    intrusive_pairing_heap::{HeapNode, PairingHeap}
+,
     NoopLock,
 };
 use core::{pin::Pin, time::Duration};
@@ -37,14 +37,14 @@ struct TimerQueueEntry {
 }
 
 impl TimerQueueEntry {
-    /// Creates a new TimerQueueEntry
-    fn new(expiry: u64) -> TimerQueueEntry { unreachable!() 
+    
 
 
 
 
 
-}
+
+
 }
 
 impl PartialEq for TimerQueueEntry {
@@ -82,22 +82,14 @@ struct TimerState {
 }
 
 impl TimerState {
-    fn new(clock: &'static dyn Clock) -> TimerState { unreachable!() 
+    
 
 
 
 
-}
 
-    /// Registers the timer future at the Timer.
-    /// This function is only safe as long as the `wait_node`s address is guaranteed
-    /// to be stable until it gets removed from the queue.
-    unsafe fn try_wait(
-        &mut self,
-        wait_node: &mut HeapNode<TimerQueueEntry>,
-        cx: &mut Context<'_>,
-    ) -> Poll<()> { unreachable!() 
 
+    
 
 
 
@@ -122,9 +114,7 @@ impl TimerState {
 
 
 
-}
 
-    fn remove_waiter(&mut self, wait_node: &mut HeapNode<TimerQueueEntry>) { unreachable!() 
 
 
 
@@ -133,19 +123,11 @@ impl TimerState {
 
 
 
-}
 
-    /// Returns a timestamp when the next timer expires.
-    ///
-    /// For thread-safe timers, the returned value is not precise and subject to
-    /// race-conditions, since other threads can add timer in the meantime.
-    fn next_expiration(&self) -> Option<u64> { unreachable!() 
+    
 
 
-}
 
-    /// Checks whether any of the attached Futures is expired
-    fn check_expirations(&mut self) { unreachable!() 
 
 
 
@@ -153,6 +135,7 @@ impl TimerState {
 
 
 
+    
 
 
 
@@ -161,13 +144,30 @@ impl TimerState {
 
 
 
+    
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// Adapter trait that allows Futures to generically interact with timer
@@ -284,13 +284,13 @@ impl<MutexType: RawMutex> GenericTimerService<MutexType> {
 
 }
 
-    /// Returns a deadline based on the current timestamp plus the given Duration
-    fn deadline_from_now(&self, duration: Duration) -> u64 { unreachable!() 
+    
 
 
 
 
-}
+
+
 }
 
 impl<MutexType: RawMutex> LocalTimer for GenericTimerService<MutexType> {

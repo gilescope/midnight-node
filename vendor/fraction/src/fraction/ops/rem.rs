@@ -1,5 +1,5 @@
-use crate::fraction::{GenericFraction, Sign};
-use crate::{Integer, Ratio, Zero};
+use crate::fraction::GenericFraction;
+use crate::Integer;
 use std::ops::Rem;
 
 impl<T, O> Rem<O> for GenericFraction<T>

@@ -10,10 +10,10 @@
 use std::fmt::Debug;
 
 use crate::{
-    op::{Edns, Message, MessageType, OpCode, Query},
+    op::{Message, Query},
     rr::{
-        rdata::{NULL, SOA},
-        DNSClass, Name, RData, Record, RecordSet, RecordType,
+        rdata::SOA,
+        DNSClass, Name, Record, RecordSet,
     },
 };
 

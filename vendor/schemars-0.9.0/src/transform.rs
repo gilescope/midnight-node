@@ -107,7 +107,7 @@ assert_eq!(
 
 */
 use crate::_alloc_prelude::*;
-use crate::{consts::meta_schemas, Schema};
+use crate::Schema;
 use alloc::borrow::Cow;
 use alloc::collections::BTreeSet;
 use serde_json::{json, Map, Value};

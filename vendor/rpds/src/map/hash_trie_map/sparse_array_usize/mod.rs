@@ -45,15 +45,15 @@ impl<T> SparseArrayUsize<T> {
         map_index(self.bitmap, index).map(move |i| &mut self.array[i])
     }
 
-    #[inline]
-    pub fn first(&self) -> Option<&T> { unreachable!() 
+    
 
-}
 
-    #[inline]
-    pub fn pop(&mut self) -> Option<T> { unreachable!() 
 
-}
+
+    
+
+
+
 
     #[cfg(feature = "rayon")]
     pub(crate) fn as_slice(&self) -> &[T] { unreachable!() 
@@ -74,21 +74,21 @@ impl<T> SparseArrayUsize<T> {
         }
     }
 
-    pub fn remove(&mut self, index: usize) { unreachable!() 
+    
 
 
 
 
-}
 
-    #[inline]
-    pub fn size(&self) -> usize { unreachable!() 
 
-}
+    
 
-    pub fn iter(&self) -> slice::Iter<'_, T> { unreachable!() 
 
-}
+
+
+    
+
+
 }
 
 impl<T: Clone> Clone for SparseArrayUsize<T> {

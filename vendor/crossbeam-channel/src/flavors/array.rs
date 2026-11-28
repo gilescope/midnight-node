@@ -19,7 +19,7 @@ use crossbeam_utils::{Backoff, CachePadded};
 
 use crate::context::Context;
 use crate::err::{RecvTimeoutError, SendTimeoutError, TryRecvError, TrySendError};
-use crate::select::{Operation, SelectHandle, Selected, Token};
+use crate::select::{Operation, SelectHandle, Token};
 use crate::waker::SyncWaker;
 
 /// A slot in a channel.

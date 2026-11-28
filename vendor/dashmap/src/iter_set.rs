@@ -7,9 +7,9 @@ pub struct OwningIter<K, S> {
 }
 
 impl<K: Eq + Hash, S: BuildHasher + Clone> OwningIter<K, S> {
-    pub(crate) fn new(inner: crate::iter::OwningIter<K, (), S>) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<K: Eq + Hash, S: BuildHasher + Clone> Iterator for OwningIter<K, S> {
@@ -55,9 +55,9 @@ where
 }
 
 impl<'a, K: Eq + Hash, S: 'a + BuildHasher + Clone, M: Map<'a, K, (), S>> Iter<'a, K, S, M> {
-    pub(crate) fn new(inner: crate::iter::Iter<'a, K, (), S, M>) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<'a, K: Eq + Hash, S: 'a + BuildHasher + Clone, M: Map<'a, K, (), S>> Iterator

@@ -1,7 +1,7 @@
-use aes_gcm::{aead::AeadMut, Aes256Gcm, KeyInit, Nonce}; // AES-GCM encryption
+ // AES-GCM encryption
 use base64::{engine::general_purpose, Engine as _};
-use pbkdf2::pbkdf2_hmac; // PBKDF2 key derivation
-use rand::RngCore; // Random number generation
+ // PBKDF2 key derivation
+ // Random number generation
 use serde_json::json;
 use sha2::Sha256;
 use whisky_common::WError; // New base64 encoding

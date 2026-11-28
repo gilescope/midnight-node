@@ -1080,13 +1080,6 @@ where
 // the rows `[i, i + nremove[` deleted is represented in a contiguous
 // way in `data` after this method completes.
 // Every deleted element are manually dropped by this method.
-unsafe fn compress_rows<T: Scalar>(
-    data: &mut [T],
-    nrows: usize,
-    ncols: usize,
-    i: usize,
-    nremove: usize,
-) { unreachable!() 
 
 
 
@@ -1133,11 +1126,17 @@ unsafe fn compress_rows<T: Scalar>(
 
 
 
-}
+
+
+
+
+
+
+
+
 
 // Moves entries of a matrix buffer to make place for `ninsert` empty rows starting at the `i-th` row index.
 // The `data` buffer is assumed to contained at least `(nrows + ninsert) * ncols` elements.
-unsafe fn extend_rows<T>(data: &mut [T], nrows: usize, ncols: usize, i: usize, ninsert: usize) { unreachable!() 
 
 
 
@@ -1162,7 +1161,8 @@ unsafe fn extend_rows<T>(data: &mut [T], nrows: usize, ncols: usize, i: usize, n
 
 
 
-}
+
+
 
 /// Extend the number of columns of the `Matrix` with elements from
 /// a given iterator.

@@ -24,7 +24,7 @@ use midnight_proofs::{
     poly::kzg::params::{ParamsKZG, ParamsVerifierKZG},
     utils::SerdeFormat,
 };
-use midnight_zk_stdlib::{MidnightCircuit, MidnightPK, MidnightVK, Relation};
+use midnight_zk_stdlib::{MidnightPK, MidnightVK, Relation};
 #[cfg(feature = "proptest")]
 use proptest::arbitrary::Arbitrary;
 #[cfg(feature = "proptest")]
@@ -254,7 +254,7 @@ impl<T: Zkir + Tagged> Tagged for ProverKey<T> {
 }
 }
 
-const PK_COMPRESSION_LEVEL: u32 = 6;
+
 const PK_CACHE_SIZE: usize = 5;
 
 lazy_static! {
@@ -318,7 +318,7 @@ impl<T: Zkir> ProverKey<T> {
         }
     }
 
-    fn inner_serialize<W: std::io::Write>(&self, mut writer: W) -> std::io::Result<()> { unreachable!() 
+    
 
 
 
@@ -332,7 +332,7 @@ impl<T: Zkir> ProverKey<T> {
 
 
 
-}
+
 }
 
 struct Count(usize);

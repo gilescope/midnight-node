@@ -14,7 +14,7 @@ use crate::{
         ports::{ContainerPort, Ports},
         WaitFor,
     },
-    ContainerAsync, TestcontainersError,
+    ContainerAsync,
 };
 
 mod exec;

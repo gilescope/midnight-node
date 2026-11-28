@@ -18,17 +18,17 @@
 
 use crate::MintLocation;
 use core::{fmt::Debug, marker::PhantomData};
-use frame_support::{
-	defensive_assert, ensure,
-	traits::{tokens::nonfungible, Get},
-};
+use frame_support::
+
+traits::{tokens::nonfungible, Get}
+;
 use xcm::latest::prelude::*;
 use xcm_executor::{
-	traits::{ConvertLocation, Error as MatchError, MatchesNonFungible, TransactAsset},
+	traits::{ConvertLocation, MatchesNonFungible, TransactAsset},
 	AssetsInHolding,
 };
 
-const LOG_TARGET: &str = "xcm::nonfungible_adapter";
+
 
 /// [`TransactAsset`] implementation that allows the use of a [`nonfungible`] implementation for
 /// handling an asset in the XCM executor.
@@ -98,25 +98,25 @@ impl<
 where
 	NonFungible::ItemId: Debug,
 {
-	fn can_accrue_checked(instance: NonFungible::ItemId) -> XcmResult { unreachable!() 
-
-
-}
-	fn can_reduce_checked(checking_account: AccountId, instance: NonFungible::ItemId) -> XcmResult { unreachable!() 
+	
 
 
 
+	
 
 
-}
-	fn accrue_checked(checking_account: AccountId, instance: NonFungible::ItemId) { unreachable!() 
 
 
-}
-	fn reduce_checked(instance: NonFungible::ItemId) { unreachable!() 
 
 
-}
+	
+
+
+
+	
+
+
+
 }
 
 impl<

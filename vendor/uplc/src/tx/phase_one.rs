@@ -1,14 +1,14 @@
 use super::{
     error::Error,
-    script_context::{DataLookupTable, PlutusScript, ResolvedInput, ScriptPurpose, sort_voters},
+    script_context::{DataLookupTable, ResolvedInput, ScriptPurpose},
 };
 use crate::tx::script_context::sort_reward_accounts;
 use itertools::Itertools;
-use pallas_addresses::{Address, ScriptHash, ShelleyPaymentPart, StakePayload};
+use pallas_addresses::ScriptHash;
 use pallas_codec::utils::Nullable;
 use pallas_primitives::conway::{
-    Certificate, GovAction, MintedTx, PolicyId, RedeemerTag, Redeemers, RedeemersKey,
-    RewardAccount, StakeCredential, TransactionOutput, Voter,
+    MintedTx, RedeemerTag, RedeemersKey
+,
 };
 
 type ScriptsNeeded = Vec<(ScriptPurpose, ScriptHash)>;

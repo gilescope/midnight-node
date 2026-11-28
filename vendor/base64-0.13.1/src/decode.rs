@@ -1,4 +1,4 @@
-use crate::{tables, Config, PAD_BYTE};
+use crate::{tables, Config};
 
 #[cfg(any(feature = "alloc", feature = "std", test))]
 use crate::STANDARD;

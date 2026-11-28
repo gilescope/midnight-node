@@ -22,7 +22,7 @@
 //! the arena and back-end.
 use crate::dag_memo::InvariantMemos;
 use crate::storable::{Loader, child_from};
-use crate::storage::{DEFAULT_CACHE_SIZE, default_storage};
+use crate::storage::default_storage;
 use crate::{
     DefaultDB, DefaultHasher,
     backend::{OnDiskObject, StorageBackend},

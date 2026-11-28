@@ -31,7 +31,7 @@
 use super::view_function_type_info::{
     ViewFunctionInfo, ViewFunctionInfoError, ViewFunctionTypeInfo,
 };
-use crate::utils::{DecodeErrorTrace, decode_with_error_tracing};
+use crate::utils::DecodeErrorTrace;
 use scale_type_resolver::TypeResolver;
 
 /// An error returned trying to decode a View Function responses.

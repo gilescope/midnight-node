@@ -15,7 +15,7 @@
 // along with Polkadot.  If not, see <http://www.gnu.org/licenses/>.
 
 use std::collections::{
-	btree_map::{Entry as Bentry, Keys as Bkeys},
+	btree_map::Keys as Bkeys,
 	BTreeMap, BTreeSet,
 };
 

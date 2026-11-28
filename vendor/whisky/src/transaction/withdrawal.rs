@@ -2,7 +2,7 @@ use crate::*;
 
 use crate::builder::WRedeemer;
 
-use super::{WhiskyScriptType, WhiskyTx};
+use super::WhiskyTx;
 
 impl WhiskyTx {
     pub fn withdraw_from_script(

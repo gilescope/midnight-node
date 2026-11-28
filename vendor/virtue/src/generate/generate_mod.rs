@@ -1,7 +1,7 @@
 use super::{GenEnum, GenStruct, Impl, Parent, StreamBuilder};
 use crate::{
     parse::Visibility,
-    prelude::{Delimiter, Ident, Span},
+    prelude::Ident,
     Result,
 };
 
@@ -15,7 +15,7 @@ pub struct GenerateMod<'a, P: Parent> {
 }
 
 impl<'a, P: Parent> GenerateMod<'a, P> {
-    pub(crate) fn new(parent: &'a mut P, name: impl Into<String>) -> Self { unreachable!() 
+    
 
 
 
@@ -23,7 +23,7 @@ impl<'a, P: Parent> GenerateMod<'a, P> {
 
 
 
-}
+
 
     /// Add a `use ...;` to the current mod
     ///

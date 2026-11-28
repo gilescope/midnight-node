@@ -2,7 +2,7 @@ use super::maestro::Maestro;
 use crate::models::{
     common::BasicResponse,
     transactions::{
-        AdditionalUtxo, EvaluateTx, RedeemerEvaluation, TransactionDetails,
+        AdditionalUtxo, RedeemerEvaluation, TransactionDetails,
         TransactionOutputFromReference, TransactionOutputsFromReferences,
     },
 };

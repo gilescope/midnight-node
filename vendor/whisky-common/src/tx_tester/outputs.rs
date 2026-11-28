@@ -1,4 +1,4 @@
-use crate::{data::Value, Datum};
+use crate::data::Value;
 
 use super::TxTester;
 

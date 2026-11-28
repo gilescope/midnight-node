@@ -1,18 +1,18 @@
 //! ASN.1 `BOOLEAN` support.
 
 use crate::{
-    DecodeValue, EncodeValue, Error, ErrorKind, FixedTag, Header, Length, Reader, Result, Tag,
+    DecodeValue, EncodeValue, Error, FixedTag, Header, Length, Reader, Result, Tag,
     Writer, asn1::AnyRef, ord::OrdIsValueOrd,
 };
 
-/// Byte used to encode `true` in ASN.1 DER. From X.690 Section 11.1:
-///
-/// > If the encoding represents the boolean value TRUE, its single contents
-/// > octet shall have all eight bits set to one.
-const TRUE_OCTET: u8 = 0b11111111;
 
-/// Byte used to encode `false` in ASN.1 DER.
-const FALSE_OCTET: u8 = 0b00000000;
+
+
+
+
+
+
+
 
 impl<'a> DecodeValue<'a> for bool {
     type Error = Error;

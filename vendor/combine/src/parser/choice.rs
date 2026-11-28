@@ -5,7 +5,7 @@ use crate::{
     error::{
         ParseError,
         ParseResult::{self, *},
-        ResultExt, StreamError, Tracked,
+        ResultExt, Tracked,
     },
     parser::ParseMode,
     ErrorOffset, Parser, Stream, StreamOnce,
@@ -382,17 +382,6 @@ where
     }
 }
 
-fn slice_parse_mode<Input, P, M>(
-    self_: &mut [P],
-    mode: M,
-    input: &mut Input,
-    state: &mut (usize, P::PartialState),
-) -> ParseResult<P::Output, <Input as StreamOnce>::Error>
-where
-    P: Parser<Input>,
-    Input: Stream,
-    M: ParseMode,
-{ unreachable!() 
 
 
 
@@ -467,7 +456,18 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl<Input, O, P> ChoiceParser<Input> for [P]
 where

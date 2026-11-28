@@ -9,7 +9,7 @@ use std::convert::{TryFrom, TryInto};
 use std::error::Error;
 use std::hash::{Hash, Hasher};
 
-use super::derivation::{self, DerivationError, DerivationIndex, DerivationScheme};
+use super::derivation::{DerivationError, DerivationIndex, DerivationScheme};
 use super::hex;
 use super::securemem;
 use super::signature::Signature;

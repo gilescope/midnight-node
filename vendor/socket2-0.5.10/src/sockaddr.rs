@@ -1,5 +1,5 @@
 use std::hash::Hash;
-use std::mem::{self, size_of, MaybeUninit};
+use std::mem::{self};
 use std::net::{SocketAddr, SocketAddrV4, SocketAddrV6};
 use std::path::Path;
 use std::{fmt, io, ptr};
@@ -9,7 +9,7 @@ use windows_sys::Win32::Networking::WinSock::SOCKADDR_IN6_0;
 
 use crate::sys::{
     c_int, sa_family_t, sockaddr, sockaddr_in, sockaddr_in6, sockaddr_storage, socklen_t, AF_INET,
-    AF_INET6, AF_UNIX,
+    AF_INET6,
 };
 use crate::Domain;
 
@@ -255,13 +255,13 @@ impl SockAddr {
 
 }
 
-    /// Returns the initialised storage bytes.
-    fn as_bytes(&self) -> &[u8] { unreachable!() 
+    
 
 
 
 
-}
+
+
 }
 
 impl From<SocketAddr> for SockAddr {

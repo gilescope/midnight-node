@@ -3,13 +3,13 @@ use std::{collections::HashMap, ops::Deref, str::FromStr};
 
 use pallas_addresses::Address as PallasAddress;
 use serde::{
-    de::{self, Visitor},
-    ser::SerializeMap,
+    de::{self, Visitor}
+,
     Deserialize, Deserializer, Serialize, Serializer,
 };
 
 use super::{
-    model::{Address, Input, MintAssets, OutputAssets, RedeemerPurpose},
+    model::{Address, MintAssets, OutputAssets, RedeemerPurpose},
     Bytes, Bytes32, Bytes64, Hash28,
 };
 

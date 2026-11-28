@@ -62,18 +62,18 @@ impl<TKey, TVal> PendingNode<TKey, TVal> {
         &mut self.node.value
     }
 
-    pub(crate) fn is_ready(&self) -> bool { unreachable!() 
+    
 
-}
+
 
     #[cfg(test)]
     pub(crate) fn set_ready_at(&mut self, t: Instant) {
         self.replace = t;
     }
 
-    pub(crate) fn into_node(self) -> Node<TKey, TVal> { unreachable!() 
+    
 
-}
+
 }
 
 /// A `Node` in a bucket, representing a peer participating
@@ -280,10 +280,10 @@ where
         }
     }
 
-    /// Removes the pending node from the bucket, if any.
-    pub(crate) fn remove_pending(&mut self) -> Option<PendingNode<TKey, TVal>> { unreachable!() 
+    
 
-}
+
+
 
     /// Updates the status of the node referred to by the given key, if it is
     /// in the bucket.

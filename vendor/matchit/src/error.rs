@@ -1,5 +1,5 @@
 use crate::escape::{UnescapedRef, UnescapedRoute};
-use crate::tree::{denormalize_params, Node};
+use crate::tree::Node;
 
 use std::fmt;
 
@@ -50,14 +50,7 @@ impl fmt::Display for InsertError {
 impl std::error::Error for InsertError {}
 
 impl InsertError {
-    /// Returns an error for a route conflict with the given node.
-    ///
-    /// This method attempts to find the full conflicting route.
-    pub(crate) fn conflict<T>(
-        route: &UnescapedRoute,
-        prefix: UnescapedRef<'_>,
-        current: &Node<T>,
-    ) -> Self { unreachable!() 
+    
 
 
 
@@ -94,7 +87,14 @@ impl InsertError {
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 /// A failed match attempt.

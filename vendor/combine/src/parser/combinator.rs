@@ -6,7 +6,7 @@ use crate::{
         ParseResult::{self, *},
         ResultExt, StreamError, Tracked,
     },
-    lib::{fmt, marker::PhantomData, mem, str},
+    lib::{fmt, marker::PhantomData, str},
     parser::ParseMode,
     stream::{input_at_eof, span::Span, ResetStream, Stream, StreamErrorFor, StreamOnce},
     Parser,
@@ -427,18 +427,7 @@ where
 pub struct Recognize<F, P>(P, PhantomData<fn() -> F>);
 
 impl<F, P> Recognize<F, P> {
-    #[inline]
-    fn recognize_result<Input>(
-        elements: &mut F,
-        before: <Input as ResetStream>::Checkpoint,
-        input: &mut Input,
-        result: ParseResult<P::Output, <Input as StreamOnce>::Error>,
-    ) -> ParseResult<F, <Input as StreamOnce>::Error>
-    where
-        P: Parser<Input>,
-        Input: Stream,
-        F: Default + Extend<Input::Token>,
-    { unreachable!() 
+    
 
 
 
@@ -493,7 +482,18 @@ impl<F, P> Recognize<F, P> {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<Input, P, F> Parser<Input> for Recognize<F, P>
@@ -1098,16 +1098,16 @@ where
 pub struct Factory<P, R>(P, Option<R>);
 
 impl<P, R> Factory<P, R> {
-    fn parser<Input>(&mut self, input: &mut Input) -> &mut R
-    where
-        P: FnMut(&mut Input) -> R,
-    { unreachable!() 
+    
 
 
 
 
 
-}
+
+
+
+
 }
 
 impl<Input, O, P, R> Parser<Input> for Factory<P, R>

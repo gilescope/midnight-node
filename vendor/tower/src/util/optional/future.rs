@@ -18,9 +18,9 @@ pin_project! {
 }
 
 impl<T> ResponseFuture<T> {
-    pub(crate) fn new(inner: Option<T>) -> ResponseFuture<T> { unreachable!() 
+    
 
-}
+
 }
 
 impl<F, T, E> Future for ResponseFuture<F>

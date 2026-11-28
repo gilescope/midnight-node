@@ -13,7 +13,7 @@ use generic::{read_generic_integer, GenericInteger};
 use std::cmp::{Eq, Ordering, PartialEq, PartialOrd};
 use std::hash::{Hash, Hasher};
 use std::num::FpCategory;
-use std::ops::{Add, Mul, Neg};
+use std::ops::Neg;
 
 use std::f64;
 use std::fmt;

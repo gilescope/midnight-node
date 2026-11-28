@@ -12,8 +12,8 @@ use std::pin::Pin;
 use std::sync::Arc;
 use std::task::{Context, Poll};
 
-use futures_util::stream::{Stream, StreamExt};
-use futures_util::{future, future::Future, ready, FutureExt, TryFutureExt};
+use futures_util::stream::Stream;
+use futures_util::future::Future;
 use once_cell::sync::Lazy;
 use rand;
 use rand::distributions::{uniform::Uniform, Distribution};
@@ -180,18 +180,14 @@ impl MdnsStream {
         socket.bind(&socket2::SockAddr::from(multicast_addr))
     }
 
-    /// On unixes we bind to the multicast address, which causes multicast packets to be filtered
-    #[cfg(unix)]
-    #[cfg_attr(docsrs, doc(cfg(unix)))]
-    fn bind_multicast(socket: &Socket, multicast_addr: &SocketAddr) -> io::Result<()> {
-        socket.bind(&socket2::SockAddr::from(*multicast_addr))
-    }
+    
 
-    /// Returns a socket joined to the multicast address
-    fn join_multicast(
-        multicast_addr: &SocketAddr,
-        mdns_query_type: MdnsQueryType,
-    ) -> Result<Option<std::net::UdpSocket>, io::Error> { unreachable!() 
+
+
+
+
+
+    
 
 
 
@@ -239,16 +235,13 @@ impl MdnsStream {
 
 
 
-}
 
-    /// Creates a future for randomly binding to a local socket address for client connections.
-    fn next_bound_local_address(
-        multicast_addr: &SocketAddr,
-        mdns_query_type: MdnsQueryType,
-        packet_ttl: Option<u32>,
-        ipv4_if: Option<Ipv4Addr>,
-        ipv6_if: Option<u32>,
-    ) -> NextRandomUdpSocket { unreachable!() 
+
+
+
+
+
+    
 
 
 
@@ -261,7 +254,14 @@ impl MdnsStream {
 
 
 
-}
+
+
+
+
+
+
+
+
 }
 
 impl Stream for MdnsStream {
@@ -324,7 +324,7 @@ struct NextRandomUdpSocket {
 }
 
 impl NextRandomUdpSocket {
-    fn prepare_sender(&self, socket: std::net::UdpSocket) -> io::Result<std::net::UdpSocket> { unreachable!() 
+    
 
 
 
@@ -357,7 +357,7 @@ impl NextRandomUdpSocket {
 
 
 
-}
+
 }
 
 impl Future for NextRandomUdpSocket {

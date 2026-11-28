@@ -19,8 +19,8 @@
 use core::marker::PhantomData;
 use frame_support::traits::Get;
 use xcm::latest::{
-	Asset, AssetId, AssetInstance,
-	Fungibility::{Fungible, NonFungible},
+	Asset, AssetInstance
+,
 	Location,
 };
 use xcm_executor::traits::{MatchesFungible, MatchesNonFungible};

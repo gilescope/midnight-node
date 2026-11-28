@@ -16,7 +16,7 @@ use std::{cmp::Ordering, fmt, net::IpAddr};
 use serde::{Deserialize, Serialize};
 
 use enum_as_inner::EnumAsInner;
-use tracing::{trace, warn};
+use tracing::trace;
 
 use crate::{
     error::{ProtoError, ProtoErrorKind, ProtoResult},

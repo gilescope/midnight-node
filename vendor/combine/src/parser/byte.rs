@@ -6,7 +6,7 @@ use crate::{
         combinator::no_partial,
         range::{take_fn, TakeRange},
         repeat::skip_many,
-        token::{satisfy, token, tokens_cmp, Token},
+        token::{satisfy, tokens_cmp, Token},
     },
     stream::{RangeStream, Stream},
     Parser,

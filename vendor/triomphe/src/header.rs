@@ -5,10 +5,10 @@ use alloc::vec::Vec;
 use core::cmp::Ordering;
 use core::iter::{ExactSizeIterator, Iterator};
 use core::marker::PhantomData;
-use core::mem::{self, ManuallyDrop};
-use core::ptr::{self, addr_of_mut};
+use core::mem::{self};
+use core::ptr::{self};
 
-use super::{Arc, ArcInner};
+use super::Arc;
 
 /// Structure to allow Arc-managing some fixed-sized data and a variably-sized
 /// slice in a single allocation.

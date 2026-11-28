@@ -1,4 +1,4 @@
-use crate::{backend::Closure, CtrFlavor};
+use crate::CtrFlavor;
 use cipher::{
     crypto_common::{InnerUser, IvSizeUser},
     AlgorithmName, BlockCipher, BlockEncryptMut, BlockSizeUser, InnerIvInit, Iv, IvState,

@@ -75,23 +75,7 @@ where
 
 }
 
-    fn assert_agency_is_ours(&self) -> Result<(), ServerError> { unreachable!() 
-
-
-
-
-
-}
-
-    fn assert_agency_is_theirs(&self) -> Result<(), ServerError> { unreachable!() 
-
-
-
-
-
-}
-
-    fn assert_outbound_state(&self, msg: &Message<O>) -> Result<(), ServerError> { unreachable!() 
+    
 
 
 
@@ -99,19 +83,35 @@ where
 
 
 
-
-
-
-}
-
-    fn assert_inbound_state(&self, msg: &Message<O>) -> Result<(), ServerError> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
 
     /// Sends a message to the client
     ///
@@ -135,13 +135,7 @@ where
 
 }
 
-    /// Receives the next message from the client.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if the agency is not theirs or if the inbound state is
-    /// invalid.
-    async fn recv_message(&mut self) -> Result<Message<O>, ServerError> { unreachable!() 
+    
 
 
 
@@ -149,7 +143,13 @@ where
 
 
 
-}
+
+
+
+
+
+
+
 
     /// Receive a message from the client when the protocol state is Idle.
     ///

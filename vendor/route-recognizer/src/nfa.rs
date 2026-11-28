@@ -114,13 +114,13 @@ impl CharacterClass {
         set
     }
 
-    fn str_to_set(string: &str) -> CharSet { unreachable!() 
+    
 
 
 
 
 
-}
+
 }
 
 #[derive(Clone)]

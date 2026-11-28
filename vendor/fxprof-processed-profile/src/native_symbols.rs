@@ -1,4 +1,4 @@
-use serde::ser::{Serialize, SerializeMap, Serializer};
+use serde::ser::{Serialize, Serializer};
 
 use crate::{
     fast_hash_map::FastHashMap,
@@ -20,16 +20,11 @@ pub struct NativeSymbols {
 }
 
 impl NativeSymbols {
-    pub fn new() -> Self { unreachable!() 
+    
 
-}
 
-    pub fn symbol_index_and_string_index_for_symbol(
-        &mut self,
-        lib_index: GlobalLibIndex,
-        symbol: &Symbol,
-        string_table: &mut ThreadStringTable,
-    ) -> (NativeSymbolIndex, ThreadInternalStringIndex) { unreachable!() 
+
+    
 
 
 
@@ -47,7 +42,12 @@ impl NativeSymbols {
 
 
 
-}
+
+
+
+
+
+
 }
 
 #[derive(Debug, Clone, Copy, PartialOrd, Ord, PartialEq, Eq, Hash)]

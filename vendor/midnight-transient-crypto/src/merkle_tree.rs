@@ -362,11 +362,7 @@ impl MerkleTreeCollapsedUpdate {
         res
     }
 
-    fn partial_index<A: Storable<D>, D: DB>(
-        tree: &MerkleTree<A, D>,
-        idx: u128,
-        height: u8,
-    ) -> Result<MerkleTreeDigest, InvalidUpdate> { unreachable!() 
+    
 
 
 
@@ -381,7 +377,11 @@ impl MerkleTreeCollapsedUpdate {
 
 
 
-}
+
+
+
+
+
 
     /// Creates a new collapsed update slice, starting from a given index, and
     /// ending (inclusively) at a given index.

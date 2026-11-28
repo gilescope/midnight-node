@@ -7,21 +7,21 @@ use std::{
 };
 
 use http::{
-    response::Builder, HeaderMap, Request as HttpRequest, Response as HttpResponse, StatusCode,
+    response::Builder, Request as HttpRequest, Response as HttpResponse,
 };
 use httparse::Status;
 use log::*;
 
 use super::{
-    derive_accept_key,
-    headers::{FromHttparse, MAX_HEADERS},
-    machine::{HandshakeMachine, StageResult, TryParse},
+    
+headers::FromHttparse,
+    machine::{StageResult, TryParse},
     HandshakeRole, MidHandshake, ProcessingResult,
 };
 use crate::{
-    error::{Error, ProtocolError, Result},
-    handshake::version_as_str,
-    protocol::{Role, WebSocket, WebSocketConfig},
+    error::Result
+,
+    protocol::{WebSocket, WebSocketConfig},
 };
 
 /// Server request type.

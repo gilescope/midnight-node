@@ -4,7 +4,7 @@ use std::fmt::Write as _;
 use serde::ser;
 
 use crate::error::{ConfigError, Result};
-use crate::value::{Value, ValueKind};
+use crate::value::Value;
 use crate::Config;
 
 #[derive(Default, Debug)]

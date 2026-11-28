@@ -1,4 +1,4 @@
-use crate::{error::DecodeErrorKind, DecodeError};
+use crate::DecodeError;
 
 /// Represent the wire type for protobuf encoding.
 ///

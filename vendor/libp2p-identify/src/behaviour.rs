@@ -610,13 +610,13 @@ impl PeerCache {
         Self(Some(PeerAddresses::new(size)))
     }
 
-    fn get(&mut self, peer: &PeerId) -> Vec<Multiaddr> { unreachable!() 
+    
 
 
 
 
 
-}
+
 }
 
 #[cfg(test)]

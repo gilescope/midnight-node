@@ -18,7 +18,7 @@
 //!
 //! This design allows both high-level ergonomic handling of proc events and low-level manual parsing for custom needs.
 
-use std::{io::Cursor, io::Read};
+use std::io::Cursor;
 
 use derive_builder::{Builder, UninitializedFieldError};
 use getset::Getters;
@@ -27,8 +27,8 @@ use log::trace;
 use crate::{
     self as neli,
     consts::connector::{CnMsgIdx, CnMsgVal, ProcEventType},
-    err::{DeError, MsgError, SerError},
-    FromBytes, FromBytesWithInput, Header, Size, ToBytes,
+    err::{DeError, SerError}
+, FromBytesWithInput, Header, Size, ToBytes,
 };
 
 /// Netlink connector message header and payload.

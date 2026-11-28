@@ -21,7 +21,7 @@
 use alloc::vec::Vec;
 use codec::{Decode, Encode};
 use polkadot_primitives::{ApprovedPeerId, CoreSelector, Header as RelayChainHeader, Slot};
-use sp_runtime::traits::{BlakeTwo256, Hash as HashT};
+use sp_runtime::traits::Hash as HashT;
 
 /// Payload signed by a collator for resubmission.
 ///

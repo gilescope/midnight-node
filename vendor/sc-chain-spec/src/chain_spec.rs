@@ -51,13 +51,13 @@ enum GenesisBuildAction<EHF> {
 }
 
 impl<EHF> GenesisBuildAction<EHF> {
-	pub fn merge_patch(&mut self, patch: json::Value) { unreachable!() 
+	
 
 
 
 
 
-}
+
 }
 
 impl<EHF> Clone for GenesisBuildAction<EHF> {
@@ -718,24 +718,6 @@ where
 	}
 }
 
-/// The `fun` will be called with the value at `path`.
-///
-/// If exists, the value at given `path` will be passed to the `fun` and the result of `fun`
-/// call will be returned. Otherwise false is returned.
-/// `path` will be modified.
-///
-/// # Examples
-/// ```ignore
-/// use serde_json::{from_str, json, Value};
-/// let doc = json!({"a":{"b":{"c":"5"}}});
-/// let mut path = ["a", "b", "c"].into();
-/// assert!(json_eval_value_at_key(&doc, &mut path, &|v| { assert_eq!(v,"5"); true }));
-/// ```
-fn json_eval_value_at_key(
-	doc: &json::Value,
-	path: &mut VecDeque<&str>,
-	fun: &dyn Fn(&json::Value) -> bool,
-) -> bool { unreachable!() 
 
 
 
@@ -744,7 +726,25 @@ fn json_eval_value_at_key(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 macro_rules! json_path {
 	[ $($x:expr),+ ] => {
@@ -752,9 +752,9 @@ macro_rules! json_path {
 	};
 }
 
-fn json_contains_path(doc: &json::Value, path: &mut VecDeque<&str>) -> bool { unreachable!() 
 
-}
+
+
 
 /// This function updates the code in given chain spec.
 ///

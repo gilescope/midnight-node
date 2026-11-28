@@ -3,8 +3,8 @@
 use std::{
     collections::HashMap,
     pin::Pin,
-    task::{Context, Poll},
-    time::Duration,
+    task::{Context, Poll}
+,
 };
 
 use bollard_buildkit_proto::moby::buildkit::v1::control_client::ControlClient;
@@ -26,8 +26,8 @@ use tonic::{codegen::InterceptedService, transport::Channel};
 use tower_service::Service;
 
 use crate::{
-    auth::DockerCredentials,
-    exec::{CreateExecOptions, StartExecOptions, StartExecResults},
+    auth::DockerCredentials
+,
     grpc::{
         build::{ImageBuildFrontendOptions, ImageBuildLoadInput},
         error::GrpcError,
@@ -38,7 +38,7 @@ use crate::{
     Docker,
 };
 
-use super::{channel::BuildkitChannel, DriverInterceptor, ImageExporterEnum};
+use super::{DriverInterceptor, ImageExporterEnum};
 
 /// The default `Buildkit` image to use for the [`DockerContainer] driver.
 pub const DEFAULT_IMAGE: &str = "moby/buildkit:master";

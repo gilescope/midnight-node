@@ -1,7 +1,7 @@
 use crate::{
     content::{
-        de::{Content as DeContent, ContentDeserializer},
-        ser::{Content as SerContent, ContentSerializer},
+        de::Content as DeContent,
+        ser::Content as SerContent,
     },
     prelude::*,
 };

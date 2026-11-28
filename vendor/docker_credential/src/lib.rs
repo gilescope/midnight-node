@@ -8,7 +8,7 @@ use std::error::Error;
 use std::fmt;
 use std::fs::File;
 use std::io::BufReader;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::str;
 
 type Result<T> = std::result::Result<T, CredentialRetrievalError>;

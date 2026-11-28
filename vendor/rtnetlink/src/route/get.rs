@@ -29,18 +29,18 @@ pub enum IpVersion {
 }
 
 impl IpVersion {
-    pub(crate) fn family(self) -> AddressFamily { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl RouteGetRequest {
-    pub(crate) fn new(handle: Handle, message: RouteMessage) -> Self { unreachable!() 
+    
 
-}
+
 
     pub fn message_mut(&mut self) -> &mut RouteMessage { unreachable!() 
 

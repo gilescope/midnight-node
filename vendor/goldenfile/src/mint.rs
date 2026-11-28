@@ -3,7 +3,7 @@
 use std::env;
 use std::fs;
 use std::fs::File;
-use std::io::{Error, ErrorKind, Result};
+use std::io::Result;
 use std::path::{Path, PathBuf};
 use std::thread;
 
@@ -29,8 +29,7 @@ pub struct Mint {
 }
 
 impl Mint {
-    /// Create a new goldenfile Mint.
-    fn new_internal<P: AsRef<Path>>(path: P, create_empty: bool) -> Self { unreachable!() 
+    
 
 
 
@@ -46,7 +45,8 @@ impl Mint {
 
 
 
-}
+
+
 
     /// Create a new goldenfile Mint.
     pub fn new<P: AsRef<Path>>(path: P) -> Self { unreachable!() 

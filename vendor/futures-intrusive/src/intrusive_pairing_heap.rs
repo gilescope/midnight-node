@@ -18,15 +18,12 @@
 //! [pairing heap]: https://en.wikipedia.org/wiki/Pairing_heap
 
 use core::{
-    marker::PhantomPinned,
-    mem,
-    ops::{Deref, DerefMut, Drop},
+    marker::PhantomPinned
+,
+    ops::{Deref, DerefMut},
     ptr::NonNull,
 };
 
-/// Compares `a` and `b` without unwinding.
-/// This is necessary to avoid reentrancy in the heap.
-fn safe_lesser<T: Ord>(a: &T, b: &T) -> bool { unreachable!() 
 
 
 
@@ -38,7 +35,10 @@ fn safe_lesser<T: Ord>(a: &T, b: &T) -> bool { unreachable!()
 
 
 
-}
+
+
+
+
 
 /// A node which carries data of type `T` and is stored in an intrusive heap.
 ///
@@ -62,8 +62,7 @@ pub struct HeapNode<T> {
 }
 
 impl<T> HeapNode<T> {
-    /// Creates a new node with the associated data
-    pub fn new(data: T) -> HeapNode<T> { unreachable!() 
+    
 
 
 
@@ -72,17 +71,18 @@ impl<T> HeapNode<T> {
 
 
 
-}
-
-    fn is_root(&self) -> bool { unreachable!() 
 
 
 
+    
 
 
 
 
-}
+
+
+
+
 }
 
 impl<T> Deref for HeapNode<T> {
@@ -99,11 +99,6 @@ impl<T> DerefMut for HeapNode<T> {
 }
 }
 
-/// Add a child to a node.
-unsafe fn add_child<T: Ord>(
-    mut parent: NonNull<HeapNode<T>>,
-    mut child: NonNull<HeapNode<T>>,
-) { unreachable!() 
 
 
 
@@ -113,13 +108,7 @@ unsafe fn add_child<T: Ord>(
 
 
 
-}
 
-/// Merge two root heaps. Returns the new root.
-unsafe fn meld<T: Ord>(
-    left: NonNull<HeapNode<T>>,
-    right: NonNull<HeapNode<T>>,
-) -> NonNull<HeapNode<T>> { unreachable!() 
 
 
 
@@ -130,55 +119,25 @@ unsafe fn meld<T: Ord>(
 
 
 
-}
 
-/// Merge two root heaps, where the left might be empty. Returns the new root.
-unsafe fn maybe_meld<T: Ord>(
-    left: Option<NonNull<HeapNode<T>>>,
-    right: NonNull<HeapNode<T>>,
-) -> NonNull<HeapNode<T>> { unreachable!() 
 
 
 
 
 
-}
 
-/// Given the first child in a child list, traverse and find the last child.
-unsafe fn last_child<T>(
-    first_child: NonNull<HeapNode<T>>,
-) -> NonNull<HeapNode<T>> { unreachable!() 
 
 
 
 
 
-}
 
-/// Given a pointer to the last node in a child list, unlink it and return the
-/// previous node (which has become the last node in its list).
-///
-/// That is, given a list `A <-> B <-> C`, `unlink_prev(C)` will return `B` and
-/// also unlink `C` to become `A <-> B    C`.
-///
-/// If the node was a lone child, returns `None`.
-///
-/// Parent/child pointers are untouched.
-unsafe fn unlink_prev<T>(
-    mut node: NonNull<HeapNode<T>>,
-) -> Option<NonNull<HeapNode<T>>> { unreachable!() 
 
 
 
 
 
-}
 
-/// Merge together a child list. Each child in the child list is expected to
-/// have an equal `parent`. Returns the new merged root, whose `parent` will be unset.
-unsafe fn merge_children<T: Ord>(
-    first_child: NonNull<HeapNode<T>>,
-) -> NonNull<HeapNode<T>> { unreachable!() 
 
 
 
@@ -221,7 +180,48 @@ unsafe fn merge_children<T: Ord>(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// An intrusive min-heap of nodes, where each node carries associated data
 /// of type `T`.
@@ -231,17 +231,12 @@ pub struct PairingHeap<T> {
 }
 
 impl<T: Ord> PairingHeap<T> {
-    /// Creates an empty heap
-    pub fn new() -> Self { unreachable!() 
+    
 
-}
 
-    /// Adds a node to the heap.
-    /// Safety: This function is only safe as long as `node` is guaranteed to
-    /// get removed from the list before it gets moved or dropped.
-    /// In addition to this `node` may not be added to another other heap before
-    /// it is removed from the current one.
-    pub unsafe fn insert(&mut self, node: &mut HeapNode<T>) { unreachable!() 
+
+
+    
 
 
 
@@ -251,21 +246,23 @@ impl<T: Ord> PairingHeap<T> {
 
 
 
-}
 
-    /// Returns the smallest element in the heap without removing it.
-    /// The function is only safe as long as valid pointers are stored inside
-    /// the heap.
-    /// The returned pointer is only guaranteed to be valid as long as the heap
-    /// is not mutated
-    pub fn peek_min(&self) -> Option<NonNull<HeapNode<T>>> { unreachable!() 
 
-}
 
-    /// Removes the given node from the heap.
-    /// The node must be a member of this heap, and not a member of any other
-    /// heap.
-    pub unsafe fn remove(&mut self, node: &mut HeapNode<T>) { unreachable!() 
+
+
+
+
+    
+
+
+
+
+
+
+
+
+    
 
 
 
@@ -298,7 +295,10 @@ impl<T: Ord> PairingHeap<T> {
 
 
 
-}
+
+
+
+
 }
 
 #[cfg(all(test, feature = "std"))]

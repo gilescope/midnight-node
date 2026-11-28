@@ -41,9 +41,9 @@ pub struct RuntimeMetricUpdate {
 	pub op: RuntimeMetricOp,
 }
 
-fn vec_to_str<'a>(v: &'a Vec<u8>, default: &'static str) -> &'a str { unreachable!() 
 
-}
+
+
 
 impl RuntimeMetricLabels {
 	/// Returns a labels as `Vec<&str>`.

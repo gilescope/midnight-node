@@ -52,7 +52,7 @@ use midnight_proofs::{
     plonk::Error,
 };
 use midnight_zk_stdlib::{Relation, ZkStdLib, ZkStdLibArch};
-use serialize::{Deserializable, Serializable, VecExt, tagged_deserialize, tagged_serialize};
+use serialize::{Deserializable, Serializable, VecExt, tagged_deserialize};
 use sha2::{Sha256, Sha512};
 use sha3::{Digest, Keccak256};
 use std::cmp::Ordering;

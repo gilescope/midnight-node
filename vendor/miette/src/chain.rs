@@ -44,11 +44,11 @@ pub(crate) enum ChainState<'a> {
 }
 
 impl<'a> Chain<'a> {
-    pub(crate) fn new(head: &'a (dyn StdError + 'static)) -> Self { unreachable!() 
+    
 
 
 
-}
+
 }
 
 impl<'a> Iterator for Chain<'a> {

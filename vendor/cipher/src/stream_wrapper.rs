@@ -3,7 +3,7 @@ use crate::{
     StreamCipherSeek, StreamCipherSeekCore,
 };
 use crypto_common::{
-    typenum::{IsLess, Le, NonZero, Unsigned, U256},
+    typenum::{IsLess, Le, NonZero, U256},
     BlockSizeUser, Iv, IvSizeUser, Key, KeyInit, KeyIvInit, KeySizeUser,
 };
 use inout::InOutBuf;

@@ -1,8 +1,8 @@
 use crate::_alloc_prelude::*;
-use crate::transform::{transform_immediate_subschemas, Transform};
+use crate::transform::Transform;
 use crate::{JsonSchema, Schema, SchemaGenerator};
 use serde::Serialize;
-use serde_json::{json, map::Entry, Map, Value};
+use serde_json::{Map, Value};
 
 mod regex_syntax;
 mod rustdoc;

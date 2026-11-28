@@ -17,7 +17,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 use crate::{
-	multiaddr::{Multiaddr, Protocol},
+	multiaddr::Multiaddr,
 	multihash::{Code, Error, Multihash},
 };
 use rand::Rng;

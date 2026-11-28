@@ -14,7 +14,7 @@
 //! [1]: https://github.com/P-H-C/phc-string-format/blob/master/phc-sf-spec.md
 
 use crate::errors::InvalidValue;
-use crate::{Encoding, Error, Result};
+use crate::{Error, Result};
 use core::{fmt, str};
 
 /// Type used to represent decimal (i.e. integer) values.

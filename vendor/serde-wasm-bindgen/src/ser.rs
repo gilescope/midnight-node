@@ -1,11 +1,11 @@
-use js_sys::{Array, JsString, Map, Number, Object, Uint8Array};
+use js_sys::{Array, Map, Object};
 use serde::ser::{self, Error as _, Serialize};
 use wasm_bindgen::convert::RefFromWasmAbi;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen::JsCast;
 
 use crate::preserve::PRESERVED_VALUE_MAGIC;
-use crate::{static_str_to_js, Error, ObjectExt};
+use crate::{Error, ObjectExt};
 
 type Result<T = JsValue> = super::Result<T>;
 

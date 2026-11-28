@@ -39,9 +39,9 @@ pin_project_lite::pin_project! {
 }
 
 impl<F1, F2: TryFuture, N> AndThenFuture<F1, F2, N> {
-    pub(crate) fn new(inner: future::AndThen<future::ErrInto<F1, F2::Error>, F2, N>) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<F1, F2: TryFuture, N> std::fmt::Debug for AndThenFuture<F1, F2, N> {

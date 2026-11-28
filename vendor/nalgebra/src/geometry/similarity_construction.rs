@@ -16,8 +16,8 @@ use simba::simd::SimdRealField;
 use crate::base::{Vector2, Vector3};
 
 use crate::{
-    AbstractRotation, Isometry, Point, Point3, Rotation2, Rotation3, Scalar, Similarity,
-    Translation, UnitComplex, UnitQuaternion,
+    AbstractRotation, Isometry, Point, Point3, Rotation2, Rotation3, Scalar, Similarity
+, UnitComplex, UnitQuaternion,
 };
 
 impl<T: SimdRealField, R, const D: usize> Default for Similarity<T, R, D>

@@ -5,7 +5,7 @@ use simba::simd::PrimitiveSimdValue;
 
 use crate::base::allocator::Allocator;
 use crate::base::dimension::{DimNameAdd, DimNameSum, U1};
-use crate::base::{Const, DefaultAllocator, OMatrix, OVector, SVector, Scalar};
+use crate::base::{Const, DefaultAllocator, OMatrix, OVector, Scalar};
 
 use crate::geometry::{Scale, SuperTCategoryOf, TAffine, Transform};
 use crate::Point;

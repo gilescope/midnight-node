@@ -1,4 +1,4 @@
-use serde::ser::{Serialize, SerializeMap, SerializeSeq, Serializer};
+use serde::ser::{Serialize, Serializer};
 
 use crate::fast_hash_map::FastHashMap;
 use crate::frame::FrameFlags;
@@ -17,16 +17,11 @@ pub struct FuncTable {
 }
 
 impl FuncTable {
-    pub fn new() -> Self { unreachable!() 
+    
 
-}
 
-    pub fn index_for_func(
-        &mut self,
-        name: ThreadInternalStringIndex,
-        resource: Option<ResourceIndex>,
-        flags: FrameFlags,
-    ) -> FuncIndex { unreachable!() 
+
+    
 
 
 
@@ -41,11 +36,16 @@ impl FuncTable {
 
 
 
-}
 
-    pub fn contains_js_function(&self) -> bool { unreachable!() 
 
-}
+
+
+
+
+
+    
+
+
 }
 
 #[derive(Debug, Clone, Copy, PartialOrd, Ord, PartialEq, Eq, Hash)]

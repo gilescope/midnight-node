@@ -5,9 +5,9 @@ use super::{Deserialize, Error, Serialize, VarUint32};
 
 use alloc::vec;
 use core::{
-	cmp::min,
-	iter::{FromIterator, IntoIterator},
-	mem, slice,
+	
+iter::{FromIterator, IntoIterator}
+, slice,
 };
 
 /// A map from non-contiguous `u32` keys to values of type `T`, which is

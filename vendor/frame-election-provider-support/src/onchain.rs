@@ -20,13 +20,13 @@
 //! careful when using it onchain.
 
 use crate::{
-	bounds::{ElectionBounds, ElectionBoundsBuilder},
+	bounds::ElectionBounds,
 	BoundedSupportsOf, Debug, ElectionDataProvider, ElectionProvider, InstantElectionProvider,
 	NposSolver, PageIndex, VoterOf, WeightInfo,
 };
-use alloc::{collections::btree_map::BTreeMap, vec::Vec};
+use alloc::vec::Vec;
 use core::marker::PhantomData;
-use frame_support::{dispatch::DispatchClass, traits::Get};
+use frame_support::traits::Get;
 use frame_system::pallet_prelude::BlockNumberFor;
 use sp_npos_elections::{
 	assignment_ratio_to_staked_normalized, to_supports, ElectionResult, VoteWeight,
@@ -104,11 +104,7 @@ pub trait Config {
 }
 
 impl<T: Config> OnChainExecution<T> {
-	fn elect_with_snapshot(
-		voters: Vec<VoterOf<T::DataProvider>>,
-		targets: Vec<<T::System as frame_system::Config>::AccountId>,
-		desired_targets: u32,
-	) -> Result<BoundedSupportsOf<Self>, Error> { unreachable!() 
+	
 
 
 
@@ -150,20 +146,24 @@ impl<T: Config> OnChainExecution<T> {
 
 
 
-}
-
-	fn elect_with(
-		bounds: ElectionBounds,
-		page: PageIndex,
-	) -> Result<BoundedSupportsOf<Self>, Error> { unreachable!() 
 
 
 
 
 
 
+	
 
-}
+
+
+
+
+
+
+
+
+
+
 }
 
 impl<T: Config> InstantElectionProvider for OnChainExecution<T> {

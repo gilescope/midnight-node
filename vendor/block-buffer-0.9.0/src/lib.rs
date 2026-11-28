@@ -118,13 +118,7 @@ impl<BlockSize: ArrayLength<u8>> BlockBuffer<BlockSize> {
 
 }
 
-    /// Pad buffer with `prefix` and make sure that internall buffer
-    /// has at least `up_to` free bytes. All remaining bytes get
-    /// zeroed-out.
-    #[inline]
-    fn digest_pad(
-        &mut self, up_to: usize, mut f: impl FnMut(&GenericArray<u8, BlockSize>),
-    ) { unreachable!() 
+    
 
 
 
@@ -138,7 +132,13 @@ impl<BlockSize: ArrayLength<u8>> BlockBuffer<BlockSize> {
 
 
 
-}
+
+
+
+
+
+
+
 
     /// Pad message with 0x80, zeros and 64-bit message length
     /// using big-endian byte order
@@ -221,13 +221,13 @@ impl<BlockSize: ArrayLength<u8>> BlockBuffer<BlockSize> {
 }
 }
 
-/// Sets all bytes in `dst` to zero
-#[inline(always)]
-fn set_zero(dst: &mut [u8]) {
-    // SAFETY: we overwrite valid memory behind `dst`
-    // note: loop is not used here because it produces
-    // unnecessary branch which tests for zero-length slices
-    unsafe {
-        core::ptr::write_bytes(dst.as_mut_ptr(), 0, dst.len());
-    }
-}
+
+
+
+
+
+
+
+
+
+

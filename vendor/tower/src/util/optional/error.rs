@@ -7,9 +7,9 @@ use std::{error, fmt};
 pub struct None(());
 
 impl None {
-    pub(crate) fn new() -> None { unreachable!() 
+    
 
-}
+
 }
 
 impl fmt::Display for None {

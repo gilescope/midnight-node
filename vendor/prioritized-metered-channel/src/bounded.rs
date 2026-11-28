@@ -20,11 +20,11 @@ use async_channel::{
 };
 
 #[cfg(feature = "futures_channel")]
-use futures::{
-	channel::mpsc::channel as bounded_channel,
-	channel::mpsc::{Receiver, Sender, TryRecvError, TrySendError as FuturesTrySendError},
-	sink::SinkExt,
-};
+use futures::
+
+channel::mpsc::{Receiver, Sender, TryRecvError, TrySendError as FuturesTrySendError}
+
+;
 
 use futures::{
 	stream::Stream,
@@ -32,7 +32,7 @@ use futures::{
 };
 use std::{pin::Pin, result};
 
-use super::{prepare_with_tof, MaybeTimeOfFlight, Meter};
+use super::{MaybeTimeOfFlight, Meter};
 
 /// Create a pair of `MeteredSender` and `MeteredReceiver`. No priorities are provided
 pub fn channel<T>(capacity: usize) -> (MeteredSender<T>, MeteredReceiver<T>) { unreachable!() 
@@ -249,7 +249,7 @@ impl<T> Stream for MeteredReceiver<T> {
 }
 
 impl<T> MeteredReceiver<T> {
-	fn maybe_meter_tof(&mut self, maybe_value: Option<MaybeTimeOfFlight<T>>) -> Option<T> { unreachable!() 
+	
 
 
 
@@ -265,7 +265,7 @@ impl<T> MeteredReceiver<T> {
 
 
 
-}
+
 
 	/// Get an updated accessor object for all metrics collected.
 	pub fn meter(&self) -> &Meter { unreachable!() 
@@ -442,14 +442,7 @@ impl<T> MeteredSender<T> {
 
 }
 
-	async fn send_inner(
-		&mut self,
-		msg: T,
-		use_priority_channel: bool,
-	) -> result::Result<(), SendError<T>>
-	where
-		Self: Unpin,
-	{ unreachable!() 
+	
 
 
 
@@ -466,7 +459,14 @@ impl<T> MeteredSender<T> {
 
 
 
-}
+
+
+
+
+
+
+
+
 
 	// A helper routine to send a message to the channel after `try_send` returned that a channel is full
 	#[cfg(feature = "async_channel")]
@@ -491,12 +491,7 @@ impl<T> MeteredSender<T> {
 
 }
 
-	#[cfg(feature = "futures_channel")]
-	async fn send_to_channel(
-		&mut self,
-		msg: MaybeTimeOfFlight<T>,
-		use_priority_channel: bool,
-	) -> result::Result<(), SendError<T>> { unreachable!() 
+	
 
 
 
@@ -510,7 +505,12 @@ impl<T> MeteredSender<T> {
 
 
 
-}
+
+
+
+
+
+
 
 	/// Attempt to send message or fail immediately.
 	pub fn try_send(&mut self, msg: T) -> result::Result<(), TrySendError<T>> { unreachable!() 

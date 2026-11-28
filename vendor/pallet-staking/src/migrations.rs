@@ -22,7 +22,7 @@ use frame_support::{
 	migrations::VersionedMigration,
 	pallet_prelude::ValueQuery,
 	storage_alias,
-	traits::{GetStorageVersion, OnRuntimeUpgrade, UncheckedOnRuntimeUpgrade},
+	traits::{OnRuntimeUpgrade, UncheckedOnRuntimeUpgrade},
 };
 
 #[cfg(feature = "try-runtime")]
@@ -158,7 +158,7 @@ pub mod v15 {
 	use super::*;
 
 	// The disabling strategy used by staking pallet
-	type DefaultDisablingStrategy = pallet_session::disabling::UpToLimitDisablingStrategy;
+	
 
 	#[storage_alias]
 	pub(crate) type DisabledValidators<T: Config> = StorageValue<Pallet<T>, Vec<u32>, ValueQuery>;
@@ -345,12 +345,12 @@ pub mod v12 {
 
 pub mod v11 {
 	use super::*;
-	use frame_support::{
-		storage::migration::move_pallet,
-		traits::{GetStorageVersion, PalletInfoAccess},
-	};
-	#[cfg(feature = "try-runtime")]
-	use sp_io::hashing::twox_128;
+	use frame_support::
+
+traits::{GetStorageVersion, PalletInfoAccess}
+;
+	
+
 
 	pub struct MigrateToV11<T, P, N>(core::marker::PhantomData<(T, P, N)>);
 	impl<T: Config, P: GetStorageVersion + PalletInfoAccess, N: Get<&'static str>> OnRuntimeUpgrade

@@ -10,7 +10,7 @@ mod multi_product;
 pub use self::coalesce::*;
 #[allow(deprecated)]
 pub use self::map::MapResults;
-pub use self::map::{map_into, map_ok, MapInto, MapOk};
+pub use self::map::{MapInto, MapOk};
 #[cfg(feature = "use_alloc")]
 pub use self::multi_product::*;
 
@@ -132,18 +132,18 @@ where
     next_coming_from_j: bool,
 }
 
-/// Create a new `InterleaveShortest` iterator.
-pub fn interleave_shortest<I, J>(i: I, j: J) -> InterleaveShortest<I, J>
-where
-    I: Iterator,
-    J: Iterator<Item = I::Item>,
-{ unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
 impl<I, J> Iterator for InterleaveShortest<I, J>
 where
@@ -372,22 +372,22 @@ where
     b_orig: J,
 }
 
-/// Create a new cartesian product iterator
-///
-/// Iterator element type is `(I::Item, J::Item)`.
-pub fn cartesian_product<I, J>(i: I, j: J) -> Product<I, J>
-where
-    I: Iterator,
-    J: Clone + Iterator,
-    I::Item: Clone,
-{ unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
 
 impl<I, J> Iterator for Product<I, J>
 where
@@ -490,10 +490,10 @@ where
     debug_fmt_fields!(Batching, iter);
 }
 
-/// Create a new Batching iterator.
-pub fn batching<I, F>(iter: I, f: F) -> Batching<I, F> { unreachable!() 
 
-}
+
+
+
 
 impl<B, F, I> Iterator for Batching<I, F>
 where
@@ -523,20 +523,20 @@ pub struct Step<I> {
     skip: usize,
 }
 
-/// Create a `Step` iterator.
-///
-/// **Panics** if the step is 0.
-#[allow(deprecated)]
-pub fn step<I>(iter: I, step: usize) -> Step<I>
-where
-    I: Iterator,
-{ unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
 #[allow(deprecated)]
 impl<I> Iterator for Step<I>
@@ -587,13 +587,13 @@ where
     debug_fmt_fields!(TakeWhileRef, iter);
 }
 
-/// Create a new `TakeWhileRef` from a reference to clonable iterator.
-pub fn take_while_ref<I, F>(iter: &mut I, f: F) -> TakeWhileRef<I, F>
-where
-    I: Iterator + Clone,
-{ unreachable!() 
 
-}
+
+
+
+
+
+
 
 impl<'a, I, F> Iterator for TakeWhileRef<'a, I, F>
 where
@@ -632,10 +632,10 @@ pub struct WhileSome<I> {
     iter: I,
 }
 
-/// Create a new `WhileSome<I>`.
-pub fn while_some<I>(iter: I) -> WhileSome<I> { unreachable!() 
 
-}
+
+
+
 
 impl<I, A> Iterator for WhileSome<I>
 where
@@ -691,18 +691,18 @@ pub trait HasCombination<I>: Sized {
     type Combination: From<I> + Iterator<Item = Self>;
 }
 
-/// Create a new `TupleCombinations` from a clonable iterator.
-pub fn tuple_combinations<T, I>(iter: I) -> TupleCombinations<I, T>
-where
-    I: Iterator + Clone,
-    I::Item: Clone,
-    T: HasCombination<I>,
-{ unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+
+
 
 impl<I, T> Iterator for TupleCombinations<I, T>
 where
@@ -940,14 +940,14 @@ where
     debug_fmt_fields!(FilterOk, iter);
 }
 
-/// Create a new `FilterOk` iterator.
-pub fn filter_ok<I, F, T, E>(iter: I, f: F) -> FilterOk<I, F>
-where
-    I: Iterator<Item = Result<T, E>>,
-    F: FnMut(&T) -> bool,
-{ unreachable!() 
 
-}
+
+
+
+
+
+
+
 
 impl<I, F, T, E> Iterator for FilterOk<I, F>
 where
@@ -1013,22 +1013,22 @@ where
     debug_fmt_fields!(FilterMapOk, iter);
 }
 
-fn transpose_result<T, E>(result: Result<Option<T>, E>) -> Option<Result<T, E>> { unreachable!() 
 
 
 
 
 
-}
 
-/// Create a new `FilterOk` iterator.
-pub fn filter_map_ok<I, F, T, U, E>(iter: I, f: F) -> FilterMapOk<I, F>
-where
-    I: Iterator<Item = Result<T, E>>,
-    F: FnMut(T) -> Option<U>,
-{ unreachable!() 
 
-}
+
+
+
+
+
+
+
+
+
 
 impl<I, F, T, U, E> Iterator for FilterMapOk<I, F>
 where
@@ -1094,15 +1094,15 @@ where
     debug_fmt_fields!(Positions, iter);
 }
 
-/// Create a new `Positions` iterator.
-pub fn positions<I, F>(iter: I, f: F) -> Positions<I, F>
-where
-    I: Iterator,
-    F: FnMut(I::Item) -> bool,
-{ unreachable!() 
 
 
-}
+
+
+
+
+
+
+
 
 impl<I, F> Iterator for Positions<I, F>
 where
@@ -1188,14 +1188,14 @@ where
     debug_fmt_fields!(Update, iter);
 }
 
-/// Create a new `Update` iterator.
-pub fn update<I, F>(iter: I, f: F) -> Update<I, F>
-where
-    I: Iterator,
-    F: FnMut(&mut I::Item),
-{ unreachable!() 
 
-}
+
+
+
+
+
+
+
 
 impl<I, F> Iterator for Update<I, F>
 where

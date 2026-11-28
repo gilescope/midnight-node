@@ -78,7 +78,7 @@
 //! ```
 use std::borrow::Cow;
 use std::fmt::{self, Display};
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::AtomicUsize;
 use std::time::Duration;
 
 use console::{style, Style};
@@ -92,20 +92,6 @@ pub mod serde_impl;
 #[doc(hidden)]
 pub mod print;
 
-/// The maximum number of characters a string can be long before truncating.
-fn get_max_string_length() -> usize { unreachable!() 
-
-
-}
-
-/// The context size for diff groups.
-fn get_context_size() -> usize { unreachable!() 
-
-
-}
-
-/// Parse a `usize` value from an environment variable, cached in a static atomic.
-fn get_usize_from_env(value: &'static AtomicUsize, var: &str, default: usize) -> usize { unreachable!() 
 
 
 
@@ -116,7 +102,21 @@ fn get_usize_from_env(value: &'static AtomicUsize, var: &str, default: usize) ->
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// A console printable diff.
 ///

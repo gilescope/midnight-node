@@ -16,7 +16,7 @@ use core::hash::Hasher as _;
 use core::marker::PhantomData;
 use core::mem;
 
-use crate::common::{compress, load_int_le, u8to64_le};
+use crate::common::compress;
 
 /// An implementation of SipHash 1-3.
 ///

@@ -8,7 +8,7 @@ use syn::{
     parse::{Parse, ParseStream},
     parse_quote,
     punctuated::Punctuated,
-    Attribute, DeriveInput, Generics, Meta, Path, PathSegment, Token, TypeGenerics, WhereClause,
+    Attribute, DeriveInput, Generics, Meta, Path, Token, TypeGenerics, WhereClause,
 };
 
 /// Merge multiple [`syn::Error`] into one.

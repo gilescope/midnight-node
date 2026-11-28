@@ -336,7 +336,7 @@ impl Config {
 
 }
 
-    fn set(&mut self, f: impl FnOnce(&mut yamux012::Config) -> &mut yamux012::Config) -> &mut Self { unreachable!() 
+    
 
 
 
@@ -348,7 +348,7 @@ impl Config {
 
 
 
-}
+
 }
 
 impl UpgradeInfo for Config {

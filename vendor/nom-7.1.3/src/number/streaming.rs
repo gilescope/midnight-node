@@ -2,9 +2,9 @@
 
 use crate::branch::alt;
 use crate::bytes::streaming::tag;
-use crate::character::streaming::{char, digit1, sign};
+use crate::character::streaming::{char, digit1};
 use crate::combinator::{cut, map, opt, recognize};
-use crate::error::{ErrorKind, ParseError};
+use crate::error::ParseError;
 use crate::internal::*;
 use crate::lib::std::ops::{RangeFrom, RangeTo};
 use crate::sequence::{pair, tuple};

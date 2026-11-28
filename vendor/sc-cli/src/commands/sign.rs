@@ -18,12 +18,12 @@
 
 //! Implementation of the `sign` subcommand
 use crate::{
-	error, params::MessageParams, utils, with_crypto_scheme, CryptoSchemeFlag, KeystoreParams,
+	error, params::MessageParams, CryptoSchemeFlag, KeystoreParams,
 };
 use array_bytes::bytes2hex;
 use clap::Parser;
 use sp_core::crypto::SecretString;
-use std::io::{BufRead, Write};
+use std::io::BufRead;
 
 /// The `sign` command
 #[derive(Debug, Clone, Parser)]
@@ -56,32 +56,32 @@ impl SignCmd {
 
 }
 
-	/// Sign a message.
-	///
-	/// The message can either be provided as immediate argument via CLI or otherwise read from the
-	/// reader created by `create_reader`. The reader will only be created in case that the message
-	/// is not passed as immediate.
-	pub(crate) fn sign<F, R>(&self, create_reader: F) -> error::Result<String>
-	where
-		R: BufRead,
-		F: FnOnce() -> R,
-	{ unreachable!() 
+	
+
+
+
+
+
+
+
+
+
+
 
 
 
 
 
 }
-}
-
-fn sign<P: sp_core::Pair>(
-	suri: &str,
-	password: Option<SecretString>,
-	message: Vec<u8>,
-) -> error::Result<String> { unreachable!() 
 
 
-}
+
+
+
+
+
+
+
 
 #[cfg(test)]
 mod test {

@@ -162,10 +162,6 @@ macro_rules! deserialize_number {
     };
 }
 
-fn visit_array<'de, V>(array: Vec<Value>, visitor: V) -> Result<V::Value, Error>
-where
-    V: Visitor<'de>,
-{ unreachable!() 
 
 
 
@@ -178,12 +174,6 @@ where
 
 
 
-}
-
-fn visit_object<'de, V>(object: Map<ByteString, Value>, visitor: V) -> Result<V::Value, Error>
-where
-    V: Visitor<'de>,
-{ unreachable!() 
 
 
 
@@ -196,7 +186,17 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 impl<'de> serde::Deserializer<'de> for Value {
     type Error = Error;
@@ -543,11 +543,11 @@ struct SeqDeserializer {
 }
 
 impl SeqDeserializer {
-    fn new(vec: Vec<Value>) -> Self { unreachable!() 
+    
 
 
 
-}
+
 }
 
 impl<'de> SeqAccess<'de> for SeqDeserializer {
@@ -576,12 +576,12 @@ struct MapDeserializer {
 }
 
 impl MapDeserializer {
-    fn new(map: Map<ByteString, Value>) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl<'de> MapAccess<'de> for MapDeserializer {
@@ -647,10 +647,6 @@ macro_rules! deserialize_value_ref_number {
     };
 }
 
-fn visit_array_ref<'de, V>(array: &'de [Value], visitor: V) -> Result<V::Value, Error>
-where
-    V: Visitor<'de>,
-{ unreachable!() 
 
 
 
@@ -663,15 +659,6 @@ where
 
 
 
-}
-
-fn visit_object_ref<'de, V>(
-    object: &'de Map<ByteString, Value>,
-    visitor: V,
-) -> Result<V::Value, Error>
-where
-    V: Visitor<'de>,
-{ unreachable!() 
 
 
 
@@ -684,7 +671,20 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl<'de> serde::Deserializer<'de> for &'de Value {
     type Error = Error;
@@ -1016,9 +1016,9 @@ struct SeqRefDeserializer<'de> {
 }
 
 impl<'de> SeqRefDeserializer<'de> {
-    fn new(slice: &'de [Value]) -> Self { unreachable!() 
+    
 
-}
+
 }
 
 impl<'de> SeqAccess<'de> for SeqRefDeserializer<'de> {
@@ -1047,12 +1047,12 @@ struct MapRefDeserializer<'de> {
 }
 
 impl<'de> MapRefDeserializer<'de> {
-    fn new(map: &'de Map<ByteString, Value>) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 }
 
 impl<'de> MapAccess<'de> for MapRefDeserializer<'de> {
@@ -1236,8 +1236,7 @@ impl Value {
 
 }
 
-    #[cold]
-    fn unexpected(&self) -> Unexpected { unreachable!() 
+    
 
 
 
@@ -1257,7 +1256,8 @@ impl Value {
 
 
 
-}
+
+
 }
 
 struct BorrowedCowStrDeserializer<'de> {
@@ -1265,9 +1265,9 @@ struct BorrowedCowStrDeserializer<'de> {
 }
 
 impl<'de> BorrowedCowStrDeserializer<'de> {
-    const fn new(value: Cow<'de, str>) -> Self {
-        BorrowedCowStrDeserializer { value }
-    }
+    
+
+
 }
 
 impl<'de> de::Deserializer<'de> for BorrowedCowStrDeserializer<'de> {

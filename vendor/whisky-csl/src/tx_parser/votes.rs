@@ -1,10 +1,10 @@
 use whisky_common::{
-    Anchor, Credential, RefTxIn, ScriptSource, ScriptVote, SimpleScriptSource, SimpleScriptVote,
-    Vote, VoteKind, VoteType, Voter, VotingProcedure, WError,
+    
+Vote, WError,
 };
 
 use super::{
-    context::{ParserContext, RedeemerIndex, Script},
+    context::ParserContext,
     CSLParser,
 };
 use cardano_serialization_lib as csl;

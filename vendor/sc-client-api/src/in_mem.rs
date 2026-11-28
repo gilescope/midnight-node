@@ -21,11 +21,11 @@
 use parking_lot::RwLock;
 use sp_blockchain::{CachedHeaderMetadata, HeaderMetadata};
 use sp_core::{
-	offchain::storage::InMemOffchainStorage as OffchainStorage, storage::well_known_keys, H256,
+	offchain::storage::InMemOffchainStorage as OffchainStorage, H256,
 };
 use sp_runtime::{
 	generic::BlockId,
-	traits::{Block as BlockT, HashingFor, Header as HeaderT, NumberFor, Zero},
+	traits::{Block as BlockT, HashingFor, Header as HeaderT, NumberFor},
 	Justification, Justifications, StateVersion, Storage,
 };
 use sp_state_machine::{
@@ -33,8 +33,8 @@ use sp_state_machine::{
 	IndexOperation, StorageCollection,
 };
 use std::{
-	collections::{HashMap, HashSet},
-	ptr,
+	collections::{HashMap, HashSet}
+,
 	sync::Arc,
 };
 
@@ -58,38 +58,7 @@ enum StoredBlock<B: BlockT> {
 }
 
 impl<B: BlockT> StoredBlock<B> {
-	fn new(
-		header: B::Header,
-		body: Option<Vec<B::Extrinsic>>,
-		just: Option<Justifications>,
-	) -> Self { unreachable!() 
-
-
-
-
-}
-
-	fn header(&self) -> &B::Header { unreachable!() 
-
-
-
-
-}
-
-	fn justifications(&self) -> Option<&Justifications> { unreachable!() 
-
-
-
-}
-
-	fn extrinsics(&self) -> Option<&[B::Extrinsic]> { unreachable!() 
-
-
-
-
-}
-
-	fn into_inner(self) -> (B::Header, Option<Vec<B::Extrinsic>>, Option<Justifications>) { unreachable!() 
+	
 
 
 
@@ -97,7 +66,38 @@ impl<B: BlockT> StoredBlock<B> {
 
 
 
-}
+
+
+
+	
+
+
+
+
+
+
+	
+
+
+
+
+
+	
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
 }
 
 #[derive(Clone)]
@@ -229,7 +229,7 @@ impl<Block: BlockT> Blockchain<Block> {
 
 }
 
-	fn apply_head(&self, header: &<Block as BlockT>::Header) -> sp_blockchain::Result<()> { unreachable!() 
+	
 
 
 
@@ -265,14 +265,9 @@ impl<Block: BlockT> Blockchain<Block> {
 
 
 
-}
 
-	fn finalize_header(
-		&self,
-		block: Block::Hash,
-		justification: Option<Justification>,
-	) -> sp_blockchain::Result<()> { unreachable!() 
 
+	
 
 
 
@@ -289,19 +284,14 @@ impl<Block: BlockT> Blockchain<Block> {
 
 
 
-}
 
-	fn append_justification(
-		&self,
-		hash: Block::Hash,
-		justification: Justification,
-	) -> sp_blockchain::Result<()> { unreachable!() 
 
 
 
 
 
 
+	
 
 
 
@@ -318,9 +308,7 @@ impl<Block: BlockT> Blockchain<Block> {
 
 
 
-}
 
-	fn write_aux(&self, ops: Vec<(Vec<u8>, Option<Vec<u8>>)>) { unreachable!() 
 
 
 
@@ -328,7 +316,19 @@ impl<Block: BlockT> Blockchain<Block> {
 
 
 
-}
+
+
+
+
+	
+
+
+
+
+
+
+
+
 }
 
 impl<Block: BlockT> HeaderBackend<Block> for Blockchain<Block> {
@@ -481,12 +481,7 @@ pub struct BlockImportOperation<Block: BlockT> {
 }
 
 impl<Block: BlockT> BlockImportOperation<Block> {
-	fn apply_storage(
-		&mut self,
-		storage: Storage,
-		commit: bool,
-		state_version: StateVersion,
-	) -> sp_blockchain::Result<Block::Hash> { unreachable!() 
+	
 
 
 
@@ -506,7 +501,12 @@ impl<Block: BlockT> BlockImportOperation<Block> {
 
 
 
-}
+
+
+
+
+
+
 }
 
 impl<Block: BlockT> backend::BlockImportOperation<Block> for BlockImportOperation<Block> {

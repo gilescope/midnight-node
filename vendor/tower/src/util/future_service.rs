@@ -1,7 +1,7 @@
 use std::fmt;
 use std::{
-    future::Future,
-    pin::Pin,
+    future::Future
+,
     task::{Context, Poll},
 };
 use tower_service::Service;

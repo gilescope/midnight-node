@@ -1,8 +1,8 @@
 //! Slice writer.
 
 use crate::{
-    Encode, EncodeValue, ErrorKind, Header, Length, Result, Tag, TagMode, TagNumber, Tagged,
-    Writer, asn1::*,
+    Encode, EncodeValue, ErrorKind, Length, Result, TagMode, TagNumber, Tagged,
+    Writer,
 };
 
 /// [`Writer`] which encodes DER into a mutable output byte slice.

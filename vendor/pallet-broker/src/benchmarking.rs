@@ -26,15 +26,15 @@ use frame_support::{
 	storage::bounded_vec::BoundedVec,
 	traits::{
 		fungible::{Inspect, Mutate},
-		EnsureOrigin, Hooks,
+		EnsureOrigin,
 	},
 };
 use frame_system::{Pallet as System, RawOrigin};
 use sp_arithmetic::{FixedU64, Perbill};
 use sp_core::Get;
 use sp_runtime::{
-	traits::{BlockNumberProvider, MaybeConvert},
-	FixedPointNumber, Saturating,
+	traits::{BlockNumberProvider, MaybeConvert}
+, Saturating,
 };
 
 const SEED: u32 = 0;

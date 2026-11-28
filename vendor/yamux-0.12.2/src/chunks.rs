@@ -99,10 +99,10 @@ impl Chunk {
             .set_position(self.cursor.position() + amount as u64);
     }
 
-    /// Consume `self` and return the inner vector.
-    pub(crate) fn into_vec(self) -> Vec<u8> { unreachable!() 
+    
 
-}
+
+
 }
 
 impl AsRef<[u8]> for Chunk {

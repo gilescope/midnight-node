@@ -1,4 +1,4 @@
-use std::{io::Cursor, mem::size_of};
+use std::io::Cursor;
 
 use neli_proc_macros::neli_enum;
 

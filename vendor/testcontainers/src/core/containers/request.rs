@@ -303,12 +303,12 @@ impl<I: Image> From<I> for ContainerRequest<I> {
 }
 
 impl PortMapping {
-    pub(crate) fn new(local: u16, internal: ContainerPort) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 
     pub fn host_port(&self) -> u16 { unreachable!() 
 

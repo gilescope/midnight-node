@@ -17,13 +17,7 @@ pub struct Counter {
 }
 
 impl Counter {
-    pub fn new(
-        name: &str,
-        category: &str,
-        description: &str,
-        process: ProcessHandle,
-        pid: &str,
-    ) -> Self { unreachable!() 
+    
 
 
 
@@ -32,28 +26,34 @@ impl Counter {
 
 
 
-}
-
-    pub fn process(&self) -> ProcessHandle { unreachable!() 
-
-}
-
-    pub fn add_sample(
-        &mut self,
-        timestamp: Timestamp,
-        value_delta: f64,
-        number_of_operations_delta: u32,
-    ) { unreachable!() 
 
 
-}
 
-    pub fn as_serializable(&self, main_thread_index: usize) -> impl Serialize + '_ {
-        SerializableCounter {
-            counter: self,
-            main_thread_index,
-        }
-    }
+
+
+
+
+
+    
+
+
+
+    
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
 }
 
 struct SerializableCounter<'a> {
@@ -97,24 +97,24 @@ struct CounterSamples {
 }
 
 impl CounterSamples {
-    pub fn new() -> Self { unreachable!() 
+    
 
 
 
 
 
-}
 
-    pub fn add_sample(
-        &mut self,
-        timestamp: Timestamp,
-        value_delta: f64,
-        number_of_operations_delta: u32,
-    ) { unreachable!() 
+
+    
 
 
 
-}
+
+
+
+
+
+
 }
 
 impl Serialize for CounterSamples {

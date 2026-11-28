@@ -163,20 +163,20 @@ impl<D: Display> Display for Tree<D> {
 }
 }
 
-type DisplauQueue<'t, D> = VecDeque<(bool, &'t Tree<D>, &'t GlyphPalette, Rc<Vec<SpacePalette>>)>;
-
-fn enqueue_leaves<'t, D: Display>(
-    queue: &mut DisplauQueue<'t, D>,
-    parent: &'t Tree<D>,
-    parent_glyphs: &'t GlyphPalette,
-    spaces: Rc<Vec<SpacePalette>>,
-) { unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
 struct SpacePalette {
@@ -208,19 +208,19 @@ impl GlyphPalette {
         }
     }
 
-    fn middle_space(&self) -> SpacePalette { unreachable!() 
+    
 
 
 
 
-}
-
-    fn last_space(&self) -> SpacePalette { unreachable!() 
 
 
+    
 
 
-}
+
+
+
 }
 
 impl Default for GlyphPalette {

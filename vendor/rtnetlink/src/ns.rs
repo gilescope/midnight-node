@@ -26,19 +26,19 @@ where
 }
 
 // only tokio enabled, so use tokio
-#[cfg(all(not(feature = "smol_socket"), feature = "tokio_socket"))]
-async fn try_spawn_blocking<F, R>(fut: F) -> R
-where
-    F: FnOnce() -> R + Send + 'static,
-    R: Send + 'static,
-{ unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
 // neither smol nor tokio - just run blocking op directly.
 // hopefully not too blocking...
@@ -150,7 +150,7 @@ impl NetworkNamespace {
 
 }
 
-    fn child_process(ns_name: String) -> ! { unreachable!() 
+    
 
 
 
@@ -169,7 +169,7 @@ impl NetworkNamespace {
 
 
 
-}
+
 
     /// This is the child process, it will actually create the namespace
     /// resources. It creates the folder and namespace file.

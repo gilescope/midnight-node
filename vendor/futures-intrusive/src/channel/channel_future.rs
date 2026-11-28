@@ -57,13 +57,13 @@ pub struct RecvWaitQueueEntry {
 }
 
 impl RecvWaitQueueEntry {
-    /// Creates a new RecvWaitQueueEntry
-    pub fn new() -> RecvWaitQueueEntry { unreachable!() 
+    
 
 
 
 
-}
+
+
 }
 
 /// Tracks how the future had interacted with the channel
@@ -101,14 +101,14 @@ impl<T> core::fmt::Debug for SendWaitQueueEntry<T> {
 }
 
 impl<T> SendWaitQueueEntry<T> {
-    /// Creates a new SendWaitQueueEntry
-    pub fn new(value: T) -> SendWaitQueueEntry<T> { unreachable!() 
+    
 
 
 
 
 
-}
+
+
 }
 
 /// Adapter trait that allows Futures to generically interact with Channel

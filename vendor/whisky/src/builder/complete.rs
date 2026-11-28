@@ -1,7 +1,7 @@
 use crate::*;
 use uplc::tx::SlotConfig;
 
-use super::{TxBuilder, TxEvaluation};
+use super::TxBuilder;
 
 impl TxBuilder {
     /// ## Transaction building method

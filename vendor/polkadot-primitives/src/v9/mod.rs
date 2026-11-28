@@ -89,7 +89,7 @@ pub use metrics::{
 
 /// The key type ID for a collator key.
 pub const COLLATOR_KEY_TYPE_ID: KeyTypeId = KeyTypeId(*b"coll");
-const LOG_TARGET: &str = "runtime::primitives";
+
 
 mod collator_app {
 	use sp_application_crypto::{app_crypto, sr25519};
@@ -200,9 +200,9 @@ pub type ValidatorSignature = validator_app::Signature;
 pub mod well_known_keys {
 	use super::{HrmpChannelId, Id, WellKnownKey};
 	use alloc::vec::Vec;
-	use codec::Encode as _;
+	
 	use hex_literal::hex;
-	use sp_io::hashing::twox_64;
+	
 
 	// A note on generating these magic values below:
 	//
@@ -1397,7 +1397,7 @@ pub struct SigningContext<H = Hash> {
 	pub parent_hash: H,
 }
 
-const BACKING_STATEMENT_MAGIC: [u8; 4] = *b"BKNG";
+
 
 /// Statements that can be made about parachain candidates. These are the
 /// actual values that are signed.
@@ -2068,7 +2068,7 @@ impl<H: AsRef<[u8]>> CandidateDescriptorV2<H> {
 
 }
 
-	fn v2_version(&self) -> CandidateDescriptorVersion { unreachable!() 
+	
 
 
 
@@ -2085,11 +2085,11 @@ impl<H: AsRef<[u8]>> CandidateDescriptorV2<H> {
 
 
 
-}
+
 }
 
 impl<H> CandidateDescriptorV2<H> {
-	fn v3_version(&self) -> CandidateDescriptorVersion { unreachable!() 
+	
 
 
 
@@ -2108,7 +2108,7 @@ impl<H> CandidateDescriptorV2<H> {
 
 
 
-}
+
 }
 
 macro_rules! impl_getter {
@@ -2750,10 +2750,7 @@ impl CandidateUMPSignals {
 
 }
 
-	fn try_decode_signal(
-		&mut self,
-		buffer: &mut impl codec::Input,
-	) -> Result<(), CommittedCandidateReceiptError> { unreachable!() 
+	
 
 
 
@@ -2770,7 +2767,10 @@ impl CandidateUMPSignals {
 
 
 
-}
+
+
+
+
 
 	#[cfg(feature = "test")]
 	#[doc(hidden)]
@@ -2959,16 +2959,6 @@ pub fn parse_ump_signals_for_commitments(
 
 }
 
-/// Checks if descriptor core index is equal to the committed core index.
-/// Input `cores_per_para` is a claim queue snapshot at the candidate's relay parent, stored as
-/// a mapping between `ParaId` and the cores assigned per depth.
-fn check_core_index(
-	cores_per_para: &TransposedClaimQueue,
-	maybe_core_index_selector: Option<CoreSelector>,
-	cq_offset: ClaimQueueOffset,
-	para_id: Id,
-	descriptor_core_index: CoreIndex,
-) -> Result<(), CommittedCandidateReceiptError> { unreachable!() 
 
 
 
@@ -3011,7 +3001,17 @@ fn check_core_index(
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 /// A backed (or backable, depending on context) candidate.
 #[derive(Encode, Decode, DecodeWithMemTracking, Clone, PartialEq, Eq, Debug, TypeInfo)]
@@ -3121,12 +3121,12 @@ impl<H> BackedCandidate<H> {
 
 }
 
-	/// Inject a core index in the validator_indices bitvec.
-	fn inject_core_index(&mut self, core_index: CoreIndex) { unreachable!() 
+	
 
 
 
-}
+
+
 
 	/// Update the validator indices and core index in the candidate.
 	pub fn set_validator_indices_and_core_index(

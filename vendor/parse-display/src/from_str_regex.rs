@@ -20,9 +20,9 @@ impl FromStrRegex for char {
 }
 }
 
-fn regex_any() -> String { unreachable!() 
 
-}
+
+
 
 impl FromStrRegex for String {
     fn from_str_regex() -> String { unreachable!() 
@@ -46,9 +46,9 @@ impl FromStrRegex for bool {
 }
 }
 
-fn regex_uint() -> String { unreachable!() 
 
-}
+
+
 impl FromStrRegex for u8 {
     fn from_str_regex() -> String { unreachable!() 
 
@@ -115,9 +115,9 @@ impl FromStrRegex for NonZero<usize> {
 }
 }
 
-fn regex_sint() -> String { unreachable!() 
 
-}
+
+
 
 impl FromStrRegex for i8 {
     fn from_str_regex() -> String { unreachable!() 
@@ -184,9 +184,9 @@ impl FromStrRegex for NonZero<isize> {
 }
 }
 
-fn regex_f() -> String { unreachable!() 
 
-}
+
+
 impl FromStrRegex for f32 {
     fn from_str_regex() -> String { unreachable!() 
 

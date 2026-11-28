@@ -1,7 +1,7 @@
 use digest::typenum::U20;
 
 pub(super) const DIGEST_BUF_LEN: usize = 5;
-pub(super) const WORK_BUF_LEN: usize = 16;
+
 pub(super) type DigestBufByteLen = U20;
 
 pub(super) const H0: [u32; DIGEST_BUF_LEN] = [

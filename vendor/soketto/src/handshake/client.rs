@@ -20,7 +20,7 @@ use base64::Engine;
 use bytes::{Buf, BytesMut};
 use futures::prelude::*;
 use sha1::{Digest, Sha1};
-use std::{mem, str};
+use std::str;
 
 pub use httparse::Header;
 

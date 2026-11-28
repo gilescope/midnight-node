@@ -1,7 +1,7 @@
 use std::{
     collections::{HashMap, HashSet},
-    io,
-    iter::once,
+    io
+,
     marker::PhantomData,
     mem::MaybeUninit,
     os::fd::{AsRawFd, FromRawFd, OwnedFd},
@@ -17,15 +17,15 @@ use parking_lot::Mutex;
 
 use crate::{
     consts::{
-        genl::{CtrlAttr, CtrlAttrMcastGrp, CtrlCmd, Index},
+        genl::{CtrlAttr, CtrlCmd},
         nl::{GenlId, NlType, NlmF, Nlmsg},
         socket::NlFamily,
     },
     err::{RouterError, SocketError},
-    genl::{AttrTypeBuilder, Genlmsghdr, GenlmsghdrBuilder, NlattrBuilder, NoUserHeader},
+    genl::{Genlmsghdr, NoUserHeader},
     nl::{NlPayload, Nlmsghdr, NlmsghdrBuilder},
     socket::synchronous::NlSocketHandle,
-    types::{Buffer, GenlBuffer, NlBuffer},
+    types::{Buffer, NlBuffer},
     utils::{Groups, NetlinkBitArray},
     FromBytesWithInput, Size, ToBytes,
 };

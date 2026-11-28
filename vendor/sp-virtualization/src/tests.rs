@@ -29,7 +29,7 @@
 //! fallback path of `Module::from_storage_key`) live as standalone host-only `#[test]`s
 //! in `sc-virtualization` rather than here.
 
-use crate::{ExecError, ExecResult, Execution, Instance, Module, ModuleError};
+use crate::{ExecError, Execution, Instance};
 
 /// Default gas budget used by every test driver.
 pub const GAS_MAX: i64 = i64::MAX;
@@ -138,8 +138,6 @@ pub fn make_handler<'a>(
 	}
 }
 
-/// Checks memory access and user state functionality.
-fn counter_start_at_0(program: &[u8]) { unreachable!() 
 
 
 
@@ -147,10 +145,7 @@ fn counter_start_at_0(program: &[u8]) { unreachable!()
 
 
 
-}
 
-/// Checks memory access and user state functionality.
-fn counter_start_at_7(program: &[u8]) { unreachable!() 
 
 
 
@@ -158,10 +153,7 @@ fn counter_start_at_7(program: &[u8]) { unreachable!()
 
 
 
-}
 
-/// Makes sure user state is persistent between calls into the same instance.
-fn counter_multiple_calls(program: &[u8]) { unreachable!() 
 
 
 
@@ -177,10 +169,7 @@ fn counter_multiple_calls(program: &[u8]) { unreachable!()
 
 
 
-}
 
-/// Check the correct status is returned when hitting an `unimp` instruction.
-fn panic_works(program: &[u8]) { unreachable!() 
 
 
 
@@ -188,10 +177,7 @@ fn panic_works(program: &[u8]) { unreachable!()
 
 
 
-}
 
-/// Check that setting exit in a host function aborts the execution.
-fn exit_works(program: &[u8]) { unreachable!() 
 
 
 
@@ -199,10 +185,7 @@ fn exit_works(program: &[u8]) { unreachable!()
 
 
 
-}
 
-/// Increment the counter in an endless loop until we run out of gas.
-fn run_out_of_gas_works(program: &[u8]) { unreachable!() 
 
 
 
@@ -211,10 +194,7 @@ fn run_out_of_gas_works(program: &[u8]) { unreachable!()
 
 
 
-}
 
-/// Call same function with different gas limits and make sure they consume the same amount of gas.
-fn gas_consumption_works(program: &[u8]) { unreachable!() 
 
 
 
@@ -233,10 +213,7 @@ fn gas_consumption_works(program: &[u8]) { unreachable!()
 
 
 
-}
 
-/// Make sure that globals are reset for a new instance.
-fn memory_reset_on_instantiate(program: &[u8]) { unreachable!() 
 
 
 
@@ -250,10 +227,7 @@ fn memory_reset_on_instantiate(program: &[u8]) { unreachable!()
 
 
 
-}
 
-/// Make sure globals are not reset between multiple calls into the same instance.
-fn memory_persistent(program: &[u8]) { unreachable!() 
 
 
 
@@ -269,10 +243,7 @@ fn memory_persistent(program: &[u8]) { unreachable!()
 
 
 
-}
 
-/// Calls a function that spawns another instance where it calls the `counter` entry point.
-fn counter_in_subcall(program: &[u8]) { unreachable!() 
 
 
 
@@ -306,10 +277,39 @@ fn counter_in_subcall(program: &[u8]) { unreachable!()
 
 
 
-}
 
-/// Storage key not in cache and no code in storage returns NotFound.
-fn from_storage_key_not_found(_program: &[u8]) { unreachable!() 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

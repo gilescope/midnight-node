@@ -242,12 +242,7 @@ impl ScheduledThreadPool {
 
 }
 
-    fn execute_at_fixed_rate_inner(
-        &self,
-        initial_delay: Duration,
-        rate: Duration,
-        f: Box<dyn FnMut() + Send + 'static>,
-    ) -> JobHandle { unreachable!() 
+    
 
 
 
@@ -256,7 +251,12 @@ impl ScheduledThreadPool {
 
 
 
-}
+
+
+
+
+
+
 
     /// Executes a closure after an initial delay at a dynamic rate in the pool.
     ///
@@ -274,11 +274,7 @@ impl ScheduledThreadPool {
 
 }
 
-    fn execute_at_dynamic_rate_inner(
-        &self,
-        initial_delay: Duration,
-        f: Box<dyn FnMut() -> Option<Duration> + Send + 'static>,
-    ) -> JobHandle { unreachable!() 
+    
 
 
 
@@ -287,7 +283,11 @@ impl ScheduledThreadPool {
 
 
 
-}
+
+
+
+
+
 
     /// Executes a closure after an initial delay at a fixed rate in the pool.
     ///
@@ -311,12 +311,7 @@ impl ScheduledThreadPool {
 
 }
 
-    fn execute_with_fixed_delay_inner(
-        &self,
-        initial_delay: Duration,
-        delay: Duration,
-        f: Box<dyn FnMut() + Send + 'static>,
-    ) -> JobHandle { unreachable!() 
+    
 
 
 
@@ -325,7 +320,12 @@ impl ScheduledThreadPool {
 
 
 
-}
+
+
+
+
+
+
 
     /// Executes a closure after an initial delay at a dynamic rate in the pool.
     ///

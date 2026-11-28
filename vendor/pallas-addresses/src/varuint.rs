@@ -1,6 +1,6 @@
 //! Decode / encode variable-length uints
 
-use std::io::{Cursor, Read, Write};
+use std::io::{Cursor, Read};
 
 use thiserror::Error;
 

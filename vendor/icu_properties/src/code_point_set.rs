@@ -68,15 +68,15 @@ impl CodePointSetData {
 
 }
 
-    /// Construct a new one from loaded data
-    ///
-    /// Typically it is preferable to use getters like [`load_ascii_hex_digit()`] instead
-    pub(crate) fn from_data<M>(data: DataPayload<M>) -> Self
-    where
-        M: DynamicDataMarker<DataStruct = PropertyCodePointSet<'static>>,
-    { unreachable!() 
+    
 
-}
+
+
+
+
+
+
+
 
     /// Construct a new owned [`CodePointInversionList`]
     pub fn from_code_point_inversion_list(set: CodePointInversionList<'static>) -> Self { unreachable!() 

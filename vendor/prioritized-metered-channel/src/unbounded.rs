@@ -25,16 +25,16 @@ use futures::{
 use async_channel::{unbounded as unbounded_channel, Receiver, Sender, TryRecvError, TrySendError};
 
 #[cfg(feature = "futures_channel")]
-use futures::{
-	channel::mpsc::unbounded as unbounded_channel,
-	channel::mpsc::{
+use futures::
+
+channel::mpsc::{
 		TryRecvError, TrySendError, UnboundedReceiver as Receiver, UnboundedSender as Sender,
-	},
-};
+	}
+;
 
 use std::{pin::Pin, result};
 
-use super::{measure_tof_check, CoarseInstant, MaybeTimeOfFlight, Meter};
+use super::{MaybeTimeOfFlight, Meter};
 
 /// Create a wrapped `mpsc::channel` pair of `MeteredSender` and `MeteredReceiver`.
 pub fn unbounded<T>() -> (UnboundedMeteredSender<T>, UnboundedMeteredReceiver<T>) { unreachable!() 
@@ -82,7 +82,7 @@ impl<T> Stream for UnboundedMeteredReceiver<T> {
 }
 
 impl<T> UnboundedMeteredReceiver<T> {
-	fn maybe_meter_tof(&mut self, maybe_value: Option<MaybeTimeOfFlight<T>>) -> Option<T> { unreachable!() 
+	
 
 
 
@@ -97,7 +97,7 @@ impl<T> UnboundedMeteredReceiver<T> {
 
 
 
-}
+
 
 	/// Get an updated accessor object for all metrics collected.
 	pub fn meter(&self) -> &Meter { unreachable!() 
@@ -166,7 +166,7 @@ impl<T> std::ops::DerefMut for UnboundedMeteredSender<T> {
 }
 
 impl<T> UnboundedMeteredSender<T> {
-	fn prepare_with_tof(&self, item: T) -> MaybeTimeOfFlight<T> { unreachable!() 
+	
 
 
 
@@ -175,7 +175,7 @@ impl<T> UnboundedMeteredSender<T> {
 
 
 
-}
+
 
 	/// Get an updated accessor object for all metrics collected.
 	pub fn meter(&self) -> &Meter { unreachable!() 

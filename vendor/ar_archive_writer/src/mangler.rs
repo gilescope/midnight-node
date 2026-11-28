@@ -3,7 +3,6 @@
 // See https://llvm.org/LICENSE.txt for license information.
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 
-pub fn get_arm64ec_mangled_function_name(name: &str) -> Result<Option<String>, ()> { unreachable!() 
 
 
 
@@ -24,7 +23,8 @@ pub fn get_arm64ec_mangled_function_name(name: &str) -> Result<Option<String>, (
 
 
 
-}
+
+
 
 pub fn get_arm64ec_demangled_function_name(name: &str) -> Option<String> {
     // For non-C++ names, drop the "#" prefix.

@@ -3,7 +3,7 @@
 pub mod allowed_len_bit_string;
 
 use crate::{
-    BytesRef, DecodeValue, DerOrd, EncodeValue, Error, ErrorKind, FixedTag, Header, Length, Reader,
+    BytesRef, DecodeValue, DerOrd, EncodeValue, Error, FixedTag, Header, Length, Reader,
     Result, Tag, ValueOrd, Writer,
 };
 use core::{cmp::Ordering, iter::FusedIterator};
@@ -48,12 +48,12 @@ impl<'a> BitStringRef<'a> {
 
 }
 
-    /// Internal function. Assumptions:
-    /// - [`UnusedBits`] was checked for given [`BytesRef`],
-    /// - [`BitStringRef::bit_len_checked`] was called and returned `Ok`.
-    pub(crate) fn new_unchecked(unused_bits: UnusedBits, inner: &'a BytesRef) -> Self { unreachable!() 
+    
 
-}
+
+
+
+
 
     /// Create a new ASN.1 `BIT STRING` from the given bytes.
     ///
@@ -77,15 +77,15 @@ impl<'a> BitStringRef<'a> {
 
 }
 
-    /// Get the length of this `BIT STRING` in bits, or `None` if the value overflows.
-    ///
-    /// Ensured to be valid in the constructor.
-    fn bit_len_checked(&self) -> Option<usize> { unreachable!() 
+    
 
 
 
 
-}
+
+
+
+
 
     /// Get the length of this `BIT STRING` in bits.
     #[must_use]
@@ -269,7 +269,7 @@ impl AsBitStringRef for BitStringRef<'_> {
 mod unused_bits {
     use core::ops::Deref;
 
-    use crate::{Result, Tag};
+    use crate::Result;
 
     /// Value in range `0..=7`
     ///
@@ -278,18 +278,18 @@ mod unused_bits {
     pub(crate) struct UnusedBits(u8);
 
     impl UnusedBits {
-        /// Maximum number of unused bits allowed.
-        pub const MAX_UNUSED_BITS: u8 = 7;
+        
 
-        /// Represents number of "unused bits" (0-7) in `BIT STRING` which are omitted
-        /// from the final octet. This number is 0 if the value is octet-aligned.
-        pub fn new(unused_bits: u8, bytes: &[u8]) -> Result<Self> { unreachable!() 
+
+        
 
 
 
 
 
-}
+
+
+
     }
     impl Deref for UnusedBits {
         type Target = u8;
@@ -388,18 +388,18 @@ mod allocating {
 
 }
 
-        /// Returns inner [`BytesRef`] slice.
-        pub(crate) fn bytes_ref(&self) -> &BytesRef { unreachable!() 
+        
 
 
-}
 
-        /// Get the length of this `BIT STRING` in bits, or `None` if the value overflows.
-        ///
-        /// Ensured to be valid in the constructor.
-        fn bit_len_checked(&self) -> Option<usize> { unreachable!() 
 
-}
+
+        
+
+
+
+
+
 
         /// Get the length of this `BIT STRING` in bits.
         #[must_use]

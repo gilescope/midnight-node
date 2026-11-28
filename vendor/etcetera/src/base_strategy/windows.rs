@@ -120,12 +120,12 @@ impl Windows {
 
 }
 
-    fn dir_inner(env: &'static str) -> Option<PathBuf> { unreachable!() 
+    
 
 
 
 
-}
+
 
     // Ref: https://github.com/rust-lang/cargo/blob/home-0.5.11/crates/home/src/windows.rs
     // We should keep this code in sync with the above.
@@ -176,10 +176,10 @@ impl Windows {
         }
     }
 
-    #[cfg(not(all(windows, not(target_vendor = "uwp"))))]
-    fn dir_crt(_env: &'static str) -> Option<PathBuf> {
-        None
-    }
+    
+
+
+
 }
 
 impl super::BaseStrategy for Windows {

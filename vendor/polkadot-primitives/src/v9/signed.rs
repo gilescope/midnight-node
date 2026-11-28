@@ -262,22 +262,14 @@ impl<Payload: EncodeAs<RealPayload>, RealPayload: Encode> UncheckedSigned<Payloa
 
 }
 
-	fn payload_data<H: Encode>(payload: &Payload, context: &SigningContext<H>) -> Vec<u8> { unreachable!() 
+	
 
 
 
 
-}
 
-	/// Sign this payload with the given context and key, storing the validator index.
-	#[cfg(feature = "std")]
-	fn sign<H: Encode>(
-		keystore: &KeystorePtr,
-		payload: Payload,
-		context: &SigningContext<H>,
-		validator_index: ValidatorIndex,
-		key: &ValidatorId,
-	) -> Result<Option<Self>, KeystoreError> { unreachable!() 
+
+	
 
 
 
@@ -287,7 +279,15 @@ impl<Payload: EncodeAs<RealPayload>, RealPayload: Encode> UncheckedSigned<Payloa
 
 
 
-}
+
+
+
+
+
+
+
+
+
 
 	/// Validate the payload given the context and public key
 	/// without creating a `Signed` type.

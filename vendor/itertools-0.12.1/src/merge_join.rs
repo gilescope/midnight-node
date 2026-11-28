@@ -5,9 +5,9 @@ use std::marker::PhantomData;
 
 use either::Either;
 
-use super::adaptors::{put_back, PutBack};
+use super::adaptors::PutBack;
 use crate::either_or_both::EitherOrBoth;
-use crate::size_hint::{self, SizeHint};
+use crate::size_hint::SizeHint;
 #[cfg(doc)]
 use crate::Itertools;
 
@@ -58,18 +58,18 @@ pub struct MergeBy<I: Iterator, J: Iterator, F> {
     cmp_fn: F,
 }
 
-/// Create a `MergeBy` iterator.
-pub fn merge_by_new<I, J, F>(a: I, b: J, cmp: F) -> MergeBy<I::IntoIter, J::IntoIter, F>
-where
-    I: IntoIterator,
-    J: IntoIterator<Item = I::Item>,
-{ unreachable!() 
 
 
 
 
 
-}
+
+
+
+
+
+
+
 
 /// Return an iterator adaptor that merge-joins items from the two base iterators in ascending order.
 ///

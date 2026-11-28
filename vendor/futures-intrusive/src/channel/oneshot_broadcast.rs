@@ -2,19 +2,18 @@
 //! multiple consumers.
 
 use super::{
-    ChannelReceiveAccess, ChannelReceiveFuture, ChannelSendError, CloseStatus,
-    RecvPollState, RecvWaitQueueEntry,
+    ChannelReceiveAccess, ChannelReceiveFuture, ChannelSendError, CloseStatus
+, RecvWaitQueueEntry,
 };
 use crate::{
-    intrusive_double_linked_list::{LinkedList, ListNode},
-    utils::update_waker_ref,
+    intrusive_double_linked_list::{LinkedList, ListNode}
+,
     NoopLock,
 };
 use core::marker::PhantomData;
 use futures_core::task::{Context, Poll};
 use lock_api::{Mutex, RawMutex};
 
-fn wake_waiters(waiters: &mut LinkedList<RecvWaitQueueEntry>) { unreachable!() 
 
 
 
@@ -25,7 +24,8 @@ fn wake_waiters(waiters: &mut LinkedList<RecvWaitQueueEntry>) { unreachable!()
 
 
 
-}
+
+
 
 /// Internal state of the oneshot channel
 struct ChannelState<T> {
@@ -41,18 +41,15 @@ impl<T> ChannelState<T>
 where
     T: Clone,
 {
-    fn new() -> ChannelState<T> { unreachable!() 
+    
 
 
 
 
 
-}
 
-    /// Writes a single value to the channel.
-    /// If a value had been written to the channel before, the new value will be rejected.
-    fn send(&mut self, value: T) -> Result<(), ChannelSendError<T>> { unreachable!() 
 
+    
 
 
 
@@ -63,35 +60,24 @@ where
 
 
 
-}
 
-    fn close(&mut self) -> CloseStatus { unreachable!() 
 
 
 
 
+    
 
 
 
 
 
-}
 
-    /// Tries to read the value from the channel.
-    /// If the value isn't available yet, the ChannelReceiveFuture gets added to the
-    /// wait queue at the channel, and will be signalled once ready.
-    /// This function is only safe as long as the `wait_node`s address is guaranteed
-    /// to be stable until it gets removed from the queue.
-    unsafe fn try_receive(
-        &mut self,
-        wait_node: &mut ListNode<RecvWaitQueueEntry>,
-        cx: &mut Context<'_>,
-    ) -> Poll<Option<T>> { unreachable!() 
 
 
 
 
 
+    
 
 
 
@@ -123,9 +109,7 @@ where
 
 
 
-}
 
-    fn remove_waiter(&mut self, wait_node: &mut ListNode<RecvWaitQueueEntry>) { unreachable!() 
 
 
 
@@ -138,7 +122,23 @@ where
 
 
 
-}
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 /// A channel which can be used to exchange a single value between two or more

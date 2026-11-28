@@ -3,11 +3,11 @@ This module defines the core of the miette protocol: a series of types and
 traits that you can implement to get access to miette's (and related library's)
 full reporting and such features.
 */
-use std::{
-    fmt::{self, Display},
-    fs,
-    panic::Location,
-};
+use std::
+fmt::Display
+
+
+;
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};

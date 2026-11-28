@@ -21,8 +21,8 @@
 //! by the first element of the vector). Decoding to a usable semantics structure is
 //! done in `polkadot-node-core-pvf`.
 
-use crate::{BlakeTwo256, HashT as _, PvfExecKind, PvfPrepKind};
-use alloc::{collections::btree_map::BTreeMap, vec, vec::Vec};
+use crate::{HashT as _, PvfExecKind, PvfPrepKind};
+use alloc::vec::Vec;
 use codec::{Decode, DecodeWithMemTracking, Encode};
 use core::{ops::Deref, time::Duration};
 use polkadot_core_primitives::Hash;
@@ -57,14 +57,14 @@ pub const DEFAULT_BACKING_EXECUTION_TIMEOUT: Duration = Duration::from_secs(2);
 /// Default PVF execution timeout for approval or disputes.
 pub const DEFAULT_APPROVAL_EXECUTION_TIMEOUT: Duration = Duration::from_secs(12);
 
-const DEFAULT_PRECHECK_PREPARATION_TIMEOUT_MS: u64 =
-	DEFAULT_PRECHECK_PREPARATION_TIMEOUT.as_millis() as u64;
-const DEFAULT_LENIENT_PREPARATION_TIMEOUT_MS: u64 =
-	DEFAULT_LENIENT_PREPARATION_TIMEOUT.as_millis() as u64;
-const DEFAULT_BACKING_EXECUTION_TIMEOUT_MS: u64 =
-	DEFAULT_BACKING_EXECUTION_TIMEOUT.as_millis() as u64;
-const DEFAULT_APPROVAL_EXECUTION_TIMEOUT_MS: u64 =
-	DEFAULT_APPROVAL_EXECUTION_TIMEOUT.as_millis() as u64;
+
+
+
+
+
+
+
+
 
 /// The different executor parameters for changing the execution environment semantics.
 #[derive(

@@ -32,7 +32,7 @@ use crate::base::{Const, DefaultAllocator, OMatrix, OVector, Scalar, Unit};
 use crate::{ArrayStorage, SMatrix, SimdComplexField, Storage, UninitMatrix};
 
 use crate::storage::IsContiguous;
-use crate::uninit::{Init, InitStatus, Uninit};
+use crate::uninit::{InitStatus, Uninit};
 #[cfg(any(feature = "std", feature = "alloc"))]
 use crate::{DMatrix, DVector, Dyn, RowDVector, VecStorage};
 use std::mem::MaybeUninit;

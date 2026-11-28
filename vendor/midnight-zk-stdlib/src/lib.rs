@@ -102,7 +102,7 @@ use midnight_proofs::{
     circuit::{Layouter, SimpleFloorPlanner, Value},
     dev::cost_model::{circuit_model, CircuitModel},
     plonk::{
-        self, keygen_vk_with_k, prepare, Circuit, ConstraintSystem, Error, ProvingKey, VerifyingKey,
+        self, Circuit, ConstraintSystem, Error, ProvingKey, VerifyingKey,
     },
     poly::{
         commitment::{Guard, Params},
@@ -111,7 +111,7 @@ use midnight_proofs::{
             KZGCommitmentScheme,
         },
     },
-    transcript::{CircuitTranscript, Hashable, Sampleable, Transcript, TranscriptHash},
+    transcript::{Hashable, Sampleable, Transcript, TranscriptHash},
     utils::SerdeFormat,
 };
 use num_bigint::BigUint;
@@ -145,7 +145,7 @@ type Curve25519BaseChip = FieldChip<F, curve25519_mod::Fp, MEP, NG>;
 type Curve25519ScalarChip = FieldChip<F, curve25519_mod::Scalar, MEP, NG>;
 type Curve25519Chip = ForeignEdwardsEccChip<F, Curve25519, MEP, Curve25519ScalarChip, NG>;
 
-const ZKSTD_VERSION: u32 = 2;
+
 
 /// Byte size of a serialized BLS12-381 G1 commitment (compressed).
 const COMMITMENT_BYTE_SIZE: usize = 48;

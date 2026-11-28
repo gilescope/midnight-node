@@ -1,4 +1,4 @@
-use std::net::{Ipv4Addr, Ipv6Addr};
+use std::net::Ipv4Addr;
 use crate::{Ipv4Network, Ipv6Network};
 use crate::helpers;
 
@@ -6,8 +6,8 @@ use crate::helpers;
 const POINTER_WIDTH: u32 = 16;
 #[cfg(target_pointer_width = "32")]
 const POINTER_WIDTH: u32 = 32;
-#[cfg(target_pointer_width = "64")]
-const POINTER_WIDTH: u32 = 64;
+
+
 #[cfg(target_pointer_width = "128")]
 const POINTER_WIDTH: u32 = 128;
 

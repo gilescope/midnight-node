@@ -18,13 +18,13 @@
 //! Implementations for the Staking FRAME Pallet.
 
 use frame_election_provider_support::{
-	bounds::{CountBound, SizeBound},
-	data_provider, BoundedSupportsOf, DataProviderBounds, ElectionDataProvider, ElectionProvider,
+	
+data_provider, BoundedSupportsOf, DataProviderBounds, ElectionDataProvider, ElectionProvider,
 	PageIndex, ScoreProvider, SortedListProvider, TryFromOtherBounds, VoteWeight, VoterOf,
 };
 use frame_support::{
-	defensive,
-	dispatch::WithPostDispatchInfo,
+	
+dispatch::WithPostDispatchInfo,
 	pallet_prelude::*,
 	traits::{
 		Defensive, DefensiveSaturating, EstimateNextNewSession, Get, Imbalance,
@@ -33,29 +33,29 @@ use frame_support::{
 	},
 	weights::Weight,
 };
-use frame_system::{pallet_prelude::BlockNumberFor, RawOrigin};
+use frame_system::pallet_prelude::BlockNumberFor;
 use pallet_session::historical;
 use sp_runtime::{
 	traits::{
 		Bounded, CheckedAdd, Convert, One, SaturatedConversion, Saturating, StaticLookup, Zero,
-	},
-	ArithmeticError, DispatchResult, Perbill, Percent,
+	}
+, DispatchResult, Perbill,
 };
 use sp_staking::{
 	currency_to_vote::CurrencyToVote,
 	offence::{OffenceDetails, OnOffenceHandler},
 	EraIndex, EraPayout, OnStakingUpdate, Page, SessionIndex, Stake,
-	StakingAccount::{self, Controller, Stash},
+	StakingAccount::{self, Stash},
 	StakingInterface,
 };
 
 use crate::{
-	asset, election_size_tracker::StaticTracker, log, slashing, weights::WeightInfo, ActiveEraInfo,
+	asset, log, weights::WeightInfo, ActiveEraInfo,
 	BalanceOf, EraInfo, Exposure, Forcing, IndividualExposure, LedgerIntegrityState,
 	MaxNominationsOf, MaxWinnersOf, Nominations, NominationsQuota, PositiveImbalanceOf,
-	RewardDestination, SessionInterface, StakingLedger, UnlockChunk, ValidatorPrefs, STAKING_ID,
+	RewardDestination, SessionInterface, StakingLedger, ValidatorPrefs,
 };
-use alloc::{boxed::Box, vec, vec::Vec};
+use alloc::{boxed::Box, vec::Vec};
 
 use super::pallet::*;
 
@@ -64,13 +64,13 @@ use frame_support::ensure;
 #[cfg(any(test, feature = "try-runtime"))]
 use sp_runtime::TryRuntimeError;
 
-/// The maximum number of iterations that we do whilst iterating over `T::VoterList` in
-/// `get_npos_voters`.
-///
-/// In most cases, if we want n items, we iterate exactly n times. In rare cases, if a voter is
-/// invalid (for any reason) the iteration continues. With this constant, we iterate at most 2 * n
-/// times and then give up.
-const NPOS_MAX_ITERATIONS_COEFFICIENT: u32 = 2;
+
+
+
+
+
+
+
 
 impl<T: Config> Pallet<T> {
 	/// Fetches the ledger associated with a controller or stash account, if any.

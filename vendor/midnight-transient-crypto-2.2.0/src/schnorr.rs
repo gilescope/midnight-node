@@ -17,7 +17,7 @@
 //! embedded curve. The challenge is computed using a Poseidon hash over
 //! the announcement coordinates, verifying key coordinates, and the message.
 
-use crate::curve::{EmbeddedFr, EmbeddedGroupAffine, Fr, embedded};
+use crate::curve::{EmbeddedFr, EmbeddedGroupAffine, Fr};
 use crate::hash::transient_hash;
 use rand::{CryptoRng, Rng};
 
@@ -30,24 +30,24 @@ pub struct SchnorrSignature {
     pub response: EmbeddedFr,
 }
 
-/// Computes the Schnorr challenge as Hash(ann_x || ann_y || pk_x || pk_y || msg).
-///
-/// The hash is computed using Poseidon over the outer curve scalar field (Fr),
-/// then reduced modulo the embedded curve scalar field order.
-fn compute_challenge(ann_x: Fr, ann_y: Fr, pk_x: Fr, pk_y: Fr, msg: &[Fr]) -> EmbeddedFr { unreachable!() 
 
 
 
 
-}
-
-/// Converts a BLS12-381 scalar field element to a Jubjub scalar field element
-/// by reducing modulo the Jubjub scalar field order.
-fn fr_to_embedded_fr(fr: Fr) -> EmbeddedFr { unreachable!() 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
 
 /// Produces a Schnorr signature over the Jubjub curve.
 pub fn sign<R: Rng + CryptoRng>(rng: &mut R, sk: EmbeddedFr, msg: &[Fr]) -> SchnorrSignature { unreachable!() 

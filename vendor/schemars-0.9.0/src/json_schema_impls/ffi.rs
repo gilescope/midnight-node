@@ -1,6 +1,6 @@
 use crate::SchemaGenerator;
 use crate::_alloc_prelude::*;
-use crate::{json_schema, JsonSchema, Schema};
+use crate::{JsonSchema, Schema};
 use alloc::borrow::Cow;
 use serde_json::json;
 use std::ffi::{CStr, CString, OsStr, OsString};

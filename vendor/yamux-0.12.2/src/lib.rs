@@ -47,21 +47,21 @@ pub type Result<T> = std::result::Result<T, ConnectionError>;
 /// This enables a very basic form of backpressure on the creation of streams.
 const MAX_ACK_BACKLOG: usize = 256;
 
-/// Default maximum number of bytes a Yamux data frame might carry as its
-/// payload when being send. Larger Payloads will be split.
-///
-/// The data frame payload size is not restricted by the yamux specification.
-/// Still, this implementation restricts the size to:
-///
-/// 1. Reduce delays sending time-sensitive frames, e.g. window updates.
-/// 2. Minimize head-of-line blocking across streams.
-/// 3. Enable better interleaving of send and receive operations, as each is
-///    carried out atomically instead of concurrently with its respective
-///    counterpart.
-///
-/// For details on why this concrete value was chosen, see
-/// https://github.com/paritytech/yamux/issues/100.
-const DEFAULT_SPLIT_SEND_SIZE: usize = 16 * 1024;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /// Specifies when window update frames are sent.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

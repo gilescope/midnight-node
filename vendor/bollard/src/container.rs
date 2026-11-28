@@ -4,7 +4,7 @@ use base64::prelude::BASE64_STANDARD;
 use base64::Engine;
 use futures_core::Stream;
 use futures_util::{StreamExt, TryStreamExt};
-use http::header::{CONNECTION, CONTENT_TYPE, UPGRADE};
+use http::header::CONTENT_TYPE;
 use http::request::Builder;
 use http_body_util::Full;
 use hyper::{body::Bytes, Method};

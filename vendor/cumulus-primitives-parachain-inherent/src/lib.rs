@@ -32,8 +32,8 @@ extern crate alloc;
 use alloc::{collections::btree_map::BTreeMap, vec::Vec};
 use cumulus_primitives_core::{
 	relay_chain::{
-		ApprovedPeerId, BlakeTwo256, BlockNumber as RelayChainBlockNumber, Hash as RelayHash,
-		HashT as _, Header as RelayHeader,
+		ApprovedPeerId, BlockNumber as RelayChainBlockNumber, Hash as RelayHash
+, Header as RelayHeader,
 	},
 	InboundDownwardMessage, InboundHrmpMessage, ParaId, PersistedValidationData,
 };
@@ -206,10 +206,10 @@ impl MessageQueueChain {
 
 }
 
-	/// Hash the provided message data.
-	fn hash_msg_data(msg: &Vec<u8>) -> sp_core::H256 { unreachable!() 
+	
 
-}
+
+
 
 	/// Extend the hash chain with a `HashedMessage`.
 	pub fn extend_with_hashed_msg(&mut self, hashed_msg: &HashedMessage) -> &mut Self { unreachable!() 

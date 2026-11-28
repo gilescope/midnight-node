@@ -1,6 +1,6 @@
 use pallas_addresses::Address as PallasAddress;
 use pallas_crypto::{
-    hash::{Hash, Hasher},
+    hash::Hash,
     key::ed25519,
 };
 use pallas_primitives::{conway, Fragment, NonEmptySet};
@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 use crate::{scriptdata, TxBuilderError};
 
 use super::{
-    AssetName, Bytes, Bytes32, Bytes64, DatumBytes, DatumHash, Hash28, PolicyId, PubKeyHash,
+    AssetName, Bytes, Bytes32, DatumBytes, DatumHash, PolicyId, PubKeyHash,
     PublicKey, ScriptBytes, ScriptHash, Signature, TransactionStatus, TxHash,
 };
 

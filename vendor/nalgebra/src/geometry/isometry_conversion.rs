@@ -7,7 +7,7 @@ use crate::base::{Const, DefaultAllocator, OMatrix, Scalar};
 
 use crate::geometry::{
     AbstractRotation, Isometry, Isometry3, Similarity, SuperTCategoryOf, TAffine, Transform,
-    Translation, UnitDualQuaternion, UnitQuaternion,
+    Translation, UnitDualQuaternion,
 };
 use crate::{ArrayStorage, Point, SVector};
 

@@ -55,7 +55,7 @@ use bollard_buildkit_proto::moby::sshforward::v1::{CheckAgentRequest, CheckAgent
 use bytes::Bytes;
 use error::GrpcSshError;
 use futures_core::Stream;
-use http_body_util::{BodyExt, Full};
+use http_body_util::BodyExt;
 use hyper_util::client::legacy::connect::HttpConnector;
 use hyper_util::client::legacy::Client;
 use hyper_util::rt::TokioExecutor;

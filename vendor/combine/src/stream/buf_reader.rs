@@ -17,7 +17,7 @@ use std::task::{Context, Poll};
 #[cfg(feature = "futures-03")]
 use std::future::Future;
 
-use bytes::{Buf, BufMut, BytesMut};
+use bytes::BytesMut;
 
 #[cfg(feature = "pin-project-lite")]
 use pin_project_lite::pin_project;
@@ -353,10 +353,6 @@ where
 }
 }
 
-fn extend_buf_sync<R>(buf: &mut BytesMut, read: &mut R) -> io::Result<usize>
-where
-    R: Read,
-{ unreachable!() 
 
 
 
@@ -388,7 +384,11 @@ where
 
 
 
-}
+
+
+
+
+
 
 #[cfg(feature = "tokio-02")]
 struct Bytes05<'a>(&'a mut BytesMut);

@@ -5,10 +5,10 @@
 //! An ecdsa keypair implementation.
 use codec::Encode;
 
-use crate::crypto::{DeriveJunction, SecretUri, seed_from_entropy};
+use crate::crypto::{DeriveJunction, SecretUri};
 use core::str::FromStr;
 use hex::FromHex;
-use secp256k1::{Message, Secp256k1, SecretKey, ecdsa::RecoverableSignature};
+use secp256k1::Message;
 use secrecy::ExposeSecret;
 
 use thiserror::Error as DeriveError;

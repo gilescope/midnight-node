@@ -1,13 +1,13 @@
 use std::{
-    borrow::Cow,
-    iter::{empty, once},
+    borrow::Cow
+,
     str::FromStr,
 };
 
 use jsonpath_rust::parser::{
     errors::JsonPathParserError,
-    model::{FilterExpression, FilterSign, Function, JsonPath, JsonPathIndex, Operand},
-    parser::parse_json_path,
+    model::{FilterExpression, JsonPath, JsonPathIndex, Operand}
+,
 };
 use regex::Regex;
 
@@ -65,17 +65,17 @@ impl FromStr for JsonPathInst {
 }
 }
 
-fn root_path(path: &Option<String>) -> Option<String> { unreachable!() 
 
-}
 
-fn index_path(path: &Option<String>, index: usize) -> Option<String> { unreachable!() 
 
-}
 
-fn key_path(path: &Option<String>, key: &str) -> Option<String> { unreachable!() 
 
-}
+
+
+
+
+
+
 
 fn select<'value, 'path: 'value>(
     path: &'path JsonPath,
@@ -172,13 +172,7 @@ fn select<'value, 'path: 'value>(
 
 }
 
-fn select_chain<'value, 'path: 'value>(
-    paths: &'path [JsonPath],
-    root: &'path Value,
 
-    value: &'value Value,
-    selected_path: Option<String>,
-) -> Box<dyn Iterator<Item = (Option<String>, Cow<'value, Value>)> + 'value> { unreachable!() 
 
 
 
@@ -199,14 +193,7 @@ fn select_chain<'value, 'path: 'value>(
 
 
 
-}
 
-fn select_index<'value, 'path: 'value>(
-    index: &'path JsonPathIndex,
-    root: &'path Value,
-    value: &'value Value,
-    selected_path: Option<String>,
-) -> Box<dyn Iterator<Item = (Option<String>, Cow<'value, Value>)> + 'value> { unreachable!() 
 
 
 
@@ -288,14 +275,8 @@ fn select_index<'value, 'path: 'value>(
 
 
 
-}
 
-fn select_filter<'value, 'path: 'value>(
-    filter: &'path FilterExpression,
-    root: &'path Value,
 
-    value: &'value Value,
-) -> bool { unreachable!() 
 
 
 
@@ -325,19 +306,38 @@ fn select_filter<'value, 'path: 'value>(
 
 
 
-}
 
-fn select_operand<'value, 'path: 'value>(
-    operand: &'path Operand,
-    root: &'path Value,
 
-    value: &'value Value,
-) -> Vec<Cow<'value, Value>> { unreachable!() 
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub fn less<'value>(left: &Vec<Cow<'value, Value>>, right: &Vec<Cow<'value, Value>>) -> bool { unreachable!() 
 

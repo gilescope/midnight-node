@@ -1,5 +1,5 @@
 use crate::mapping::Entry;
-use crate::{mapping, private, Mapping, Value};
+use crate::{mapping, private, Value};
 use std::fmt::{self, Debug};
 use std::ops;
 
@@ -63,31 +63,6 @@ impl Index for usize {
 }
 }
 
-fn index_into_mapping<'v, I>(index: &I, v: &'v Value) -> Option<&'v Value>
-where
-    I: ?Sized + mapping::Index,
-{ unreachable!() 
-
-
-
-
-}
-
-fn index_into_mut_mapping<'v, I>(index: &I, v: &'v mut Value) -> Option<&'v mut Value>
-where
-    I: ?Sized + mapping::Index,
-{ unreachable!() 
-
-
-
-
-}
-
-fn index_or_insert_mapping<'v, I>(index: &I, mut v: &'v mut Value) -> &'v mut Value
-where
-    I: ?Sized + mapping::Index + ToOwned + Debug,
-    Value: From<I::Owned>,
-{ unreachable!() 
 
 
 
@@ -107,7 +82,32 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 impl Index for Value {
     fn index_into<'v>(&self, v: &'v Value) -> Option<&'v Value> { unreachable!() 

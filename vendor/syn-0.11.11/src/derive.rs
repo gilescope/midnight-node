@@ -74,8 +74,8 @@ pub mod parsing {
 #[cfg(feature = "printing")]
 mod printing {
     use super::*;
-    use attr::FilterAttrs;
-    use data::VariantData;
+    
+    
     use quote::{Tokens, ToTokens};
 
     impl ToTokens for DeriveInput {

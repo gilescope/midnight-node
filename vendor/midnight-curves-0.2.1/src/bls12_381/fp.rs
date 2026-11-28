@@ -43,11 +43,11 @@ const MODULUS_32: [u32; 2 * NUM_LIMBS] = [
 ];
 
 // Little-endian non-Montgomery form.
-const MODULUS_REPR: [u8; 48] = [
-    0xab, 0xaa, 0xff, 0xff, 0xff, 0xff, 0xfe, 0xb9, 0xff, 0xff, 0x53, 0xb1, 0xfe, 0xff, 0xab, 0x1e,
-    0x24, 0xf6, 0xb0, 0xf6, 0xa0, 0xd2, 0x30, 0x67, 0xbf, 0x12, 0x85, 0xf3, 0x84, 0x4b, 0x77, 0x64,
-    0xd7, 0xac, 0x4b, 0x43, 0xb6, 0xa7, 0x1b, 0x4b, 0x9a, 0xe6, 0x7f, 0x39, 0xea, 0x11, 0x01, 0x1a,
-];
+
+
+
+
+
 
 const ZERO: Fp = Fp(blst_fp {
     l: [0, 0, 0, 0, 0, 0],
@@ -98,129 +98,129 @@ const R: Fp = Fp(blst_fp {
 pub struct Fp(pub(crate) blst_fp);
 
 // Coefficients for the Frobenius automorphism.
-pub(crate) const FROBENIUS_COEFF_FP2_C1: [Fp; 2] = [
-    // Fp(-1)**(((q^0) - 1) / 2)
-    Fp(blst_fp {
-        l: [
-            0x760900000002fffd,
-            0xebf4000bc40c0002,
-            0x5f48985753c758ba,
-            0x77ce585370525745,
-            0x5c071a97a256ec6d,
-            0x15f65ec3fa80e493,
-        ],
-    }),
-    // Fp(-1)**(((q^1) - 1) / 2)
-    Fp(blst_fp {
-        l: [
-            0x43f5fffffffcaaae,
-            0x32b7fff2ed47fffd,
-            0x7e83a49a2e99d69,
-            0xeca8f3318332bb7a,
-            0xef148d1ea0f4c069,
-            0x40ab3263eff0206,
-        ],
-    }),
-];
 
-pub const FROBENIUS_COEFF_FP6_C1: [Fp2; 6] = [
-    // Fp2(u + 1)**(((q^0) - 1) / 3)
-    Fp2::new(
-        Fp(blst_fp {
-            l: [
-                0x760900000002fffd,
-                0xebf4000bc40c0002,
-                0x5f48985753c758ba,
-                0x77ce585370525745,
-                0x5c071a97a256ec6d,
-                0x15f65ec3fa80e493,
-            ],
-        }),
-        Fp(blst_fp {
-            l: [0x0, 0x0, 0x0, 0x0, 0x0, 0x0],
-        }),
-    ),
-    // Fp2(u + 1)**(((q^1) - 1) / 3)
-    Fp2::new(
-        Fp(blst_fp {
-            l: [0x0, 0x0, 0x0, 0x0, 0x0, 0x0],
-        }),
-        Fp(blst_fp {
-            l: [
-                0xcd03c9e48671f071,
-                0x5dab22461fcda5d2,
-                0x587042afd3851b95,
-                0x8eb60ebe01bacb9e,
-                0x3f97d6e83d050d2,
-                0x18f0206554638741,
-            ],
-        }),
-    ),
-    // Fp2(u + 1)**(((q^2) - 1) / 3)
-    Fp2::new(
-        Fp(blst_fp {
-            l: [
-                0x30f1361b798a64e8,
-                0xf3b8ddab7ece5a2a,
-                0x16a8ca3ac61577f7,
-                0xc26a2ff874fd029b,
-                0x3636b76660701c6e,
-                0x51ba4ab241b6160,
-            ],
-        }),
-        Fp(blst_fp {
-            l: [0x0, 0x0, 0x0, 0x0, 0x0, 0x0],
-        }),
-    ),
-    // Fp2(u + 1)**(((q^3) - 1) / 3)
-    Fp2::new(
-        Fp(blst_fp {
-            l: [0x0, 0x0, 0x0, 0x0, 0x0, 0x0],
-        }),
-        Fp(blst_fp {
-            l: [
-                0x760900000002fffd,
-                0xebf4000bc40c0002,
-                0x5f48985753c758ba,
-                0x77ce585370525745,
-                0x5c071a97a256ec6d,
-                0x15f65ec3fa80e493,
-            ],
-        }),
-    ),
-    // Fp2(u + 1)**(((q^4) - 1) / 3)
-    Fp2::new(
-        Fp(blst_fp {
-            l: [
-                0xcd03c9e48671f071,
-                0x5dab22461fcda5d2,
-                0x587042afd3851b95,
-                0x8eb60ebe01bacb9e,
-                0x3f97d6e83d050d2,
-                0x18f0206554638741,
-            ],
-        }),
-        Fp(blst_fp {
-            l: [0x0, 0x0, 0x0, 0x0, 0x0, 0x0],
-        }),
-    ),
-    // Fp2(u + 1)**(((q^5) - 1) / 3)
-    Fp2::new(
-        Fp(blst_fp {
-            l: [0x0, 0x0, 0x0, 0x0, 0x0, 0x0],
-        }),
-        Fp(blst_fp {
-            l: [
-                0x30f1361b798a64e8,
-                0xf3b8ddab7ece5a2a,
-                0x16a8ca3ac61577f7,
-                0xc26a2ff874fd029b,
-                0x3636b76660701c6e,
-                0x51ba4ab241b6160,
-            ],
-        }),
-    ),
-];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 pub const FROBENIUS_COEFF_FP6_C2: [Fp2; 6] = [
     // Fp2(u + 1)**(((2q^0) - 2) / 3)

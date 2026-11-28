@@ -4,7 +4,7 @@ pub(crate) mod attrs;
 pub(crate) mod private_key;
 pub(crate) mod public_key;
 
-use crate::{ChildNumber, Error, ExtendedKeyAttrs, Prefix, Result, Version, KEY_SIZE};
+use crate::{Error, ExtendedKeyAttrs, Prefix, Result, KEY_SIZE};
 use core::{
     fmt::{self, Display},
     str::{self, FromStr},

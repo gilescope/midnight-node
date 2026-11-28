@@ -66,7 +66,7 @@ use std::fmt;
 use std::fmt::Write;
 #[cfg(feature = "use_std")]
 use std::hash::Hash;
-use std::iter::{once, IntoIterator};
+use std::iter::IntoIterator;
 #[cfg(feature = "use_alloc")]
 type VecIntoIter<T> = alloc::vec::IntoIter<T>;
 use std::iter::FromIterator;

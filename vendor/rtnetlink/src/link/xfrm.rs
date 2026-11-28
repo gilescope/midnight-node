@@ -2,7 +2,7 @@
 
 use crate::{
     link::LinkMessageBuilder,
-    packet_route::link::{InfoData, InfoKind, InfoXfrm},
+    packet_route::link::InfoXfrm,
 };
 
 /// Represent XFRM interface.

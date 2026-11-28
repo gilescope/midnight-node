@@ -23,9 +23,9 @@
 extern crate alloc;
 
 use alloc::vec::Vec;
-use codec::{Compact, Decode, DecodeWithMemTracking, Encode, MaxEncodedLen};
+use codec::{Decode, DecodeWithMemTracking, Encode, MaxEncodedLen};
 use core::ops::Deref;
-use scale_info::{build::Fields, Path, Type, TypeInfo};
+use scale_info::{Type, TypeInfo};
 use sp_application_crypto::RuntimeAppPublic;
 #[cfg(feature = "std")]
 use sp_core::Pair;
@@ -342,11 +342,11 @@ pub enum Field {
 }
 
 impl Field {
-	fn discriminant(&self) -> u8 { unreachable!() 
+	
 
 
 
-}
+
 }
 
 /// Statement structure.
@@ -679,10 +679,10 @@ impl Statement {
 
 }
 
-	/// Return encoded fields that can be signed to construct or verify a proof
-	fn signature_material(&self) -> Vec<u8> { unreachable!() 
+	
 
-}
+
+
 
 	/// Remove the proof of this statement.
 	pub fn remove_proof(&mut self) { unreachable!() 
@@ -730,19 +730,7 @@ impl Statement {
 
 }
 
-	/// Estimate the encoded size for preallocation.
-	///
-	/// Returns a close approximation of the SCALE-encoded size without actually performing the
-	/// encoding. Uses max_encoded_len() for type sizes:
-	/// - Compact length prefix: max_encoded_len() bytes
-	/// - Proof field: 1 (tag) + max_encoded_len()
-	/// - DecryptionKey: 1 (tag) + max_encoded_len()
-	/// - Expiry: 1 (tag) + max_encoded_len()
-	/// - Channel: 1 (tag) + max_encoded_len()
-	/// - Each topic: 1 (tag) + max_encoded_len()
-	/// - Data: 1 (tag) + max_encoded_len() (compact len) + data.len()
-	#[allow(deprecated)]
-	fn estimated_encoded_size(&self, for_signing: bool) -> usize { unreachable!() 
+	
 
 
 
@@ -763,10 +751,7 @@ impl Statement {
 
 
 
-}
 
-	#[allow(deprecated)]
-	fn encoded(&self, for_signing: bool) -> Vec<u8> { unreachable!() 
 
 
 
@@ -780,6 +765,7 @@ impl Statement {
 
 
 
+	
 
 
 
@@ -810,7 +796,21 @@ impl Statement {
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	/// Encrypt `data` to `key` (ECIES) and store both the ciphertext and the matching decryption
 	/// key on the statement.

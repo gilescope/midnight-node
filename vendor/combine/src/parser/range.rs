@@ -7,8 +7,8 @@
 
 use crate::{
     error::{
-        self, ParseError,
-        ParseResult::{self, *},
+        ParseError,
+        ParseResult::{self},
         ResultExt, StreamError, Tracked,
     },
     lib::{convert::TryFrom, marker::PhantomData},
@@ -22,7 +22,7 @@ use crate::lib::error::Error as StdError;
 use crate::lib::fmt;
 
 use crate::stream::{
-    uncons_range, uncons_while, uncons_while1, wrap_stream_error, Range as StreamRange,
+    Range as StreamRange,
     RangeStream, StreamErrorFor, StreamOnce,
 };
 
@@ -96,21 +96,6 @@ parser! {
     }
 }
 
-#[inline]
-fn parse_partial_range<M, F, G, S, Input>(
-    mode: M,
-    input: &mut Input,
-    distance_state: &mut usize,
-    state: S,
-    first: F,
-    resume: G,
-) -> ParseResult<Input::Range, Input::Error>
-where
-    M: ParseMode,
-    F: FnOnce(&mut Input, S) -> ParseResult<Input::Range, <Input as StreamOnce>::Error>,
-    G: FnOnce(&mut Input, S) -> ParseResult<Input::Range, <Input as StreamOnce>::Error>,
-    Input: RangeStream,
-{ unreachable!() 
 
 
 
@@ -144,7 +129,22 @@ where
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #[derive(Clone)]
 pub struct RecognizeWithValue<P>(P);

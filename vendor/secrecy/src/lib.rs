@@ -37,10 +37,10 @@
 extern crate alloc;
 
 use alloc::{boxed::Box, string::String, vec::Vec};
-use core::{
-    any,
-    fmt::{self, Debug},
-};
+use core::
+
+fmt::{self, Debug}
+;
 
 use zeroize::{Zeroize, ZeroizeOnDrop};
 

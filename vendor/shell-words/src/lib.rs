@@ -237,8 +237,6 @@ enum EscapeStyle {
     Mixed,
 }
 
-/// Determines escaping style to use.
-fn escape_style(s: &str) -> EscapeStyle { unreachable!() 
 
 
 
@@ -272,7 +270,9 @@ fn escape_style(s: &str) -> EscapeStyle { unreachable!()
 
 
 
-}
+
+
+
 
 /// Escapes special characters in a string, so that it will retain its literal
 /// meaning when used as a part of command in Unix shell.

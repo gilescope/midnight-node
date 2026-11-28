@@ -85,10 +85,10 @@ impl TestcontainersError {
 }
 
 impl ContainerMissingInfo {
-    pub(crate) fn new(id: impl Into<String>, path: impl Into<String>) -> Self { unreachable!() 
+    
 
 
 
 
-}
+
 }

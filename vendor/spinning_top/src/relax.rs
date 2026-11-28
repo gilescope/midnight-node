@@ -33,7 +33,7 @@ pub struct Backoff {
 }
 
 impl Backoff {
-    const YIELD_LIMIT: u8 = 10;
+    
 }
 
 impl Relax for Backoff {

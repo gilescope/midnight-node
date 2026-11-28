@@ -975,10 +975,6 @@ fn parse_unsigned_int<T>(
     from_str_radix(unpositive, 10).ok()
 }
 
-fn parse_signed_int<T>(
-    scalar: &str,
-    from_str_radix: fn(&str, radix: u32) -> Result<T, ParseIntError>,
-) -> Option<T> { unreachable!() 
 
 
 
@@ -1033,7 +1029,11 @@ fn parse_signed_int<T>(
 
 
 
-}
+
+
+
+
+
 
 fn parse_negative_int<T>(
     scalar: &str,

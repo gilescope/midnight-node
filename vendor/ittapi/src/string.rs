@@ -29,10 +29,10 @@ impl StringHandle {
 
 }
 
-    /// Use the `__itt_string_handle` pointer internally.
-    pub(crate) fn as_ptr(&self) -> *mut ittapi_sys::__itt_string_handle { unreachable!() 
+    
 
-}
+
+
 }
 
 impl From<&str> for StringHandle {

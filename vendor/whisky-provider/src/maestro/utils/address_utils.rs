@@ -1,6 +1,6 @@
 use maestro_rust_sdk::models::addresses::{Asset as MAsset, Utxo};
-use whisky_common::models::{Asset, UTxO, UtxoInput, UtxoOutput};
-use whisky_csl::csl::{Address, BaseAddress, JsError, RewardAddress};
+use whisky_common::models::{Asset, UTxO};
+use whisky_csl::csl::JsError;
 
 pub fn maestro_asset_to_asset(asset: MAsset) -> Asset { unreachable!() 
 

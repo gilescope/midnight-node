@@ -49,7 +49,7 @@
 
 #![allow(clippy::enum_variant_names)]
 
-use bytes::{BufMut, BytesMut};
+use bytes::BufMut;
 use http::{
     header::{self, HeaderName},
     HeaderMap, HeaderValue, Method, Request, Response,
@@ -416,10 +416,6 @@ pub fn any() -> Any { unreachable!()
 
 }
 
-fn separated_by_commas<I>(mut iter: I) -> Option<HeaderValue>
-where
-    I: Iterator<Item = HeaderValue>,
-{ unreachable!() 
 
 
 
@@ -433,7 +429,11 @@ where
 
 
 
-}
+
+
+
+
+
 
 impl Default for CorsLayer {
     fn default() -> Self { unreachable!() 
@@ -590,13 +590,13 @@ impl<S> Cors<S> {
 
 }
 
-    fn map_layer<F>(mut self, f: F) -> Self
-    where
-        F: FnOnce(CorsLayer) -> CorsLayer,
-    { unreachable!() 
+    
 
 
-}
+
+
+
+
 }
 
 impl<S, ReqBody, ResBody> Service<Request<ReqBody>> for Cors<S>

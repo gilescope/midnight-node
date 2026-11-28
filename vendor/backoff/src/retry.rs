@@ -75,13 +75,7 @@ struct Retry<B, N, S> {
 }
 
 impl<B, N, S> Retry<B, N, S> {
-    pub fn retry_notify<F, T, E>(&mut self, mut op: F) -> Result<T, Error<E>>
-    where
-        F: FnMut() -> Result<T, Error<E>>,
-        B: Backoff,
-        N: Notify<E>,
-        S: Sleep,
-    { unreachable!() 
+    
 
 
 
@@ -104,7 +98,13 @@ impl<B, N, S> Retry<B, N, S> {
 
 
 
-}
+
+
+
+
+
+
+
 }
 
 trait Sleep {

@@ -72,7 +72,7 @@
 
 use codec::Encode;
 use frame_election_provider_support::{
-	bounds::{DataProviderBounds, SizeBound},
+	bounds::DataProviderBounds,
 	ElectionDataProvider, VoterOf,
 };
 
@@ -121,15 +121,15 @@ where
 
 }
 
-	/// Calculates the size of the voter to register based on [`Encode::size_hint`].
-	fn voter_size_hint(voter: &VoterOf<DataProvider>) -> usize { unreachable!() 
+	
 
 
 
 
 
 
-}
+
+
 
 	/// Tries to register a new target.
 	///
@@ -155,17 +155,17 @@ where
 
 }
 
-	/// Size of the SCALE encoded prefix with a given length.
-	#[inline]
-	fn length_prefix(len: usize) -> usize { unreachable!() 
+	
 
 
-}
 
-	/// Calculates the final size in bytes of the SCALE encoded snapshot voter struct.
-	fn final_byte_size_of(num_voters: usize, size: usize) -> usize { unreachable!() 
 
-}
+
+
+	
+
+
+
 }
 
 #[cfg(test)]

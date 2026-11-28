@@ -1,4 +1,4 @@
-use std::{collections::HashMap, ops::Deref};
+use std::collections::HashMap;
 
 use pallas_codec::utils::KeyValuePairs;
 use pallas_crypto::hash::Hash;
@@ -74,11 +74,7 @@ impl<C: LedgerContext> Mapper<C> {
 
 }
 
-    fn decode_resolved_utxo(
-        &self,
-        resolved: &Option<UtxoMap>,
-        input: &trv::MultiEraInput,
-    ) -> Option<u5c::TxOutput> { unreachable!() 
+    
 
 
 
@@ -88,7 +84,11 @@ impl<C: LedgerContext> Mapper<C> {
 
 
 
-}
+
+
+
+
+
 
     pub fn map_tx_input(
         &self,
@@ -297,7 +297,7 @@ impl<C: LedgerContext> Mapper<C> {
 
 }
 
-    fn collect_all_scripts(&self, tx: &trv::MultiEraTx) -> Vec<u5c::Script> { unreachable!() 
+    
 
 
 
@@ -323,7 +323,7 @@ impl<C: LedgerContext> Mapper<C> {
 
 
 
-}
+
 
     pub fn map_plutus_constr(&self, x: &alonzo::Constr<alonzo::PlutusData>) -> u5c::Constr { unreachable!() 
 
@@ -427,7 +427,7 @@ impl<C: LedgerContext> Mapper<C> {
 
 }
 
-    fn collect_all_aux_scripts(&self, tx: &trv::MultiEraTx) -> Vec<u5c::Script> { unreachable!() 
+    
 
 
 
@@ -447,11 +447,9 @@ impl<C: LedgerContext> Mapper<C> {
 
 
 
-}
-
-    fn find_related_inputs(&self, tx: &trv::MultiEraTx) -> Vec<TxoRef> { unreachable!() 
 
 
+    
 
 
 
@@ -466,7 +464,9 @@ impl<C: LedgerContext> Mapper<C> {
 
 
 
-}
+
+
+
 
     pub fn map_tx(&self, tx: &trv::MultiEraTx) -> u5c::Tx { unreachable!() 
 

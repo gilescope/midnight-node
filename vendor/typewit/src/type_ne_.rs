@@ -1,5 +1,5 @@
 use core::{
-    any::{Any, TypeId},
+    any::Any,
     cmp::{Ordering, Eq, Ord, PartialEq, PartialOrd},
     hash::{Hash, Hasher},
     fmt::{self, Debug},

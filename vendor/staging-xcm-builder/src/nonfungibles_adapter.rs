@@ -16,19 +16,19 @@
 
 //! Adapters to work with [`frame_support::traits::tokens::nonfungibles`] through XCM.
 
-use crate::{AssetChecking, MintLocation};
+use crate::AssetChecking;
 use core::{fmt::Debug, marker::PhantomData, result};
-use frame_support::{
-	defensive_assert, ensure,
-	traits::{tokens::nonfungibles, Get},
-};
+use frame_support::
+
+traits::{tokens::nonfungibles, Get}
+;
 use xcm::latest::prelude::*;
 use xcm_executor::{
-	traits::{ConvertLocation, Error as MatchError, MatchesNonFungibles, TransactAsset},
+	traits::{ConvertLocation, MatchesNonFungibles, TransactAsset},
 	AssetsInHolding,
 };
 
-const LOG_TARGET: &str = "xcm::nonfungibles_adapter";
+
 
 /// [`TransactAsset`] implementation that allows the use of a [`nonfungibles`] implementation for
 /// handling an asset in the XCM executor.
@@ -105,29 +105,29 @@ impl<
 		CheckingAccount,
 	>
 {
-	fn can_accrue_checked(class: Assets::CollectionId, instance: Assets::ItemId) -> XcmResult { unreachable!() 
-
-
-}
-	fn can_reduce_checked(class: Assets::CollectionId, instance: Assets::ItemId) -> XcmResult { unreachable!() 
+	
 
 
 
+	
 
 
 
 
-}
-	fn accrue_checked(class: Assets::CollectionId, instance: Assets::ItemId) { unreachable!() 
 
 
 
 
-}
-	fn reduce_checked(class: Assets::CollectionId, instance: Assets::ItemId) { unreachable!() 
+	
 
 
-}
+
+
+
+	
+
+
+
 }
 
 impl<

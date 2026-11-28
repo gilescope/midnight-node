@@ -47,10 +47,10 @@ impl<'a> AnyRef<'a> {
         }
     }
 
-    /// Infallible creation of an [`AnyRef`] from a [`BytesRef`].
-    pub(crate) fn from_tag_and_value(tag: Tag, value: &'a BytesRef) -> Self { unreachable!() 
+    
 
-}
+
+
 
     /// Get the raw value for this [`AnyRef`] type as a byte slice.
     #[must_use]
@@ -188,7 +188,7 @@ pub use self::allocating::Any;
 #[cfg(feature = "alloc")]
 mod allocating {
     use super::*;
-    use crate::{BytesOwned, encode::encode_value_to_slice, reader::read_value, referenced::*};
+    use crate::{BytesOwned, referenced::*};
     use alloc::boxed::Box;
 
     /// ASN.1 `ANY`: represents any explicitly tagged ASN.1 value.

@@ -2,7 +2,7 @@
 
 use super::value_cmp;
 use crate::{
-    AnyRef, BytesRef, DecodeValue, EncodeValue, Error, ErrorKind, FixedTag, Header, Length, Reader,
+    AnyRef, BytesRef, DecodeValue, EncodeValue, Error, FixedTag, Header, Length, Reader,
     Result, Tag, ValueOrd, Writer, asn1::integer::AsUintRef, ord::OrdIsValueOrd,
 };
 use core::cmp::Ordering;
@@ -177,15 +177,15 @@ impl AsUintRef for UintRef<'_> {
 
 #[cfg(feature = "alloc")]
 mod allocating {
-    use super::{UintRef, decode_to_slice, encoded_len, strip_leading_zeroes};
+    use super::UintRef;
     use crate::{
-        BytesOwned, DecodeValue, EncodeValue, Error, ErrorKind, FixedTag, Header, Length, Reader,
+        BytesOwned, DecodeValue, EncodeValue, Error, FixedTag, Header, Length, Reader,
         Result, Tag, Writer,
         asn1::integer::AsUintRef,
         ord::OrdIsValueOrd,
         referenced::{OwnedToRef, RefToOwned},
     };
-    use alloc::borrow::ToOwned;
+    
 
     /// Unsigned arbitrary precision ASN.1 `INTEGER` type.
     ///
@@ -344,11 +344,6 @@ mod allocating {
     }
 }
 
-/// Decode an unsigned integer into a big endian byte slice with all leading
-/// zeroes removed.
-///
-/// Returns a byte array of the requested size containing a big endian integer.
-pub(crate) fn decode_to_slice(bytes: &[u8]) -> Result<&[u8]> { unreachable!() 
 
 
 
@@ -363,7 +358,12 @@ pub(crate) fn decode_to_slice(bytes: &[u8]) -> Result<&[u8]> { unreachable!()
 
 
 
-}
+
+
+
+
+
+
 
 /// Decode an unsigned integer into a byte array of the requested size
 /// containing a big endian integer.
@@ -402,8 +402,6 @@ pub(crate) fn encoded_len(bytes: &[u8]) -> Result<Length> { unreachable!()
 
 }
 
-/// Strip the leading zeroes from the given byte slice
-pub(crate) fn strip_leading_zeroes(mut bytes: &[u8]) -> &[u8] { unreachable!() 
 
 
 
@@ -413,12 +411,14 @@ pub(crate) fn strip_leading_zeroes(mut bytes: &[u8]) -> &[u8] { unreachable!()
 
 
 
-}
 
-/// Does the given integer need a leading zero?
-fn needs_leading_zero(bytes: &[u8]) -> bool { unreachable!() 
 
-}
+
+
+
+
+
+
 
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]

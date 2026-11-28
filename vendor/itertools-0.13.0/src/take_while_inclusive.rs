@@ -20,14 +20,14 @@ where
     I: Iterator,
     F: FnMut(&I::Item) -> bool,
 {
-    /// Create a new [`TakeWhileInclusive`] from an iterator and a predicate.
-    pub(crate) fn new(iter: I, predicate: F) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
+
 }
 
 impl<I, F> fmt::Debug for TakeWhileInclusive<I, F>

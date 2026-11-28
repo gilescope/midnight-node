@@ -17,7 +17,7 @@ impl Words {
         Words { words }
     }
 
-    pub fn from_casing(name: &str, case: Case) -> Self { unreachable!() 
+    
 
 
 
@@ -45,7 +45,7 @@ impl Words {
 
 
 
-}
+
 
     fn split_camel(name: &str) -> Vec<String> {
         let left_iter = name.chars();

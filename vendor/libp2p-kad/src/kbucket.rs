@@ -105,17 +105,17 @@ impl Default for KBucketConfig {
 }
 
 impl KBucketConfig {
-    /// Modifies the maximal number of nodes that a bucket can contain.
-    pub(crate) fn set_bucket_size(&mut self, bucket_size: NonZeroUsize) { unreachable!() 
+    
 
-}
 
-    /// Modifies the duration after creation of a [`PendingEntry`] after which
-    /// it becomes eligible for insertion into a full bucket, replacing the
-    /// least-recently (dis)connected node.
-    pub(crate) fn set_pending_timeout(&mut self, pending_timeout: Duration) { unreachable!() 
 
-}
+
+    
+
+
+
+
+
 }
 
 /// A `KBucketsTable` represents a Kademlia routing table.
@@ -166,8 +166,7 @@ impl BucketIndex {
         }
     }
 
-    /// Generates a random distance that falls into the bucket for this index.
-    fn rand_distance(&self, rng: &mut impl rand::Rng) -> Distance { unreachable!() 
+    
 
 
 
@@ -178,7 +177,8 @@ impl BucketIndex {
 
 
 
-}
+
+
 }
 
 impl<TKey, TVal> KBucketsTable<TKey, TVal>

@@ -7,9 +7,9 @@ use netlink_packet_core::{
     NetlinkMessage, NLM_F_ACK, NLM_F_CREATE, NLM_F_EXCL, NLM_F_REPLACE,
     NLM_F_REQUEST,
 };
-use netlink_packet_route::{route::RouteMessage, RouteNetlinkMessage};
+use netlink_packet_route::route::RouteMessage;
 
-use crate::{try_nl, Error, Handle};
+use crate::{Error, Handle};
 
 /// A request to create a new route. This is equivalent to the `ip route add`
 /// commands.
@@ -22,14 +22,14 @@ pub struct RouteAddRequest<T = IpAddr> {
 }
 
 impl<T> RouteAddRequest<T> {
-    pub(crate) fn new(handle: Handle, message: RouteMessage) -> Self { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 
     pub fn message_mut(&mut self) -> &mut RouteMessage { unreachable!() 
 

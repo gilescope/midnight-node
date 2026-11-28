@@ -5,7 +5,7 @@ use crate::error::{BoxDynError, Error};
 use either::Either;
 use futures_core::future::BoxFuture;
 use futures_core::stream::BoxStream;
-use futures_util::{future, FutureExt, StreamExt, TryFutureExt, TryStreamExt};
+use futures_util::{FutureExt, StreamExt, TryFutureExt, TryStreamExt};
 use std::fmt::Debug;
 
 /// A type that contains or can provide a database

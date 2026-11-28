@@ -12,8 +12,8 @@ use super::{
 };
 use crate::tc::TcStats2;
 
-/// TODO: determine when and why to use this as opposed to the buffer's `kind`.
-const TCA_ACT_TAB: u16 = 1;
+
+
 
 /// [`TcAction`] is a netlink message attribute that describes a [tc-action].
 ///

@@ -11,11 +11,11 @@ pub struct Config {
 }
 
 impl Config {
-    pub fn get_config() -> Config { unreachable!() 
+    
 
 
 
 
 
-}
+
 }

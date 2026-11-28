@@ -9,7 +9,7 @@
 
 //! The binomial distribution.
 
-use crate::{Distribution, Uniform};
+use crate::Distribution;
 use rand::Rng;
 use core::fmt;
 use core::cmp::Ordering;
@@ -75,11 +75,11 @@ impl Binomial {
 }
 }
 
-/// Convert a `f64` to an `i64`, panicking on overflow.
-fn f64_to_i64(x: f64) -> i64 { unreachable!() 
 
 
-}
+
+
+
 
 impl Distribution<u64> for Binomial {
     #[allow(clippy::many_single_char_names)] // Same names as in the reference.

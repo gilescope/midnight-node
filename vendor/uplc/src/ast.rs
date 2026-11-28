@@ -6,26 +6,26 @@ use crate::{
         Machine,
         cost_model::{CostModel, ExBudget, initialize_cost_model},
         eval_result::EvalResult,
-    },
-    optimize::interner::CodeGenInterner,
+    }
+,
     tx::script_context::PlutusScript,
 };
 use num_bigint::BigInt;
 use num_traits::ToPrimitive;
-use pallas_addresses::{Network, ShelleyAddress, ShelleyDelegationPart, ShelleyPaymentPart};
+use pallas_addresses::{Network, ShelleyAddress, ShelleyDelegationPart};
 use pallas_primitives::{
-    alonzo::{self, Constr, PlutusData},
+    alonzo::{Constr, PlutusData},
     conway::{self, Language},
 };
 use pallas_traverse::ComputeHash;
 use serde::{
     self,
-    de::{self, Deserialize, Deserializer, MapAccess, Visitor},
-    ser::{Serialize, SerializeStruct, Serializer},
+    de::{Deserialize, Deserializer},
+    ser::{Serialize, Serializer},
 };
 use std::{
-    convert::AsRef,
-    fmt::{self, Display},
+    
+fmt::Display,
     hash::{self, Hash},
     rc::Rc,
 };

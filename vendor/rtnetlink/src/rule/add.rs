@@ -10,13 +10,13 @@ use netlink_packet_core::{
     NetlinkMessage, NLM_F_ACK, NLM_F_CREATE, NLM_F_EXCL, NLM_F_REPLACE,
     NLM_F_REQUEST,
 };
-use netlink_packet_route::{
-    route::RouteHeader,
-    rule::{RuleAction, RuleAttribute, RuleMessage},
-    AddressFamily, RouteNetlinkMessage,
-};
+use netlink_packet_route::
 
-use crate::{try_nl, Error, Handle};
+rule::{RuleAction, RuleMessage}
+
+;
+
+use crate::{Error, Handle};
 
 /// A request to create a new rule. This is equivalent to the `ip rule add`
 /// command.
@@ -29,7 +29,7 @@ pub struct RuleAddRequest<T = ()> {
 }
 
 impl<T> RuleAddRequest<T> {
-    pub(crate) fn new(handle: Handle) -> Self { unreachable!() 
+    
 
 
 
@@ -41,7 +41,7 @@ impl<T> RuleAddRequest<T> {
 
 
 
-}
+
 
     /// Sets the input interface name.
     pub fn input_interface(mut self, ifname: String) -> Self { unreachable!() 

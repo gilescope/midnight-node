@@ -1,4 +1,4 @@
-use serde::ser::{Serialize, SerializeMap, Serializer};
+use serde::ser::{Serialize, Serializer};
 use serde_json::Value;
 
 use crate::serialization_helpers::{
@@ -17,16 +17,11 @@ pub struct MarkerTable {
 }
 
 impl MarkerTable {
-    pub fn new() -> Self { unreachable!() 
+    
 
-}
 
-    pub fn add_marker(
-        &mut self,
-        name: ThreadInternalStringIndex,
-        timing: MarkerTiming,
-        data: Value,
-    ) { unreachable!() 
+
+    
 
 
 
@@ -38,7 +33,12 @@ impl MarkerTable {
 
 
 
-}
+
+
+
+
+
+
 }
 
 impl Serialize for MarkerTable {

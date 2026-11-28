@@ -14,7 +14,7 @@ use error::Error;
 use len::Len;
 use result::Result;
 use se::*;
-use types::{Special, Type};
+use types::Special;
 
 use std::{
     collections::BTreeMap,

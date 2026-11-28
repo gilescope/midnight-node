@@ -7,7 +7,7 @@ use futures_util::{
 };
 use netlink_packet_core::{NetlinkMessage, NLM_F_DUMP, NLM_F_REQUEST};
 use netlink_packet_route::{
-    tc::{TcHandle, TcMessage},
+    tc::TcMessage,
     RouteNetlinkMessage,
 };
 

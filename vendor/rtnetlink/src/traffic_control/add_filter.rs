@@ -3,18 +3,18 @@
 use futures_util::stream::StreamExt;
 
 use crate::{
-    packet_core::{NetlinkMessage, NLM_F_ACK, NLM_F_REQUEST},
-    packet_route::{
-        tc::{
-            TcAction, TcActionAttribute, TcActionGeneric, TcActionMirror,
-            TcActionMirrorOption, TcActionOption, TcActionType, TcAttribute,
-            TcFilterU32, TcFilterU32Option, TcHandle, TcHeader, TcMessage,
-            TcMirror, TcMirrorActionType, TcOption, TcU32Key, TcU32Selector,
-            TcU32SelectorFlags,
-        },
-        RouteNetlinkMessage,
-    },
-    try_nl, Error, Handle,
+    
+packet_route::
+tc::{
+            
+
+TcFilterU32Option, TcMessage
+
+,
+        }
+
+
+, Error, Handle,
 };
 
 #[derive(Debug, Clone)]
@@ -25,13 +25,13 @@ pub struct TrafficFilterNewRequest {
 }
 
 impl TrafficFilterNewRequest {
-    pub(crate) fn new(handle: Handle, ifindex: i32, flags: u16) -> Self { unreachable!() 
+    
 
 
 
 
 
-}
+
 
     /// Execute the request
     pub async fn execute(self) -> Result<(), Error> { unreachable!() 

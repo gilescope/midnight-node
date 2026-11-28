@@ -18,7 +18,7 @@ use crate::{
     attr::AttrHandle,
     consts::{genl::NlAttrType, nl::NlType, rtnl::RtaType},
     err::DeError,
-    genl::{AttrTypeBuilder, GenlAttrHandle, Nlattr, NlattrBuilder},
+    genl::{GenlAttrHandle, Nlattr},
     nl::Nlmsghdr,
     rtnl::{RtAttrHandle, Rtattr},
     FromBytesWithInput, Size, ToBytes,

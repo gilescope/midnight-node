@@ -5,7 +5,7 @@ use std::collections::{
 use std::env;
 use std::ffi::{CString, OsString};
 use std::hash::{BuildHasher, Hash};
-use std::iter::{empty, once, successors};
+use std::iter::empty;
 use std::net::{
     IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, SocketAddrV4, SocketAddrV6,
 };
@@ -19,7 +19,7 @@ use std::ops::{
 };
 use std::path::PathBuf;
 use std::sync::Arc;
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, SystemTime};
 
 use rand::prelude::*;
 

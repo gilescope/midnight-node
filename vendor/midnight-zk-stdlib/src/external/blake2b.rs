@@ -13,26 +13,26 @@
 
 //! Import of the blake2b hash implementation from [Eryx](https://github.com/eryxcoop).
 
-use blake2b::{
-    blake2b::{
+use blake2b::
+blake2b::{
         blake2b_chip::{Blake2bChip, Blake2bConfig},
         NB_BLAKE2B_ADVICE_COLS,
-    },
-    types::byte::Byte,
-};
+    }
+
+;
 #[cfg(test)]
 use midnight_circuits::{
     field::decomposition::chip::P2RDecompositionConfig, testing_utils::FromScratch,
 };
-use midnight_circuits::{field::AssignedNative, types::AssignedByte, CircuitField, ComposableChip};
+use midnight_circuits::{types::AssignedByte, CircuitField, ComposableChip};
 #[cfg(test)]
 use midnight_proofs::plonk::Instance;
 use midnight_proofs::{
-    circuit::{AssignedCell, Chip, Layouter},
+    circuit::{Chip, Layouter},
     plonk::{Advice, Column, ConstraintSystem, Error, Fixed},
 };
 
-use crate::external::{convert_to_bytes, NG};
+use crate::external::NG;
 
 /// The chip for the external implementation of blake2b.
 #[derive(Clone, Debug)]

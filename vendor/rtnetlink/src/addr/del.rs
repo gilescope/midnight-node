@@ -2,9 +2,9 @@
 
 use futures_util::stream::StreamExt;
 use netlink_packet_core::{NetlinkMessage, NLM_F_ACK, NLM_F_REQUEST};
-use netlink_packet_route::{address::AddressMessage, RouteNetlinkMessage};
+use netlink_packet_route::address::AddressMessage;
 
-use crate::{try_nl, Error, Handle};
+use crate::{Error, Handle};
 
 pub struct AddressDelRequest {
     handle: Handle,
@@ -12,9 +12,9 @@ pub struct AddressDelRequest {
 }
 
 impl AddressDelRequest {
-    pub(crate) fn new(handle: Handle, message: AddressMessage) -> Self { unreachable!() 
+    
 
-}
+
 
     /// Execute the request
     pub async fn execute(self) -> Result<(), Error> { unreachable!() 

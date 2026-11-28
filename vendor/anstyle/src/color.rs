@@ -41,16 +41,16 @@ impl Color {
         }
     }
 
-    #[inline]
-    #[cfg(feature = "std")]
-    pub(crate) fn write_fg_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
 
     /// Render the ANSI code for a background color
     #[inline]
@@ -62,16 +62,16 @@ impl Color {
         }
     }
 
-    #[inline]
-    #[cfg(feature = "std")]
-    pub(crate) fn write_bg_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
 
     #[inline]
     pub(crate) fn render_underline(self) -> impl core::fmt::Display + Copy {
@@ -82,16 +82,16 @@ impl Color {
         }
     }
 
-    #[inline]
-    #[cfg(feature = "std")]
-    pub(crate) fn write_underline_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
+
 }
 
 impl From<AnsiColor> for Color {
@@ -617,11 +617,11 @@ impl DisplayBuffer {
         }
     }
 
-    #[inline]
-    #[cfg(feature = "std")]
-    fn write_to(self, write: &mut dyn std::io::Write) -> std::io::Result<()> { unreachable!() 
+    
 
-}
+
+
+
 }
 
 impl core::fmt::Display for DisplayBuffer {

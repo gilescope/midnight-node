@@ -15,7 +15,6 @@ pub use ser::Serializer;
 
 type Result<T> = std::result::Result<T, Error>;
 
-fn static_str_to_js(s: &'static str) -> JsString { unreachable!() 
 
 
 
@@ -55,7 +54,8 @@ fn static_str_to_js(s: &'static str) -> JsString { unreachable!()
 
 
 
-}
+
+
 
 /// Custom bindings to avoid using fallible `Reflect` for plain objects.
 #[wasm_bindgen]
@@ -102,11 +102,11 @@ pub fn to_value<T: serde::ser::Serialize + ?Sized>(value: &T) -> Result<JsValue>
 /// will return a JsValue representing an object with two fields (`int_field` and `js_field`), where
 /// `js_field` will be an `Int8Array` pointing to the same underlying JavaScript object as `s.js_field` does.
 pub mod preserve {
-    use serde::{de::Error, Deserialize, Serialize};
-    use wasm_bindgen::{
-        convert::{FromWasmAbi, IntoWasmAbi},
-        JsCast, JsValue,
-    };
+    use serde::{Deserialize, Serialize};
+    use wasm_bindgen::
+
+JsCast
+;
 
     // Some arbitrary string that no one will collide with unless they try.
     pub(crate) const PRESERVED_VALUE_MAGIC: &str = "1fc430ca-5b7f-4295-92de-33cf2b145d38";

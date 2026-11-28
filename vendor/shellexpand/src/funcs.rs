@@ -232,8 +232,6 @@ where
 
 }
 
-#[cfg(feature = "tilde")]
-fn home_dir() -> Option<XString> { unreachable!() 
 
 
 
@@ -243,7 +241,9 @@ fn home_dir() -> Option<XString> { unreachable!()
 
 
 
-}
+
+
+
 
 /// Represents a variable lookup error.
 ///

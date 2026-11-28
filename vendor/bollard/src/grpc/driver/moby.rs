@@ -3,14 +3,14 @@
 use std::collections::HashMap;
 use std::pin::Pin;
 
-use bollard_buildkit_proto::{health, moby::buildkit::v1::control_client::ControlClient};
+use bollard_buildkit_proto::moby::buildkit::v1::control_client::ControlClient;
 use bytes::Bytes;
 use http::{request::Builder, Method};
 use http_body_util::Full;
 use log::error;
 use log::trace;
 use tonic::codegen::InterceptedService;
-use tonic::transport::{Channel, Endpoint};
+use tonic::transport::Channel;
 
 use crate::auth::DockerCredentials;
 use crate::docker::BodyType;
@@ -18,7 +18,7 @@ use crate::grpc::build::{ImageBuildFrontendOptions, ImageBuildLoadInput};
 use crate::grpc::BuildRef;
 use crate::{
     grpc::error::GrpcError,
-    grpc::{io::GrpcTransport, GrpcClient, GrpcServer, HealthServerImpl},
+    grpc::GrpcServer,
     Docker,
 };
 

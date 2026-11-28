@@ -51,23 +51,23 @@ impl<R: Read> BufReader<R> {
 }
 
 impl<R> BufReader<R> {
-    pub fn get_ref(&self) -> &R { unreachable!() 
-
-}
-
-    pub fn get_mut(&mut self) -> &mut R { unreachable!() 
-
-}
-
-    pub fn into_inner(self) -> R { unreachable!() 
-
-}
-
-    pub fn reset(&mut self, inner: R) -> R { unreachable!() 
+    
 
 
 
-}
+    
+
+
+
+    
+
+
+
+    
+
+
+
+
 }
 
 impl<R: Read> Read for BufReader<R> {

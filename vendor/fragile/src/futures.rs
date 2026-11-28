@@ -2,7 +2,7 @@ use std::future::Future;
 use std::pin::Pin;
 use std::task::{Context, Poll};
 
-use crate::{stack_token, Fragile, SemiSticky, Sticky};
+use crate::{Fragile, SemiSticky, Sticky};
 
 impl<F: Future> Future for Fragile<F> {
     type Output = F::Output;

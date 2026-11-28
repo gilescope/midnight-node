@@ -358,8 +358,8 @@ tag_enforcement_test!(Operand);
 /// encoding is stored as `Vec<Fr>` but (de)serialized as a list of hex
 /// immediates, reusing `Operand`'s immediate format (e.g. `["0x2a", "0x01"]`).
 mod constant_encoding {
-    use super::{Fr, Operand};
-    use serde::{Deserialize, Deserializer, Serialize, Serializer, de};
+    use super::Fr;
+    use serde::{Deserializer, Serializer};
 
     pub(super) fn serialize<S: Serializer>(
         values: &[Fr],

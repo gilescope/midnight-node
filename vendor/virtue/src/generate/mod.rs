@@ -24,7 +24,7 @@ mod stream_builder;
 use crate::parse::Visibility;
 use crate::{
     parse::{GenericConstraints, Generics},
-    prelude::{Delimiter, Ident, TokenStream},
+    prelude::{Ident, TokenStream},
 };
 use std::fmt;
 use std::marker::PhantomData;
@@ -150,14 +150,14 @@ struct Field {
 }
 
 impl Field {
-    fn new(name: impl Into<String>, vis: Visibility, ty: impl Into<String>) -> Self { unreachable!() 
+    
 
 
 
 
 
 
-}
+
 }
 
 /// A builder for struct or enum variant fields.
@@ -330,10 +330,10 @@ impl<'a, P> From<&'a mut Vec<Field>> for FieldBuilder<'a, P> {
 }
 
 impl<P> FieldBuilder<'_, P> {
-    fn current(&mut self) -> &mut Field { unreachable!() 
+    
 
 
-}
+
 }
 
 /// A helper trait to share attribute code between struct and enum generators.
@@ -423,14 +423,14 @@ impl AttributeContainer for Field {
 }
 }
 
-fn build_attribute<T>(b: &mut StreamBuilder, build: T) -> crate::Result
-where
-    T: FnOnce(&mut StreamBuilder) -> crate::Result<&mut StreamBuilder>,
-{ unreachable!() 
 
 
 
 
 
 
-}
+
+
+
+
+

@@ -18,7 +18,7 @@
 
 //! Error helpers for Dev RPC module.
 
-use jsonrpsee::types::error::{ErrorObject, ErrorObjectOwned};
+use jsonrpsee::types::error::ErrorObjectOwned;
 
 /// Dev RPC Result type.
 pub type Result<T> = std::result::Result<T, Error>;
@@ -43,8 +43,8 @@ pub enum Error {
 	UnsafeRpcCalled(#[from] crate::policy::UnsafeRpcError),
 }
 
-/// Base error code for all dev errors.
-const BASE_ERROR: i32 = crate::error::base::DEV;
+
+
 
 impl From<Error> for ErrorObjectOwned {
 	fn from(e: Error) -> Self { unreachable!() 

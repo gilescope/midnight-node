@@ -1,6 +1,6 @@
 use core::{fmt, str};
 
-use super::{NumberPrefix, Prefix};
+use super::NumberPrefix;
 
 
 impl<T: str::FromStr> str::FromStr for NumberPrefix<T> {

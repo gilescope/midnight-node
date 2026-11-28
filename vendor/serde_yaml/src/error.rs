@@ -70,15 +70,15 @@ impl Location {
 }
 
     // This is to keep decoupled with the yaml crate
-    #[doc(hidden)]
-    fn from_mark(mark: libyaml::Mark) -> Self { unreachable!() 
+    
 
 
 
 
 
 
-}
+
+
 }
 
 impl Error {
@@ -180,18 +180,18 @@ impl de::Error for Error {
 }
 
 impl ErrorImpl {
-    fn location(&self) -> Option<Location> { unreachable!() 
-
-}
-
-    fn source(&self) -> Option<&(dyn StdError + 'static)> { unreachable!() 
+    
 
 
+
+    
 
 
 
 
-}
+
+
+
 
     fn mark(&self) -> Option<libyaml::Mark> {
         match self {
@@ -245,7 +245,7 @@ impl ErrorImpl {
         }
     }
 
-    fn display(&self, f: &mut fmt::Formatter) -> fmt::Result { unreachable!() 
+    
 
 
 
@@ -259,7 +259,7 @@ impl ErrorImpl {
 
 
 
-}
+
 
     fn debug(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self {
